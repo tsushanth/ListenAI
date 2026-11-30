@@ -41,6 +41,7 @@ const TABLE: Record<string, Auth> = {
   'USE /api/latency': { router: 'anonymous latency beacons' },
   'USE /api/ai': { mw: 'requireAuth' },
   'USE /api/admin/voice-clones': { router: 'admin bearer inside the router' },
+  'USE /api/admin/cost': { router: 'x-admin-key inside the router (cost guard counters)' },
   'USE /api/admin/dashboard': { router: 'verifies the admin bearer itself (404 for everyone else)' },
   'USE /api/admin': { router: 'admin secret inside the router' },
   'USE /api/tts#worker': { router: 'Pub/Sub push secret inside the router' },
