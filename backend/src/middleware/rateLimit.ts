@@ -1,6 +1,7 @@
 import rateLimit from 'express-rate-limit';
 import { config, TIER_LIMITS } from '../lib/config.js';
 import { parseInstallId } from '../lib/ttsQuota.js';
+import { addressFixOn, clientIp, legacyIp } from '../lib/cost/clientIp.js';
 import { isTtsTestBypass } from '../lib/ttsTestBypass.js';
 import type { Request, Response, NextFunction } from 'express';
 import type { AuthenticatedRequest, SubscriptionTier } from '../types/index.js';
@@ -12,12 +13,16 @@ import type { AuthenticatedRequest, SubscriptionTier } from '../types/index.js';
 /**
  * Key generator that uses user ID if authenticated, otherwise IP.
  */
+// The shared user requireAuth gives every caller without a valid token (middleware/auth.ts). Keyed as a user it is ONE bucket for all
+// of them: one anonymous caller could use up the allowance of every other. With CLIENT_ADDRESS_MODE=fly it is keyed by address instead.
+const SHARED_DEFAULT_USERS = new Set(['00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000002']);
+
 function keyGenerator(req: Request): string {
   const authReq = req as AuthenticatedRequest;
-  if (authReq.user?.id) {
+  if (authReq.user?.id && !(addressFixOn() && SHARED_DEFAULT_USERS.has(authReq.user.id))) {
     return `user:${authReq.user.id}`;
   }
-  return `ip:${req.ip ?? 'unknown'}`;
+  return `ip:${(addressFixOn() ? clientIp(req) : req.ip) ?? 'unknown'}`;
 }
 
 /**
@@ -165,7 +170,7 @@ export const previewRateLimit = rateLimit({
 export const authRateLimit = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100,
-  keyGenerator: (req) => req.ip ?? 'unknown',
+  keyGenerator: (req) => legacyIp(req) ?? 'unknown',
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -259,7 +264,7 @@ export const realtimeTtsAuthorizeRateLimit = rateLimit({
   // backstop against a loop of fresh UUIDs from one address.
   max: (req) =>
     parseInstallId(req.headers['x-install-id']) ? identifiedIpMax() : 10,
-  keyGenerator: (req) => `rt-tts-authorize:ip:${req.ip ?? 'unknown'}`,
+  keyGenerator: (req) => `rt-tts-authorize:ip:${legacyIp(req) ?? 'unknown'}`,
   skip: (req) => isTtsTestBypass(req), // tester bypass, see lib/ttsTestBypass.ts
   standardHeaders: true,
   legacyHeaders: false,

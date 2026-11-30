@@ -32,6 +32,8 @@ import { latencyRouter } from './routes/latency.js';
 import { aiRouter } from './routes/ai.js';
 import { adminRouter } from './routes/admin.js';
 import { adminDashboardRouter } from './routes/adminDashboard.js';
+import { costAdminRouter } from './routes/costAdmin.js';
+import { installRouter } from './routes/installRegister.js';
 import { workerPushRouter } from './routes/workerPush.js';
 import { clonedVoicesRouter } from './routes/clonedVoices.js';
 import { storiesRouter } from './routes/stories.js';
@@ -233,6 +235,9 @@ app.use('/api/music', burstRateLimit, requireMusicAuth, textToMusicRouter);
 // could mint infinite new ones.
 app.use('/api/music-api-keys', requireRealAuth, musicApiKeysRouter);
 
+// Install registration: a signed install token for the app's first run (404 until INSTALL_TOKEN_SECRET is set). Address-capped inside.
+app.use('/api/install', burstRateLimit, installRouter);
+
 // Usage routes (requires auth)
 app.use('/api/usage', requireAuth, usageRouter);
 
@@ -264,6 +269,9 @@ app.use('/api/admin/voice-clones', voiceCloneAdminRouter);
 
 // Admin dashboard: verifies the Supabase bearer itself (404 for everyone but the allowlisted admin). Must come before adminRouter.
 app.use('/api/admin/dashboard', adminDashboardRouter);
+
+// Cost guard counters (x-admin-key). Must come before adminRouter.
+app.use('/api/admin/cost', costAdminRouter);
 
 // Admin routes (requires admin API key) - for rollout control and metrics
 app.use('/api/admin', adminRouter);
