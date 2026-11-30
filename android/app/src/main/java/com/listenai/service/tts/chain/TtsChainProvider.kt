@@ -53,6 +53,7 @@ object TtsChainProvider {
             isOnline = online,
             voiceFor = ::voiceFor,
             catalog = catalog,
+            installTokens = InstallTokens(SharedPrefsInstallStore(app)),
         )
         val system = SystemTtsSource(app, online)
         val onDevice = OnDeviceModelSource(app)

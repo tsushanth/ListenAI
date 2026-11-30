@@ -146,7 +146,8 @@ class ListenAIApplication : Application() {
                 // TODO: Replace with actual Supabase auth token provider
                 // In production: return supabaseClient.auth.currentSession?.accessToken ?: ""
                 ""
-            }
+            },
+            installToken = { com.listenai.service.tts.chain.InstallTokens(com.listenai.service.tts.chain.SharedPrefsInstallStore(this)).current() }
         )
     }
 }
