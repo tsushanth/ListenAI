@@ -1,5 +1,6 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
+import { createHash } from 'node:crypto';
 import axios from 'axios';
 import { JSDOM } from 'jsdom';
 import { Readability } from '@mozilla/readability';
@@ -7,15 +8,29 @@ import Anthropic from '@anthropic-ai/sdk';
 import { instrumentAnthropic, withFeature } from '../lib/llm.js';
 import { logger } from '../lib/logger.js';
 import { config } from '../lib/config.js';
+import { costGuard as defaultGuard, type CostGuard, type Who } from '../lib/cost/guard.js';
+import { resolveWho } from '../lib/cost/identity.js';
+import { clientIp } from '../lib/cost/clientIp.js';
+import { modeOf, type Mode } from '../lib/cost/config.js';
+import { fetchPage as defaultFetchPage, checkUrl, robotsAllows, FetchBlocked, TIGHT_LIMITS, LOOSE_LIMITS, type FetchResult, type FetchOptions } from '../lib/cost/safeFetch.js';
+import { TtlCache } from '../lib/cost/ttlCache.js';
 
 // Anthropic client for content cleaning. Replaced OpenAI gpt-4o-mini after
 // OpenAI billing was turned off post-leak. Sonnet 4.6 handles long-form
-// cleanup well within an 8 K output budget — typical cleaned articles fit
+// cleanup well within an 8 K output budget - typical cleaned articles fit
 // comfortably under that.
 const anthropic = config.ANTHROPIC_API_KEY
   ? instrumentAnthropic(new Anthropic({ apiKey: config.ANTHROPIC_API_KEY }))
   : null;
-const LLM_MODEL = 'claude-sonnet-4-6';
+// EXTRACT_LLM_MODEL picks the model that cleans the text (default: the one used so far). A smaller model costs roughly a third
+// per article; change it only after reading a few outputs.
+const DEFAULT_LLM_MODEL = 'claude-sonnet-4-6';
+const llmModel = (env: NodeJS.ProcessEnv = process.env): string => (env.EXTRACT_LLM_MODEL ?? '').trim() || DEFAULT_LLM_MODEL;
+/** Worst-case dollars of one cleaning call (40 000 characters in, 8 000 tokens out) per model family; unknown models count as the dearest. */
+export function llmWorstCaseUsd(model: string): number {
+  if (/haiku/i.test(model)) return 0.05;
+  return 0.15; // sonnet-class (and anything unrecognised)
+}
 
 // ============================================================================
 // Types
@@ -32,22 +47,40 @@ interface ExtractionResult {
   wordCount: number;
   language: string;
   sourceUrl: string;
+  /** Present only when the model pass was skipped for cost reasons: 'budget' (spent or switched off) or 'unavailable' (counters unreachable). */
+  degraded?: 'budget' | 'unavailable';
 }
 
 // ============================================================================
 // Router
 // ============================================================================
 
-export const extractRouter = Router();
+export interface ExtractDeps {
+  guard?: CostGuard;
+  fetchPage?: (url: string, o: FetchOptions) => Promise<FetchResult>;
+  /** Returns the cleaned text, or null when the model call failed or produced nothing usable. */
+  clean?: (content: string, title: string | null, model: string) => Promise<string | null>;
+  cache?: TtlCache<ExtractionResult>;
+  env?: NodeJS.ProcessEnv;
+}
 
 // ============================================================================
 // Request Validation
 // ============================================================================
 
 const extractSchema = z.object({
-  url: z.string().url('Invalid URL format'),
+  url: z.string().url('Invalid URL format').max(2048),
   clean: z.boolean().optional().default(true), // Whether to use LLM to clean the content
 });
+
+const DEFAULT_USERS = new Set(['00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000002', 'pro-user-default', 'dev-user-001']);
+
+const defaultCache = new TtlCache<ExtractionResult>({ maxEntries: 200, maxBytes: 24_000_000 });
+const robotsCache = new TtlCache<string>({ maxEntries: 500, maxBytes: 8_000_000 });
+let inFlight = 0;
+
+const hostOf = (url: string): string => { try { return new URL(url).hostname; } catch { return 'invalid'; } };
+const hashUrl = (url: string, clean: boolean, model: string): string => createHash('sha256').update(`${clean ? 1 : 0}|${model}|${url}`).digest('hex');
 
 // ============================================================================
 // Routes
@@ -55,164 +88,286 @@ const extractSchema = z.object({
 
 /**
  * POST /api/extract
- * Extract article content from a URL using Mozilla Readability
+ * Extract article content from a URL using Mozilla Readability, optionally cleaned by a model.
+ *
+ * Cost and abuse controls (lib/cost, docs/cost-guard.md), all report-only until switched on:
+ *   - a result cache by URL: a repeat costs nothing;
+ *   - the cost guard: per caller, per address, per day in dollars; the model call is a PAID feature, so when the budget is spent or the
+ *     store is unreachable (enforce mode) the route answers with the readability text WITHOUT the model pass and says `degraded`;
+ *   - the fetch: no private or internal addresses, a deadline, a byte limit, allowed content types (EXTRACT_FETCH_MODE), robots.txt (EXTRACT_ROBOTS_MODE).
  */
-extractRouter.post('/', async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-  try {
-    // Validate request
-    const validation = extractSchema.safeParse(req.body);
-    if (!validation.success) {
-      res.status(400).json({
-        error: 'Invalid request',
-        details: validation.error.issues,
-      });
-      return;
-    }
+export function createExtractRouter(deps: ExtractDeps = {}): Router {
+  const router = Router();
+  const guard = deps.guard ?? defaultGuard;
+  const fetcher = deps.fetchPage ?? defaultFetchPage;
+  const env = deps.env ?? process.env;
+  const cache = deps.cache ?? defaultCache;
+  const cleaner = deps.clean ?? ((content, title, model) => cleanContentWithLLM(content, title, model));
 
-    const { url, clean } = validation.data;
-
-    logger.info({ url, clean }, 'Extracting content from URL');
-
-    // Fetch the HTML content
-    const response = await axios.get(url, {
-      timeout: 30000,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-      },
-      maxRedirects: 5,
-      validateStatus: (status) => status < 500,
-    });
-
-    if (response.status >= 400) {
-      res.status(response.status).json({
-        error: 'Failed to fetch URL',
-        statusCode: response.status,
-        message: response.status === 404 ? 'Page not found' :
-                 response.status === 403 ? 'Access denied (possibly paywalled)' :
-                 response.status === 401 ? 'Authentication required' :
-                 'Server error',
-      });
-      return;
-    }
-
-    const html = response.data;
-
-    // Parse with JSDOM
-    const dom = new JSDOM(html, {
-      url: url, // Needed for resolving relative URLs
-    });
-
-    const document = dom.window.document;
-
-    // Extract metadata before Readability (it modifies the DOM)
-    const metadata = extractMetadata(document, url);
-
-    // Use Readability for main content extraction
-    const reader = new Readability(document, {
-      charThreshold: 100,
-      keepClasses: false,
-    });
-
-    const article = reader.parse();
-
-    if (!article || !article.textContent) {
-      // Fall back to basic extraction
-      let fallbackContent = extractFallbackContent(dom.window.document);
-      if (!fallbackContent) {
-        res.status(422).json({
-          error: 'Unable to extract content',
-          message: 'The page does not contain readable article content',
+  router.post('/', async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    let slot = false;
+    try {
+      // Validate request
+      const validation = extractSchema.safeParse(req.body);
+      if (!validation.success) {
+        res.status(400).json({
+          error: 'Invalid request',
+          details: validation.error.issues,
         });
         return;
       }
 
-      // Apply LLM cleaning if requested (default: true)
-      if (clean !== false) {
-        fallbackContent = await cleanContentWithLLM(fallbackContent, metadata.title);
+      const { url, clean } = validation.data;
+      const model = llmModel(env);
+      const fetchMode: Mode = modeOf(env.EXTRACT_FETCH_MODE, 'report', 'EXTRACT_FETCH_MODE');
+      const robotsMode: Mode = modeOf(env.EXTRACT_ROBOTS_MODE, 'off', 'EXTRACT_ROBOTS_MODE');
+
+      // Never log the address itself: the query string can carry a private token. The host is enough to operate this.
+      logger.info({ host: hostOf(url), clean }, 'Extracting content from URL');
+
+      // A repeat of a recent request is free: no fetch, no model call, nothing counted against anybody.
+      const cacheKey = hashUrl(url, clean, model);
+      const hit = cache.get(cacheKey);
+      if (hit) {
+        res.set('X-Extract-Cache', 'hit');
+        res.json(hit);
+        return;
       }
 
-      const result: ExtractionResult = {
-        title: metadata.title,
-        author: metadata.author,
-        siteName: metadata.siteName,
-        publishDate: metadata.publishDate,
-        content: fallbackContent,
-        excerpt: fallbackContent.substring(0, 200) + '...',
-        heroImage: metadata.heroImage,
-        wordCount: countWords(fallbackContent),
-        language: detectLanguage(fallbackContent),
-        sourceUrl: url,
+      // Who is asking, as far as the server can prove it (a verified access token, a signed install token, else the address only).
+      const authed = (req as unknown as { user?: { id?: string } }).user?.id;
+      const who: Who = authed && !DEFAULT_USERS.has(authed) ? { kind: 'user', id: authed } : await resolveWho(req);
+      const ip = clientIp(req);
+
+      const fetchGate = await guard.admit({ feature: 'extract_fetch', who, ip });
+      if (!fetchGate.ok) {
+        res.set('Retry-After', String(fetchGate.retryAfterSeconds));
+        res.status(fetchGate.status).json({ error: fetchGate.code, message: fetchGate.message, retryAfterSeconds: fetchGate.retryAfterSeconds });
+        return;
+      }
+
+      // Concurrency: each extraction holds a parsed page in memory.
+      const maxConc = Math.max(1, Number(env.EXTRACT_MAX_CONCURRENCY) || 6);
+      if (inFlight >= maxConc) {
+        if (fetchMode === 'enforce') {
+          await guard.release(fetchGate);
+          res.set('Retry-After', '5');
+          res.status(503).json({ error: 'busy', message: 'Too many extractions in progress; try again shortly', retryAfterSeconds: 5 });
+          return;
+        }
+        logger.warn({ inFlight, maxConc, mode: fetchMode }, 'extract would refuse: too many in flight (report mode)');
+      }
+      inFlight++; slot = true;
+
+      // The address must be a public web page. In report mode the old fetch still runs and what would have been refused is logged.
+      const verdict = checkUrl(url);
+      if (!verdict.ok) {
+        if (fetchMode === 'enforce') {
+          await guard.release(fetchGate);
+          res.status(400).json({ error: 'URL not allowed', reason: verdict.reason });
+          return;
+        }
+        logger.warn({ host: hostOf(url), reason: verdict.reason, mode: fetchMode }, 'extract would refuse this URL (report mode)');
+      }
+
+      // robots.txt of the site (EXTRACT_ROBOTS_MODE, default off).
+      if (robotsMode !== 'off' && verdict.ok) {
+        const allowed = await robotsOk(verdict.url, fetcher, env);
+        if (!allowed) {
+          if (robotsMode === 'enforce') {
+            await guard.release(fetchGate);
+            res.status(403).json({ error: 'Blocked by the site', message: 'The site asks automated readers not to fetch this page' });
+            return;
+          }
+          logger.warn({ host: hostOf(url), mode: robotsMode }, 'extract would refuse: robots.txt disallows (report mode)');
+        }
+      }
+
+      const limits = fetchMode === 'enforce' ? TIGHT_LIMITS : LOOSE_LIMITS;
+      const userAgent = env.EXTRACT_USER_AGENT?.trim() || 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
+      let response: FetchResult;
+      try {
+        response = await fetcher(url, { enforce: fetchMode === 'enforce', limits, userAgent });
+      } catch (err) {
+        if (err instanceof FetchBlocked) {
+          await guard.release(fetchGate); // nothing was fetched
+          res.status(err.status).json({ error: err.status === 408 ? 'Request timeout' : 'URL not allowed', reason: err.reason, message: err.status === 408 ? 'The page took too long to load' : undefined });
+          return;
+        }
+        throw err;
+      }
+      if (fetchMode !== 'enforce' && (response.bytes > TIGHT_LIMITS.maxBytes)) {
+        logger.warn({ host: hostOf(url), bytes: response.bytes, mode: fetchMode }, 'extract would refuse: page larger than the limit (report mode)');
+      }
+
+      if (response.status >= 400) {
+        res.status(response.status).json({
+          error: 'Failed to fetch URL',
+          statusCode: response.status,
+          message: response.status === 404 ? 'Page not found' :
+                   response.status === 403 ? 'Access denied (possibly paywalled)' :
+                   response.status === 401 ? 'Authentication required' :
+                   'Server error',
+        });
+        return;
+      }
+
+      const html = response.html;
+
+      // Parse with JSDOM
+      const dom = new JSDOM(html, {
+        url: url, // Needed for resolving relative URLs
+      });
+
+      const document = dom.window.document;
+
+      // Extract metadata before Readability (it modifies the DOM)
+      const metadata = extractMetadata(document, url);
+
+      // Use Readability for main content extraction
+      const reader = new Readability(document, {
+        charThreshold: 100,
+        keepClasses: false,
+      });
+
+      const article = reader.parse();
+
+      // The model pass: a PAID feature, admitted separately. Without budget (or with the kill switch on) the readability text is returned as is.
+      let degraded: 'budget' | 'unavailable' | undefined;
+      const maybeClean = async (text: string, title: string | null): Promise<string> => {
+        if (clean === false || (!anthropic && !deps.clean) || text.length < 500) return text;
+        const g = await guard.admit({ feature: 'extract_llm', who, ip, priceUsd: llmWorstCaseUsd(model) });
+        if (!g.ok) {
+          degraded = g.reason === 'store_unavailable' ? 'unavailable' : 'budget';
+          return text;
+        }
+        const cleaned = await cleaner(text, title, model);
+        if (cleaned === null) { await guard.release(g); return text; } // the call produced nothing: give the booking back
+        return cleaned;
       };
 
+      if (!article || !article.textContent) {
+        // Fall back to basic extraction
+        let fallbackContent = extractFallbackContent(dom.window.document);
+        if (!fallbackContent) {
+          res.status(422).json({
+            error: 'Unable to extract content',
+            message: 'The page does not contain readable article content',
+          });
+          return;
+        }
+
+        fallbackContent = capReturn(await maybeClean(fallbackContent, metadata.title), env);
+
+        const result: ExtractionResult = {
+          title: metadata.title,
+          author: metadata.author,
+          siteName: metadata.siteName,
+          publishDate: metadata.publishDate,
+          content: fallbackContent,
+          excerpt: fallbackContent.substring(0, 200) + '...',
+          heroImage: metadata.heroImage,
+          wordCount: countWords(fallbackContent),
+          language: detectLanguage(fallbackContent),
+          sourceUrl: url,
+          ...(degraded ? { degraded } : {}),
+        };
+
+        cache.set(cacheKey, result, degraded ? 10 * 60_000 : 6 * 3_600_000, fallbackContent.length * 2 + 2000);
+        res.json(result);
+        return;
+      }
+
+      // Clean up the text content
+      let cleanedContent = cleanText(article.textContent);
+
+      // Apply LLM cleaning if requested (default: true)
+      cleanedContent = capReturn(await maybeClean(cleanedContent, article.title || metadata.title), env);
+
+      const wordCount = countWords(cleanedContent);
+
+      const result: ExtractionResult = {
+        title: article.title || metadata.title,
+        author: article.byline || metadata.author,
+        siteName: article.siteName || metadata.siteName,
+        publishDate: metadata.publishDate,
+        content: cleanedContent,
+        excerpt: article.excerpt || cleanedContent.substring(0, 200) + '...',
+        heroImage: metadata.heroImage,
+        wordCount: wordCount,
+        language: article.lang || detectLanguage(cleanedContent),
+        sourceUrl: url,
+        ...(degraded ? { degraded } : {}),
+      };
+
+      logger.info({
+        host: hostOf(url),
+        title: result.title,
+        wordCount: result.wordCount,
+        llmCleaned: clean !== false && !degraded,
+        degraded: degraded ?? null,
+      }, 'Successfully extracted content');
+
+      cache.set(cacheKey, result, degraded ? 10 * 60_000 : 6 * 3_600_000, cleanedContent.length * 2 + 2000);
       res.json(result);
       return;
-    }
 
-    // Clean up the text content
-    let cleanedContent = cleanText(article.textContent);
-
-    // Apply LLM cleaning if requested (default: true)
-    if (clean !== false) {
-      const articleTitle = article.title || metadata.title;
-      cleanedContent = await cleanContentWithLLM(cleanedContent, articleTitle);
-    }
-
-    const wordCount = countWords(cleanedContent);
-
-    const result: ExtractionResult = {
-      title: article.title || metadata.title,
-      author: article.byline || metadata.author,
-      siteName: article.siteName || metadata.siteName,
-      publishDate: metadata.publishDate,
-      content: cleanedContent,
-      excerpt: article.excerpt || cleanedContent.substring(0, 200) + '...',
-      heroImage: metadata.heroImage,
-      wordCount: wordCount,
-      language: article.lang || detectLanguage(cleanedContent),
-      sourceUrl: url,
-    };
-
-    logger.info({
-      url,
-      title: result.title,
-      wordCount: result.wordCount,
-      llmCleaned: clean !== false,
-    }, 'Successfully extracted content');
-
-    res.json(result);
-    return;
-
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      if (error.code === 'ECONNABORTED') {
-        res.status(408).json({
-          error: 'Request timeout',
-          message: 'The page took too long to load',
-        });
-        return;
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        if (error.code === 'ECONNABORTED') {
+          res.status(408).json({
+            error: 'Request timeout',
+            message: 'The page took too long to load',
+          });
+          return;
+        }
+        if (error.code === 'ENOTFOUND') {
+          res.status(404).json({
+            error: 'Host not found',
+            message: `Cannot reach the server at ${hostOf(String(error.config?.url ?? ''))}`,
+          });
+          return;
+        }
+        if (error.response) {
+          res.status(error.response.status).json({
+            error: 'Failed to fetch URL',
+            statusCode: error.response.status,
+          });
+          return;
+        }
       }
-      if (error.code === 'ENOTFOUND') {
-        res.status(404).json({
-          error: 'Host not found',
-          message: `Cannot reach the server at ${error.config?.url}`,
-        });
-        return;
-      }
-      if (error.response) {
-        res.status(error.response.status).json({
-          error: 'Failed to fetch URL',
-          statusCode: error.response.status,
-        });
-        return;
-      }
-    }
 
-    logger.error({ error }, 'Error extracting content');
-    next(error);
+      logger.error({ error }, 'Error extracting content');
+      next(error);
+    } finally {
+      if (slot) inFlight--;
+    }
+  });
+
+  return router;
+}
+
+export const extractRouter = createExtractRouter();
+
+/** Whether the site's robots.txt lets a reader fetch this page. A missing, unreadable or odd robots.txt allows it. */
+async function robotsOk(u: URL, fetcher: NonNullable<ExtractDeps['fetchPage']>, env: NodeJS.ProcessEnv): Promise<boolean> {
+  const origin = u.origin;
+  let txt = robotsCache.get(origin);
+  if (txt === undefined) {
+    try {
+      const r = await fetcher(`${origin}/robots.txt`, { enforce: true, limits: { ...TIGHT_LIMITS, timeoutMs: 4000, maxBytes: 500_000 }, userAgent: env.EXTRACT_USER_AGENT?.trim() || 'ReadAloud' });
+      txt = r.status === 200 ? r.html : '';
+    } catch { txt = ''; }
+    robotsCache.set(origin, txt, 3_600_000, txt.length * 2 + 100);
   }
-});
+  return robotsAllows(txt, `${u.pathname}${u.search}`);
+}
+
+/** The response is bounded whatever the page says (a page can carry megabytes of text). */
+function capReturn(text: string, env: NodeJS.ProcessEnv): string {
+  const max = Math.max(10_000, Number(env.EXTRACT_MAX_RETURN_CHARS) || 1_000_000);
+  return text.length > max ? text.slice(0, max) : text;
+}
 
 // ============================================================================
 // Helper Functions
@@ -372,15 +527,15 @@ function detectLanguage(text: string): string {
  * Clean extracted content using LLM to remove gibberish, navigation text,
  * and format the content coherently for text-to-speech.
  */
-async function cleanContentWithLLM(content: string, title: string | null): Promise<string> {
+async function cleanContentWithLLM(content: string, title: string | null, model: string = DEFAULT_LLM_MODEL): Promise<string | null> {
   if (!anthropic) {
     logger.warn('Anthropic not configured, skipping content cleaning');
-    return content;
+    return null;
   }
 
   // Don't clean very short content
   if (content.length < 500) {
-    return content;
+    return null;
   }
 
   // Truncate if too long (leave room for response)
@@ -418,7 +573,7 @@ IMPORTANT:
     const startTime = Date.now();
 
     const completion = await withFeature('extract', () => anthropic.messages.create({
-      model: LLM_MODEL,
+      model,
       system: systemPrompt,
       messages: [{ role: 'user', content: userPrompt }],
       // Sonnet 4.6 caps output at 8192 by default. The previous OpenAI cap
@@ -441,14 +596,14 @@ IMPORTANT:
       outputTokens: completion.usage?.output_tokens,
     }, 'Content cleaned with LLM');
 
-    // Return cleaned content if valid, otherwise fall back to original
+    // Return cleaned content if valid, otherwise the caller falls back to the original
     if (cleanedContent && cleanedContent.length > 100) {
       return cleanedContent;
     }
 
-    return content;
+    return null;
   } catch (error) {
     logger.error({ error }, 'LLM content cleaning failed, using original content');
-    return content;
+    return null;
   }
 }

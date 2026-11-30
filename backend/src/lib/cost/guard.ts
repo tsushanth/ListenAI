@@ -12,7 +12,7 @@
 // WOULD refuse; enforce = refuses. When the database cannot be reached: a PAID feature fails CLOSED in enforce mode (the caller gets a
 // 503 and must use its free path), a free feature fails open (and says `degraded`, so the caller can use its own fallback limiter).
 import { createHash } from 'node:crypto';
-import { readCostConfig, FEATURES, type FeatureName, type Mode, type CostConfig } from './config.js';
+import { readCostConfig, FEATURES, toMicro, type FeatureName, type Mode, type CostConfig } from './config.js';
 import { defaultCostStore, type BookItem, type CostStore } from './store.js';
 
 export type IdentityKind = 'user' | 'install' | 'anon';
@@ -97,8 +97,8 @@ export class CostGuard {
     void this.getStore().book(day, [{ scope, key, amount: 1, cap: Number.MAX_SAFE_INTEGER }], false).catch(() => undefined);
   }
 
-  /** Decide, and book when allowed. `units` multiplies the booked price and the per-caller counts (default 1). */
-  async admit(input: { feature: FeatureName; who: Who; ip: string }): Promise<Allow | Deny> {
+  /** Decide, and book when allowed (one call: one count for the caller and the address, `priceUsd` or the configured price in dollars). */
+  async admit(input: { feature: FeatureName; who: Who; ip: string; /** worst-case dollars of THIS call when it depends on e.g. the model; the configured price is the floor */ priceUsd?: number }): Promise<Allow | Deny> {
     const { feature, who, ip } = input;
     const cfg = this.cfg();
     const mode = cfg.mode(feature);
@@ -116,7 +116,7 @@ export class CostGuard {
 
     const lim = cfg.limits(feature);
     const idCap = who.kind === 'user' ? lim.userDaily : who.kind === 'install' ? lim.installDaily : lim.anonDaily;
-    const price = cfg.priceMicro(feature);
+    const price = Math.max(cfg.priceMicro(feature), input.priceUsd && input.priceUsd > 0 ? toMicro(input.priceUsd) : 0);
     const hour = Math.floor(t / HOUR_MS);
     const items: BookItem[] = [
       { scope: `id:${feature}`, key: idKey, amount: 1, cap: idCap },
