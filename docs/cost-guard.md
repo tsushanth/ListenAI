@@ -48,3 +48,21 @@ busiest callers and addresses by hashed key. Or in SQL: `select * from cost_guar
 
 The SQL was run on a throwaway Postgres 16 (re-apply is a no-op; 60 parallel bookings against a cap of 20 admit exactly 20; a failed
 booking leaves no partial counts; anon and authenticated cannot call or read).
+
+## POST /api/extract
+
+Flags (all default to today's behaviour):
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `EXTRACT_FETCH_MODE` | `report` | `enforce`: refuse private/internal addresses (loopback, private ranges, link-local metadata, Fly private network `fdaa::/16`, v4-in-v6), non-web schemes and ports, credentials in the URL; 10 s deadline, 2 MB body limit, web content types only, redirects re-checked, address checked again at connect time (DNS rebinding), at most `EXTRACT_MAX_CONCURRENCY` (6) extractions at once. `report`: the old fetch runs and what would have been refused is logged. **Flip this first: no real reader is affected.** |
+| `EXTRACT_ROBOTS_MODE` | `off` | `report` / `enforce`: honour the site's robots.txt (cached 1 h per site) |
+| `EXTRACT_LLM_MODEL` | `claude-sonnet-4-6` | the model that cleans the text; a Haiku-class model costs about a third per article, change only after reading a few outputs. The booked price follows the model (worst case $0.15 Sonnet, $0.05 Haiku) |
+| `EXTRACT_MAX_RETURN_CHARS` | 1,000,000 | bound on the text returned |
+| `COST_GUARD_MODE_EXTRACT_LLM`, `COST_GUARD_MODE_EXTRACT_FETCH` | `report` | per-feature override of the guard mode |
+
+A repeat of the same URL (same `clean` flag and model) is answered from an in-memory cache for 6 hours: no fetch, no model call, nothing booked. It is an optimisation only (per machine, lost on restart); no limit depends on it.
+
+When the model pass is refused (budget spent, caller over its allowance, kill switch on, or counters unreachable in enforce mode) the route still
+answers with the readability text and `"degraded": "budget"` (or `"unavailable"`). The app gets its article either way.
+Anonymous callers (the Android app today sends no token) get a small model allowance per address (3 a day); a signed install gets 8; a signed-in user 30.

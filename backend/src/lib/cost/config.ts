@@ -36,7 +36,7 @@ export const FEATURES = {
   // POST /api/realtime-tts/authorize: starts one speech session on the CPU voice. Free to the user, a small real cost to us.
   authorize: { paid: false, priceUsd: 0.001, budgetUsd: 5, limits: { userDaily: 200, installDaily: 40, anonDaily: 25, addrDaily: 400, addrHourly: 120 }, killable: true },
   // POST /api/extract, the model call that cleans the article text.
-  extract_llm: { paid: true, priceUsd: 0.05, budgetUsd: 2, limits: { userDaily: 30, installDaily: 8, anonDaily: 3, addrDaily: 60, addrHourly: 20 }, killable: true },
+  extract_llm: { paid: true, priceUsd: 0.05, budgetUsd: 8, limits: { userDaily: 30, installDaily: 8, anonDaily: 3, addrDaily: 60, addrHourly: 20 }, killable: true },
   // POST /api/extract, the page fetch and readability parse (no model call).
   extract_fetch: { paid: false, priceUsd: 0.0002, budgetUsd: 1, limits: { userDaily: 100, installDaily: 30, anonDaily: 10, addrDaily: 200, addrHourly: 60 }, killable: true },
   // POST /api/install/register and the token handed out by authorize: how many new install identities one address may mint.
