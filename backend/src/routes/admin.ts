@@ -3,7 +3,7 @@ import { createWriteStream, existsSync, statSync, unlinkSync } from 'fs';
 import crypto from 'crypto';
 import { logger } from '../lib/logger.js';
 import { secretMatches } from '../lib/sharedSecret.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, getAnonAuthStats, anonMode, anonAllowList } from '../middleware/auth.js';
 import { supabase } from '../lib/supabaseClient.js';
 import { processJobById } from '../workers/ttsJobWorker.js';
 import { computeCacheKey } from '../lib/cacheKey.js';
@@ -84,6 +84,14 @@ adminRouter.use(requireAdminAuth);
 // Mount /admin/tts-metrics — single-endpoint TTS pipeline dashboard.
 // Inherits the x-admin-key auth from the parent router.
 adminRouter.use('/tts-metrics', ttsMetricsRouter);
+
+// ============================================================================
+// GET /admin/auth-anon - requests that reached requireAuth without a valid token (per instance, since the last start)
+// ============================================================================
+
+adminRouter.get('/auth-anon', (_req: Request, res: Response) => {
+  res.json({ mode: anonMode(), allow: anonAllowList(), since: 'process start (this instance only)', fallbacks: getAnonAuthStats() });
+});
 
 // ============================================================================
 // GET /admin/paywall-mode - Get current paywall mode
