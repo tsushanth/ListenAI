@@ -47,3 +47,15 @@ export function clientIp(req: IpRequest, env: NodeJS.ProcessEnv = process.env): 
 
 /** Short stable label for logs (never the address itself). */
 export const ipLabel = (ip: string): string => createHash('sha256').update(`ra-ip:${ip}`).digest('hex').slice(0, 8);
+
+/**
+ * The address the OLD limiters (express-rate-limit keys, the in-memory authorize quota) use. Default `req.ip`, exactly as before.
+ * CLIENT_ADDRESS_MODE=fly switches them to the same address as the cost guard (Fly-Client-IP) and also stops all anonymous callers
+ * sharing one rate-limit bucket (see middleware/rateLimit.ts). One flag, one flip, reversible.
+ */
+export function addressFixOn(env: NodeJS.ProcessEnv = process.env): boolean {
+  return String(env.CLIENT_ADDRESS_MODE ?? '').trim().toLowerCase() === 'fly';
+}
+export function legacyIp(req: IpRequest, env: NodeJS.ProcessEnv = process.env): string | undefined {
+  return addressFixOn(env) ? clientIp(req, env) : req?.ip;
+}

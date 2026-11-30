@@ -33,6 +33,27 @@ The server only believes what it can verify: a Supabase access token, or a signe
 `INSTALL_TOKEN_SECRET`, at least 32 characters; `INSTALL_TOKEN_SECRET_PREV` for rotation). A header that only claims an id (`X-Install-Id`)
 is not an identity for caps. No secret set = install tokens are neither issued nor accepted. Issuing is capped per address.
 
+## POST /api/realtime-tts/authorize (speech sessions)
+
+Flow: the guard books the session first (per caller, per address, dollars; `authorize` feature). In `report` mode the old in-memory
+quota (`lib/ttsQuota.ts`) still decides and the guard only counts what it would have refused. In `enforce` mode (`COST_GUARD_MODE_AUTHORIZE=enforce`)
+the guard decides, and the old quota is only the fallback when the counters cannot be read.
+
+What the app sees in enforce mode:
+
+| Answer | Meaning | What the Android app does |
+|---|---|---|
+| 402 `QUOTA_EXCEEDED` | this caller's own daily allowance is used (signed install: 40 sessions, signed-in user: 200, no proof: 25 per address) | uses the phone voice for 10 minutes (it has no Retry-After for 402) |
+| 429 `RATE_LIMITED` + `Retry-After` | the address is busy (120 per hour, 400 per day across everyone behind it) | phone voice until `Retry-After`; **no 10 minute silence for anyone else** |
+| 503 `TTS_UNAVAILABLE` + `Retry-After` | the day's dollar budget is spent or the kill switch is on | phone voice until `Retry-After` |
+
+The ten-minute silence after a 402 is the Android client's own cooldown (`TtsChainModels.kt` `cooldownQuotaMs`), per phone and for all languages. The backend now
+sends a 402 only for the caller's own allowance, so a 402 is no longer caused by the neighbours on a shared network. No client change is needed for that.
+
+Identity: the Android app sends no identity today (it never sent `X-Install-Id`), so every phone is "no proof" and shares its address's
+allowance of 25 a day. A signed install token (`POST /api/install/register`, header `X-Install-Token`; separate app change) gives each install its own allowance.
+`CLIENT_ADDRESS_MODE=fly` makes the old per-address limiters use `Fly-Client-IP` and stops all anonymous callers sharing one bucket in the tier limiter.
+
 ## Reading it
 
 `GET /api/admin/cost[?day=YYYY-MM-DD]` with `x-admin-key`: per feature booked dollars against the budget, would-deny and denied counts,

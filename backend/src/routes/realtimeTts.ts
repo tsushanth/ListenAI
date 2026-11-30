@@ -6,8 +6,11 @@
 // contract) but this route only needs the token/url hand-off, not the WebSocket relay that upstream.ts also
 // does for the MCP server.
 import { Router } from 'express';
-import { ttsQuota as defaultQuota, type TtsQuota, type Admission } from '../lib/ttsQuota.js';
+import { ttsQuota as defaultQuota, readQuotaConfig, type TtsQuota, type Admission } from '../lib/ttsQuota.js';
 import { isTtsTestBypass, logTestBypassUsed } from '../lib/ttsTestBypass.js';
+import { costGuard as defaultGuard, type CostGuard, type Allow as CostAllow } from '../lib/cost/guard.js';
+import { resolveWho, type TokenVerifier } from '../lib/cost/identity.js';
+import { clientIp, legacyIp } from '../lib/cost/clientIp.js';
 
 // SECURITY NOTE: this router is mounted (see index.ts) behind requireAuth, but requireAuth defaults
 // any request with a missing/invalid/empty bearer token to a shared "pro user" instead of rejecting
@@ -47,7 +50,8 @@ function studioAppVoices(): Set<string> {
 const studioRouteEnabled = () => /^(1|on|true|yes)$/i.test((process.env.STUDIO_ROUTE ?? '').trim());
 const TIER_TO_GATEWAY_ENGINE: Record<string, string> = { live: 'piper', studio: 'kokoro' };
 
-export function createRealtimeTtsRouter(quota: TtsQuota = defaultQuota): Router {
+export function createRealtimeTtsRouter(quota: TtsQuota = defaultQuota, deps: { guard?: CostGuard; verify?: TokenVerifier } = {}): Router {
+  const guard = deps.guard ?? defaultGuard;
 const router = Router();
 
   router.post('/authorize', async (req, res) => {
@@ -64,20 +68,48 @@ const router = Router();
     // reserved, so nothing is refunded); the express limiters skip it too. Off unless TTS_TEST_BYPASS_KEY is set.
     const bypass = isTtsTestBypass(req);
     let admission: Admission | null = null;
+    let costAllow: CostAllow | null = null;
     if (bypass) {
       logTestBypassUsed();
     } else {
-      const decision = quota.admit(req.get('x-install-id'), req.ip);
-      if (!decision.ok) {
-        if (decision.retryAfterSeconds !== undefined) res.set('Retry-After', String(decision.retryAfterSeconds));
-        res.status(decision.status).json(decision.body);
+      // 1. The cost guard (lib/cost): durable counters, identity the server verified (signed install token or a real access token),
+      //    the real client address, daily dollar budgets and the kill switch. In report mode (default) it only counts and logs.
+      const who = await resolveWho(req, { verify: deps.verify });
+      const g = await guard.admit({ feature: 'authorize', who, ip: clientIp(req) });
+      if (!g.ok) {
+        res.set('Retry-After', String(g.retryAfterSeconds));
+        res.status(g.status).json({ error: g.code, message: g.message, retryAfterSeconds: g.retryAfterSeconds });
         return;
       }
-      admission = decision;
-      // Daily listening totals (lib/listenUsage.ts) count distinct installs by this hashed bucket.
-      res.locals.listenBucket = decision.bucket;
+      costAllow = g;
+      // 2. The in-memory per-instance quota (lib/ttsQuota.ts) is what decides today. It keeps deciding unless the guard is in enforce mode
+      //    AND its store answered; if the store is down the old quota is the fallback, so a free feature never opens up completely.
+      if (g.mode === 'enforce' && !g.degraded) {
+        // The old operator kill (TTS_GLOBAL_DAILY_CHARS=0) keeps working while the guard decides; COST_KILL_SWITCH is the new one.
+        if (readQuotaConfig().globalDailyChars === 0) {
+          await guard.release(g);
+          res.set('Retry-After', '3600');
+          res.status(503).json({ error: 'TTS_UNAVAILABLE', message: 'Speech service is temporarily unavailable', retryAfterSeconds: 3600 });
+          return;
+        }
+        res.locals.listenBucket = who.kind === 'anon' ? 'anon' : `id:${g.bucket.slice(2)}`;
+      } else {
+        const decision = quota.admit(req.get('x-install-id'), legacyIp(req));
+        if (!decision.ok) {
+          await guard.release(g); // the request will not happen: give the booking back
+          if (decision.retryAfterSeconds !== undefined) res.set('Retry-After', String(decision.retryAfterSeconds));
+          res.status(decision.status).json(decision.body);
+          return;
+        }
+        admission = decision;
+        // Daily listening totals (lib/listenUsage.ts) count distinct installs by this hashed bucket.
+        res.locals.listenBucket = decision.bucket;
+      }
     }
-    const refund = () => { if (admission) quota.refund(admission); };
+    const refund = () => {
+      if (admission) quota.refund(admission);
+      if (costAllow) void guard.release(costAllow);
+    };
 
     // Clients may name the tier (`live` / `studio`, the only public engine names) or send the legacy engine id (still accepted
     // unchanged). The tier names are translated to the gateway's engine ids here, so no engine id has to be public.
