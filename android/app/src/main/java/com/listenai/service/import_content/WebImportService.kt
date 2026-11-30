@@ -58,13 +58,16 @@ class WebImportService {
 
     private var backendUrl: String? = null
     private var authTokenProvider: (suspend () -> String)? = null
+    /** The signed install token the speech path already obtained (see InstallTokens); sent so the backend counts this install on its own. */
+    private var installToken: (() -> String?)? = null
 
     /**
      * Configure server-side extraction (preferred method)
      */
-    fun configure(backendUrl: String, authTokenProvider: suspend () -> String) {
+    fun configure(backendUrl: String, authTokenProvider: suspend () -> String, installToken: (() -> String?)? = null) {
         this.backendUrl = backendUrl
         this.authTokenProvider = authTokenProvider
+        this.installToken = installToken
     }
 
     /**
@@ -104,6 +107,7 @@ class WebImportService {
             .url("$backendUrl/api/extract")
             .header("Authorization", "Bearer $token")
             .header("Content-Type", "application/json")
+            .apply { installToken?.invoke()?.let { header(com.listenai.service.tts.chain.InstallTokens.HEADER, it) } }
             .post(requestBody)
             .build()
 

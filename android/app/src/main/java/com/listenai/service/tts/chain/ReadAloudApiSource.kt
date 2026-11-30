@@ -45,6 +45,8 @@ class ReadAloudApiSource(
     /** The voices the API lists; non-English languages are accepted only when it lists a voice that speaks them (see [CloudVoicePolicy]). */
     private val catalog: CloudVoiceCatalog = CloudVoiceCatalog.Empty,
     private val nowMs: () -> Long = System::currentTimeMillis,
+    /** Signed install token for the backend's per-install quota; null = the app sends none, as before. */
+    private val installTokens: InstallTokens? = null,
 ) : TtsSource {
 
     override val id = SourceId.API
@@ -176,6 +178,7 @@ class ReadAloudApiSource(
             .post(body.toString().toRequestBody("application/json".toMediaType()))
             // Same anonymous bearer the app has always sent here; the backend holds the platform key.
             .addHeader("Authorization", "Bearer ")
+            .apply { installTokens?.ensure(http, backendBaseUrl)?.let { addHeader(InstallTokens.HEADER, it) } }
             .build()
         try {
             http.newCall(req).execute().use { resp ->
