@@ -32,6 +32,7 @@ const TABLE: Record<string, Auth> = {
   'GET /api/music/job/:jobId': { mw: 'requireMusicAuth' },
   'USE /api/music': { mw: 'requireMusicAuth' },
   'USE /api/music-api-keys': { mw: 'requireRealAuth' },
+  'USE /api/install': { public: 'first-run signed install token; anonymous by design, 404 until INSTALL_TOKEN_SECRET is set, capped per address by the cost guard' },
   'USE /api/usage': { mw: 'requireAuth' },
   'USE /api/voices': { router: 'public voice catalogue' },
   'USE /api/extract': { mw: 'requireAuth' },

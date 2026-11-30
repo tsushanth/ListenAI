@@ -33,6 +33,7 @@ import { aiRouter } from './routes/ai.js';
 import { adminRouter } from './routes/admin.js';
 import { adminDashboardRouter } from './routes/adminDashboard.js';
 import { costAdminRouter } from './routes/costAdmin.js';
+import { installRouter } from './routes/installRegister.js';
 import { workerPushRouter } from './routes/workerPush.js';
 import { clonedVoicesRouter } from './routes/clonedVoices.js';
 import { storiesRouter } from './routes/stories.js';
@@ -233,6 +234,9 @@ app.use('/api/music', burstRateLimit, requireMusicAuth, textToMusicRouter);
 // revoking keys must never be doable with just an API key, or a leaked key
 // could mint infinite new ones.
 app.use('/api/music-api-keys', requireRealAuth, musicApiKeysRouter);
+
+// Install registration: a signed install token for the app's first run (404 until INSTALL_TOKEN_SECRET is set). Address-capped inside.
+app.use('/api/install', burstRateLimit, installRouter);
 
 // Usage routes (requires auth)
 app.use('/api/usage', requireAuth, usageRouter);

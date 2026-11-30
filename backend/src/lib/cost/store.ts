@@ -78,6 +78,7 @@ type RpcClient = { rpc: (fn: string, args: Record<string, unknown>) => PromiseLi
 export class SupabaseCostStore implements CostStore {
   constructor(private readonly client?: RpcClient) {}
   private async rpc(fn: string, args: Record<string, unknown>): Promise<unknown> {
+    if (!this.client && !process.env.SUPABASE_URL) throw new Error('database not configured');
     const c = this.client ?? ((await import('../supabaseClient.js')).supabase as unknown as RpcClient);
     const { data, error } = await c.rpc(fn, args);
     if (error) throw new Error(`${fn}: ${error.message}`);
