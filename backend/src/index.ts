@@ -32,6 +32,7 @@ import { latencyRouter } from './routes/latency.js';
 import { aiRouter } from './routes/ai.js';
 import { adminRouter } from './routes/admin.js';
 import { adminDashboardRouter } from './routes/adminDashboard.js';
+import { costAdminRouter } from './routes/costAdmin.js';
 import { workerPushRouter } from './routes/workerPush.js';
 import { clonedVoicesRouter } from './routes/clonedVoices.js';
 import { storiesRouter } from './routes/stories.js';
@@ -264,6 +265,9 @@ app.use('/api/admin/voice-clones', voiceCloneAdminRouter);
 
 // Admin dashboard: verifies the Supabase bearer itself (404 for everyone but the allowlisted admin). Must come before adminRouter.
 app.use('/api/admin/dashboard', adminDashboardRouter);
+
+// Cost guard counters (x-admin-key). Must come before adminRouter.
+app.use('/api/admin/cost', costAdminRouter);
 
 // Admin routes (requires admin API key) - for rollout control and metrics
 app.use('/api/admin', adminRouter);
