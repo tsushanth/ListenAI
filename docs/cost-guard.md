@@ -70,6 +70,31 @@ busiest callers and addresses by hashed key. Or in SQL: `select * from cost_guar
 The SQL was run on a throwaway Postgres 16 (re-apply is a no-op; 60 parallel bookings against a cap of 20 admit exactly 20; a failed
 booking leaves no partial counts; anon and authenticated cannot call or read).
 
+## Per-app caps on /api/tts: Lullaby Haven (`tts_lullaby`)
+
+Code: `backend/src/middleware/appQuota.ts`, mounted on `/api/tts` after the old limiters and `requireAuth`. It applies to POST requests that
+start a synthesis (`/`, `/stream`, `/job`, `/cloned`, `/job-cloned`) and carry `X-App-Id: lullaby-haven`. Anything else is untouched.
+`X-App-Id` is a claim: a caller that drops it is simply not in scope (it still meets the old per-minute limiters).
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `COST_GUARD_MODE_TTS_LULLABY` | `report` | `off`, `report` (books, logs `would_deny`, refuses nothing), `enforce`. `COST_GUARD_MODE=enforce` alone does NOT enforce it (opt-in); `COST_GUARD_MODE=off` turns it off. A typo means enforce. |
+| `COST_KILL_SWITCH=1` + `COST_KILL_FEATURES=tts_lullaby` | unset | pause this app only: 503 `TTS_PAUSED` with Retry-After, in every mode. Without `COST_KILL_FEATURES` the global kill switch stops it too. |
+| `COST_TTS_LULLABY_INSTALL_DAILY` | 30 | per signed install token (the client's own limit is 10 a day; 3x covers a cache clear or reinstall re-narrating the 6 stories, plus retries) |
+| `COST_TTS_LULLABY_ANON_DAILY` | 40 | no proof (every Lullaby phone today): per address, about 4 phones at 10 |
+| `COST_TTS_LULLABY_ADDR_HOURLY` | 30 | per address per hour, all callers (the contract suggested 20; 30 leaves room for first-run narration of the 6 stories by 4 phones) |
+| `COST_TTS_LULLABY_ADDR_DAILY` | 120 | per address per day across installs behind it (carrier NAT) |
+| `COST_TTS_LULLABY_USER_DAILY` | 60 | a verified signed-in user (Lullaby has none today) |
+| `COST_BUDGET_TTS_LULLABY_USD` | 5 | the app's daily dollars at $0.01 a narration (a guess, not measured) = 500 narrations; the environment can only lower it |
+
+Refusals (enforce only), in the shape the Lullaby client honours (it backs off only on 429 and 503, using Retry-After):
+429 `QUOTA_EXCEEDED` with `scope` `device_day` (signed install) or `address`; 503 `TTS_UNAVAILABLE` with `scope: app_day` (the app's budget or the
+product ceiling is spent); 503 `TTS_PAUSED` (kill switch). A request that ends in a 4xx or 5xx is given back, so failed retries do not use up
+the day. Free feature: if the counters cannot be read the request is allowed and logged as `allowed_degraded`. Read counts at
+`GET /api/admin/cost` (feature `tts_lullaby`). Not implemented here: the per-`X-Request-Key` de-duplication and the text allowlist from the
+app's `docs/tts-quota-contract.md`, and caps per `X-Device-ID` (a claim, so not an identity here). With `AUTH_ANON_MODE=enforce`
+add `/api/tts` to `AUTH_ANON_ALLOW`, or Lullaby (no token) gets 401 before this runs.
+
 ## POST /api/extract
 
 Flags (all default to today's behaviour):
