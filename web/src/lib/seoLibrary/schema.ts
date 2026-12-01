@@ -125,7 +125,7 @@ export const IntegrationSchema = z.object({
   intro: text,
   install: loose,
   quickstart: z.object({ language: text, code: text }),
-  verifiedWith: z.object({ packageOrSdk: text, version: loose, date: isoDate }),
+  verifiedWith: z.object({ packageOrSdk: text, version: loose, date: isoDate, /** Optional. What the dated check ran against, when it was not the live API (shown instead of "against the live API"). */ basis: loose.default('') }),
   whatWorks: list(text),
   limitations: list(text),
   links: list(z.object({ label: text, url: httpUrl })),

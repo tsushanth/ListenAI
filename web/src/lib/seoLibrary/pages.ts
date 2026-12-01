@@ -201,7 +201,7 @@ function integrationBlocks(lib: Library, d: Integration): Block[] {
   if (hasText(d.install)) blocks.push({ kind: 'h2', text: 'Install' }, { kind: 'code', language: 'bash', code: d.install })
   blocks.push({ kind: 'h2', text: 'Quickstart' }, { kind: 'code', language: d.quickstart.language, code: d.quickstart.code, caption: `Quickstart (${d.quickstart.language})` })
   blocks.push({ kind: 'h2', text: 'What was tested' })
-  blocks.push({ kind: 'p', text: `Checked with ${d.verifiedWith.packageOrSdk}.${hasText(d.verifiedWith.version) ? ` Version tested: ${d.verifiedWith.version}.` : ''} Date: ${longDate(d.verifiedWith.date)}. This is one dated check against the live API. Other versions, and later releases, may behave differently.` })
+  blocks.push({ kind: 'p', text: `Checked with ${d.verifiedWith.packageOrSdk}.${hasText(d.verifiedWith.version) ? ` Version tested: ${d.verifiedWith.version}.` : ''} Date: ${longDate(d.verifiedWith.date)}. This is one dated check ${hasText(d.verifiedWith.basis) ? `(${d.verifiedWith.basis})` : 'against the live API'}. Other versions, and later releases, may behave differently.` })
   if (d.whatWorks.length) blocks.push({ kind: 'h3', text: 'What worked' }, { kind: 'list', items: d.whatWorks.map((text) => ({ text })) })
   if (d.limitations.length) blocks.push({ kind: 'h3', text: 'Limits and what is not supported' }, { kind: 'list', items: d.limitations.map((text) => ({ text })) })
   blocks.push({ kind: 'h2', text: 'Limits that apply to every integration' }, { kind: 'list', items: [
