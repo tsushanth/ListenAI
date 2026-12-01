@@ -4,6 +4,8 @@
 //   COST_GUARD_MODE       off | report | enforce   default REPORT: counts in the database and logs what it WOULD refuse, refuses nothing.
 //                         Per feature override: COST_GUARD_MODE_<FEATURE> (e.g. COST_GUARD_MODE_EXTRACT_LLM=enforce).
 //                         0/false/no mean off; an unrecognised value means enforce (a typo never switches protection off).
+//                         Opt-in features (FeatureDef.optIn, today tts_lullaby) ignore a global enforce: only their own
+//                         COST_GUARD_MODE_<FEATURE>=enforce enforces; a global off still turns them off.
 //   COST_KILL_SWITCH      unset/0/false/off/no = running. ANY other value = every killable feature answers 503. It is an operator
 //                         action, so it applies in every mode (report and off included).
 //   COST_KILL_FEATURES    optional comma list; with COST_KILL_SWITCH on, only these features are stopped (default: all killable).
@@ -30,6 +32,12 @@ export interface FeatureDef {
   limits: { userDaily: number; installDaily: number; anonDaily: number; addrDaily: number; addrHourly: number };
   /** Can the kill switch stop it. */
   killable: boolean;
+  /**
+   * Opt-in enforcement: COST_GUARD_MODE=enforce does NOT switch this feature to enforce. Only COST_GUARD_MODE_<FEATURE>=enforce does
+   * (COST_GUARD_MODE=off still turns it off). For a feature that protects one app's traffic, so flipping the product-wide mode for
+   * the speech or extract features cannot start refusing that app by surprise.
+   */
+  optIn?: boolean;
 }
 
 export const FEATURES = {
@@ -40,9 +48,19 @@ export const FEATURES = {
   // POST /api/extract, the page fetch and readability parse (no model call).
   extract_fetch: { paid: false, priceUsd: 0.0002, budgetUsd: 1, limits: { userDaily: 100, installDaily: 30, anonDaily: 10, addrDaily: 200, addrHourly: 60 }, killable: true },
   // POST /api/install/register and the token handed out by authorize: how many new install identities one address may mint.
+  // POST /api/tts (and the other synthesis routes under /api/tts) for callers that send `X-App-Id: lullaby-haven` (see APP_FEATURES).
+  // Lullaby Haven narrates six bundled stories per voice through the shared ReadAloud gateway; its own client limit is 10 per local day
+  // per install (NarrationQuota). Numbers (docs/cost-guard.md, "Lullaby Haven"): an install token (once the app sends one) gets 30 a day
+  // (3x the client limit: a cache clear or reinstall re-narrates the six stories, plus retries); with no proof the ADDRESS gets 40 a day
+  // (about 4 phones at 10) and 30 an hour; all callers behind one address 120 a day. The dollar budget is a runaway guard, not a forecast:
+  // $0.01 a narration (a guess, not measured) and $5 a day is 500 narrations; the environment can only lower it.
+  tts_lullaby: { paid: false, priceUsd: 0.01, budgetUsd: 5, limits: { userDaily: 60, installDaily: 30, anonDaily: 40, addrDaily: 120, addrHourly: 30 }, killable: true, optIn: true },
   install_issue: { paid: false, priceUsd: 0, budgetUsd: 1, limits: { userDaily: 1000, installDaily: 1000, anonDaily: 1000, addrDaily: 300, addrHourly: 60 }, killable: false },
 } as const satisfies Record<string, FeatureDef>;
 export type FeatureName = keyof typeof FEATURES;
+
+/** `X-App-Id` header value (lower case) -> the feature whose caps apply to that app's synthesis requests. Any other value, or none, is not in scope. */
+export const APP_FEATURES: Record<string, FeatureName> = { 'lullaby-haven': 'tts_lullaby' };
 export const FEATURE_NAMES = Object.keys(FEATURES) as FeatureName[];
 
 const MODES: Mode[] = ['off', 'report', 'enforce'];
@@ -97,7 +115,7 @@ export function readCostConfig(env: NodeJS.ProcessEnv = process.env): CostConfig
   const killList = String(env.COST_KILL_FEATURES ?? '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
   const up = (f: string) => f.toUpperCase();
   return {
-    mode: (f) => modeOf(env[`COST_GUARD_MODE_${up(f)}`], base, `COST_GUARD_MODE_${up(f)}`),
+    mode: (f) => modeOf(env[`COST_GUARD_MODE_${up(f)}`], (FEATURES[f] as FeatureDef).optIn ? (base === 'off' ? 'off' : 'report') : base, `COST_GUARD_MODE_${up(f)}`),
     killed: (f) => FEATURES[f].killable && killOn && (killList.length === 0 || killList.includes(f)),
     priceMicro: (f) => toMicro(Math.max(FEATURES[f].priceUsd, numEnv(env[`COST_PRICE_${up(f)}_USD`], FEATURES[f].priceUsd, 0, 5))),
     featureBudgetMicro: (f) => toMicro(numEnv(env[`COST_BUDGET_${up(f)}_USD`], FEATURES[f].budgetUsd, 0, FEATURES[f].budgetUsd)),

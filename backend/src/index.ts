@@ -20,6 +20,7 @@ import { signalConfigMissing, missingProdEnv, signalLoopFailure } from './lib/fa
 import { standardRateLimit, ttsRateLimitByTier, previewRateLimit, burstRateLimit, jobPollingRateLimit, realtimeTtsAuthorizeRateLimit } from './middleware/rateLimit.js';
 
 import { ttsRouter } from './routes/tts.js';
+import { appQuota } from './middleware/appQuota.js';
 import { realtimeTtsRouter } from './routes/realtimeTts.js';
 import { ttsQuota } from './lib/ttsQuota.js';
 import { usageRouter } from './routes/usage.js';
@@ -206,7 +207,9 @@ app.post('/api/tts/job/:jobId/cancel', jobPollingRateLimit, requireAuth, ttsRout
 // TTS routes with tier-based rate limiting (excludes job polling which is handled above)
 // Order: burstRateLimit (spam prevention) → requireAuth → ttsRateLimitByTier (tier-aware) → ttsRouter
 // Note: Job routes are handled by specific routes above, this catches the rest
-app.use('/api/tts', burstRateLimit, requireAuth, ttsRateLimitByTier, ttsRouter);
+// appQuota (middleware/appQuota.ts): per-app daily caps for callers that send X-App-Id (Lullaby Haven); report mode by default, so it only
+// counts. It sits after the old limiters so only requests that got past them are booked.
+app.use('/api/tts', burstRateLimit, requireAuth, ttsRateLimitByTier, appQuota, ttsRouter);
 
 // realtime-tts authorize proxy: holds the dedicated REALTIME_TTS_API_KEY server-side and forwards
 // authorize calls to the realtime-tts platform, so the Android app never sees the raw platform key.
