@@ -1,0 +1,68 @@
+{
+  "slug": "zapier",
+  "name": "Zapier",
+  "h1": "ReadAloud text-to-speech action for Zapier",
+  "metaDescription": "Turn text into an audio file inside a Zap with the ReadAloud action for Zapier. Connect with an API key. Checked with offline tests, with limits.",
+  "intro": "Zapier connects apps into automated workflows called Zaps: a trigger starts the Zap, and each action after it does one job with the data that came before. The ReadAloud integration for Zapier adds one action, Convert Text to Speech. Give it text and it returns spoken audio as a file hosted by Zapier, so a later step can attach it to an email, save it to cloud storage or pass it to another app. The action takes the text (up to 5,000 characters per request), an audio format of MP3, WAV or Opus, a speed from 0.25 to 4, and an optional file name; the extension is added from the format. Its output is the audio file plus the file name, voice, format, character count and byte count, which are handy for logging. You connect it once with a ReadAloud API key. Zapier approved the ReadAloud integration on 14 October 2026. For this page we ran the integration's own test suite on 1 December 2026; that suite uses mocked responses and does not call the live API or run inside a real Zap, and the sections below say what that does and does not cover.\n\nYou can build Zaps with ReadAloud from supported AI tools such as ChatGPT and Claude through Zapier. Describe the workflow you want, including what should trigger it and what should happen next. Your assistant can build a Zap that keeps running on Zapier after the chat ends, triggered by an event or a schedule. Zapier handles authentication with each connected app. See Zapier's Help Center for more.",
+  "install": "No package to install. 1) Create a ReadAloud API key at https://readaloudai.org/developers; new accounts start with free credits. 2) In Zapier, add a ReadAloud step to your Zap and choose the Convert Text to Speech action. 3) When Zapier asks you to connect ReadAloud, paste the API key into the API Key field. Zapier sends it to ReadAloud as a Bearer token, and the connection test makes a request that costs no characters.",
+  "quickstart": {
+    "language": "json",
+    "code": "{\n  \"action\": \"Convert Text to Speech\",\n  \"fields\": {\n    \"text\": \"Thanks for calling. How can I help you today?\",\n    \"format\": \"mp3\",\n    \"speed\": 1,\n    \"file_name\": \"greeting\"\n  },\n  \"output\": [\n    \"file\",\n    \"file_name\",\n    \"voice\",\n    \"format\",\n    \"characters\",\n    \"bytes\"\n  ]\n}"
+  },
+  "verifiedWith": {
+    "packageOrSdk": "the zapier-readaloud integration (Zapier Platform CLI), through its offline test suite with mocked API responses",
+    "version": "0.1.1",
+    "date": "2026-12-01",
+    "basis": "the integration's offline test suite with mocked API responses, not the live API and not a Zap running in Zapier"
+  },
+  "whatWorks": [
+    "The integration's offline test suite passed on 1 December 2026: 17 tests passed and 2 live-API tests were skipped because they only run on request.",
+    "The Convert Text to Speech action takes text, an audio format (MP3, WAV or Opus), a speed from 0.25 to 4 and a file name, and returns a Zapier-hosted audio file with the file name, voice, format, character count and byte count.",
+    "Authentication is a ReadAloud API key sent as a Bearer token. The connection test is a request that costs no characters, and Zapier labels the connection with the plan of the account, for example \"paid account\".",
+    "Failures are mapped to Zapier's error handling: a rejected key asks you to reconnect, an exhausted allowance gives a clear message, rate limits and temporary unavailability are retried with backoff, and other errors carry the reason the API returned."
+  ],
+  "limitations": [
+    "We did not run the action inside a live Zap for this page, so the file hand-off to later steps (attaching or uploading the audio) is covered only by mocked tests of Zapier's upload steps.",
+    "The 2 live-API tests were not run for this page, so the audio the action returns was not played or measured here, and no format other than the tested request shapes was checked against the live service.",
+    "ReadAloud Live has one English voice, and the action offers a single voice. Each request holds up to 5,000 characters, so longer text must be split across several steps first.",
+    "The integration has one action and no trigger: use it after any trigger Zapier offers, such as a new form response, a new row or a schedule.",
+    "Whether a given Zapier plan can use the integration, and how AI tools build Zaps, is governed by Zapier; see Zapier's Help Center."
+  ],
+  "links": [
+    {
+      "label": "Zapier Help Center",
+      "url": "https://help.zapier.com/hc/en-us"
+    },
+    {
+      "label": "zapier-readaloud source",
+      "url": "https://github.com/tsushanth/zapier-readaloud"
+    },
+    {
+      "label": "ReadAloud developer docs",
+      "url": "https://readaloudai.org/developers"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does the ReadAloud action for Zapier do?",
+      "a": "It has one action, Convert Text to Speech. It converts the text you give it into an MP3, WAV or Opus audio file and returns that file, hosted by Zapier, so the next step in your Zap can use it."
+    },
+    {
+      "q": "How do I connect ReadAloud to Zapier?",
+      "a": "Create an API key at readaloudai.org/developers and paste it into the API Key field when Zapier asks you to connect ReadAloud. The connection test costs no characters."
+    },
+    {
+      "q": "Can I build a Zap with ReadAloud from ChatGPT or Claude?",
+      "a": "You can build Zaps with ReadAloud from supported AI tools such as ChatGPT and Claude through Zapier. Describe the workflow you want, including what should trigger it and what should happen next. Your assistant can build a Zap that keeps running on Zapier after the chat ends, triggered by an event or a schedule. Zapier handles authentication with each connected app. See Zapier's Help Center for more."
+    },
+    {
+      "q": "What happens if my key is rejected, my free allowance runs out, or ReadAloud is busy?",
+      "a": "A rejected key (HTTP 401) makes Zapier ask you to reconnect ReadAloud. If the account has used its free allowance (HTTP 402), the message explains that the allowance is one shared pool for the whole account across all of its API keys, so a new key will not help; add credit or upgrade, then replay the step. Responses with status 429 or 503 are treated as temporary: Zapier retries the step with backoff and honors the Retry-After header. Errors 400, 404 and 422 fail the step with the reason returned by the API, and other 4xx or 5xx errors fail it with the status and reason."
+    }
+  ],
+  "relatedSlugs": [
+    "n8n",
+    "vapi",
+    "vercel-ai-sdk"
+  ]
+}

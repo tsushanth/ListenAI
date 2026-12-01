@@ -23,6 +23,7 @@
     "integrations:livekit-agents",
     "integrations:vapi",
     "integrations:n8n",
+    "integrations:zapier",
     "integrations:vercel-ai-sdk",
     "integrations:openai-sdk",
     "integrations:elevenlabs-sdk",

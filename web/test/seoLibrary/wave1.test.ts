@@ -19,7 +19,7 @@ const WAVE1 = [
   ...['elevenlabs', 'openai-tts', 'google-cloud-tts', 'amazon-polly', 'azure-ai-speech', 'cartesia', 'deepgram-aura'].flatMap((v) => [`compare:${v}`, `alternatives:${v}`]),
   ...['openai-tts', 'google-cloud-tts', 'amazon-polly', 'hume-octave'].map((v) => `migrate:${v}`),
   'alternatives:hume-octave',
-  ...['pipecat', 'livekit-agents', 'vapi', 'n8n', 'vercel-ai-sdk', 'openai-sdk', 'elevenlabs-sdk'].map((s) => `integrations:${s}`),
+  ...['pipecat', 'livekit-agents', 'vapi', 'n8n', 'zapier', 'vercel-ai-sdk', 'openai-sdk', 'elevenlabs-sdk'].map((s) => `integrations:${s}`),
   ...['voice-agents-and-ivr', 'notifications-and-alerts', 'accessibility-read-aloud-for-websites', 'article-and-newsletter-to-audio', 'e-learning-narration', 'customer-support-voice-bots'].map((s) => `use-cases:${s}`),
 ]
 
