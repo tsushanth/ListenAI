@@ -18,7 +18,7 @@ import { CostGuard } from './guard.js';
 import { MemoryCostStore } from './store.js';
 import { FEATURES, readCostConfig } from './config.js';
 import { issueInstallToken } from './installToken.js';
-import { createAppQuota, appFeatureOf } from '../../middleware/appQuota.js';
+import { createAppQuota, appFeatureOf, deadlineMsOf } from '../../middleware/appQuota.js';
 
 const SECRET = 's'.repeat(40);
 const T = Date.parse('2026-11-30T10:30:00Z');
@@ -244,4 +244,76 @@ test('the caps in config are the ones the PR describes and sit above the client 
   assert.deepEqual(l, { userDaily: 60, installDaily: 30, anonDaily: 40, addrDaily: 120, addrHourly: 30 });
   assert.ok(l.installDaily >= 3 * 10 && l.anonDaily >= 4 * 10);
   assert.equal(FEATURES.tts_lullaby.killable, true);
+});
+
+// Fail open on a slow or hung store: the Supabase client retries a dead network about 16 s, a hung connection has no limit of its own.
+async function bootWith(guard: CostGuard, o: { deadlineMs?: number; logs?: Record<string, unknown>[] } = {}) {
+  const app = express();
+  app.use(express.json());
+  const reached = { n: 0 };
+  app.use('/api/tts', createAppQuota({ guard, verify: async () => { throw new Error('no token'); }, deadlineMs: o.deadlineMs ?? 100, log: (l) => o.logs?.push(l) }), (_req, res) => {
+    reached.n++;
+    res.status(200).json({ ok: true });
+  });
+  const server = app.listen(0);
+  return { base: `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/tts`, reached, close: () => server.close() };
+}
+
+for (const mode of ['report', 'enforce'] as const) {
+  test(`${mode}: a counter store that never answers does not hold narration: the request goes through after the deadline`, async () => {
+    const store = new MemoryCostStore();
+    store.book = () => new Promise(() => undefined);
+    const hung = new CostGuard({ env: { INSTALL_TOKEN_SECRET: SECRET, COST_GUARD_MODE_TTS_LULLABY: mode } as NodeJS.ProcessEnv, now: () => T, store: () => store, log: () => undefined });
+    const logs: Record<string, unknown>[] = [];
+    const { base, reached, close } = await bootWith(hung, { logs });
+    try {
+      const t0 = Date.now();
+      assert.equal((await post(base, { ...LL, ...addr(60) })).status, 200);
+      assert.ok(Date.now() - t0 < 2000, 'answered long before any network timeout');
+      assert.equal(reached.n, 1);
+      assert.ok(logs.some((l) => l.decision === 'allowed_degraded' && l.reason === 'quota_timeout' && l.feature === 'tts_lullaby'));
+    } finally { close(); }
+  });
+}
+
+test('enforce: a store that is slow but would have refused is not waited for (fails open, not 429)', async () => {
+  const store = new MemoryCostStore();
+  const real = store.book.bind(store);
+  store.book = (day, items, enforce) => new Promise((r) => setTimeout(() => r(real(day, items, enforce)), 400));
+  const guard = new CostGuard({ env: { INSTALL_TOKEN_SECRET: SECRET, ...ENFORCE, COST_TTS_LULLABY_ANON_DAILY: '1', COST_TTS_LULLABY_ADDR_DAILY: '1' } as NodeJS.ProcessEnv, now: () => T, store: () => store, log: () => undefined });
+  const { base, reached, close } = await bootWith(guard);
+  try {
+    for (let i = 0; i < 3; i++) assert.equal((await post(base, { ...LL, ...addr(61) })).status, 200);
+    assert.equal(reached.n, 3);
+  } finally { close(); }
+});
+
+test('a store that fails after the deadline is not an unhandled rejection and next() runs once', async () => {
+  const late = { admit: () => new Promise((_, rej) => setTimeout(() => rej(new Error('late boom')), 250)), release: async () => undefined } as unknown as CostGuard;
+  const seen: unknown[] = [];
+  const onRej = (e: unknown) => seen.push(e);
+  process.on('unhandledRejection', onRej);
+  const { base, reached, close } = await bootWith(late);
+  try {
+    assert.equal((await post(base, { ...LL, ...addr(62) })).status, 200);
+    await new Promise((r) => setTimeout(r, 500));
+    assert.equal(reached.n, 1);
+    assert.deepEqual(seen, []);
+  } finally { process.off('unhandledRejection', onRej); close(); }
+});
+
+test('a real cap hit inside the deadline is still refused (429)', async () => {
+  const { base, close } = await boot({ env: { ...ENFORCE, COST_TTS_LULLABY_ADDR_HOURLY: '1000', COST_TTS_LULLABY_ANON_DAILY: '2', COST_TTS_LULLABY_ADDR_DAILY: '2' } });
+  try {
+    assert.equal((await post(base, { ...LL, ...addr(63) })).status, 200);
+    assert.equal((await post(base, { ...LL, ...addr(63) })).status, 200);
+    assert.equal((await post(base, { ...LL, ...addr(63) })).status, 429);
+  } finally { close(); }
+});
+
+test('the deadline: default 1500 ms, COST_APP_QUOTA_DEADLINE_MS or the argument overrides it inside 50..10000, anything else is ignored', () => {
+  assert.equal(deadlineMsOf({} as NodeJS.ProcessEnv), 1500);
+  assert.equal(deadlineMsOf({ COST_APP_QUOTA_DEADLINE_MS: '800' } as NodeJS.ProcessEnv), 800);
+  assert.equal(deadlineMsOf({ COST_APP_QUOTA_DEADLINE_MS: '800' } as NodeJS.ProcessEnv, 200), 200);
+  for (const bad of ['0', '-5', '49', '10001', 'abc', '']) assert.equal(deadlineMsOf({ COST_APP_QUOTA_DEADLINE_MS: bad } as NodeJS.ProcessEnv), 1500, bad);
 });

@@ -86,11 +86,12 @@ start a synthesis (`/`, `/stream`, `/job`, `/cloned`, `/job-cloned`) and carry `
 | `COST_TTS_LULLABY_ADDR_DAILY` | 120 | per address per day across installs behind it (carrier NAT) |
 | `COST_TTS_LULLABY_USER_DAILY` | 60 | a verified signed-in user (Lullaby has none today) |
 | `COST_BUDGET_TTS_LULLABY_USD` | 5 | the app's daily dollars at $0.01 a narration (a guess, not measured) = 500 narrations; the environment can only lower it |
+| `COST_APP_QUOTA_DEADLINE_MS` | 1500 | how long the quota layer (token check plus counter call) may take before the narration is let through unrefused and logged `allowed_degraded` / `quota_timeout`; allowed 50 to 10000, anything else is ignored. Without it a dead database would hold every narration for about 16 s (the Supabase client's retries) before failing open |
 
 Refusals (enforce only), in the shape the Lullaby client honours (it backs off only on 429 and 503, using Retry-After):
 429 `QUOTA_EXCEEDED` with `scope` `device_day` (signed install) or `address`; 503 `TTS_UNAVAILABLE` with `scope: app_day` (the app's budget or the
 product ceiling is spent); 503 `TTS_PAUSED` (kill switch). A request that ends in a 4xx or 5xx is given back, so failed retries do not use up
-the day. Free feature: if the counters cannot be read the request is allowed and logged as `allowed_degraded`. Read counts at
+the day. Fails open in every mode: if the counters cannot be read, the call takes longer than the deadline, or anything in the layer throws, the narration goes through and is logged as `allowed_degraded` (`store_unavailable`, `quota_timeout`, `quota_error`); only a real cap hit and the kill switch ever refuse. Read counts at
 `GET /api/admin/cost` (feature `tts_lullaby`). Not implemented here: the per-`X-Request-Key` de-duplication and the text allowlist from the
 app's `docs/tts-quota-contract.md`, and caps per `X-Device-ID` (a claim, so not an identity here). With `AUTH_ANON_MODE=enforce`
 add `/api/tts` to `AUTH_ANON_ALLOW`, or Lullaby (no token) gets 401 before this runs.
