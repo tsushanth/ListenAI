@@ -3,6 +3,7 @@ import { z } from 'zod';
 import Anthropic from '@anthropic-ai/sdk';
 import { instrumentAnthropic, withFeature } from '../lib/llm.js';
 import { logger } from '../lib/logger.js';
+import { buildAiPrompts } from '../lib/aiPrompts.js';
 import { config } from '../lib/config.js';
 import type { AuthenticatedRequest } from '../types/index.js';
 import { ValidationError, AuthorizationError } from '../types/index.js';
@@ -73,50 +74,8 @@ aiRouter.post(
       'AI summarize request received'
     );
 
-    // Build system prompt based on action
-    let systemPrompt: string;
-    let userPrompt: string;
-
-    switch (action) {
-      case 'summarize':
-        systemPrompt = `You are a helpful assistant that summarizes articles concisely.
-Provide a clear, engaging summary that captures the main points in 2-3 paragraphs.
-Focus on the key information and insights without unnecessary details.`;
-        userPrompt = title
-          ? `Please summarize this article titled "${title}":\n\n${text}`
-          : `Please summarize this article:\n\n${text}`;
-        break;
-
-      case 'key_points':
-        systemPrompt = `You are a helpful assistant that extracts key points from articles.
-Provide 5-7 bullet points that capture the most important information.
-Each point should be concise but informative.`;
-        userPrompt = title
-          ? `Extract the key points from this article titled "${title}":\n\n${text}`
-          : `Extract the key points from this article:\n\n${text}`;
-        break;
-
-      case 'explain':
-        systemPrompt = `You are a helpful assistant that explains articles in simple terms.
-Explain the article as if you're explaining it to someone unfamiliar with the topic.
-Use clear, accessible language and provide context where helpful.`;
-        userPrompt = title
-          ? `Please explain this article titled "${title}" in simple terms:\n\n${text}`
-          : `Please explain this article in simple terms:\n\n${text}`;
-        break;
-
-      case 'custom':
-        systemPrompt = `You are a helpful assistant that answers questions about articles.
-Provide clear, accurate answers based on the article content.`;
-        userPrompt = custom_prompt
-          ? `Based on this article${title ? ` titled "${title}"` : ''}:\n\n${text}\n\nQuestion: ${custom_prompt}`
-          : `Please analyze this article:\n\n${text}`;
-        break;
-
-      default:
-        systemPrompt = 'You are a helpful assistant.';
-        userPrompt = text;
-    }
+    const { systemPrompt, userPrompt: builtUserPrompt } = buildAiPrompts({ text, action, title, custom_prompt });
+    let userPrompt = builtUserPrompt;
 
     // Truncate text if too long for context window (leave room for response)
     const maxInputChars = 30_000; // Conservative limit for GPT-4 context
