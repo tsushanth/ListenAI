@@ -12,7 +12,7 @@ import com.listenai.service.import_content.WebImportService
 import com.listenai.service.settings.SettingsManager
 import com.listenai.service.tts.KokoroModelDownloader
 import com.listenai.service.tts.TTSServiceFactory
-import com.kreativekoala.ratingkit.RatingKit
+import com.listenai.service.review.ReviewAsk
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -58,7 +58,7 @@ class ListenAIApplication : Application() {
             RevenueCatManager.getInstance().configure(this)
             com.kreativekoala.paywallkit.manager.ExperimentManager.init(this)
             com.kreativekoala.paywallkit.manager.PromoCodeManager.init(this)
-            RatingKit.init(this, appId = "readaloud")
+            ReviewAsk.init(this)
             FirebaseAnalyticsHelper.initialize(this)
             // Applies the stored choice (off if never asked or declined) and, when allowed,
             // logs app_open and the device_language property.

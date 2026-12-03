@@ -79,7 +79,7 @@
     <string name="settings_share_app">Distribuie ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Spune prietenilor despre ReadAloud AI</string>
     <string name="settings_rate_app">Evaluează aplicația</string>
-    <string name="settings_rate_app_subtitle">Ajută-ne cu o evaluare de 5 stele</string>
+    <string name="settings_rate_app_subtitle">Deschide pagina din Google Play</string>
     <string name="settings_playback">Redare</string>
     <string name="settings_audio_quality">Calitatea audio</string>
     <string name="settings_audio_quality_subtitle">Sinteză de înaltă calitate</string>

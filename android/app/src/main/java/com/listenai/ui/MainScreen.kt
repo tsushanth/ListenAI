@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import com.listenai.service.playback.AudioPlaybackService
 import com.listenai.service.playback.AudioPlaybackStatus
 import com.listenai.service.import_content.IncomingContentHolder
+import com.listenai.ui.common.AskForReviewWhenSettled
 import com.listenai.ui.import_content.IncomingContentSheet
 import com.listenai.ui.navigation.BottomNavBar
 import com.listenai.ui.navigation.NavGraph
@@ -99,6 +100,14 @@ fun MainScreen() {
 
     // Content shared/opened from another app (Share, "Read aloud" text selection, Open with)
     val incoming by IncomingContentHolder.pending.collectAsState()
+
+    // Play review: a remembered success (a long or finished listen) is asked about when the user is back browsing.
+    AskForReviewWhenSettled(
+        atRest = (currentRoute == Screen.Home.route || currentRoute == Screen.Library.route) &&
+            playbackState.status != AudioPlaybackStatus.PLAYING && playbackState.status != AudioPlaybackStatus.LOADING &&
+            incoming == null,
+        key = currentRoute,
+    )
     incoming?.let { content ->
         IncomingContentSheet(
             content = content,

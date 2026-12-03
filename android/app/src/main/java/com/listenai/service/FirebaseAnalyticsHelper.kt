@@ -218,6 +218,11 @@ object FirebaseAnalyticsHelper {
         logEvent("import_failed", params)
     }
 
+    // Review ask
+
+    /** A RatingKit step (rating_ask = requested, rating_flow = finished, rating_request_failed = failed): counters and reasons. */
+    fun logRating(name: String, params: Map<String, String>) = logEvent(name, params.toBundle())
+
     // Playback Events
 
     /** Fired once per install, the first time the user starts playing audio. */

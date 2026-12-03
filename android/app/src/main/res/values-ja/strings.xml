@@ -59,7 +59,7 @@
     <string name="settings_share_app">ReadAloud AIを共有</string>
     <string name="settings_share_app_subtitle">友達にReadAloud AIを紹介する</string>
     <string name="settings_rate_app">アプリを評価</string>
-    <string name="settings_rate_app_subtitle">星5つの評価にご協力ください</string>
+    <string name="settings_rate_app_subtitle">Google Play のページを開く</string>
     <string name="settings_playback">再生</string>
     <string name="settings_audio_quality">音質</string>
     <string name="settings_audio_quality_subtitle">高品質合成</string>

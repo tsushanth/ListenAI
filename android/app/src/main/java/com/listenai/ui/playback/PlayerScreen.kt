@@ -29,9 +29,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import android.app.Activity
 import androidx.compose.ui.platform.LocalContext
-import com.kreativekoala.ratingkit.RatingKit
+import com.listenai.service.review.ReviewAsk
+import com.listenai.ui.common.AskForReviewWhenSettled
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -292,6 +292,19 @@ fun PlayerScreen(
         currentArticleId = nextChapter.id
     }
 
+    // Play review: after a listen that played to the end, once nothing is loading, being made or open over the player.
+    // Never while audio plays. A long listen that was paused is asked about from Home or Library (see MainScreen).
+    AskForReviewWhenSettled(
+        atRest = playbackState.status == AudioPlaybackStatus.COMPLETED && playbackState.playerMode == PlayerMode.FULL &&
+            playbackState.articleId == currentArticle?.id &&
+            (playerState is PlayerState.Playing || playerState is PlayerState.Ready) && pendingAutoStartId == null &&
+            !showVoicePicker && !showMoreOptions && !showSleepTimerPicker && !showBookmarks,
+        key = currentArticleId,
+    )
+    val readFailed = playerState is PlayerState.Error || playerState is PlayerState.QuotaExceeded ||
+        playerState is PlayerState.RateLimited
+    LaunchedEffect(readFailed) { if (readFailed) ReviewAsk.onVisibleError() }
+
     // ---- Resume, progress saving and playback analytics ----
     val latestPlayback by rememberUpdatedState(playbackState)
     val latestArticle by rememberUpdatedState(currentArticle)
@@ -374,8 +387,6 @@ fun PlayerScreen(
             wordTimingsAudioPath = article.audioFileUrl
             playbackService.play(article, article.audioFileUrl, PlayerMode.FULL, null)
             playerState = PlayerState.Playing(article)
-
-            (context as? Activity)?.let { RatingKit.trackAction(it) }
             return
         }
 
@@ -438,8 +449,6 @@ fun PlayerScreen(
                                 if (!isCurrent()) return@launch
                                 playbackService.play(article, previewUrl, PlayerMode.PREVIEW, previewDuration)
                                 playerState = PlayerState.Playing(article)
-
-                                (context as? Activity)?.let { RatingKit.trackAction(it) }
                             }
                         }
                       }
@@ -491,9 +500,6 @@ fun PlayerScreen(
                         // Start full playback (wasn't playing preview)
                         android.util.Log.d("PlayerScreen", "Starting full audio playback")
                         playbackService.play(article, audioFile.absolutePath, PlayerMode.FULL, null)
-
-                        // Record TTS playback success for app review prompt (only if not already triggered by preview)
-                        (context as? Activity)?.let { RatingKit.trackAction(it) }
                     }
                     playerState = PlayerState.Playing(article)
                 }

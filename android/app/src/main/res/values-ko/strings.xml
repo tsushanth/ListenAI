@@ -59,7 +59,7 @@
     <string name="settings_share_app">ReadAloud AI 공유</string>
     <string name="settings_share_app_subtitle">친구에게 ReadAloud AI 알려주기</string>
     <string name="settings_rate_app">앱 평가</string>
-    <string name="settings_rate_app_subtitle">별점 5점으로 도와주세요</string>
+    <string name="settings_rate_app_subtitle">Google Play 페이지 열기</string>
     <string name="settings_playback">재생</string>
     <string name="settings_audio_quality">오디오 품질</string>
     <string name="settings_audio_quality_subtitle">고품질 합성</string>

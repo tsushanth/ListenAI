@@ -59,7 +59,7 @@
     <string name="settings_share_app">ReadAloud AI शेयर करें</string>
     <string name="settings_share_app_subtitle">दोस्तों को ReadAloud AI के बारे में बताएँ</string>
     <string name="settings_rate_app">ऐप रेट करें</string>
-    <string name="settings_rate_app_subtitle">5-स्टार रेटिंग से हमारी मदद करें</string>
+    <string name="settings_rate_app_subtitle">Google Play पेज खोलें</string>
     <string name="settings_playback">प्लेबैक</string>
     <string name="settings_audio_quality">ऑडियो गुणवत्ता</string>
     <string name="settings_audio_quality_subtitle">उच्च गुणवत्ता संश्लेषण</string>

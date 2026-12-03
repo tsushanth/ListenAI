@@ -59,7 +59,7 @@
     <string name="settings_share_app">Kongsi ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Beritahu rakan tentang ReadAloud AI</string>
     <string name="settings_rate_app">Nilaikan Aplikasi</string>
-    <string name="settings_rate_app_subtitle">Bantu kami dengan penilaian 5 bintang</string>
+    <string name="settings_rate_app_subtitle">Buka halaman Google Play</string>
     <string name="settings_playback">Main Balik</string>
     <string name="settings_audio_quality">Kualiti Audio</string>
     <string name="settings_audio_quality_subtitle">Sintesis berkualiti tinggi</string>

@@ -8,6 +8,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import com.listenai.data.models.Article
+import com.listenai.service.review.ReviewAsk
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -150,6 +151,8 @@ class AudioPlaybackService(private val context: Context) {
 
     init {
         initializePlayer()
+        // Listens that finish or run long are remembered for the next review-worthy screen.
+        ReviewAsk.watch(playbackState, scope)
     }
 
     private fun initializePlayer() {

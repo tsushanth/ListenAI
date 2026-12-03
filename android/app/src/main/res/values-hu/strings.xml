@@ -79,7 +79,7 @@
     <string name="settings_share_app">ReadAloud AI megosztása</string>
     <string name="settings_share_app_subtitle">Meséld el a barátaidnak a ReadAloud AI-t</string>
     <string name="settings_rate_app">Alkalmazás értékelése</string>
-    <string name="settings_rate_app_subtitle">Segíts nekünk egy 5 csillagos értékeléssel</string>
+    <string name="settings_rate_app_subtitle">A Google Play-oldal megnyitása</string>
     <string name="settings_playback">Lejátszás</string>
     <string name="settings_audio_quality">Hangminőség</string>
     <string name="settings_audio_quality_subtitle">Kiváló minőségű szintézis</string>
