@@ -79,7 +79,7 @@
     <string name="settings_share_app">Dela ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Berätta för vänner om ReadAloud AI</string>
     <string name="settings_rate_app">Betygsätt appen</string>
-    <string name="settings_rate_app_subtitle">Hjälp oss med ett betyg på 5 stjärnor</string>
+    <string name="settings_rate_app_subtitle">Öppna sidan på Google Play</string>
     <string name="settings_playback">Uppspelning</string>
     <string name="settings_audio_quality">Ljudkvalitet</string>
     <string name="settings_audio_quality_subtitle">Syntes med hög kvalitet</string>

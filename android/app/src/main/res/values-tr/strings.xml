@@ -59,7 +59,7 @@
     <string name="settings_share_app">ReadAloud AI\'ı Paylaş</string>
     <string name="settings_share_app_subtitle">Arkadaşlarınıza ReadAloud AI\'dan bahsedin</string>
     <string name="settings_rate_app">Uygulamayı Değerlendir</string>
-    <string name="settings_rate_app_subtitle">Bize 5 yıldızla yardımcı olun</string>
+    <string name="settings_rate_app_subtitle">Google Play sayfasını aç</string>
     <string name="settings_playback">Oynatma</string>
     <string name="settings_audio_quality">Ses Kalitesi</string>
     <string name="settings_audio_quality_subtitle">Yüksek kaliteli sentez</string>

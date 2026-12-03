@@ -59,7 +59,7 @@
     <string name="settings_share_app">Udostępnij ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Powiedz znajomym o ReadAloud AI</string>
     <string name="settings_rate_app">Oceń aplikację</string>
-    <string name="settings_rate_app_subtitle">Pomóż nam oceną 5 gwiazdek</string>
+    <string name="settings_rate_app_subtitle">Otwórz stronę w Google Play</string>
     <string name="settings_playback">Odtwarzanie</string>
     <string name="settings_audio_quality">Jakość dźwięku</string>
     <string name="settings_audio_quality_subtitle">Synteza wysokiej jakości</string>

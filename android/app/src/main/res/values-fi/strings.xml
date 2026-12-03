@@ -79,7 +79,7 @@
     <string name="settings_share_app">Jaa ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Kerro ystäville ReadAloud AI:sta</string>
     <string name="settings_rate_app">Arvioi sovellus</string>
-    <string name="settings_rate_app_subtitle">Auta meitä 5 tähden arvostelulla</string>
+    <string name="settings_rate_app_subtitle">Avaa Google Play -sivu</string>
     <string name="settings_playback">Toisto</string>
     <string name="settings_audio_quality">Äänenlaatu</string>
     <string name="settings_audio_quality_subtitle">Korkealaatuinen synteesi</string>

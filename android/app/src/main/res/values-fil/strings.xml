@@ -59,7 +59,7 @@
     <string name="settings_share_app">Ibahagi ang ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Sabihin sa mga kaibigan ang tungkol sa ReadAloud AI</string>
     <string name="settings_rate_app">I-rate ang App</string>
-    <string name="settings_rate_app_subtitle">Tulungan kami sa 5-star rating</string>
+    <string name="settings_rate_app_subtitle">Buksan ang page sa Google Play</string>
     <string name="settings_playback">Pag-play</string>
     <string name="settings_audio_quality">Kalidad ng Audio</string>
     <string name="settings_audio_quality_subtitle">Mataas na kalidad na synthesis</string>

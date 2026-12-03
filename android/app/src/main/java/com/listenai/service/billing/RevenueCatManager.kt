@@ -22,8 +22,11 @@ import com.revenuecat.purchases.interfaces.UpdatedCustomerInfoListener
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -64,6 +67,10 @@ class RevenueCatManager private constructor() : UpdatedCustomerInfoListener {
 
     private val _isPremium = MutableStateFlow(false)
     val isPremium: StateFlow<Boolean> = _isPremium.asStateFlow()
+
+    private val _newPurchases = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    /** Emits when a purchase made in this app turns premium on. Restores and launch-time status checks never emit. */
+    val newPurchases: SharedFlow<Unit> = _newPurchases.asSharedFlow()
 
     private val _packages = MutableStateFlow<List<Package>>(emptyList())
     val packages: StateFlow<List<Package>> = _packages.asStateFlow()
@@ -174,10 +181,12 @@ class RevenueCatManager private constructor() : UpdatedCustomerInfoListener {
         _errorMessage.value = null
 
         return try {
+            val wasPremium = _isPremium.value
             val purchaseParams = PurchaseParams.Builder(activity, pkg).build()
             val result = Purchases.sharedInstance.awaitPurchase(purchaseParams)
 
             updateCustomerInfo(result.customerInfo)
+            if (!wasPremium && _isPremium.value) _newPurchases.tryEmit(Unit)
             PromoCodeManager.clearAfterConversion()
             Log.d(TAG, "Purchase successful: ${pkg.identifier}")
 

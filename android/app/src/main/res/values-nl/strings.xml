@@ -59,7 +59,7 @@
     <string name="settings_share_app">Deel ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Vertel vrienden over ReadAloud AI</string>
     <string name="settings_rate_app">App Beoordelen</string>
-    <string name="settings_rate_app_subtitle">Help ons met een 5-sterrenbeoordeling</string>
+    <string name="settings_rate_app_subtitle">De Google Play-pagina openen</string>
     <string name="settings_playback">Afspelen</string>
     <string name="settings_audio_quality">Audiokwaliteit</string>
     <string name="settings_audio_quality_subtitle">Hoogwaardige synthese</string>

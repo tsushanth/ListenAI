@@ -79,7 +79,7 @@
     <string name="settings_share_app">Поділитися ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Розкажіть друзям про ReadAloud AI</string>
     <string name="settings_rate_app">Оцінити застосунок</string>
-    <string name="settings_rate_app_subtitle">Допоможіть нам оцінкою у 5 зірок</string>
+    <string name="settings_rate_app_subtitle">Відкрити сторінку в Google Play</string>
     <string name="settings_playback">Відтворення</string>
     <string name="settings_audio_quality">Якість звуку</string>
     <string name="settings_audio_quality_subtitle">Синтез високої якості</string>

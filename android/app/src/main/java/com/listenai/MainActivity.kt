@@ -44,7 +44,9 @@ import com.kreativekoala.paywallkit.models.PaywallProduct
 import com.kreativekoala.paywallkit.models.PaywallTheme
 import com.kreativekoala.paywallkit.view.PaywallView
 import com.kreativekoala.ratingkit.RatingKit
+import com.listenai.service.review.ReviewAsk
 import com.revenuecat.purchases.PackageType
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
@@ -67,17 +69,12 @@ class MainActivity : AppCompatActivity() {
         // Track app open for RatingKit
         RatingKit.trackAppOpen(this)
 
-        // Fire RatingKit's purchase peak whenever isPremium flips true during
-        // this session — catches every paywall path (onboarding, soft, hard,
-        // settings). Skip the initial emission so already-subscribed users
-        // don't get re-prompted on every cold start.
+        // Only a purchase made now counts, never a subscription that billing merely reports at launch. The short wait lets
+        // the paywall close first.
         lifecycleScope.launch {
-            var first = true
-            RevenueCatManager.getInstance().isPremium.collect { premium ->
-                if (premium && !first) {
-                    RatingKit.trackPurchase(this@MainActivity)
-                }
-                first = false
+            RevenueCatManager.getInstance().newPurchases.collect {
+                delay(ReviewAsk.SETTLE_MILLIS)
+                ReviewAsk.onPurchase(this@MainActivity)
             }
         }
 
@@ -192,8 +189,7 @@ class MainActivity : AppCompatActivity() {
                                         if (pkg != null) {
                                             lifecycleScope.launch {
                                                 revenueCatManager.purchase(activity, pkg)
-                                                // trackPurchase fires from the isPremium observer above —
-                                                // catches all paywall paths, not just this one.
+                                                // The review ask follows newPurchases (above), whichever screen sold it.
                                             }
                                         }
                                     },

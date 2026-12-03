@@ -79,7 +79,7 @@
     <string name="settings_share_app">Κοινοποίηση του ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Πείτε στους φίλους σας για το ReadAloud AI</string>
     <string name="settings_rate_app">Βαθμολογήστε την εφαρμογή</string>
-    <string name="settings_rate_app_subtitle">Βοηθήστε μας με μια βαθμολογία 5 αστέρων</string>
+    <string name="settings_rate_app_subtitle">Άνοιγμα της σελίδας στο Google Play</string>
     <string name="settings_playback">Αναπαραγωγή</string>
     <string name="settings_audio_quality">Ποιότητα ήχου</string>
     <string name="settings_audio_quality_subtitle">Σύνθεση υψηλής ποιότητας</string>

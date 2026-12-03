@@ -1,0 +1,74 @@
+package com.listenai.service.review
+
+import android.app.Activity
+import android.content.Context
+import android.os.SystemClock
+import com.kreativekoala.ratingkit.RatingKit
+import com.listenai.service.FirebaseAnalyticsHelper
+import com.listenai.service.playback.AudioPlaybackState
+import com.listenai.service.playback.AudioPlaybackStatus
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+import java.util.concurrent.TimeUnit
+
+/**
+ * When ReadAloud asks for a Play review: after a success the user has seen (a listen that finished or went on for a
+ * while, a cloned voice, a purchase), from a screen that stays, never while audio plays. Thresholds are RatingKit's
+ * defaults. Reader flavor only: until [init] runs, everything here does nothing.
+ */
+object ReviewAsk {
+    /** How long the screen must have been at rest before the ask. */
+    const val SETTLE_MILLIS = 1_500L
+
+    private const val PREFS = "ra_review"
+
+    @Volatile private var appContext: Context? = null
+
+    fun init(context: Context) {
+        // rating_ask = requested, rating_flow = finished, rating_request_failed = failed. Counters and reasons only,
+        // and dropped unless the user allowed analytics.
+        RatingKit.setEventListener { FirebaseAnalyticsHelper.logRating(it.analyticsName, it.analyticsParams) }
+        RatingKit.init(context, appId = "readaloud")
+        appContext = context.applicationContext
+    }
+
+    /** Follows the player for the life of the process, so a listen that ends with the screen off is remembered. */
+    fun watch(states: Flow<AudioPlaybackState>, scope: CoroutineScope) {
+        val tracker = ListenTracker(SystemClock::elapsedRealtime) { articleId ->
+            val context = appContext ?: return@ListenTracker
+            val day = TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis())
+            if (CountedListens(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)).firstTime(articleId, day)) {
+                RatingKit.recordSuccess(context)
+            }
+        }
+        scope.launch {
+            var failed = false
+            states.collect { state ->
+                tracker.onState(state)
+                val nowFailed = state.status == AudioPlaybackStatus.ERROR
+                if (nowFailed && !failed) onVisibleError()
+                failed = nowFailed
+            }
+        }
+    }
+
+    /** A success other than listening. */
+    fun recordSuccess() {
+        appContext?.let { RatingKit.recordSuccess(it) }
+    }
+
+    /** From a screen at rest: asks only if a remembered success is waiting and the policy agrees. */
+    fun askIfPending(activity: Activity?) {
+        if (appContext != null) RatingKit.askIfPending(activity)
+    }
+
+    fun onPurchase(activity: Activity) {
+        if (appContext != null) RatingKit.trackPurchase(activity)
+    }
+
+    /** A visible failure: stay quiet for a while. */
+    fun onVisibleError() {
+        if (appContext != null) RatingKit.reportError()
+    }
+}

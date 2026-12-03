@@ -55,7 +55,8 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.initializer
-import com.kreativekoala.ratingkit.RatingKit
+import com.listenai.service.review.ReviewAsk
+import com.listenai.ui.common.AskForReviewWhenSettled
 import com.listenai.service.voice.AudioClips
 import com.listenai.service.voice.Recovery
 import com.listenai.service.voice.VoiceCloningService
@@ -170,17 +171,23 @@ fun VoiceCloningFlowScreen(
         }
     }
 
+    var successRecorded by rememberSaveable { mutableStateOf(false) }
+
     // Stop the mic if the user leaves the step mid-recording; drop recorded temp files on exit.
     LaunchedEffect(state.step) {
         if (recordingFor != null) {
             recorder.release()
             recordingFor = null
         }
-        if (state.step == CloneStep.SUCCESS) {
-            // Magic moment: the user's cloned voice is ready. RatingKit decides whether to ask.
-            (context as? Activity)?.let { RatingKit.trackAction(it) }
+        // The cloned voice is ready: remember it once; the ask waits until the result has been on screen (below).
+        if (state.step != CloneStep.SUCCESS) {
+            successRecorded = false
+        } else if (!successRecorded) {
+            successRecorded = true
+            ReviewAsk.recordSuccess()
         }
     }
+    AskForReviewWhenSettled(atRest = state.step == CloneStep.SUCCESS)
     DisposableEffect(Unit) {
         onDispose {
             recorder.release()

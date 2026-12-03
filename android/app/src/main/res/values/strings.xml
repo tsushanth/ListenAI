@@ -91,7 +91,7 @@
     <string name="settings_share_app">Share ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Tell friends about ReadAloud AI</string>
     <string name="settings_rate_app">Rate App</string>
-    <string name="settings_rate_app_subtitle">Help us with a 5-star rating</string>
+    <string name="settings_rate_app_subtitle">Open the Google Play page</string>
     <string name="settings_playback">Playback</string>
     <string name="settings_audio_quality">Audio Quality</string>
     <string name="settings_audio_quality_subtitle">High quality synthesis</string>
