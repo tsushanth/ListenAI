@@ -496,10 +496,6 @@ final class URLAudioPlayer: NSObject, ObservableObject {
         // Clear waiting state since full audio is now available
         if mode == .full {
             isAwaitingFullAudio = false
-
-            // Trigger review prompt when full audio starts playing
-            AppReviewService.shared.recordTTSPlaybackSuccess()
-            AppReviewService.shared.checkAndTriggerFeedbackPrompt()
         }
 
         // Update now playing info
@@ -605,6 +601,9 @@ final class URLAudioPlayer: NSObject, ObservableObject {
         if playerMode == .preview {
             isAwaitingFullAudio = true
             print("[URLAudioPlayer] Preview ended - waiting for full audio")
+        } else {
+            // A whole listen finished
+            AppReviewService.shared.recordSuccess()
         }
 
         // Call completion handler
