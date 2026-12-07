@@ -445,6 +445,7 @@
     <string name="sleep_timer_10_min">10 λεπτά</string>
     <string name="sleep_timer_1_5_hours">1,5 ώρες</string>
     <string name="sleep_timer_2_hours">2 ώρες</string>
+    <string name="sleep_timer_end_of_chapter">Τέλος κεφαλαίου</string>
     <string name="duration_hr_min">%1$d ώ %2$d λ</string>
     <string name="duration_hr">%d ώ</string>
     <string name="duration_min">%d λ</string>

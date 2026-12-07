@@ -473,6 +473,7 @@
     <string name="sleep_timer_10_min">10 मिनट</string>
     <string name="sleep_timer_1_5_hours">1.5 घंटे</string>
     <string name="sleep_timer_2_hours">2 घंटे</string>
+    <string name="sleep_timer_end_of_chapter">अध्याय के अंत में</string>
 
     <!-- Duration Formats -->
     <string name="duration_hr_min">%1$d घंटा %2$d मिनट</string>

@@ -63,6 +63,8 @@ data class AudioPlaybackState(
     val progress: Float = 0f,
     val speed: Float = 1.0f,
     val sleepTimerRemaining: Int? = null,
+    /** Sleep timer set to stop when the current article (EPUB chapter) ends instead of auto-advancing */
+    val stopAtEndOfArticle: Boolean = false,
     val errorMessage: String? = null,
     /** Current player mode (preview/full/none) */
     val playerMode: PlayerMode = PlayerMode.NONE,
@@ -217,7 +219,8 @@ class AudioPlaybackService(private val context: Context) {
             articleId = article.id,
             playerMode = PlayerMode.FULL,
             previewDuration = null,
-            isAwaitingFullAudio = false
+            isAwaitingFullAudio = false,
+            stopAtEndOfArticle = keepEndOfArticleTimer(article)
         )
 
         val mediaItem = MediaItem.fromUri(audioFile.toURI().toString())
@@ -250,7 +253,8 @@ class AudioPlaybackService(private val context: Context) {
             articleId = article.id,
             playerMode = mode,
             previewDuration = previewDuration,
-            isAwaitingFullAudio = false
+            isAwaitingFullAudio = false,
+            stopAtEndOfArticle = keepEndOfArticleTimer(article)
         )
 
         android.util.Log.d("AudioPlaybackService", "Playing ${mode.name} audio: $audioUrl, previewDuration=$previewDuration")
@@ -263,6 +267,10 @@ class AudioPlaybackService(private val context: Context) {
             setPlaybackSpeed(currentSpeed)
         }
     }
+
+    /** An end-of-chapter timer only applies to the article it was set on. */
+    private fun keepEndOfArticleTimer(article: Article): Boolean =
+        _playbackState.value.stopAtEndOfArticle && _playbackState.value.articleId == article.id
 
     /**
      * Resume playback
@@ -478,8 +486,18 @@ class AudioPlaybackService(private val context: Context) {
         sleepTimerJob = null
         sleepTimerEndTime = null
         _playbackState.value = _playbackState.value.copy(
-            sleepTimerRemaining = null
+            sleepTimerRemaining = null,
+            stopAtEndOfArticle = false
         )
+    }
+
+    /**
+     * Stop when the current article ends instead of moving to the next EPUB chapter.
+     * Replaces any minute timer.
+     */
+    fun setSleepAtEndOfArticle() {
+        cancelSleepTimer()
+        _playbackState.value = _playbackState.value.copy(stopAtEndOfArticle = true)
     }
 
     /**
