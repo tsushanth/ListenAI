@@ -445,6 +445,7 @@
     <string name="sleep_timer_10_min">10 minuter</string>
     <string name="sleep_timer_1_5_hours">1,5 timmar</string>
     <string name="sleep_timer_2_hours">2 timmar</string>
+    <string name="sleep_timer_end_of_chapter">Slutet av kapitlet</string>
     <string name="duration_hr_min">%1$d tim %2$d min</string>
     <string name="duration_hr">%d tim</string>
     <string name="duration_min">%d min</string>

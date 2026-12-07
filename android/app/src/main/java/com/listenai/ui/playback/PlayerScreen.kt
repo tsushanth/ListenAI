@@ -260,6 +260,13 @@ fun PlayerScreen(
             language = readingLanguage,
         )
 
+        // Sleep timer "End of chapter": stay stopped here and use the timer up.
+        if (playbackService.playbackState.value.stopAtEndOfArticle) {
+            android.util.Log.i("PlayerScreen", "Auto-advance: end-of-chapter sleep timer, stopping at end")
+            playbackService.cancelSleepTimer()
+            return@LaunchedEffect
+        }
+
         if (finishedArticle.sourceType != SourceType.EPUB) {
             android.util.Log.i("PlayerScreen", "Auto-advance: not an EPUB chapter, stopping at end")
             return@LaunchedEffect
@@ -982,9 +989,15 @@ fun PlayerScreen(
         if (showSleepTimerPicker) {
             SleepTimerPickerDialog(
                 currentTimerRemaining = playbackState.sleepTimerRemaining,
+                stopAtEndOfArticle = playbackState.stopAtEndOfArticle,
                 onTimerSet = { minutes ->
-                    playbackService.setSleepTimer(minutes)
-                    val message = if (minutes > 0) context.getString(R.string.player_sleep_timer_set, minutes) else context.getString(R.string.player_sleep_timer_cancelled)
+                    val message = if (minutes == SLEEP_TIMER_END_OF_CHAPTER) {
+                        playbackService.setSleepAtEndOfArticle()
+                        context.getString(R.string.more_options_timer_active, context.getString(R.string.sleep_timer_end_of_chapter))
+                    } else {
+                        playbackService.setSleepTimer(minutes)
+                        if (minutes > 0) context.getString(R.string.player_sleep_timer_set, minutes) else context.getString(R.string.player_sleep_timer_cancelled)
+                    }
                     Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                     showSleepTimerPicker = false
                 },
@@ -2701,17 +2714,22 @@ private fun MoreOptionsRow(
     }
 }
 
+/** Sentinel passed to onTimerSet for "stop at the end of this chapter". */
+private const val SLEEP_TIMER_END_OF_CHAPTER = -1
+
 /**
  * Sleep Timer Picker Dialog
  */
 @Composable
 private fun SleepTimerPickerDialog(
     currentTimerRemaining: Int?,
+    stopAtEndOfArticle: Boolean,
     onTimerSet: (Int) -> Unit,
     onDismiss: () -> Unit
 ) {
     val timerOptions = listOf(
         0 to R.string.sleep_timer_off,
+        SLEEP_TIMER_END_OF_CHAPTER to R.string.sleep_timer_end_of_chapter,
         5 to R.string.sleep_timer_5_min,
         10 to R.string.sleep_timer_10_min,
         15 to R.string.sleep_timer_15_min,
@@ -2732,7 +2750,12 @@ private fun SleepTimerPickerDialog(
         },
         text = {
             Column {
-                if (currentTimerRemaining != null && currentTimerRemaining > 0) {
+                val activeLabel = when {
+                    stopAtEndOfArticle -> stringResource(R.string.sleep_timer_end_of_chapter)
+                    currentTimerRemaining != null && currentTimerRemaining > 0 -> formatSleepTimer(currentTimerRemaining)
+                    else -> null
+                }
+                if (activeLabel != null) {
                     Surface(
                         color = Blue.copy(alpha = 0.1f),
                         shape = RoundedCornerShape(8.dp),
@@ -2752,7 +2775,7 @@ private fun SleepTimerPickerDialog(
                                 modifier = Modifier.size(20.dp)
                             )
                             Text(
-                                text = stringResource(R.string.more_options_timer_active, formatSleepTimer(currentTimerRemaining)),
+                                text = stringResource(R.string.more_options_timer_active, activeLabel),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = Blue
                             )
@@ -2777,9 +2800,9 @@ private fun SleepTimerPickerDialog(
                                 text = stringResource(labelRes),
                                 style = MaterialTheme.typography.bodyLarge
                             )
-                            if (currentTimerRemaining != null && currentTimerRemaining > 0 && minutes == 0) {
-                                // Show checkmark for "Off" when timer is active (to cancel)
-                            } else if (currentTimerRemaining == null && minutes == 0) {
+                            val isCurrent = if (stopAtEndOfArticle) minutes == SLEEP_TIMER_END_OF_CHAPTER
+                                else currentTimerRemaining == null && minutes == 0
+                            if (isCurrent) {
                                 Icon(
                                     Icons.Default.Check,
                                     contentDescription = stringResource(R.string.more_options_current),
