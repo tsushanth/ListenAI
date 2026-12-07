@@ -104,10 +104,6 @@ class ChatterboxModelDownloader private constructor(
             _state.value = State.Ready
             return
         }
-        // TODO(M2.6-download): replace this with the real WorkManager enqueue
-        // once ChatterboxDownloadWorker has real HTTP logic. For now the
-        // worker stub immediately marks the job as failed so the UI shows a
-        // clear state instead of spinning forever.
         val req = OneTimeWorkRequestBuilder<ChatterboxDownloadWorker>()
             .setConstraints(
                 Constraints.Builder()
