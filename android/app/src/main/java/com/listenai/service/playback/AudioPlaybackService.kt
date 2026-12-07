@@ -74,6 +74,16 @@ data class AudioPlaybackState(
     val isAwaitingFullAudio: Boolean = false
 )
 
+/** Volume ramp used over the last seconds of the sleep timer. */
+internal object SleepFade {
+    const val FADE_MS = 10_000L
+    const val STEPS = 20
+
+    /** Volume after [step] of [steps]: falls linearly from 1.0 to 0.0. */
+    fun volumeAt(step: Int, steps: Int): Float =
+        if (steps <= 0) 0f else (1f - step.toFloat() / steps).coerceIn(0f, 1f)
+}
+
 /**
  * Audio playback service using ExoPlayer (Media3).
  * Handles audio playback, progress tracking, and playback controls.
@@ -276,6 +286,7 @@ class AudioPlaybackService(private val context: Context) {
      * Resume playback
      */
     fun resume() {
+        player?.volume = 1f
         player?.play()
     }
 
@@ -456,8 +467,17 @@ class AudioPlaybackService(private val context: Context) {
         sleepTimerEndTime = System.currentTimeMillis() + (minutes * 60 * 1000)
 
         sleepTimerJob = scope.launch {
-            delay(minutes * 60 * 1000L)
+            val totalMs = minutes * 60 * 1000L
+            val fadeMs = minOf(SleepFade.FADE_MS, totalMs)
+            delay(totalMs - fadeMs)
+            // Lower the volume in small steps so playback doesn't stop mid-word.
+            val stepMs = fadeMs / SleepFade.STEPS
+            for (step in 1..SleepFade.STEPS) {
+                player?.volume = SleepFade.volumeAt(step, SleepFade.STEPS)
+                delay(stepMs)
+            }
             pause()
+            player?.volume = 1f
             sleepTimerEndTime = null
             _playbackState.value = _playbackState.value.copy(
                 sleepTimerRemaining = null
@@ -485,6 +505,7 @@ class AudioPlaybackService(private val context: Context) {
         sleepTimerJob?.cancel()
         sleepTimerJob = null
         sleepTimerEndTime = null
+        player?.volume = 1f // never leave playback muted by a cancelled fade
         _playbackState.value = _playbackState.value.copy(
             sleepTimerRemaining = null,
             stopAtEndOfArticle = false
