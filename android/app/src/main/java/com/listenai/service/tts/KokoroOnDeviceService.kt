@@ -423,9 +423,11 @@ class KokoroOnDeviceService(private val context: Context) : TTSService {
     override suspend fun isVoiceAvailable(voice: VoicePreset): Boolean = isAvailable()
 
     override suspend fun availableVoices(): List<VoicePreset> {
-        // For v1, expose the same Kokoro voice presets the cloud worker
-        // exposes — the model file ships with the matching embeddings.
-        return emptyList() // TODO: surface the bundled voice list once embeddings are bundled
+        // Expose the built-in presets whose Kokoro embeddings are bundled
+        // in res/raw. Presets for voices we don't ship would silently fall
+        // back to af_heart in KokoroG2P, so leave them out.
+        val bundled = g2p.bundledVoiceIds
+        return VoicePreset.builtInVoices.filter { it.providerVoiceId in bundled }
     }
 
     override suspend fun downloadVoice(voice: VoicePreset) {
