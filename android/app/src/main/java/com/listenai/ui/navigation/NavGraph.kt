@@ -71,7 +71,10 @@ fun NavGraph(
         composable(Screen.Home.route) {
             HomeScreen(
                 onNavigateToImport = { navController.navigate(Screen.Import.route) },
-                onNavigateToSubscription = { navController.navigate(Screen.Subscription.route) }
+                onNavigateToSubscription = { navController.navigate(Screen.Subscription.route) },
+                onOpenArticle = { articleId ->
+                    navController.navigate(Screen.Player.createRoute(articleId))
+                }
             )
         }
 

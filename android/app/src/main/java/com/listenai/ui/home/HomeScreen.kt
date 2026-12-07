@@ -21,18 +21,26 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.listenai.R
+import com.listenai.data.models.Article
+import com.listenai.data.repository.ArticleRepository
 import com.listenai.ui.theme.*
+import kotlinx.coroutines.flow.Flow
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onNavigateToImport: () -> Unit = {},
-    onNavigateToSubscription: () -> Unit = {}
+    onNavigateToSubscription: () -> Unit = {},
+    onOpenArticle: (String) -> Unit = {},
+    inProgressArticles: Flow<List<Article>> = koinInject<ArticleRepository>().inProgressArticles
 ) {
     val scrollState = rememberScrollState()
+    val resumeArticle = inProgressArticles.collectAsState(initial = emptyList()).value.firstOrNull()
 
     // MainScreen already wraps every screen in a Scaffold that reserves the top
     // system-bar inset, so this deliberately doesn't nest a second Scaffold here —
@@ -52,7 +60,49 @@ fun HomeScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            resumeArticle?.let { article ->
+                ContinueListeningCard(article = article, onClick = { onOpenArticle(article.id) })
+            }
             QuickActionsSection(onActionClick = { onNavigateToImport() })
+        }
+    }
+}
+
+/** Resumes the most recently touched unfinished, unarchived article. */
+@Composable
+private fun ContinueListeningCard(article: Article, onClick: () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = Color.White,
+        border = BorderStroke(1.dp, ListenCardBorder),
+        onClick = onClick
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.widget_resume),
+                style = MaterialTheme.typography.labelLarge,
+                color = ListenInkSecondary
+            )
+            Text(
+                text = article.displayTitle,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = ListenInk,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (article.totalDuration > 0) {
+                LinearProgressIndicator(
+                    progress = { (article.lastPosition.toFloat() / article.totalDuration).coerceIn(0f, 1f) },
+                    modifier = Modifier.fillMaxWidth().clip(CircleShape),
+                    color = ListenAmber,
+                    trackColor = ListenCreamTile
+                )
+            }
         }
     }
 }
