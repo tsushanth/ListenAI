@@ -406,11 +406,12 @@ class AudioPlaybackService(private val context: Context) {
     // MARK: - Speed Control
 
     /**
-     * Set playback speed (0.5x to 2.0x)
-     * Note: Backend TTS supports 0.5-2.0x, playback can use higher speeds
+     * Set playback speed (0.5x to 3.0x)
+     * Note: Backend TTS synthesis stays clamped to 0.5-2.0x (SelfHostedTTSService);
+     * this only changes the player's playback rate.
      */
     fun setSpeed(speed: Float) {
-        currentSpeed = speed.coerceIn(0.5f, 2.0f)
+        currentSpeed = speed.coerceIn(0.5f, 3.0f)
         player?.setPlaybackSpeed(currentSpeed)
         _playbackState.value = _playbackState.value.copy(speed = currentSpeed)
     }

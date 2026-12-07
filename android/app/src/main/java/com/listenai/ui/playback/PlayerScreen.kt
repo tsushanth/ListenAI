@@ -2041,7 +2041,7 @@ private fun SpeedSelector(
     onSpeedChange: (Float) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val speeds = listOf(0.5f, 0.75f, 1.0f, 1.25f, 1.5f, 1.75f, 2.0f)
+    val speeds = com.listenai.data.models.PlaybackSpeed.speeds.map { it.rate }
 
     Box {
         TextButton(onClick = { expanded = true }) {
