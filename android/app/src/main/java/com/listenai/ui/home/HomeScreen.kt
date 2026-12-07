@@ -29,7 +29,8 @@ import com.listenai.ui.theme.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    onNavigateToImport: () -> Unit = {},
+    /** Called with the tapped quick action's key: text, document, scan, url or mail. */
+    onNavigateToImport: (String) -> Unit = {},
     onNavigateToSubscription: () -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
@@ -52,7 +53,7 @@ fun HomeScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            QuickActionsSection(onActionClick = { onNavigateToImport() })
+            QuickActionsSection(onActionClick = onNavigateToImport)
         }
     }
 }
