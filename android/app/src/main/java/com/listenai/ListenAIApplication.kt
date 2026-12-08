@@ -140,12 +140,12 @@ class ListenAIApplication : Application() {
     private fun configureServices() {
         // Configure WebImportService for server-side extraction
         val webImportService: WebImportService by inject()
+        val voiceCloning: com.listenai.service.voice.VoiceCloningService by inject()
         webImportService.configure(
             backendUrl = BACKEND_URL,
             authTokenProvider = {
-                // TODO: Replace with actual Supabase auth token provider
-                // In production: return supabaseClient.auth.currentSession?.accessToken ?: ""
-                ""
+                // The Supabase session token when signed in; "" (anonymous) when signed out or the refresh fails.
+                runCatching { voiceCloning.authState?.accessToken() }.getOrNull().orEmpty()
             },
             installToken = { com.listenai.service.tts.chain.InstallTokens(com.listenai.service.tts.chain.SharedPrefsInstallStore(this)).current() }
         )
