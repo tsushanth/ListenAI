@@ -473,6 +473,7 @@
     <string name="sleep_timer_10_min">10 minutes</string>
     <string name="sleep_timer_1_5_hours">1,5 heures</string>
     <string name="sleep_timer_2_hours">2 heures</string>
+    <string name="sleep_timer_end_of_chapter">Fin du chapitre</string>
 
     <!-- Duration Formats -->
     <string name="duration_hr_min">%1$d h %2$d min</string>

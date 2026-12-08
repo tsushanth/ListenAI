@@ -445,6 +445,7 @@
     <string name="sleep_timer_10_min">10 perc</string>
     <string name="sleep_timer_1_5_hours">1,5 óra</string>
     <string name="sleep_timer_2_hours">2 óra</string>
+    <string name="sleep_timer_end_of_chapter">Fejezet vége</string>
     <string name="duration_hr_min">%1$d óra %2$d perc</string>
     <string name="duration_hr">%d óra</string>
     <string name="duration_min">%d perc</string>

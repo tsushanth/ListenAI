@@ -45,6 +45,9 @@ class KokoroG2P(private val context: Context) {
         "bf_emma" to R.raw.kokoro_voice_bf_emma,
     )
 
+    /** Kokoro voice IDs whose embeddings ship in the APK. */
+    val bundledVoiceIds: Set<String> get() = voiceResources.keys
+
     // Lazily loaded — vocab is small (~1 KB), voice packs are 500 KB each.
     private val vocab: Map<String, Int> by lazy { loadVocab() }
     private val voiceCache = mutableMapOf<String, FloatArray>()

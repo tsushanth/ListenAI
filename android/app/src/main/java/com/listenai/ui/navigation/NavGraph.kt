@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.listenai.ui.home.HomeScreen
+import com.listenai.ui.import_content.ImportMode
 import com.listenai.ui.import_content.ImportScreen
 import com.listenai.ui.import_content.MailImportScreen
 import com.listenai.ui.library.LibraryScreen
@@ -36,7 +37,11 @@ sealed class Screen(val route: String) {
     object Player : Screen("player/{articleId}") {
         fun createRoute(articleId: String) = "player/$articleId"
     }
-    object Import : Screen("import")
+    /** Optional `mode` query arg picks the starting [ImportMode]; omitted means URL. */
+    object Import : Screen("import?mode={mode}") {
+        fun createRoute(mode: ImportMode? = null) =
+            if (mode == null) "import" else "import?mode=${mode.name}"
+    }
     object MailImport : Screen("mail_import")
     object VoicePicker : Screen("voice_picker")
     object Playlist : Screen("playlist/{playlistId}") {
@@ -70,7 +75,19 @@ fun NavGraph(
     ) {
         composable(Screen.Home.route) {
             HomeScreen(
-                onNavigateToImport = { navController.navigate(Screen.Import.route) },
+                onNavigateToImport = { action ->
+                    when (action) {
+                        "text" -> navController.navigate(Screen.Import.createRoute(ImportMode.TEXT))
+                        "document" -> navController.navigate(Screen.Import.createRoute(ImportMode.DOCUMENT))
+                        "mail" -> navController.navigate(Screen.MailImport.route)
+                        // Read Text is a bottom tab; navigate the same way the tab bar does.
+                        "scan" -> navController.navigate(Screen.ReadText.route) {
+                            popUpTo(Screen.Home.route)
+                            launchSingleTop = true
+                        }
+                        else -> navController.navigate(Screen.Import.createRoute(ImportMode.URL))
+                    }
+                },
                 onNavigateToSubscription = { navController.navigate(Screen.Subscription.route) }
             )
         }
@@ -81,7 +98,7 @@ fun NavGraph(
                     navController.navigate(Screen.Player.createRoute(articleId))
                 },
                 onAddContent = {
-                    navController.navigate(Screen.Import.route)
+                    navController.navigate(Screen.Import.createRoute())
                 }
             )
         }
@@ -100,8 +117,20 @@ fun NavGraph(
             )
         }
 
-        composable(Screen.Import.route) {
+        composable(
+            route = Screen.Import.route,
+            arguments = listOf(
+                navArgument("mode") {
+                    type = NavType.StringType
+                    defaultValue = ImportMode.URL.name
+                }
+            )
+        ) { backStackEntry ->
+            val mode = backStackEntry.arguments?.getString("mode")
+                ?.let { name -> ImportMode.entries.firstOrNull { it.name == name } }
+                ?: ImportMode.URL
             ImportScreen(
+                initialMode = mode,
                 onNavigateBack = { navController.popBackStack() },
                 onImportComplete = { articleId ->
                     // Pop ImportScreen so when user goes back from Player, they return to Library

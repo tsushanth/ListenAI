@@ -1,0 +1,1 @@
+Playback speeds of 2.5x and 3x, an End of chapter sleep timer option with a gentle fade-out, and Home shortcuts that open the matching import mode.

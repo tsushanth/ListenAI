@@ -471,6 +471,7 @@
     <string name="sleep_timer_10_min">10分钟</string>
     <string name="sleep_timer_1_5_hours">1.5小时</string>
     <string name="sleep_timer_2_hours">2小时</string>
+    <string name="sleep_timer_end_of_chapter">本章结束时</string>
 
     <!-- Duration Formats -->
     <string name="duration_hr_min">%1$d小时%2$d分钟</string>
