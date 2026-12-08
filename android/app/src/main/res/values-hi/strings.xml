@@ -628,4 +628,6 @@
     <string name="gmail_err_api">Gmail त्रुटि: %1$s</string>
     <string name="model_dl_failed">डाउनलोड विफल रहा। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
     <string name="system_tts_engine_name">ReadAloud AI आवाज़ें</string>
+    <string name="update_ready">अपडेट तैयार है</string>
+    <string name="update_restart">रीस्टार्ट करें</string>
 </resources>

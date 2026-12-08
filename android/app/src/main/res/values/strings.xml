@@ -652,4 +652,6 @@
     <string name="gmail_err_invalid_response">Invalid response from Gmail</string>
     <string name="gmail_err_api">Gmail error: %1$s</string>
     <string name="model_dl_failed">Download failed. Check your connection and try again.</string>
+    <string name="update_ready">Update ready</string>
+    <string name="update_restart">Restart</string>
 </resources>
