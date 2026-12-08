@@ -63,6 +63,8 @@ data class AudioPlaybackState(
     val progress: Float = 0f,
     val speed: Float = 1.0f,
     val sleepTimerRemaining: Int? = null,
+    /** Sleep timer set to stop when the current article (EPUB chapter) ends instead of auto-advancing */
+    val stopAtEndOfArticle: Boolean = false,
     val errorMessage: String? = null,
     /** Current player mode (preview/full/none) */
     val playerMode: PlayerMode = PlayerMode.NONE,
@@ -71,6 +73,16 @@ data class AudioPlaybackState(
     /** Whether we're waiting for full audio after preview ended */
     val isAwaitingFullAudio: Boolean = false
 )
+
+/** Volume ramp used over the last seconds of the sleep timer. */
+internal object SleepFade {
+    const val FADE_MS = 10_000L
+    const val STEPS = 20
+
+    /** Volume after [step] of [steps]: falls linearly from 1.0 to 0.0. */
+    fun volumeAt(step: Int, steps: Int): Float =
+        if (steps <= 0) 0f else (1f - step.toFloat() / steps).coerceIn(0f, 1f)
+}
 
 /**
  * Audio playback service using ExoPlayer (Media3).
@@ -217,7 +229,8 @@ class AudioPlaybackService(private val context: Context) {
             articleId = article.id,
             playerMode = PlayerMode.FULL,
             previewDuration = null,
-            isAwaitingFullAudio = false
+            isAwaitingFullAudio = false,
+            stopAtEndOfArticle = keepEndOfArticleTimer(article)
         )
 
         val mediaItem = MediaItem.fromUri(audioFile.toURI().toString())
@@ -250,7 +263,8 @@ class AudioPlaybackService(private val context: Context) {
             articleId = article.id,
             playerMode = mode,
             previewDuration = previewDuration,
-            isAwaitingFullAudio = false
+            isAwaitingFullAudio = false,
+            stopAtEndOfArticle = keepEndOfArticleTimer(article)
         )
 
         android.util.Log.d("AudioPlaybackService", "Playing ${mode.name} audio: $audioUrl, previewDuration=$previewDuration")
@@ -264,10 +278,15 @@ class AudioPlaybackService(private val context: Context) {
         }
     }
 
+    /** An end-of-chapter timer only applies to the article it was set on. */
+    private fun keepEndOfArticleTimer(article: Article): Boolean =
+        _playbackState.value.stopAtEndOfArticle && _playbackState.value.articleId == article.id
+
     /**
      * Resume playback
      */
     fun resume() {
+        player?.volume = 1f
         player?.play()
     }
 
@@ -406,11 +425,12 @@ class AudioPlaybackService(private val context: Context) {
     // MARK: - Speed Control
 
     /**
-     * Set playback speed (0.5x to 2.0x)
-     * Note: Backend TTS supports 0.5-2.0x, playback can use higher speeds
+     * Set playback speed (0.5x to 3.0x)
+     * Note: Backend TTS synthesis stays clamped to 0.5-2.0x (SelfHostedTTSService);
+     * this only changes the player's playback rate.
      */
     fun setSpeed(speed: Float) {
-        currentSpeed = speed.coerceIn(0.5f, 2.0f)
+        currentSpeed = speed.coerceIn(0.5f, 3.0f)
         player?.setPlaybackSpeed(currentSpeed)
         _playbackState.value = _playbackState.value.copy(speed = currentSpeed)
     }
@@ -447,8 +467,17 @@ class AudioPlaybackService(private val context: Context) {
         sleepTimerEndTime = System.currentTimeMillis() + (minutes * 60 * 1000)
 
         sleepTimerJob = scope.launch {
-            delay(minutes * 60 * 1000L)
+            val totalMs = minutes * 60 * 1000L
+            val fadeMs = minOf(SleepFade.FADE_MS, totalMs)
+            delay(totalMs - fadeMs)
+            // Lower the volume in small steps so playback doesn't stop mid-word.
+            val stepMs = fadeMs / SleepFade.STEPS
+            for (step in 1..SleepFade.STEPS) {
+                player?.volume = SleepFade.volumeAt(step, SleepFade.STEPS)
+                delay(stepMs)
+            }
             pause()
+            player?.volume = 1f
             sleepTimerEndTime = null
             _playbackState.value = _playbackState.value.copy(
                 sleepTimerRemaining = null
@@ -476,9 +505,20 @@ class AudioPlaybackService(private val context: Context) {
         sleepTimerJob?.cancel()
         sleepTimerJob = null
         sleepTimerEndTime = null
+        player?.volume = 1f // never leave playback muted by a cancelled fade
         _playbackState.value = _playbackState.value.copy(
-            sleepTimerRemaining = null
+            sleepTimerRemaining = null,
+            stopAtEndOfArticle = false
         )
+    }
+
+    /**
+     * Stop when the current article ends instead of moving to the next EPUB chapter.
+     * Replaces any minute timer.
+     */
+    fun setSleepAtEndOfArticle() {
+        cancelSleepTimer()
+        _playbackState.value = _playbackState.value.copy(stopAtEndOfArticle = true)
     }
 
     /**

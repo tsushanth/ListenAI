@@ -3,6 +3,7 @@ package com.listenai.ui.home
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.listenai.data.models.Article
 import com.listenai.data.models.SourceType
 import com.listenai.ui.theme.ListenAITheme
@@ -48,19 +49,28 @@ class HomeScreenTest {
     }
 
     @Test
-    fun tappingDocumentRow_invokesImportCallbackWithDocumentAction() {
-        var tappedAction: String? = null
+    fun tappingEachRow_invokesImportCallbackWithItsOwnActionKey() {
+        val tapped = mutableListOf<String>()
 
         composeTestRule.setContent {
             ListenAITheme {
-                HomeScreen(onNavigateToImport = { tappedAction = "document" })
+                HomeScreen(onNavigateToImport = { tapped += it })
             }
         }
 
-        composeTestRule.onNodeWithText("Document").performClick()
+        val expected = listOf(
+            "Type or Paste Text" to "text",
+            "Document" to "document",
+            "Scan Text" to "scan",
+            "Web Link" to "url",
+            "Mail" to "mail"
+        )
+        expected.forEach { (label, _) ->
+            composeTestRule.onNodeWithText(label).performScrollTo().performClick()
+        }
 
-        assert(tappedAction == "document") {
-            "Expected the Document row to report \"document\", got $tappedAction"
+        assert(tapped == expected.map { it.second }) {
+            "Expected quick actions to report ${expected.map { it.second }}, got $tapped"
         }
     }
 

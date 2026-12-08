@@ -477,6 +477,7 @@
     <string name="sleep_timer_10_min">10 минут</string>
     <string name="sleep_timer_1_5_hours">1,5 часа</string>
     <string name="sleep_timer_2_hours">2 часа</string>
+    <string name="sleep_timer_end_of_chapter">Конец главы</string>
 
     <!-- Duration Formats -->
     <string name="duration_hr_min">%1$d ч %2$d мин</string>

@@ -471,6 +471,7 @@
     <string name="sleep_timer_10_min">10분</string>
     <string name="sleep_timer_1_5_hours">1.5시간</string>
     <string name="sleep_timer_2_hours">2시간</string>
+    <string name="sleep_timer_end_of_chapter">챕터 끝</string>
 
     <!-- Duration Formats -->
     <string name="duration_hr_min">%1$d시간 %2$d분</string>

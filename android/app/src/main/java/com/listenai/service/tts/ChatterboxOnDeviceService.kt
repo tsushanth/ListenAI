@@ -26,18 +26,23 @@ import java.util.UUID
  * - Per-voice embedding cache + on-disk persistence
  * - Model-disk gate that integrates with [ChatterboxModelDownloader]
  *
- * ## What is explicitly NOT implemented yet (the 3-4 week sprint)
+ * ## Inference pipeline (M2.6)
  *
- * Each TODO(M2.6-N) marks one of the inference subtasks. Filling them in
- * gives us on-device cloned voices in TalkBack, Maps, Kindle, etc.
+ * Done:
+ *   M2.6-1..4  ONNX sessions: `embed_tokens` + `language_model_q4` load at
+ *              warmup ([loadSessionsLocked]); `speech_encoder` +
+ *              `conditional_decoder` lazy-load on first synthesis
+ *              ([ensureBigSessionsLocked]).
+ *   M2.6-5     BPE tokenizer + LM autoregression ([ChatterboxAutoregress]).
+ *   M2.6-6     Decoder → 24 kHz PCM → WAV ([ChatterboxDecoder], [writeWavToFile]).
  *
- *   TODO(M2.6-1)  Load `language_model_q4.onnx` (350 MB Q4-quantized LM)
- *   TODO(M2.6-2)  Load `s3_token.onnx` (text→speech-token converter)
- *   TODO(M2.6-3)  Load `voice_encoder.onnx` (audio sample→256-dim embedding)
- *   TODO(M2.6-4)  Load `vocoder.onnx` (speech tokens→24 kHz PCM)
- *   TODO(M2.6-5)  Run S3 tokenizer + LM autoregression for text
- *   TODO(M2.6-6)  Run vocoder, write WAV
- *   TODO(M2.6-7)  Embedding extraction at clone-creation time
+ * Obsolete:
+ *   M2.6-7     Embedding extraction at clone-creation time. Consent-gated
+ *              cloned voices are cloud-only (see [downloadVoice]); speaker
+ *              tensors for the bundled voice come from `speech_encoder` and
+ *              are cached by [SpeakerCache].
+ *
+ * Remaining:
  *   TODO(M2.6-8)  Memory pressure + NNAPI fallback + battery profile
  *
  * References:
@@ -197,7 +202,7 @@ class ChatterboxOnDeviceService private constructor(
     }
 
     // ------------------------------------------------------------------
-    // The synthesis pipeline (stubbed — see TODOs above)
+    // The synthesis pipeline
     // ------------------------------------------------------------------
 
     private suspend fun synthesizeInternal(
@@ -535,8 +540,8 @@ class ChatterboxOnDeviceService private constructor(
      *
      * - First checks the in-memory cache
      * - Then checks the on-disk cache at `chatterbox/embeddings/<voiceId>.bin`
-     * - Falls back to nothing — embedding extraction at clone time is a
-     *   separate flow (TODO M2.6-7).
+     * - Falls back to nothing — consent-gated cloned voices are cloud-only,
+     *   so there is no on-device or backend embedding source (M2.6-7 is obsolete).
      */
     private fun ensureEmbeddingFor(voice: VoicePreset): FloatArray? {
         val voiceId = voice.providerVoiceId ?: voice.id
@@ -557,7 +562,6 @@ class ChatterboxOnDeviceService private constructor(
                 null
             }
         }
-        // TODO(M2.6-7): trigger backend → embedding download for known clones.
         Log.w(tag, "ensureEmbeddingFor: no cached embedding for $voiceId")
         return null
     }

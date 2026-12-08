@@ -567,7 +567,7 @@ private fun SpeedSelectionDialog(
     onSpeedSelected: (Float) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val speeds = listOf(0.5f, 0.75f, 1.0f, 1.25f, 1.5f, 1.75f, 2.0f)
+    val speeds = com.listenai.data.models.PlaybackSpeed.speeds.map { it.rate }
 
     AlertDialog(
         onDismissRequest = onDismiss,

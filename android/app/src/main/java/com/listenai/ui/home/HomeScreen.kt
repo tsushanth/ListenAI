@@ -26,18 +26,19 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.listenai.R
 import com.listenai.data.models.Article
-import com.listenai.data.repository.ArticleRepository
 import com.listenai.ui.theme.*
 import kotlinx.coroutines.flow.Flow
-import org.koin.compose.koinInject
+import kotlinx.coroutines.flow.emptyFlow
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    onNavigateToImport: () -> Unit = {},
+    /** Called with the tapped quick action's key: text, document, scan, url or mail. */
+    onNavigateToImport: (String) -> Unit = {},
     onNavigateToSubscription: () -> Unit = {},
     onOpenArticle: (String) -> Unit = {},
-    inProgressArticles: Flow<List<Article>> = koinInject<ArticleRepository>().inProgressArticles
+    // Supplied by NavGraph. No Koin default here, so HomeScreen() still works in tests/previews without Koin.
+    inProgressArticles: Flow<List<Article>> = emptyFlow()
 ) {
     val scrollState = rememberScrollState()
     val resumeArticle = inProgressArticles.collectAsState(initial = emptyList()).value.firstOrNull()
@@ -63,7 +64,7 @@ fun HomeScreen(
             resumeArticle?.let { article ->
                 ContinueListeningCard(article = article, onClick = { onOpenArticle(article.id) })
             }
-            QuickActionsSection(onActionClick = { onNavigateToImport() })
+            QuickActionsSection(onActionClick = onNavigateToImport)
         }
     }
 }

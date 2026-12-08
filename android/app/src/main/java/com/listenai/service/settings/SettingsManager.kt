@@ -46,10 +46,10 @@ class SettingsManager(context: Context) {
     val allowCellularModelDownload: StateFlow<Boolean> = _allowCellularModelDownload.asStateFlow()
 
     /**
-     * Set playback speed (0.5x to 2.0x)
+     * Set playback speed (0.5x to 3.0x)
      */
     fun setPlaybackSpeed(speed: Float) {
-        val clampedSpeed = speed.coerceIn(0.5f, 2.0f)
+        val clampedSpeed = speed.coerceIn(0.5f, 3.0f)
         _playbackSpeed.value = clampedSpeed
         prefs.edit().putFloat(KEY_PLAYBACK_SPEED, clampedSpeed).apply()
     }
