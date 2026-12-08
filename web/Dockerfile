@@ -15,6 +15,12 @@ COPY . .
 # Ensure public folder exists
 RUN mkdir -p public
 
+# Signed-in app analytics (PostHog). Empty by default: with no key the app loads no PostHog code. Set it with --build-arg to switch on.
+ARG NEXT_PUBLIC_POSTHOG_KEY=""
+ARG NEXT_PUBLIC_POSTHOG_HOST=""
+ENV NEXT_PUBLIC_POSTHOG_KEY=$NEXT_PUBLIC_POSTHOG_KEY
+ENV NEXT_PUBLIC_POSTHOG_HOST=$NEXT_PUBLIC_POSTHOG_HOST
+
 # Build the application
 RUN npm run build
 
