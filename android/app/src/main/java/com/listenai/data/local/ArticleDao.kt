@@ -32,7 +32,17 @@ interface ArticleDao {
     @Query("SELECT * FROM articles WHERE isArchived = 1 ORDER BY createdAt DESC")
     fun getArchivedArticles(): Flow<List<Article>>
 
-    @Query("SELECT * FROM articles WHERE isCompleted = 0 AND listenedDuration > 0 ORDER BY updatedAt DESC")
+    // Feeds Home's "Continue listening" card and the widget: archived articles are left out,
+    // and rawText is blanked (as in getAllArticles) so a long article can't overflow the cursor.
+    @Query("""
+        SELECT id, title, author, siteName, publishDate, '' as rawText, wordCount, language,
+        heroImageUrl, senderEmail, emailDate, sourceType, sourceUrl, sourceFileName,
+        audioFileUrl, selectedVoiceId, playbackSpeed, synthesisStatus,
+        listenedDuration, totalDuration, lastPosition, isCompleted,
+        isFavorite, isArchived, tags, notes, createdAt, updatedAt
+        FROM articles WHERE isCompleted = 0 AND isArchived = 0 AND listenedDuration > 0
+        ORDER BY updatedAt DESC
+    """)
     fun getInProgressArticles(): Flow<List<Article>>
 
     @Query("SELECT * FROM articles ORDER BY updatedAt DESC LIMIT 1")

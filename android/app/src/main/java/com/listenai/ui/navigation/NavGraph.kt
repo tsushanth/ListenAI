@@ -6,7 +6,9 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.listenai.data.repository.ArticleRepository
 import com.listenai.ui.home.HomeScreen
+import org.koin.compose.koinInject
 import com.listenai.ui.import_content.ImportMode
 import com.listenai.ui.import_content.ImportScreen
 import com.listenai.ui.import_content.MailImportScreen
@@ -88,7 +90,11 @@ fun NavGraph(
                         else -> navController.navigate(Screen.Import.createRoute(ImportMode.URL))
                     }
                 },
-                onNavigateToSubscription = { navController.navigate(Screen.Subscription.route) }
+                onNavigateToSubscription = { navController.navigate(Screen.Subscription.route) },
+                onOpenArticle = { articleId ->
+                    navController.navigate(Screen.Player.createRoute(articleId))
+                },
+                inProgressArticles = koinInject<ArticleRepository>().inProgressArticles
             )
         }
 
