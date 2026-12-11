@@ -268,6 +268,12 @@ object FirebaseAnalyticsHelper {
         logEvent("quota_reached")
     }
 
+    // In-app update (Google Play). Names: update_prompt_shown, update_accepted, update_downloaded, update_completed. No parameters.
+
+    fun logUpdateEvent(name: String) {
+        logEvent(name)
+    }
+
     // Core Logging
 
     private fun logEvent(eventName: String, params: Bundle? = null) {

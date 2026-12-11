@@ -625,4 +625,6 @@
     <string name="gmail_err_api">Gmail 오류: %1$s</string>
     <string name="model_dl_failed">다운로드하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.</string>
     <string name="system_tts_engine_name">ReadAloud AI 음성</string>
+    <string name="update_ready">업데이트 준비됨</string>
+    <string name="update_restart">다시 시작</string>
 </resources>
