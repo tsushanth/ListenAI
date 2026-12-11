@@ -2,6 +2,7 @@ package com.listenai.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -87,7 +88,10 @@ fun FormattedTextView(
     highlightColor: Color = Yellow,
     highlightWordOnly: Boolean = false,
     // Scroll the highlighted paragraph into view when it changes (inside a scrolling parent).
-    followHighlight: Boolean = false
+    followHighlight: Boolean = false,
+    // Called with the block's index (the same index compared against highlightIndex) when a block is tapped.
+    // Null leaves the blocks non-clickable.
+    onParagraphClick: ((Int) -> Unit)? = null
 ) {
     val contentBlocks = remember(content) { parseMarkdown(content) }
     val blockSpans = remember(contentBlocks, spokenText) { locateBlocksInSpokenText(contentBlocks.map { it.text }, spokenText) }
@@ -99,16 +103,21 @@ fun FormattedTextView(
         verticalArrangement = Arrangement.spacedBy(lineSpacing * 1.5f)
     ) {
         contentBlocks.forEachIndexed { index, block ->
-            RenderBlock(
-                block = block,
-                index = index,
-                fontSize = fontSize,
-                isHighlighted = effectiveHighlight == index,
-                highlightColor = highlightColor,
-                highlightWordOnly = highlightWordOnly,
-                followHighlight = followHighlight,
-                wordRange = if (wordBlock == index) wordRangeInBlock(blockSpans[index], activeWordRange) else null
-            )
+            val tappable = onParagraphClick != null && block.text.isNotBlank()
+            Box(
+                modifier = if (tappable) Modifier.fillMaxWidth().clickable { onParagraphClick?.invoke(index) } else Modifier
+            ) {
+                RenderBlock(
+                    block = block,
+                    index = index,
+                    fontSize = fontSize,
+                    isHighlighted = effectiveHighlight == index,
+                    highlightColor = highlightColor,
+                    highlightWordOnly = highlightWordOnly,
+                    followHighlight = followHighlight,
+                    wordRange = if (wordBlock == index) wordRangeInBlock(blockSpans[index], activeWordRange) else null
+                )
+            }
         }
     }
 }
@@ -628,6 +637,9 @@ private fun parseInlineFormatting(
 }
 
 // MARK: - Markdown Parser
+
+/** Text of each rendered block, indexed the same way as highlightIndex and onParagraphClick. */
+internal fun blockTexts(content: String): List<String> = parseMarkdown(content).map { it.text }
 
 /**
  * Parse markdown content into content blocks

@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -1207,10 +1208,9 @@ fun PlayerScreen(
 
                         // Article body text with highlighting
                         // Calculate current highlight index based on playback progress
+                        // Weighted per rendered block so the index matches FormattedTextView's highlight/tap index.
                         val paragraphs = remember(article.rawText) {
-                            article.rawText.split("\n\n")
-                                .map { it.trim() }
-                                .filter { it.isNotEmpty() }
+                            com.listenai.ui.components.blockTexts(article.rawText)
                         }
 
                         val isPlaying = playbackState.status == AudioPlaybackStatus.PLAYING ||
@@ -1244,7 +1244,16 @@ fun PlayerScreen(
                             currentHighlightIndex = currentHighlightIndex,
                             scrollState = scrollState,
                             scope = scope,
-                            followAlong = followAlong && playbackState.status == AudioPlaybackStatus.PLAYING
+                            followAlong = followAlong && playbackState.status == AudioPlaybackStatus.PLAYING,
+                            // Tap a paragraph to listen from there; ignored while audio is still being made.
+                            onParagraphClick = if (playerState is PlayerState.Playing &&
+                                playbackState.articleId == article.id &&
+                                playbackState.playerMode == PlayerMode.FULL) {
+                                { index: Int ->
+                                    val start = paragraphStartSeconds(index, paragraphs, playbackState.duration)
+                                    if (start != null) playbackService.seekTo(start)
+                                }
+                            } else null
                         )
 
                         // Bottom padding for player bar
@@ -1625,7 +1634,7 @@ private fun SourceBadge(sourceType: SourceType) {
  * Calculate which paragraph should be highlighted based on playback progress.
  * Uses character count weighting so longer paragraphs get proportionally more time.
  */
-private fun calculateHighlightIndex(
+internal fun calculateHighlightIndex(
     currentTime: Double,
     totalDuration: Double,
     paragraphs: List<String>
@@ -1636,17 +1645,31 @@ private fun calculateHighlightIndex(
     if (totalChars == 0) return null
 
     val progress = (currentTime / totalDuration).coerceIn(0.0, 1.0)
-    val targetCharPosition = (progress * totalChars).toInt()
+    // Rounded, and a paragraph only covers positions strictly before its end, so a seek to
+    // paragraphStartSeconds (truncated to whole milliseconds by the player) highlights that paragraph.
+    val targetCharPosition = (progress * totalChars).roundToInt()
 
     var cumulativeChars = 0
     for ((index, paragraph) in paragraphs.withIndex()) {
         cumulativeChars += paragraph.length
-        if (cumulativeChars >= targetCharPosition) {
+        if (cumulativeChars > targetCharPosition) {
             return index
         }
     }
 
     return paragraphs.lastIndex
+}
+
+/**
+ * Estimated playback time (seconds) where paragraph [index] starts: the reverse of [calculateHighlightIndex],
+ * using the same character weighting. Null when the index is out of range or there is nothing to weigh.
+ */
+internal fun paragraphStartSeconds(index: Int, paragraphs: List<String>, totalDuration: Double): Double? {
+    if (totalDuration <= 0 || index !in paragraphs.indices) return null
+    val totalChars = paragraphs.sumOf { it.length }
+    if (totalChars == 0) return null
+    val charsBefore = paragraphs.subList(0, index).sumOf { it.length }
+    return charsBefore.toDouble() / totalChars * totalDuration
 }
 
 @Composable
@@ -1657,7 +1680,8 @@ private fun ArticleContent(
     currentHighlightIndex: Int?,
     scrollState: ScrollState,
     scope: CoroutineScope,
-    followAlong: Boolean
+    followAlong: Boolean,
+    onParagraphClick: ((Int) -> Unit)? = null
 ) {
     // Use FormattedTextView for markdown rendering with highlighting
     FormattedTextView(
@@ -1670,6 +1694,7 @@ private fun ArticleContent(
         highlightColor = Yellow,
         highlightWordOnly = false,
         followHighlight = followAlong,
+        onParagraphClick = onParagraphClick,
         modifier = Modifier.fillMaxWidth()
     )
 }
