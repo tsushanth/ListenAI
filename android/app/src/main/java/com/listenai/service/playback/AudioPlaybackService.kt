@@ -9,6 +9,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import com.listenai.data.models.Article
 import com.listenai.service.review.ReviewAsk
+import com.listenai.service.settings.SettingsManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -16,6 +17,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.File
@@ -84,6 +86,18 @@ internal object SleepFade {
         if (steps <= 0) 0f else (1f - step.toFloat() / steps).coerceIn(0f, 1f)
 }
 
+/** Playback speed limits shared by the player and the Settings default. */
+internal object PlaybackSpeedRange {
+    const val MIN = 0.5f
+    const val MAX = 3.0f
+
+    fun clamp(speed: Float): Float = speed.coerceIn(MIN, MAX)
+
+    /** Initial state for a new session, starting at the Settings default speed. */
+    fun initialState(defaultSpeed: Float): AudioPlaybackState =
+        AudioPlaybackState(speed = clamp(defaultSpeed))
+}
+
 /**
  * Audio playback service using ExoPlayer (Media3).
  * Handles audio playback, progress tracking, and playback controls.
@@ -91,8 +105,13 @@ internal object SleepFade {
 @OptIn(UnstableApi::class)
 class AudioPlaybackService(private val context: Context) {
 
+    // Default speed chosen in Settings (SharedPreferences are already loaded, no blocking I/O)
+    private val settingsManager = SettingsManager.getInstance(context)
+
     // Playback state
-    private val _playbackState = MutableStateFlow(AudioPlaybackState())
+    private val _playbackState = MutableStateFlow(
+        PlaybackSpeedRange.initialState(settingsManager.playbackSpeed.value)
+    )
     val playbackState: StateFlow<AudioPlaybackState> = _playbackState.asStateFlow()
 
     // Current article
@@ -107,7 +126,8 @@ class AudioPlaybackService(private val context: Context) {
     private var progressJob: kotlinx.coroutines.Job? = null
 
     // Playback speed
-    private var currentSpeed: Float = 1.0f
+    // Playback speed: starts at the Settings default; in-player changes are session-only
+    private var currentSpeed: Float = _playbackState.value.speed
 
     // Sleep timer
     private var sleepTimerJob: kotlinx.coroutines.Job? = null
@@ -165,6 +185,10 @@ class AudioPlaybackService(private val context: Context) {
         initializePlayer()
         // Listens that finish or run long are remembered for the next review-worthy screen.
         ReviewAsk.watch(playbackState, scope)
+        // A new default picked in Settings applies from then on (skip the current value already applied).
+        scope.launch {
+            settingsManager.playbackSpeed.drop(1).collect { setSpeed(it) }
+        }
     }
 
     private fun initializePlayer() {
@@ -430,7 +454,7 @@ class AudioPlaybackService(private val context: Context) {
      * this only changes the player's playback rate.
      */
     fun setSpeed(speed: Float) {
-        currentSpeed = speed.coerceIn(0.5f, 3.0f)
+        currentSpeed = PlaybackSpeedRange.clamp(speed)
         player?.setPlaybackSpeed(currentSpeed)
         _playbackState.value = _playbackState.value.copy(speed = currentSpeed)
     }
