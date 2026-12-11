@@ -1,0 +1,1 @@
+Audio keeps playing with the screen off, with lock-screen and notification controls. A Continue listening card on Home reopens your newest unfinished article.
