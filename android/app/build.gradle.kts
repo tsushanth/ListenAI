@@ -51,6 +51,12 @@ android {
         // engine to speak (including what screen readers read aloud) must not leave the phone until there is an
         // explicit in-app opt-in. See docs/tts-sources.md. `-PttsEngineApiDefault=true` is for local benchmarks only.
         buildConfigField("boolean", "TTS_ENGINE_API_DEFAULT", (project.findProperty("ttsEngineApiDefault") as String?) ?: "false")
+        // Install lifecycle (daily heartbeat) and feedback prompts. OFF unless ALL of these hold: this flag (or the remote
+        // `lifecycle.enabled` from GET /api/config), a non-empty base URL and key, and the user's analytics opt-in.
+        // `-PlifecycleDefault=true -PlifecycleBaseUrl=https://<ref>.supabase.co/functions/v1/lifecycle -PlifecycleAppKey=<key>` for a test build.
+        buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "false")
+        buildConfigField("String", "LIFECYCLE_BASE_URL", "\"${(project.findProperty("lifecycleBaseUrl") as String?) ?: ""}\"")
+        buildConfigField("String", "LIFECYCLE_APP_KEY", "\"${(project.findProperty("lifecycleAppKey") as String?) ?: ""}\"")
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -276,6 +282,9 @@ dependencies {
 
     // RatingKit
     implementation(project(":ratingkit"))
+
+    // UserSignalKit (feedback prompts at risk moments; reader flavor only in practice, see ListenAIApplication)
+    implementation(project(":usersignal"))
 
     // Chrome Custom Tabs for OAuth
     implementation("androidx.browser:browser:1.8.0")

@@ -9,6 +9,13 @@
     <string name="analytics_consent_body" tools:ignore="MissingTranslation">Allow Google Firebase to count which features are used, tied to a random app ID and not to your name or email. We never send the text you read or import, and we run no ads. You can change this in Settings at any time.</string>
     <string name="analytics_consent_allow" tools:ignore="MissingTranslation">Allow</string>
     <string name="analytics_consent_decline" tools:ignore="MissingTranslation">No thanks</string>
+    <!-- Feedback prompts (install lifecycle feature, OFF by default). English only until the feature is approved to ship: translatable="false" keeps StringParityTest green; REMOVE it and translate (with the question texts in ReadAloudSignals) before turning the feature on for non-English users. -->
+    <string name="feedback_prompt_send" translatable="false">Send</string>
+    <string name="feedback_prompt_not_now" translatable="false">Not now</string>
+    <string name="feedback_prompt_never" translatable="false">Don\'t ask again</string>
+    <string name="feedback_prompt_note_hint" translatable="false">Anything else? (optional, no personal details)</string>
+    <string name="lifecycle_row_title" translatable="false">Tell us what is not working</string>
+    <string name="lifecycle_row_subtitle" translatable="false">One quick question, anonymous</string>
     <string name="settings_analytics_title" tools:ignore="MissingTranslation">Usage statistics</string>
     <string name="settings_analytics_subtitle" tools:ignore="MissingTranslation">Share anonymous usage statistics with Google Firebase</string>
 

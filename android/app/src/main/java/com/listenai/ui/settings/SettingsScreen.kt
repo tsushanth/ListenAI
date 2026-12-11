@@ -299,6 +299,19 @@ fun SettingsScreen(
                 }
             }
 
+            // Feedback row: only while the install-lifecycle feature is on (default OFF).
+            if (com.listenai.service.lifecycle.FeedbackPrompts.isAvailable()) {
+                SettingsSection(title = stringResource(R.string.lifecycle_row_title)) {
+                    SettingsRow(
+                        icon = Icons.Default.Info,
+                        iconColor = Blue,
+                        title = stringResource(R.string.lifecycle_row_title),
+                        subtitle = stringResource(R.string.lifecycle_row_subtitle),
+                        onClick = { com.listenai.service.lifecycle.FeedbackPrompts.onSettingsRow() }
+                    )
+                }
+            }
+
             // Share Section
             SettingsSection(title = stringResource(R.string.settings_share)) {
                 SettingsRow(
@@ -467,7 +480,12 @@ fun SettingsScreen(
             onConfirm = deleteAccountViewModel::confirm,
             onConfirmWithSubscription = deleteAccountViewModel::confirmWithActiveSubscription,
             onRetry = deleteAccountViewModel::retry,
-            onDismiss = deleteAccountViewModel::dismiss,
+            onDismiss = {
+                val wasDeleted = deleteState is DeleteAccountState.Deleted
+                deleteAccountViewModel.dismiss()
+                // After a finished deletion, one optional "why are you leaving" question (no-op while the feature is off).
+                if (wasDeleted) com.listenai.service.lifecycle.FeedbackPrompts.onAccountDeleted()
+            },
             onOpenPlay = {
                 runCatching {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions")))
