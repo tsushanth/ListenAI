@@ -394,6 +394,7 @@
     <string name="player_select_speed">Επιλογή ταχύτητας</string>
     <string name="player_change_voice_button">Αλλαγή φωνής</string>
     <string name="player_added_to_queue">Προστέθηκε στην ουρά</string>
+    <string name="player_already_in_queue">Υπάρχει ήδη στην ουρά</string>
     <string name="player_marked_finished">Επισημάνθηκε ως ολοκληρωμένο</string>
     <string name="player_removed_from_favorites">Αφαιρέθηκε από τα αγαπημένα</string>
     <string name="player_added_to_favorites">Προστέθηκε στα αγαπημένα</string>

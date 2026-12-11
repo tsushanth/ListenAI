@@ -413,6 +413,7 @@
     <string name="player_select_speed">اختيار السرعة</string>
     <string name="player_change_voice_button">تغيير الصوت</string>
     <string name="player_added_to_queue">تمت الإضافة إلى قائمة الانتظار</string>
+    <string name="player_already_in_queue">موجود بالفعل في قائمة الانتظار</string>
     <string name="player_marked_finished">تم وضع علامة مكتمل</string>
     <string name="player_removed_from_favorites">تمت الإزالة من المفضلة</string>
     <string name="player_added_to_favorites">تمت الإضافة إلى المفضلة</string>

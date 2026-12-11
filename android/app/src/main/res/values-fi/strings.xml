@@ -394,6 +394,7 @@
     <string name="player_select_speed">Valitse nopeus</string>
     <string name="player_change_voice_button">Vaihda ääni</string>
     <string name="player_added_to_queue">Lisätty jonoon</string>
+    <string name="player_already_in_queue">Jo jonossa</string>
     <string name="player_marked_finished">Merkitty valmiiksi</string>
     <string name="player_removed_from_favorites">Poistettu suosikeista</string>
     <string name="player_added_to_favorites">Lisätty suosikkeihin</string>

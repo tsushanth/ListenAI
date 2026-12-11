@@ -408,6 +408,7 @@
     <string name="player_select_speed">속도 선택</string>
     <string name="player_change_voice_button">음성 변경</string>
     <string name="player_added_to_queue">대기열에 추가됨</string>
+    <string name="player_already_in_queue">이미 대기열에 있음</string>
     <string name="player_marked_finished">완료로 표시됨</string>
     <string name="player_removed_from_favorites">즐겨찾기에서 제거됨</string>
     <string name="player_added_to_favorites">즐겨찾기에 추가됨</string>

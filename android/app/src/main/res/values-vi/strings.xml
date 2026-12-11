@@ -408,6 +408,7 @@
     <string name="player_select_speed">Chọn tốc độ</string>
     <string name="player_change_voice_button">Đổi giọng nói</string>
     <string name="player_added_to_queue">Đã thêm vào hàng đợi</string>
+    <string name="player_already_in_queue">Đã có trong hàng đợi</string>
     <string name="player_marked_finished">Đã đánh dấu xong</string>
     <string name="player_removed_from_favorites">Đã xóa khỏi yêu thích</string>
     <string name="player_added_to_favorites">Đã thêm vào yêu thích</string>

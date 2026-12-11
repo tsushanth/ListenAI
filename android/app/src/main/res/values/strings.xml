@@ -449,6 +449,7 @@
     <string name="player_select_speed">Select speed</string>
     <string name="player_change_voice_button">Change voice</string>
     <string name="player_added_to_queue">Added to queue</string>
+    <string name="player_already_in_queue">Already in queue</string>
     <string name="player_marked_finished">Marked as finished</string>
     <string name="player_removed_from_favorites">Removed from favorites</string>
     <string name="player_added_to_favorites">Added to favorites</string>

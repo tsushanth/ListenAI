@@ -394,6 +394,7 @@
     <string name="player_select_speed">Välj hastighet</string>
     <string name="player_change_voice_button">Byt röst</string>
     <string name="player_added_to_queue">Tillagd i kön</string>
+    <string name="player_already_in_queue">Redan i kön</string>
     <string name="player_marked_finished">Markerad som avslutad</string>
     <string name="player_removed_from_favorites">Borttagen från favoriter</string>
     <string name="player_added_to_favorites">Tillagd i favoriter</string>

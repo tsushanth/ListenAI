@@ -100,7 +100,8 @@ fun PlayerScreen(
     ttsCoordinator: TTSCoordinator = koinInject(),
     ttsNotificationService: TTSNotificationService = koinInject(),
     voiceCloningService: VoiceCloningService = koinInject(),
-    bookmarkDao: BookmarkDao = koinInject()
+    bookmarkDao: BookmarkDao = koinInject(),
+    queueManager: com.listenai.service.playback.QueueManager = koinInject()
 ) {
     var playerState by remember { mutableStateOf<PlayerState>(PlayerState.Loading) }
     // Audio file whose word timings (sidecar next to it) drive word-level highlighting; null = paragraph highlighting only.
@@ -237,8 +238,8 @@ fun PlayerScreen(
     // the finished article as completed in the DB, then if the article is an
     // EPUB chapter, swaps currentArticleId to the next chapter in the same
     // book (ordered by createdAt ASC, which is reading order for books
-    // imported on 2.13.2+). Non-EPUB articles stay stopped — the user
-    // controls what plays next there.
+    // imported on 2.13.2+). Non-EPUB articles move on to the next queue item
+    // when they are the queue's current item; otherwise they stay stopped.
     LaunchedEffect(playbackState.status) {
         if (playbackState.status != AudioPlaybackStatus.COMPLETED) return@LaunchedEffect
         val finishedArticle = currentArticle ?: return@LaunchedEffect
@@ -268,6 +269,14 @@ fun PlayerScreen(
         }
 
         if (finishedArticle.sourceType != SourceType.EPUB) {
+            // A queued article moves on to the next item in the queue.
+            val nextQueued = queueManager.advanceAfter(finishedArticle.id)
+            if (nextQueued != null) {
+                android.util.Log.i("PlayerScreen", "Auto-advance: playing next queued article id=${nextQueued.id}")
+                pendingAutoStartId = nextQueued.id
+                currentArticleId = nextQueued.id
+                return@LaunchedEffect
+            }
             android.util.Log.i("PlayerScreen", "Auto-advance: not an EPUB chapter, stopping at end")
             return@LaunchedEffect
         }
@@ -901,8 +910,15 @@ fun PlayerScreen(
                     showMoreOptions = false
                 },
                 onAddToQueue = {
-                    // TODO: Implement queue functionality
-                    Toast.makeText(context, context.getString(R.string.player_added_to_queue), Toast.LENGTH_SHORT).show()
+                    currentArticle?.let { article ->
+                        val message = if (queueManager.contains(article.id)) {
+                            R.string.player_already_in_queue
+                        } else {
+                            queueManager.addToQueue(article)
+                            R.string.player_added_to_queue
+                        }
+                        Toast.makeText(context, context.getString(message), Toast.LENGTH_SHORT).show()
+                    }
                     showMoreOptions = false
                 },
                 onMarkAsFinished = {

@@ -408,6 +408,7 @@
     <string name="player_select_speed">速度を選択</string>
     <string name="player_change_voice_button">音声を変更</string>
     <string name="player_added_to_queue">キューに追加しました</string>
+    <string name="player_already_in_queue">すでにキューにあります</string>
     <string name="player_marked_finished">完了としてマークしました</string>
     <string name="player_removed_from_favorites">お気に入りから削除しました</string>
     <string name="player_added_to_favorites">お気に入りに追加しました</string>

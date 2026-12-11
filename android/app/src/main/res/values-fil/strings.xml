@@ -409,6 +409,7 @@
     <string name="player_select_speed">Pumili ng bilis</string>
     <string name="player_change_voice_button">Palitan ang boses</string>
     <string name="player_added_to_queue">Naidagdag sa queue</string>
+    <string name="player_already_in_queue">Nasa queue na</string>
     <string name="player_marked_finished">Na-mark bilang tapos</string>
     <string name="player_removed_from_favorites">Naalis sa mga paborito</string>
     <string name="player_added_to_favorites">Naidagdag sa mga paborito</string>

@@ -234,6 +234,17 @@ class QueueManager {
         }
     }
 
+    /**
+     * Called when [finishedArticleId] has played to the end. If it is the queue's
+     * current item and another item follows, moves to it and returns its article;
+     * otherwise returns null and playback stays stopped.
+     */
+    fun advanceAfter(finishedArticleId: String): Article? {
+        if (_currentItem.value?.article?.id != finishedArticleId) return null
+        if (!next()) return null
+        return _currentItem.value?.article?.takeIf { it.id != finishedArticleId }
+    }
+
     // MARK: - Shuffle and Repeat
 
     /**

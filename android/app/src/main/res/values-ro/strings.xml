@@ -394,6 +394,7 @@
     <string name="player_select_speed">Alege viteza</string>
     <string name="player_change_voice_button">Schimbă vocea</string>
     <string name="player_added_to_queue">Adăugat în coadă</string>
+    <string name="player_already_in_queue">Deja în coadă</string>
     <string name="player_marked_finished">Marcat ca terminat</string>
     <string name="player_removed_from_favorites">Eliminat din favorite</string>
     <string name="player_added_to_favorites">Adăugat la favorite</string>

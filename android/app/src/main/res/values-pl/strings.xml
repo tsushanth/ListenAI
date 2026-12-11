@@ -411,6 +411,7 @@
     <string name="player_select_speed">Wybierz prędkość</string>
     <string name="player_change_voice_button">Zmień głos</string>
     <string name="player_added_to_queue">Dodano do kolejki</string>
+    <string name="player_already_in_queue">Już w kolejce</string>
     <string name="player_marked_finished">Oznaczono jako ukończone</string>
     <string name="player_removed_from_favorites">Usunięto z ulubionych</string>
     <string name="player_added_to_favorites">Dodano do ulubionych</string>
