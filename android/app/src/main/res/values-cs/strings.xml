@@ -5,10 +5,12 @@
     <string name="system_tts_back_content_description">Zpět</string>
     <string name="analytics_consent_title">Sdílet statistiky používání?</string>
     <string name="analytics_consent_body">Povolte službě Google Firebase počítat, které funkce se používají, a to pod náhodným ID aplikace, nikoli pod vaším jménem nebo e-mailem. Text, který čtete nebo importujete, nikdy neodesíláme a nezobrazujeme žádné reklamy. Můžete to kdykoli změnit v Nastavení.</string>
+    <string name="analytics_consent_body_lifecycle">Povolte, aby ReadAloud jednou denně odesílal anonymní informace o používání na náš vlastní server a do služby Google Firebase: náhodné ID aplikace, verzi aplikace, model telefonu, verzi Androidu, zemi a poslední obrazovku nebo kód chyby. Používáme je k hledání a opravě problémů a ke zjištění, které funkce se používají. Nikdy neodesíláme text, který čtete nebo importujete, a nezobrazujeme reklamy. Můžete to kdykoli vypnout v Nastavení.</string>
     <string name="analytics_consent_allow">Povolit</string>
     <string name="analytics_consent_decline">Ne, děkuji</string>
     <string name="settings_analytics_title">Statistiky používání</string>
     <string name="settings_analytics_subtitle">Sdílet anonymní statistiky používání se službou Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Sdílet anonymní informace o používání s ReadAloud a Google Firebase</string>
     <string name="tab_home">Domů</string>
     <string name="tab_library">Moje knihovna</string>
     <string name="tab_read_text">Číst text</string>

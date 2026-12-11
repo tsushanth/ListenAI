@@ -5,10 +5,12 @@
     <string name="system_tts_back_content_description">Tillbaka</string>
     <string name="analytics_consent_title">Dela användningsstatistik?</string>
     <string name="analytics_consent_body">Låt Google Firebase räkna vilka funktioner som används, kopplat till ett slumpmässigt app-ID och inte till ditt namn eller din e-postadress. Vi skickar aldrig texten du läser eller importerar, och vi visar inga annonser. Du kan ändra detta i Inställningar när som helst.</string>
+    <string name="analytics_consent_body_lifecycle">Tillåt att ReadAloud skickar anonym användningsinformation en gång per dag till vår egen server och till Google Firebase: ett slumpmässigt app-ID, appversion, telefonmodell, Android-version, land samt senaste skärm eller felkod. Vi använder den för att hitta och åtgärda problem och se vilka funktioner som används. Vi skickar aldrig texten du läser eller importerar, och vi visar inga annonser. Du kan stänga av detta när som helst i Inställningar.</string>
     <string name="analytics_consent_allow">Tillåt</string>
     <string name="analytics_consent_decline">Nej tack</string>
     <string name="settings_analytics_title">Användningsstatistik</string>
     <string name="settings_analytics_subtitle">Dela anonym användningsstatistik med Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Dela anonym användningsinformation med ReadAloud och Google Firebase</string>
     <string name="tab_home">Hem</string>
     <string name="tab_library">Mitt bibliotek</string>
     <string name="tab_read_text">Läs text</string>

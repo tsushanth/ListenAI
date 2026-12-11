@@ -497,10 +497,12 @@
     <string name="system_tts_back_content_description">返回</string>
     <string name="analytics_consent_title">分享使用统计？</string>
     <string name="analytics_consent_body">允许 Google Firebase 统计哪些功能被使用。统计数据只与随机应用 ID 关联，不与您的姓名或邮箱关联。我们绝不会发送您阅读或导入的文本，也不投放广告。您可以随时在“设置”中更改。</string>
+    <string name="analytics_consent_body_lifecycle">允许 ReadAloud 每天一次向我们自己的服务器和 Google Firebase 发送匿名使用信息：随机应用 ID、应用版本、手机型号、Android 版本、国家/地区，以及最后使用的屏幕或错误代码。我们用这些信息来发现并修复问题，了解哪些功能被使用。我们绝不会发送您阅读或导入的文字，也不展示广告。您可以随时在“设置”中关闭。</string>
     <string name="analytics_consent_allow">允许</string>
     <string name="analytics_consent_decline">不用了</string>
     <string name="settings_analytics_title">使用统计</string>
     <string name="settings_analytics_subtitle">与 Google Firebase 分享匿名使用统计</string>
+    <string name="settings_analytics_subtitle_lifecycle">与 ReadAloud 和 Google Firebase 共享匿名使用信息</string>
     <string name="tab_read_text">朗读文字</string>
     <string name="read_text_title">朗读文字</string>
     <string name="read_text_subtitle">选择一张印刷文字的照片，ReadAloud 会把它读出来。</string>

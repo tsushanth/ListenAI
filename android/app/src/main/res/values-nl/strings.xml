@@ -499,10 +499,12 @@
     <string name="system_tts_back_content_description">Terug</string>
     <string name="analytics_consent_title">Gebruiksstatistieken delen?</string>
     <string name="analytics_consent_body">Sta toe dat Google Firebase bijhoudt welke functies worden gebruikt, gekoppeld aan een willekeurige app-ID en niet aan je naam of e-mailadres. We sturen nooit de tekst die je leest of importeert en we tonen geen advertenties. Je kunt dit op elk moment wijzigen in Instellingen.</string>
+    <string name="analytics_consent_body_lifecycle">Sta toe dat ReadAloud eenmaal per dag anonieme gebruiksinformatie naar onze eigen server en naar Google Firebase stuurt: een willekeurige app-ID, appversie, telefoonmodel, Android-versie, land en het laatste scherm of de laatste foutcode. We gebruiken dit om problemen te vinden en op te lossen en te zien welke functies worden gebruikt. We sturen nooit de tekst die je leest of importeert en tonen geen advertenties. Je kunt dit op elk moment uitzetten in Instellingen.</string>
     <string name="analytics_consent_allow">Toestaan</string>
     <string name="analytics_consent_decline">Nee, bedankt</string>
     <string name="settings_analytics_title">Gebruiksstatistieken</string>
     <string name="settings_analytics_subtitle">Deel anonieme gebruiksstatistieken met Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Anonieme gebruiksinformatie delen met ReadAloud en Google Firebase</string>
     <string name="tab_read_text">Tekst voorlezen</string>
     <string name="read_text_title">Tekst voorlezen</string>
     <string name="read_text_subtitle">Kies een foto van gedrukte tekst en ReadAloud leest hem voor.</string>

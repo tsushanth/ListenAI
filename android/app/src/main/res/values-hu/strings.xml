@@ -5,10 +5,12 @@
     <string name="system_tts_back_content_description">Vissza</string>
     <string name="analytics_consent_title">Megosztod a használati statisztikákat?</string>
     <string name="analytics_consent_body">Engedélyezd, hogy a Google Firebase megszámolja, mely funkciókat használják, véletlenszerű alkalmazásazonosítóhoz kötve, nem a nevedhez vagy e-mail-címedhez. Az olvasott vagy importált szöveget sosem küldjük el, és nem jelenítünk meg hirdetéseket. Ezt bármikor módosíthatod a Beállításokban.</string>
+    <string name="analytics_consent_body_lifecycle">Engedélyezd, hogy a ReadAloud naponta egyszer anonim használati információkat küldjön a saját szerverünkre és a Google Firebase-nek: véletlenszerű alkalmazásazonosítót, az alkalmazás verzióját, a telefon modelljét, az Android-verziót, az országot, valamint az utolsó képernyőt vagy hibakódot. Ezeket a hibák megtalálására és javítására, valamint a használt funkciók megismerésére használjuk. Az általad olvasott vagy importált szöveget soha nem küldjük el, és nem jelenítünk meg hirdetéseket. Ezt bármikor kikapcsolhatod a Beállításokban.</string>
     <string name="analytics_consent_allow">Engedélyezés</string>
     <string name="analytics_consent_decline">Köszönöm, nem</string>
     <string name="settings_analytics_title">Használati statisztikák</string>
     <string name="settings_analytics_subtitle">Névtelen használati statisztikák megosztása a Google Firebase-zel</string>
+    <string name="settings_analytics_subtitle_lifecycle">Névtelen használati információk megosztása a ReadAloudal és a Google Firebase-szel</string>
     <string name="tab_home">Kezdőlap</string>
     <string name="tab_library">Könyvtáram</string>
     <string name="tab_read_text">Szöveg felolvasása</string>

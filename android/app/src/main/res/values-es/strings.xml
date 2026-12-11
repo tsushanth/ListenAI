@@ -499,10 +499,12 @@
     <string name="system_tts_back_content_description">Atrás</string>
     <string name="analytics_consent_title">¿Compartir estadísticas de uso?</string>
     <string name="analytics_consent_body">Permite que Google Firebase cuente qué funciones se usan, asociadas a un ID de app aleatorio y no a tu nombre ni a tu correo. Nunca enviamos el texto que lees o importas y no mostramos anuncios. Puedes cambiarlo en Ajustes en cualquier momento.</string>
+    <string name="analytics_consent_body_lifecycle">Permite que ReadAloud envíe información de uso anónima una vez al día a nuestro propio servidor y a Google Firebase: un ID de app aleatorio, la versión de la app, el modelo del teléfono, la versión de Android, el país y la última pantalla o código de error. La usamos para encontrar y corregir problemas y para ver qué funciones se usan. Nunca enviamos el texto que lees o importas, y no mostramos anuncios. Puedes desactivarlo en Ajustes en cualquier momento.</string>
     <string name="analytics_consent_allow">Permitir</string>
     <string name="analytics_consent_decline">No, gracias</string>
     <string name="settings_analytics_title">Estadísticas de uso</string>
     <string name="settings_analytics_subtitle">Comparte estadísticas de uso anónimas con Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Compartir información de uso anónima con ReadAloud y Google Firebase</string>
     <string name="tab_read_text">Leer texto</string>
     <string name="read_text_title">Leer texto</string>
     <string name="read_text_subtitle">Elige una foto de texto impreso y ReadAloud lo leerá en voz alta.</string>

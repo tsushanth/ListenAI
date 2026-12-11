@@ -7,6 +7,7 @@
     <!-- Analytics consent (Firebase Analytics, opt-in). English only for now; other locales fall back to English. -->
     <string name="analytics_consent_title" tools:ignore="MissingTranslation">Share usage statistics?</string>
     <string name="analytics_consent_body" tools:ignore="MissingTranslation">Allow Google Firebase to count which features are used, tied to a random app ID and not to your name or email. We never send the text you read or import, and we run no ads. You can change this in Settings at any time.</string>
+    <string name="analytics_consent_body_lifecycle">Allow ReadAloud to send anonymous usage information once a day to our own server and to Google Firebase: a random app ID, app version, phone model, Android version, country, and the last screen or error code. We use it to find and fix problems and to see which features are used. We never send the text you read or import, and we run no ads. You can turn this off in Settings at any time.</string>
     <string name="analytics_consent_allow" tools:ignore="MissingTranslation">Allow</string>
     <string name="analytics_consent_decline" tools:ignore="MissingTranslation">No thanks</string>
     <!-- Feedback prompts (install lifecycle feature, OFF by default). English only until the feature is approved to ship: translatable="false" keeps StringParityTest green; REMOVE it and translate (with the question texts in ReadAloudSignals) before turning the feature on for non-English users. -->
@@ -18,6 +19,7 @@
     <string name="lifecycle_row_subtitle" translatable="false">One quick question, anonymous</string>
     <string name="settings_analytics_title" tools:ignore="MissingTranslation">Usage statistics</string>
     <string name="settings_analytics_subtitle" tools:ignore="MissingTranslation">Share anonymous usage statistics with Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Share anonymous usage information with ReadAloud and Google Firebase</string>
 
     <!-- Tab Labels -->
     <string name="tab_home">Home</string>

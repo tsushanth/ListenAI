@@ -497,10 +497,12 @@
     <string name="system_tts_back_content_description">뒤로</string>
     <string name="analytics_consent_title">사용 통계를 공유할까요?</string>
     <string name="analytics_consent_body">Google Firebase가 어떤 기능이 사용되는지 집계하도록 허용합니다. 집계는 임의의 앱 ID에 연결되며 이름이나 이메일에는 연결되지 않습니다. 읽거나 가져온 텍스트는 절대 전송하지 않으며 광고도 표시하지 않습니다. 설정에서 언제든지 변경할 수 있습니다.</string>
+    <string name="analytics_consent_body_lifecycle">ReadAloud가 익명 사용 정보를 하루에 한 번 당사 서버와 Google Firebase로 보내도록 허용합니다. 보내는 정보는 임의의 앱 ID, 앱 버전, 휴대전화 모델, Android 버전, 국가, 마지막으로 본 화면 또는 오류 코드입니다. 문제를 찾아 해결하고 어떤 기능이 사용되는지 확인하는 데 사용합니다. 읽거나 가져온 텍스트는 절대 보내지 않으며 광고도 표시하지 않습니다. 설정에서 언제든지 끌 수 있습니다.</string>
     <string name="analytics_consent_allow">허용</string>
     <string name="analytics_consent_decline">아니요</string>
     <string name="settings_analytics_title">사용 통계</string>
     <string name="settings_analytics_subtitle">익명 사용 통계를 Google Firebase와 공유</string>
+    <string name="settings_analytics_subtitle_lifecycle">익명 사용 정보를 ReadAloud 및 Google Firebase와 공유</string>
     <string name="tab_read_text">텍스트 읽기</string>
     <string name="read_text_title">텍스트 읽기</string>
     <string name="read_text_subtitle">인쇄된 글자가 담긴 사진을 선택하면 ReadAloud가 소리 내어 읽어 줍니다.</string>

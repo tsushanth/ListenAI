@@ -1042,7 +1042,7 @@ private fun AnalyticsConsentRow() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { manager.setGranted(!granted) }
+            .clickable { manager.setGranted(!granted); if (!granted) com.listenai.service.lifecycle.LifecycleReporter.acknowledgeWording() }
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -1071,12 +1071,12 @@ private fun AnalyticsConsentRow() {
                 fontWeight = FontWeight.Medium
             )
             Text(
-                text = stringResource(R.string.settings_analytics_subtitle),
+                text = stringResource(if (com.listenai.service.lifecycle.LifecycleReporter.featureOn) R.string.settings_analytics_subtitle_lifecycle else R.string.settings_analytics_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        Switch(checked = granted, onCheckedChange = { manager.setGranted(it) })
+        Switch(checked = granted, onCheckedChange = { manager.setGranted(it); if (it) com.listenai.service.lifecycle.LifecycleReporter.acknowledgeWording() })
     }
 
     HorizontalDivider(modifier = Modifier.padding(start = 56.dp))

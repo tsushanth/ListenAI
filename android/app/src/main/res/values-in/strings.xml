@@ -497,10 +497,12 @@
     <string name="system_tts_back_content_description">Kembali</string>
     <string name="analytics_consent_title">Bagikan statistik penggunaan?</string>
     <string name="analytics_consent_body">Izinkan Google Firebase menghitung fitur yang digunakan, dikaitkan dengan ID aplikasi acak dan bukan dengan nama atau email Anda. Kami tidak pernah mengirim teks yang Anda baca atau impor, dan kami tidak menampilkan iklan. Anda dapat mengubahnya di Pengaturan kapan saja.</string>
+    <string name="analytics_consent_body_lifecycle">Izinkan ReadAloud mengirim informasi penggunaan anonim sekali sehari ke server kami sendiri dan ke Google Firebase: ID aplikasi acak, versi aplikasi, model ponsel, versi Android, negara, serta layar atau kode kesalahan terakhir. Kami menggunakannya untuk menemukan dan memperbaiki masalah serta melihat fitur mana yang digunakan. Kami tidak pernah mengirim teks yang Anda baca atau impor, dan kami tidak menampilkan iklan. Anda dapat mematikannya kapan saja di Pengaturan.</string>
     <string name="analytics_consent_allow">Izinkan</string>
     <string name="analytics_consent_decline">Tidak, terima kasih</string>
     <string name="settings_analytics_title">Statistik penggunaan</string>
     <string name="settings_analytics_subtitle">Bagikan statistik penggunaan anonim dengan Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Bagikan informasi penggunaan anonim dengan ReadAloud dan Google Firebase</string>
     <string name="tab_read_text">Baca Teks</string>
     <string name="read_text_title">Baca Teks</string>
     <string name="read_text_subtitle">Pilih foto teks cetak dan ReadAloud akan membacakannya.</string>

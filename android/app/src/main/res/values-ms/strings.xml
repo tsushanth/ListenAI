@@ -497,10 +497,12 @@
     <string name="system_tts_back_content_description">Kembali</string>
     <string name="analytics_consent_title">Kongsi statistik penggunaan?</string>
     <string name="analytics_consent_body">Benarkan Google Firebase mengira ciri yang digunakan, dikaitkan dengan ID apl rawak dan bukan dengan nama atau e-mel anda. Kami tidak pernah menghantar teks yang anda baca atau import, dan kami tidak memaparkan iklan. Anda boleh menukarnya dalam Tetapan pada bila-bila masa.</string>
+    <string name="analytics_consent_body_lifecycle">Benarkan ReadAloud menghantar maklumat penggunaan tanpa nama sekali sehari ke pelayan kami sendiri dan ke Google Firebase: ID apl rawak, versi apl, model telefon, versi Android, negara, serta skrin atau kod ralat terakhir. Kami menggunakannya untuk mencari dan membaiki masalah serta melihat ciri yang digunakan. Kami tidak pernah menghantar teks yang anda baca atau import, dan kami tidak memaparkan iklan. Anda boleh mematikannya pada bila-bila masa dalam Tetapan.</string>
     <string name="analytics_consent_allow">Benarkan</string>
     <string name="analytics_consent_decline">Tidak, terima kasih</string>
     <string name="settings_analytics_title">Statistik penggunaan</string>
     <string name="settings_analytics_subtitle">Kongsi statistik penggunaan tanpa nama dengan Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Kongsi maklumat penggunaan tanpa nama dengan ReadAloud dan Google Firebase</string>
     <string name="tab_read_text">Baca Teks</string>
     <string name="read_text_title">Baca Teks</string>
     <string name="read_text_subtitle">Pilih foto teks bercetak dan ReadAloud akan membacakannya.</string>

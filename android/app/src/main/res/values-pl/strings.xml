@@ -503,10 +503,12 @@
     <string name="system_tts_back_content_description">Wstecz</string>
     <string name="analytics_consent_title">Udostępnić statystyki użycia?</string>
     <string name="analytics_consent_body">Zezwól Google Firebase na zliczanie używanych funkcji, powiązanych z losowym identyfikatorem aplikacji, a nie z Twoim imieniem i nazwiskiem ani adresem e-mail. Nigdy nie wysyłamy tekstu, który czytasz lub importujesz, i nie wyświetlamy reklam. Możesz to zmienić w Ustawieniach w dowolnym momencie.</string>
+    <string name="analytics_consent_body_lifecycle">Zezwól, aby ReadAloud raz dziennie wysyłał anonimowe informacje o użyciu na nasz własny serwer i do Google Firebase: losowy identyfikator aplikacji, wersję aplikacji, model telefonu, wersję Androida, kraj oraz ostatni ekran lub kod błędu. Używamy ich do znajdowania i naprawiania problemów oraz do sprawdzania, z których funkcji korzystają użytkownicy. Nigdy nie wysyłamy tekstu, który czytasz lub importujesz, i nie wyświetlamy reklam. Możesz to wyłączyć w Ustawieniach w dowolnym momencie.</string>
     <string name="analytics_consent_allow">Zezwól</string>
     <string name="analytics_consent_decline">Nie, dziękuję</string>
     <string name="settings_analytics_title">Statystyki użycia</string>
     <string name="settings_analytics_subtitle">Udostępniaj anonimowe statystyki użycia Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Udostępniaj anonimowe informacje o użyciu aplikacji ReadAloud i Google Firebase</string>
     <string name="tab_read_text">Czytaj tekst</string>
     <string name="read_text_title">Czytaj tekst</string>
     <string name="read_text_subtitle">Wybierz zdjęcie drukowanego tekstu, a ReadAloud przeczyta go na głos.</string>

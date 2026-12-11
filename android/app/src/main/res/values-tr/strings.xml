@@ -499,10 +499,12 @@
     <string name="system_tts_back_content_description">Geri</string>
     <string name="analytics_consent_title">Kullanım istatistikleri paylaşılsın mı?</string>
     <string name="analytics_consent_body">Google Firebase\'in hangi özelliklerin kullanıldığını saymasına izin verin; bu veriler adınıza veya e-postanıza değil, rastgele bir uygulama kimliğine bağlıdır. Okuduğunuz veya içe aktardığınız metni asla göndermeyiz ve reklam göstermeyiz. Bunu istediğiniz zaman Ayarlar\'dan değiştirebilirsiniz.</string>
+    <string name="analytics_consent_body_lifecycle">ReadAloud’un günde bir kez kendi sunucumuza ve Google Firebase’e anonim kullanım bilgileri göndermesine izin ver: rastgele bir uygulama kimliği, uygulama sürümü, telefon modeli, Android sürümü, ülke ve son ekran ya da hata kodu. Bunları sorunları bulup düzeltmek ve hangi özelliklerin kullanıldığını görmek için kullanırız. Okuduğun veya içe aktardığın metni asla göndermeyiz ve reklam göstermeyiz. Bunu istediğin zaman Ayarlar’dan kapatabilirsin.</string>
     <string name="analytics_consent_allow">İzin ver</string>
     <string name="analytics_consent_decline">Hayır, teşekkürler</string>
     <string name="settings_analytics_title">Kullanım istatistikleri</string>
     <string name="settings_analytics_subtitle">Anonim kullanım istatistiklerini Google Firebase ile paylaş</string>
+    <string name="settings_analytics_subtitle_lifecycle">Anonim kullanım bilgilerini ReadAloud ve Google Firebase ile paylaş</string>
     <string name="tab_read_text">Metin Oku</string>
     <string name="read_text_title">Metin Oku</string>
     <string name="read_text_subtitle">Basılı bir metnin fotoğrafını seçin, ReadAloud sesli okusun.</string>

@@ -499,10 +499,12 @@
     <string name="system_tts_back_content_description">वापस</string>
     <string name="analytics_consent_title">उपयोग के आँकड़े साझा करें?</string>
     <string name="analytics_consent_body">Google Firebase को यह गिनने की अनुमति दें कि कौन-सी सुविधाएँ इस्तेमाल होती हैं। यह जानकारी एक रैंडम ऐप आईडी से जुड़ी होती है, आपके नाम या ईमेल से नहीं। आप जो टेक्स्ट पढ़ते या इंपोर्ट करते हैं, उसे हम कभी नहीं भेजते और कोई विज्ञापन नहीं दिखाते। आप इसे सेटिंग में कभी भी बदल सकते हैं।</string>
+    <string name="analytics_consent_body_lifecycle">ReadAloud को दिन में एक बार हमारे अपने सर्वर और Google Firebase को गुमनाम उपयोग संबंधी जानकारी भेजने की अनुमति दें: एक रैंडम ऐप आईडी, ऐप का वर्शन, फ़ोन का मॉडल, Android वर्शन, देश और आख़िरी स्क्रीन या एरर कोड। हम इसका उपयोग समस्याएँ खोजने और ठीक करने तथा यह देखने के लिए करते हैं कि कौन-सी सुविधाएँ इस्तेमाल होती हैं। आप जो टेक्स्ट पढ़ते या इंपोर्ट करते हैं उसे हम कभी नहीं भेजते, और हम विज्ञापन नहीं दिखाते। आप इसे कभी भी सेटिंग्स में बंद कर सकते हैं।</string>
     <string name="analytics_consent_allow">अनुमति दें</string>
     <string name="analytics_consent_decline">नहीं, धन्यवाद</string>
     <string name="settings_analytics_title">उपयोग के आँकड़े</string>
     <string name="settings_analytics_subtitle">Google Firebase के साथ गुमनाम उपयोग के आँकड़े साझा करें</string>
+    <string name="settings_analytics_subtitle_lifecycle">ReadAloud और Google Firebase के साथ गुमनाम उपयोग जानकारी साझा करें</string>
     <string name="tab_read_text">टेक्स्ट पढ़ें</string>
     <string name="read_text_title">टेक्स्ट पढ़ें</string>
     <string name="read_text_subtitle">छपे हुए टेक्स्ट की फ़ोटो चुनें और ReadAloud उसे पढ़कर सुनाएगा।</string>

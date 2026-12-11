@@ -499,10 +499,12 @@
     <string name="system_tts_back_content_description">Bumalik</string>
     <string name="analytics_consent_title">Ibahagi ang mga istatistika ng paggamit?</string>
     <string name="analytics_consent_body">Payagan ang Google Firebase na bilangin kung aling mga feature ang ginagamit, na nakakabit sa random na app ID at hindi sa iyong pangalan o email. Hindi namin kailanman ipinapadala ang tekstong binabasa o ini-import mo, at wala kaming ipinapakitang ad. Maaari mo itong baguhin sa Mga Setting anumang oras.</string>
+    <string name="analytics_consent_body_lifecycle">Payagan ang ReadAloud na magpadala ng hindi nagpapakilalang impormasyon sa paggamit isang beses sa isang araw sa sarili naming server at sa Google Firebase: random na app ID, bersyon ng app, modelo ng telepono, bersyon ng Android, bansa, at ang huling screen o error code. Ginagamit namin ito para maghanap at mag-ayos ng mga problema at makita kung aling mga feature ang ginagamit. Hindi namin kailanman ipinapadala ang tekstong binabasa o ini-import mo, at hindi kami nagpapakita ng mga ad. Maaari mo itong i-off anumang oras sa Mga Setting.</string>
     <string name="analytics_consent_allow">Payagan</string>
     <string name="analytics_consent_decline">Huwag na lang</string>
     <string name="settings_analytics_title">Mga istatistika ng paggamit</string>
     <string name="settings_analytics_subtitle">Magbahagi ng anonymous na istatistika ng paggamit sa Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Magbahagi ng hindi nagpapakilalang impormasyon sa paggamit sa ReadAloud at Google Firebase</string>
     <string name="tab_read_text">Basahin ang Teksto</string>
     <string name="read_text_title">Basahin ang Teksto</string>
     <string name="read_text_subtitle">Pumili ng larawan ng nakalimbag na teksto at babasahin ito nang malakas ng ReadAloud.</string>

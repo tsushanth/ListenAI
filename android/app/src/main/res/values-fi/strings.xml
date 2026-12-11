@@ -5,10 +5,12 @@
     <string name="system_tts_back_content_description">Takaisin</string>
     <string name="analytics_consent_title">Jaetaanko käyttötilastot?</string>
     <string name="analytics_consent_body">Salli Google Firebasen laskea, mitä toimintoja käytetään. Tiedot liitetään satunnaiseen sovellustunnukseen, ei nimeesi tai sähköpostiisi. Emme koskaan lähetä lukemaasi tai tuomaasi tekstiä, emmekä näytä mainoksia. Voit muuttaa tätä Asetuksissa milloin tahansa.</string>
+    <string name="analytics_consent_body_lifecycle">Salli, että ReadAloud lähettää kerran päivässä anonyymia käyttötietoa omalle palvelimellemme ja Google Firebaselle: satunnaisen sovellustunnuksen, sovellusversion, puhelinmallin, Android-version, maan sekä viimeisimmän näkymän tai virhekoodin. Käytämme tietoja ongelmien löytämiseen ja korjaamiseen sekä toimintojen käytön seuraamiseen. Emme koskaan lähetä lukemaasi tai tuomaasi tekstiä, emmekä näytä mainoksia. Voit poistaa tämän käytöstä Asetuksissa milloin tahansa.</string>
     <string name="analytics_consent_allow">Salli</string>
     <string name="analytics_consent_decline">Ei kiitos</string>
     <string name="settings_analytics_title">Käyttötilastot</string>
     <string name="settings_analytics_subtitle">Jaa anonyymit käyttötilastot Google Firebasen kanssa</string>
+    <string name="settings_analytics_subtitle_lifecycle">Jaa anonyymia käyttötietoa ReadAloudille ja Google Firebaselle</string>
     <string name="tab_home">Koti</string>
     <string name="tab_library">Kirjastoni</string>
     <string name="tab_read_text">Lue teksti</string>

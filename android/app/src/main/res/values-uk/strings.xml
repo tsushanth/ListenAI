@@ -5,10 +5,12 @@
     <string name="system_tts_back_content_description">Назад</string>
     <string name="analytics_consent_title">Поділитися статистикою використання?</string>
     <string name="analytics_consent_body">Дозвольте Google Firebase підраховувати, які функції використовуються, прив’язуючи дані до випадкового ідентифікатора застосунку, а не до вашого імені чи електронної пошти. Ми ніколи не надсилаємо текст, який ви читаєте чи імпортуєте, і не показуємо реклами. Це можна змінити в Налаштуваннях будь-коли.</string>
+    <string name="analytics_consent_body_lifecycle">Дозвольте ReadAloud раз на день надсилати анонімні відомості про використання на наш власний сервер і до Google Firebase: випадковий ідентифікатор застосунку, версію застосунку, модель телефона, версію Android, країну, а також останній екран або код помилки. Ми використовуємо їх, щоб знаходити й виправляти проблеми та бачити, якими функціями користуються. Ми ніколи не надсилаємо текст, який ви читаєте чи імпортуєте, і не показуємо рекламу. Це можна вимкнути в Налаштуваннях будь-коли.</string>
     <string name="analytics_consent_allow">Дозволити</string>
     <string name="analytics_consent_decline">Ні, дякую</string>
     <string name="settings_analytics_title">Статистика використання</string>
     <string name="settings_analytics_subtitle">Ділитися анонімною статистикою використання з Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Надсилати анонімні відомості про використання до ReadAloud і Google Firebase</string>
     <string name="tab_home">Головна</string>
     <string name="tab_library">Моя бібліотека</string>
     <string name="tab_read_text">Читати текст</string>

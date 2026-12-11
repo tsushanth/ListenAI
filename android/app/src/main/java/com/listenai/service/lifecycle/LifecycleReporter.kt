@@ -37,8 +37,23 @@ object LifecycleReporter {
     @Volatile private var appCtx: Context? = null
     @Volatile private var recorder: LifecycleRecorder? = null
     @Volatile private var on = false
+    @Volatile private var switchedOn = false
 
     val enabled: Boolean get() = on
+
+    /** The switch (flag, endpoint, key) is on, whatever the user has agreed to: the consent screens then show the new wording. */
+    val featureOn: Boolean get() = switchedOn
+
+    /** The user accepted the wording that names our own server. */
+    val wordingAcked: Boolean get() = appCtx?.let { prefs(it).getBoolean("ack", false) } == true
+
+    /** Call when the user taps Allow (or switches the Settings toggle on) while the new wording is shown. No-op while the feature is off. */
+    fun acknowledgeWording() {
+        val c = appCtx ?: return
+        if (!switchedOn) return
+        prefs(c).edit().putBoolean("ack", true).apply()
+        refresh()
+    }
 
     /** Call once from Application.onCreate, after AnalyticsConsent.init. Cheap; never throws. */
     fun init(context: Context) {
@@ -50,10 +65,12 @@ object LifecycleReporter {
     fun refresh() {
         val c = appCtx ?: return
         try {
+            val voice = BuildConfig.FLAVOR == "voice"
+            switchedOn = LifecycleGate.featureOn(voice, BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY, opt(c, "override"), opt(c, "remote"), BuildConfig.LIFECYCLE_DEFAULT)
             on = LifecycleGate.active(
-                voiceFlavor = BuildConfig.FLAVOR == "voice",
+                voiceFlavor = voice,
                 baseUrl = BuildConfig.LIFECYCLE_BASE_URL, appKey = BuildConfig.LIFECYCLE_APP_KEY,
-                consentGranted = AnalyticsConsent.get()?.isGranted == true,
+                consentGranted = AnalyticsConsent.get()?.isGranted == true, wordingAcked = wordingAcked,
                 override = opt(c, "override"), remote = opt(c, "remote"), buildDefault = BuildConfig.LIFECYCLE_DEFAULT,
             )
             val wm = WorkManager.getInstance(c)
@@ -78,6 +95,7 @@ object LifecycleReporter {
     fun onConsentChanged(granted: Boolean) {
         if (!granted) {
             recorder?.wipe() ?: appCtx?.let { LifecycleRecorder(FileLifecycleStore(stateFile(it))).wipe() }
+            appCtx?.let { prefs(it).edit().remove("ack").apply() }
         }
         refresh()
     }
