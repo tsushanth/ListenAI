@@ -1,12 +1,17 @@
 package com.listenai.service.playback
 
 import android.content.Context
+import android.content.Intent
 import androidx.annotation.OptIn
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
+import com.listenai.R
 import com.listenai.data.models.Article
 import com.listenai.service.review.ReviewAsk
 import kotlinx.coroutines.CoroutineScope
@@ -169,10 +174,76 @@ class AudioPlaybackService(private val context: Context) {
 
     private fun initializePlayer() {
         player = ExoPlayer.Builder(context)
+            // Speech: takes audio focus (pauses for calls/other media, resumes after a short interruption, pauses
+            // instead of ducking), and pauses when headphones are unplugged.
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(C.USAGE_MEDIA)
+                    .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
+                    .build(),
+                /* handleAudioFocus = */ true
+            )
+            .setHandleAudioBecomingNoisy(true)
+            // Keeps the CPU awake while playing with the screen off. Switched to the network mode per item.
+            .setWakeMode(C.WAKE_MODE_LOCAL)
+            .setSeekBackIncrementMs(BackgroundPlayback.SKIP_MS)
+            .setSeekForwardIncrementMs(BackgroundPlayback.SKIP_MS)
             .build()
             .apply {
                 addListener(playerListener)
             }
+    }
+
+    /**
+     * The one player, for [PlaybackMediaService] to wrap in a media session. The service must not release it.
+     */
+    internal fun sessionPlayer(): ExoPlayer? = player
+
+    /** [positionMs] limited to the preview length while only a preview is available. */
+    internal fun clampSeekMs(positionMs: Long): Long =
+        BackgroundPlayback.clampSeek(positionMs, if (isSeekRestricted()) (getMaxSeekPosition() * 1000).toLong() else null)
+
+    /**
+     * Starts the media service (foreground service + media session + notification) around the player. Called whenever
+     * audio is about to play. Starting a service from the background can be refused by Android; the player still
+     * plays then, just without the notification.
+     */
+    private fun startMediaService() {
+        try {
+            context.startService(Intent(context, PlaybackMediaService::class.java))
+        } catch (e: Exception) {
+            android.util.Log.w("AudioPlaybackService", "Could not start the media service: ${e.javaClass.simpleName}")
+        }
+    }
+
+    private fun stopMediaService() {
+        try {
+            context.stopService(Intent(context, PlaybackMediaService::class.java))
+        } catch (e: Exception) {
+            android.util.Log.w("AudioPlaybackService", "Could not stop the media service: ${e.javaClass.simpleName}")
+        }
+    }
+
+    private fun mediaItemFor(article: Article?, uri: String): MediaItem {
+        val metadata = MediaMetadata.Builder()
+            .setTitle(article?.title?.takeIf { it.isNotBlank() } ?: context.getString(R.string.player_article_fallback))
+            .setArtist(article?.author?.takeIf { it.isNotBlank() } ?: context.getString(R.string.app_name))
+            .setAlbumTitle(context.getString(R.string.app_name))
+            .build()
+        return MediaItem.Builder().setUri(uri).setMediaMetadata(metadata).build()
+    }
+
+    /** Loads [uri] and starts playing it, with the media service running for background playback. */
+    private fun load(article: Article?, uri: String, seekToMs: Long? = null, play: Boolean = true) {
+        player?.apply {
+            setWakeMode(BackgroundPlayback.wakeModeFor(uri))
+            setMediaItem(mediaItemFor(article, uri))
+            prepare()
+            if (seekToMs != null) seekTo(seekToMs)
+            if (play) playWhenReady = true
+            setPlaybackSpeed(currentSpeed)
+        }
+        startMediaService()
     }
 
     private fun updatePlaybackState(state: Int) {
@@ -233,13 +304,7 @@ class AudioPlaybackService(private val context: Context) {
             stopAtEndOfArticle = keepEndOfArticleTimer(article)
         )
 
-        val mediaItem = MediaItem.fromUri(audioFile.toURI().toString())
-        player?.apply {
-            setMediaItem(mediaItem)
-            prepare()
-            playWhenReady = true
-            setPlaybackSpeed(currentSpeed)
-        }
+        load(article, audioFile.toURI().toString())
     }
 
     /**
@@ -269,13 +334,7 @@ class AudioPlaybackService(private val context: Context) {
 
         android.util.Log.d("AudioPlaybackService", "Playing ${mode.name} audio: $audioUrl, previewDuration=$previewDuration")
 
-        val mediaItem = MediaItem.fromUri(audioUrl)
-        player?.apply {
-            setMediaItem(mediaItem)
-            prepare()
-            playWhenReady = true
-            setPlaybackSpeed(currentSpeed)
-        }
+        load(article, audioUrl)
     }
 
     /** An end-of-chapter timer only applies to the article it was set on. */
@@ -288,6 +347,8 @@ class AudioPlaybackService(private val context: Context) {
     fun resume() {
         player?.volume = 1f
         player?.play()
+        // The service may have been stopped (finished article, paused for a long time); a resume brings the controls back.
+        if (player?.mediaItemCount ?: 0 > 0) startMediaService()
     }
 
     /**
@@ -317,6 +378,7 @@ class AudioPlaybackService(private val context: Context) {
         _currentArticle.value = null
         _playbackState.value = AudioPlaybackState()
         cancelSleepTimer()
+        stopMediaService()
     }
 
     /**
@@ -365,16 +427,8 @@ class AudioPlaybackService(private val context: Context) {
 
         android.util.Log.d("AudioPlaybackService", "Swapping to full audio at position ${currentPosition}ms, wasPlaying=$wasPlaying")
 
-        val mediaItem = MediaItem.fromUri(fullAudioUrl)
-        player?.apply {
-            setMediaItem(mediaItem)
-            prepare()
-            // Seek to preserved position after preparing
-            seekTo(currentPosition)
-            if (wasPlaying) {
-                playWhenReady = true
-            }
-        }
+        // Seek to the preserved position after preparing
+        load(_currentArticle.value, fullAudioUrl, seekToMs = currentPosition, play = wasPlaying)
 
         _playbackState.value = _playbackState.value.copy(
             playerMode = PlayerMode.FULL,
@@ -571,6 +625,7 @@ class AudioPlaybackService(private val context: Context) {
     fun release() {
         stopProgressUpdates()
         cancelSleepTimer()
+        stopMediaService()
         player?.release()
         player = null
     }

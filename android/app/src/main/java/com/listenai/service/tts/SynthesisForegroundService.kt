@@ -86,10 +86,16 @@ object SynthesisForegroundGuard {
         synchronized(lock) {
             activeCount++
             if (activeCount == 1) {
-                ContextCompat.startForegroundService(
-                    context.applicationContext,
-                    Intent(context.applicationContext, SynthesisForegroundService::class.java),
-                )
+                // Android can refuse a foreground-service start from the background (for example when a chapter
+                // finishes with the screen off). Synthesis then runs unprotected, as it did before; it must not crash.
+                try {
+                    ContextCompat.startForegroundService(
+                        context.applicationContext,
+                        Intent(context.applicationContext, SynthesisForegroundService::class.java),
+                    )
+                } catch (e: Exception) {
+                    android.util.Log.w("SynthesisGuard", "Could not start the synthesis service: ${e.javaClass.simpleName}")
+                }
             }
         }
     }
