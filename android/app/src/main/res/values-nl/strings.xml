@@ -409,6 +409,7 @@
     <string name="player_select_speed">Snelheid selecteren</string>
     <string name="player_change_voice_button">Stem wijzigen</string>
     <string name="player_added_to_queue">Aan wachtrij toegevoegd</string>
+    <string name="player_already_in_queue">Staat al in de wachtrij</string>
     <string name="player_marked_finished">Gemarkeerd als voltooid</string>
     <string name="player_removed_from_favorites">Verwijderd uit favorieten</string>
     <string name="player_added_to_favorites">Toegevoegd aan favorieten</string>

@@ -394,6 +394,7 @@
     <string name="player_select_speed">Вибрати швидкість</string>
     <string name="player_change_voice_button">Змінити голос</string>
     <string name="player_added_to_queue">Додано до черги</string>
+    <string name="player_already_in_queue">Вже в черзі</string>
     <string name="player_marked_finished">Позначено як завершене</string>
     <string name="player_removed_from_favorites">Вилучено з обраного</string>
     <string name="player_added_to_favorites">Додано до обраного</string>

@@ -409,6 +409,7 @@
     <string name="player_select_speed">गति चुनें</string>
     <string name="player_change_voice_button">आवाज़ बदलें</string>
     <string name="player_added_to_queue">कतार में जोड़ा गया</string>
+    <string name="player_already_in_queue">पहले से कतार में है</string>
     <string name="player_marked_finished">पूर्ण के रूप में चिह्नित</string>
     <string name="player_removed_from_favorites">पसंदीदा से हटाया गया</string>
     <string name="player_added_to_favorites">पसंदीदा में जोड़ा गया</string>

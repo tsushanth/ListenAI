@@ -408,6 +408,7 @@
     <string name="player_select_speed">Pilih kecepatan</string>
     <string name="player_change_voice_button">Ubah suara</string>
     <string name="player_added_to_queue">Ditambahkan ke antrean</string>
+    <string name="player_already_in_queue">Sudah ada di antrean</string>
     <string name="player_marked_finished">Ditandai selesai</string>
     <string name="player_removed_from_favorites">Dihapus dari favorit</string>
     <string name="player_added_to_favorites">Ditambahkan ke favorit</string>

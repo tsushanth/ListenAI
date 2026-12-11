@@ -409,6 +409,7 @@
     <string name="player_select_speed">Geschwindigkeit w\u00e4hlen</string>
     <string name="player_change_voice_button">Stimme \u00e4ndern</string>
     <string name="player_added_to_queue">Zur Warteschlange hinzugef\u00fcgt</string>
+    <string name="player_already_in_queue">Bereits in der Warteschlange</string>
     <string name="player_marked_finished">Als beendet markiert</string>
     <string name="player_removed_from_favorites">Aus Favoriten entfernt</string>
     <string name="player_added_to_favorites">Zu Favoriten hinzugef\u00fcgt</string>

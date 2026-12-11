@@ -394,6 +394,7 @@
     <string name="player_select_speed">Sebesség kiválasztása</string>
     <string name="player_change_voice_button">Hang módosítása</string>
     <string name="player_added_to_queue">Hozzáadva a sorhoz</string>
+    <string name="player_already_in_queue">Már a sorban van</string>
     <string name="player_marked_finished">Befejezettként megjelölve</string>
     <string name="player_removed_from_favorites">Eltávolítva a kedvencekből</string>
     <string name="player_added_to_favorites">Hozzáadva a kedvencekhez</string>

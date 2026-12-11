@@ -408,6 +408,7 @@
     <string name="player_select_speed">เลือกความเร็ว</string>
     <string name="player_change_voice_button">เปลี่ยนเสียง</string>
     <string name="player_added_to_queue">เพิ่มในคิวแล้ว</string>
+    <string name="player_already_in_queue">อยู่ในคิวแล้ว</string>
     <string name="player_marked_finished">ทำเครื่องหมายเสร็จแล้ว</string>
     <string name="player_removed_from_favorites">ลบออกจากรายการโปรดแล้ว</string>
     <string name="player_added_to_favorites">เพิ่มในรายการโปรดแล้ว</string>

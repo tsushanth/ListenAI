@@ -409,6 +409,7 @@
     <string name="player_select_speed">Seleccionar velocidad</string>
     <string name="player_change_voice_button">Cambiar voz</string>
     <string name="player_added_to_queue">A\u00f1adido a la cola</string>
+    <string name="player_already_in_queue">Ya est\u00e1 en la cola</string>
     <string name="player_marked_finished">Marcado como terminado</string>
     <string name="player_removed_from_favorites">Eliminado de favoritos</string>
     <string name="player_added_to_favorites">A\u00f1adido a favoritos</string>

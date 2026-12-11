@@ -394,6 +394,7 @@
     <string name="player_select_speed">Vybrat rychlost</string>
     <string name="player_change_voice_button">Změnit hlas</string>
     <string name="player_added_to_queue">Přidáno do fronty</string>
+    <string name="player_already_in_queue">Již ve frontě</string>
     <string name="player_marked_finished">Označeno jako dokončené</string>
     <string name="player_removed_from_favorites">Odebráno z oblíbených</string>
     <string name="player_added_to_favorites">Přidáno do oblíbených</string>

@@ -408,6 +408,7 @@
     <string name="player_select_speed">選擇速度</string>
     <string name="player_change_voice_button">更改語音</string>
     <string name="player_added_to_queue">已添加到隊列</string>
+    <string name="player_already_in_queue">已在隊列中</string>
     <string name="player_marked_finished">已標記為完成</string>
     <string name="player_removed_from_favorites">已從收藏中移除</string>
     <string name="player_added_to_favorites">已添加到收藏</string>
