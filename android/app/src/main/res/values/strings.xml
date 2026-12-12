@@ -10,13 +10,13 @@
     <string name="analytics_consent_body_lifecycle">Allow ReadAloud to send anonymous usage information once a day to our own server and to Google Firebase: a random app ID, app version, phone model, Android version, country, and the last screen or error code. We use it to find and fix problems and to see which features are used. We never send the text you read or import, and we run no ads. You can turn this off in Settings at any time.</string>
     <string name="analytics_consent_allow" tools:ignore="MissingTranslation">Allow</string>
     <string name="analytics_consent_decline" tools:ignore="MissingTranslation">No thanks</string>
-    <!-- Feedback prompts (install lifecycle feature, OFF by default). English only until the feature is approved to ship: translatable="false" keeps StringParityTest green; REMOVE it and translate (with the question texts in ReadAloudSignals) before turning the feature on for non-English users. -->
-    <string name="feedback_prompt_send" translatable="false">Send</string>
-    <string name="feedback_prompt_not_now" translatable="false">Not now</string>
-    <string name="feedback_prompt_never" translatable="false">Don\'t ask again</string>
-    <string name="feedback_prompt_note_hint" translatable="false">Anything else? (optional, no personal details)</string>
-    <string name="lifecycle_row_title" translatable="false">Tell us what is not working</string>
-    <string name="lifecycle_row_subtitle" translatable="false">One quick question, anonymous</string>
+    <!-- Feedback prompts (install lifecycle feature, OFF by default). Machine-translated into every shipped locale, no native read. The question and option texts mirror ReadAloudSignals (English there is the fallback and what the JVM tests pin; FeedbackText maps each to its resource). -->
+    <string name="feedback_prompt_send">Send</string>
+    <string name="feedback_prompt_not_now">Not now</string>
+    <string name="feedback_prompt_never">Don\'t ask again</string>
+    <string name="feedback_prompt_note_hint">Anything else? (optional, no personal details)</string>
+    <string name="lifecycle_row_title">Tell us what is not working</string>
+    <string name="lifecycle_row_subtitle">One quick question, anonymous</string>
     <string name="settings_analytics_title" tools:ignore="MissingTranslation">Usage statistics</string>
     <string name="settings_analytics_subtitle" tools:ignore="MissingTranslation">Share anonymous usage statistics with Google Firebase</string>
     <string name="settings_analytics_subtitle_lifecycle">Share anonymous usage information with ReadAloud and Google Firebase</string>
@@ -675,4 +675,25 @@
     <string name="lifecycle_notice_body">ReadAloud sends anonymous usage information once a day to our own server and to Google Firebase: a random app ID, app version, phone model, Android version, country, and the last screen or error code. We use it to find and fix problems and to see which features are used. We never send the text you read or import, and we run no ads. You can turn this off in Settings at any time.</string>
     <string name="lifecycle_notice_ok">OK</string>
     <string name="lifecycle_notice_off">Turn off</string>
+    <string name="feedback_q_friction">Reading aloud did not work. What happened?</string>
+    <string name="feedback_q_return">Welcome back. What kept you away?</string>
+    <string name="feedback_q_settings">What is not working for you?</string>
+    <string name="feedback_q_exit">Why are you leaving?</string>
+    <string name="feedback_o_no_sound_came_out">No sound came out</string>
+    <string name="feedback_o_too_slow">It was too slow</string>
+    <string name="feedback_o_wrong_voice">Wrong voice or language</string>
+    <string name="feedback_o_something_else">Something else</string>
+    <string name="feedback_o_not_working_well">It was not working well</string>
+    <string name="feedback_o_forgot">I forgot about it</string>
+    <string name="feedback_o_used_another_app">I used another app</string>
+    <string name="feedback_o_busy">Just busy</string>
+    <string name="feedback_o_sound_playback">Sound or playback</string>
+    <string name="feedback_o_voices">The voices</string>
+    <string name="feedback_o_speed">Speed</string>
+    <string name="feedback_o_price">The price</string>
+    <string name="feedback_o_missing">Something is missing</string>
+    <string name="feedback_o_did_not_work">It did not work</string>
+    <string name="feedback_o_found_another_app">I found another app</string>
+    <string name="feedback_o_not_needed">I do not need it</string>
+    <string name="feedback_o_privacy">Privacy</string>
 </resources>

@@ -23,6 +23,7 @@ import com.kreativekoala.usersignal.FieldMode
 import com.kreativekoala.usersignal.QuestionType
 import com.listenai.R
 import com.listenai.service.lifecycle.FeedbackPrompts
+import com.listenai.service.lifecycle.FeedbackText
 import com.listenai.service.lifecycle.ReadAloudSignals
 
 /** Shows the pending prompt, if any: one question, an optional note, "Not now" and "Don't ask again". Draws nothing while the feature is off. */
@@ -38,12 +39,12 @@ fun FeedbackPromptHost() {
 
     AlertDialog(
         onDismissRequest = { h.dismiss(); FeedbackPrompts.finished(h) },
-        title = { Text(question.prompt.resolve("en") ?: "") },
+        title = { Text(FeedbackText.prompt(h.form.id)?.let { stringResource(it) } ?: (question.prompt.resolve("en") ?: "")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     question.options.forEach { o ->
-                        FilterChip(selected = chosen == o.id, onClick = { chosen = o.id }, label = { Text(config.optionLabel(o, "en")) })
+                        FilterChip(selected = chosen == o.id, onClick = { chosen = o.id }, label = { Text(FeedbackText.option(h.form.id, o.id)?.let { stringResource(it) } ?: config.optionLabel(o, "en")) })
                     }
                 }
                 if (h.form.note == FieldMode.OPTIONAL) {
