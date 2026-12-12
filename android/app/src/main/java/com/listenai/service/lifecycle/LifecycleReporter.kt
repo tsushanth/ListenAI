@@ -38,6 +38,7 @@ object LifecycleReporter {
     @Volatile private var recorder: LifecycleRecorder? = null
     @Volatile private var on = false
     @Volatile private var switchedOn = false
+    @Volatile private var wasOn = false
     /** Cached at each [refresh] (every process start and every consent change); true until first computed = fail closed. */
     @Volatile private var allowStep = true
 
@@ -103,6 +104,8 @@ object LifecycleReporter {
                 override = opt(c, "override"), remote = opt(c, "remote"), buildDefault = BuildConfig.LIFECYCLE_DEFAULT,
             )
             val wm = WorkManager.getInstance(c)
+            val justOn = on && !wasOn
+            wasOn = on
             if (on) {
                 wm.enqueueUniquePeriodicWork(
                     WORK_DAILY, ExistingPeriodicWorkPolicy.KEEP,
@@ -110,6 +113,9 @@ object LifecycleReporter {
                     PeriodicWorkRequestBuilder<HeartbeatWorker>(24, TimeUnit.HOURS, 6, TimeUnit.HOURS)
                         .setConstraints(constraints()).build()
                 )
+                // Just switched on (notice shown, Allow tapped, Settings switch): make the id now and send the first heartbeat soon,
+                // instead of waiting for the next cold start.
+                if (justOn) recorder()?.let { r -> r.installId(); nudgeIfDue(r, System.currentTimeMillis()) }
             } else {
                 wm.cancelUniqueWork(WORK_DAILY)
                 wm.cancelUniqueWork(WORK_NOW)
@@ -142,15 +148,18 @@ object LifecycleReporter {
         val r = recorder() ?: return null
         val now = System.currentTimeMillis()
         val gap = r.onSessionStart(now)
-        if (r.heartbeatDue(now)) {
-            // WorkManager's daily slot can be delayed for days by battery buckets; a cold start nudges one run.
-            runCatching {
-                WorkManager.getInstance(appCtx!!).enqueueUniqueWork(
-                    WORK_NOW, ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<HeartbeatWorker>().setConstraints(constraints()).build()
-                )
-            }
-        }
+        nudgeIfDue(r, now)
         return gap
+    }
+
+    /** WorkManager's daily slot can be delayed for days by battery buckets; a cold start (or switching on) nudges one run. */
+    private fun nudgeIfDue(r: LifecycleRecorder, now: Long) {
+        if (!r.heartbeatDue(now)) return
+        runCatching {
+            WorkManager.getInstance(appCtx!!).enqueueUniqueWork(
+                WORK_NOW, ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<HeartbeatWorker>().setConstraints(constraints()).build()
+            )
+        }
     }
 
     fun onScreen(route: String?) { if (on) recorder()?.onScreen(route) }
