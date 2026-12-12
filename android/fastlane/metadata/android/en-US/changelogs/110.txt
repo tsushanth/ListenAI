@@ -1,0 +1,1 @@
+Paywall wording cleaned up: clearer free-trial button and no countdown timers.
