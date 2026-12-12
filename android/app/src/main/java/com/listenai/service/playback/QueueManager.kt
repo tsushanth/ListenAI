@@ -241,12 +241,18 @@ class QueueManager {
     }
 
     /**
-     * Called when [finishedArticleId] has played to the end. If it is the queue's
-     * current item and another item follows, moves to it and returns its article;
-     * otherwise returns null and playback stays stopped.
+     * Called when [finishedArticleId] has played to the end. If it is in the queue
+     * and another item follows it, moves to that item and returns its article;
+     * otherwise returns null and playback stays stopped. The queue's current item
+     * may lag behind (e.g. the user opened the article from the library), so the
+     * finished article's own position is used rather than requiring it to be current.
      */
     fun advanceAfter(finishedArticleId: String): Article? {
-        if (_currentItem.value?.article?.id != finishedArticleId) return null
+        if (_currentItem.value?.article?.id != finishedArticleId) {
+            val index = _queue.value.indexOfFirst { it.article.id == finishedArticleId }
+            if (index < 0) return null
+            playAtIndex(index)
+        }
         if (!next()) return null
         return _currentItem.value?.article?.takeIf { it.id != finishedArticleId }
     }

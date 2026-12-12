@@ -39,6 +39,19 @@ class QueueManagerTest {
         assertEquals("a", queue.currentItem.value?.article?.id)
     }
 
+    @Test fun advancesFromWhereTheFinishedArticleSitsWhenTheCurrentItemIsStale() {
+        val queue = QueueManager()
+        queue.addToQueue(article("a"))
+        queue.addToQueue(article("b"))
+        // The user opened "x" from the library while the queue's current item is still "a",
+        // then tapped Add to queue in the player.
+        queue.playNext(article("x"))
+
+        assertEquals(listOf("a", "x", "b"), queue.queue.value.map { it.article.id })
+        assertEquals("b", queue.advanceAfter("x")?.id)
+        assertEquals("b", queue.currentItem.value?.article?.id)
+    }
+
     @Test fun repeatOneDoesNotReloadTheSameArticle() {
         val queue = QueueManager()
         queue.addToQueue(article("a"))
