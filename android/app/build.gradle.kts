@@ -37,8 +37,8 @@ android {
         applicationId = "com.listenai"
         minSdk = 26
         targetSdk = 36
-        versionCode = 111
-        versionName = "2.14.67"
+        versionCode = 112
+        versionName = "2.14.68"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
