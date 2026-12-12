@@ -406,6 +406,8 @@
     <string name="player_more_options">Mehr</string>
     <string name="player_skip_back_10">10 Sekunden zur\u00fcckspringen</string>
     <string name="player_skip_forward_10">10 Sekunden vorspringen</string>
+    <string name="player_skip_back_seconds">%d Sekunden zurückspringen</string>
+    <string name="player_skip_forward_seconds">%d Sekunden vorspringen</string>
     <string name="player_select_speed">Geschwindigkeit w\u00e4hlen</string>
     <string name="player_change_voice_button">Stimme \u00e4ndern</string>
     <string name="player_added_to_queue">Zur Warteschlange hinzugef\u00fcgt</string>

@@ -393,6 +393,8 @@
     <string name="player_more_options">Mai mult</string>
     <string name="player_skip_back_10">Salt înapoi cu 10 secunde</string>
     <string name="player_skip_forward_10">Salt înainte cu 10 secunde</string>
+    <string name="player_skip_back_seconds">Salt înapoi cu %d secunde</string>
+    <string name="player_skip_forward_seconds">Salt înainte cu %d secunde</string>
     <string name="player_select_speed">Alege viteza</string>
     <string name="player_change_voice_button">Schimbă vocea</string>
     <string name="player_added_to_queue">Adăugat în coadă</string>

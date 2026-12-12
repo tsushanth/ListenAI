@@ -405,6 +405,8 @@
     <string name="player_more_options">더보기</string>
     <string name="player_skip_back_10">10초 뒤로</string>
     <string name="player_skip_forward_10">10초 앞으로</string>
+    <string name="player_skip_back_seconds">%d초 뒤로</string>
+    <string name="player_skip_forward_seconds">%d초 앞으로</string>
     <string name="player_select_speed">속도 선택</string>
     <string name="player_change_voice_button">음성 변경</string>
     <string name="player_added_to_queue">대기열에 추가됨</string>

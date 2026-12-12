@@ -405,6 +405,8 @@
     <string name="player_more_options">Lainnya</string>
     <string name="player_skip_back_10">Mundur 10 detik</string>
     <string name="player_skip_forward_10">Maju 10 detik</string>
+    <string name="player_skip_back_seconds">Mundur %d detik</string>
+    <string name="player_skip_forward_seconds">Maju %d detik</string>
     <string name="player_select_speed">Pilih kecepatan</string>
     <string name="player_change_voice_button">Ubah suara</string>
     <string name="player_added_to_queue">Ditambahkan ke antrean</string>

@@ -406,6 +406,8 @@
     <string name="player_more_options">Meer</string>
     <string name="player_skip_back_10">10 seconden terug</string>
     <string name="player_skip_forward_10">10 seconden vooruit</string>
+    <string name="player_skip_back_seconds">%d seconden terug</string>
+    <string name="player_skip_forward_seconds">%d seconden vooruit</string>
     <string name="player_select_speed">Snelheid selecteren</string>
     <string name="player_change_voice_button">Stem wijzigen</string>
     <string name="player_added_to_queue">Aan wachtrij toegevoegd</string>

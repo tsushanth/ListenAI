@@ -393,6 +393,8 @@
     <string name="player_more_options">Mer</string>
     <string name="player_skip_back_10">Hoppa bakåt 10 sekunder</string>
     <string name="player_skip_forward_10">Hoppa framåt 10 sekunder</string>
+    <string name="player_skip_back_seconds">Hoppa bakåt %d sekunder</string>
+    <string name="player_skip_forward_seconds">Hoppa framåt %d sekunder</string>
     <string name="player_select_speed">Välj hastighet</string>
     <string name="player_change_voice_button">Byt röst</string>
     <string name="player_added_to_queue">Tillagd i kön</string>

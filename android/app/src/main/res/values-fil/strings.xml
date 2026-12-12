@@ -406,6 +406,8 @@
     <string name="player_more_options">Higit pa</string>
     <string name="player_skip_back_10">Pabalik ng 10 segundo</string>
     <string name="player_skip_forward_10">Pasulong ng 10 segundo</string>
+    <string name="player_skip_back_seconds">Pabalik ng %d segundo</string>
+    <string name="player_skip_forward_seconds">Pasulong ng %d segundo</string>
     <string name="player_select_speed">Pumili ng bilis</string>
     <string name="player_change_voice_button">Palitan ang boses</string>
     <string name="player_added_to_queue">Naidagdag sa queue</string>

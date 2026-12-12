@@ -405,6 +405,8 @@
     <string name="player_more_options">Thêm</string>
     <string name="player_skip_back_10">Lùi 10 giây</string>
     <string name="player_skip_forward_10">Tiến 10 giây</string>
+    <string name="player_skip_back_seconds">Lùi %d giây</string>
+    <string name="player_skip_forward_seconds">Tiến %d giây</string>
     <string name="player_select_speed">Chọn tốc độ</string>
     <string name="player_change_voice_button">Đổi giọng nói</string>
     <string name="player_added_to_queue">Đã thêm vào hàng đợi</string>

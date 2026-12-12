@@ -393,6 +393,8 @@
     <string name="player_more_options">Більше</string>
     <string name="player_skip_back_10">Назад на 10 секунд</string>
     <string name="player_skip_forward_10">Вперед на 10 секунд</string>
+    <string name="player_skip_back_seconds">Назад на %d секунд</string>
+    <string name="player_skip_forward_seconds">Вперед на %d секунд</string>
     <string name="player_select_speed">Вибрати швидкість</string>
     <string name="player_change_voice_button">Змінити голос</string>
     <string name="player_added_to_queue">Додано до черги</string>

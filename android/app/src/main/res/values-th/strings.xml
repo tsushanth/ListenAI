@@ -405,6 +405,8 @@
     <string name="player_more_options">เพิ่มเติม</string>
     <string name="player_skip_back_10">ถอยหลัง 10 วินาที</string>
     <string name="player_skip_forward_10">เดินหน้า 10 วินาที</string>
+    <string name="player_skip_back_seconds">ถอยหลัง %d วินาที</string>
+    <string name="player_skip_forward_seconds">เดินหน้า %d วินาที</string>
     <string name="player_select_speed">เลือกความเร็ว</string>
     <string name="player_change_voice_button">เปลี่ยนเสียง</string>
     <string name="player_added_to_queue">เพิ่มในคิวแล้ว</string>

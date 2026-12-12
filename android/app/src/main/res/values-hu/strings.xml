@@ -393,6 +393,8 @@
     <string name="player_more_options">Több</string>
     <string name="player_skip_back_10">Ugrás 10 másodperccel vissza</string>
     <string name="player_skip_forward_10">Ugrás 10 másodperccel előre</string>
+    <string name="player_skip_back_seconds">Ugrás %d másodperccel vissza</string>
+    <string name="player_skip_forward_seconds">Ugrás %d másodperccel előre</string>
     <string name="player_select_speed">Sebesség kiválasztása</string>
     <string name="player_change_voice_button">Hang módosítása</string>
     <string name="player_added_to_queue">Hozzáadva a sorhoz</string>

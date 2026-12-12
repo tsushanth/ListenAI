@@ -405,6 +405,8 @@
     <string name="player_more_options">Lagi</string>
     <string name="player_skip_back_10">Undur 10 saat</string>
     <string name="player_skip_forward_10">Maju 10 saat</string>
+    <string name="player_skip_back_seconds">Undur %d saat</string>
+    <string name="player_skip_forward_seconds">Maju %d saat</string>
     <string name="player_select_speed">Pilih kelajuan</string>
     <string name="player_change_voice_button">Tukar suara</string>
     <string name="player_added_to_queue">Ditambah ke giliran</string>

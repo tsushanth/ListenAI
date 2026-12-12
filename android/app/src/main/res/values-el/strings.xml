@@ -393,6 +393,8 @@
     <string name="player_more_options">Περισσότερα</string>
     <string name="player_skip_back_10">Παράλειψη 10 δευτερολέπτων πίσω</string>
     <string name="player_skip_forward_10">Παράλειψη 10 δευτερολέπτων μπροστά</string>
+    <string name="player_skip_back_seconds">Παράλειψη %d δευτερολέπτων πίσω</string>
+    <string name="player_skip_forward_seconds">Παράλειψη %d δευτερολέπτων μπροστά</string>
     <string name="player_select_speed">Επιλογή ταχύτητας</string>
     <string name="player_change_voice_button">Αλλαγή φωνής</string>
     <string name="player_added_to_queue">Προστέθηκε στην ουρά</string>

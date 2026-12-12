@@ -406,6 +406,8 @@
     <string name="player_more_options">Altro</string>
     <string name="player_skip_back_10">Salta indietro di 10 secondi</string>
     <string name="player_skip_forward_10">Salta avanti di 10 secondi</string>
+    <string name="player_skip_back_seconds">Salta indietro di %d secondi</string>
+    <string name="player_skip_forward_seconds">Salta avanti di %d secondi</string>
     <string name="player_select_speed">Seleziona velocità</string>
     <string name="player_change_voice_button">Cambia voce</string>
     <string name="player_added_to_queue">Aggiunto alla coda</string>

@@ -408,6 +408,8 @@
     <string name="player_more_options">Ещё</string>
     <string name="player_skip_back_10">Перемотка на 10 секунд назад</string>
     <string name="player_skip_forward_10">Перемотка на 10 секунд вперёд</string>
+    <string name="player_skip_back_seconds">Перемотка на %d секунд назад</string>
+    <string name="player_skip_forward_seconds">Перемотка на %d секунд вперёд</string>
     <string name="player_select_speed">Выбрать скорость</string>
     <string name="player_change_voice_button">Сменить голос</string>
     <string name="player_added_to_queue">Добавлено в очередь</string>

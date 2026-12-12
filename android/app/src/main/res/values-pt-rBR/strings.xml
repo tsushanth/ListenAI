@@ -406,6 +406,8 @@
     <string name="player_more_options">Mais</string>
     <string name="player_skip_back_10">Retroceder 10 segundos</string>
     <string name="player_skip_forward_10">Avançar 10 segundos</string>
+    <string name="player_skip_back_seconds">Retroceder %d segundos</string>
+    <string name="player_skip_forward_seconds">Avançar %d segundos</string>
     <string name="player_select_speed">Selecionar velocidade</string>
     <string name="player_change_voice_button">Alterar voz</string>
     <string name="player_added_to_queue">Adicionado à fila</string>

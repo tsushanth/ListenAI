@@ -410,6 +410,8 @@
     <string name="player_more_options">المزيد</string>
     <string name="player_skip_back_10">رجوع 10 ثوانٍ</string>
     <string name="player_skip_forward_10">تقديم 10 ثوانٍ</string>
+    <string name="player_skip_back_seconds">رجوع %d ثانية</string>
+    <string name="player_skip_forward_seconds">تقديم %d ثانية</string>
     <string name="player_select_speed">اختيار السرعة</string>
     <string name="player_change_voice_button">تغيير الصوت</string>
     <string name="player_added_to_queue">تمت الإضافة إلى قائمة الانتظار</string>
