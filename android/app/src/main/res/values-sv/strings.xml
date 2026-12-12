@@ -566,4 +566,14 @@
     <string name="gmail_err_api">Gmail-fel: %1$s</string>
     <string name="model_dl_failed">Nedladdningen misslyckades. Kontrollera anslutningen och försök igen.</string>
     <string name="system_tts_engine_name">ReadAloud AI-röster</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Radera mina användningsdata</string>
+    <string name="lifecycle_delete_subtitle">Tar bort den anonyma användningsposten vi har för den här installationen och stänger av delning av användning.</string>
+    <string name="lifecycle_delete_id">Installations-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Radera användningsdata?</string>
+    <string name="lifecycle_delete_confirm_body">Detta raderar användningsposten och eventuella svar vi har för installations-ID %1$s på vår server och stänger av delning av användning på den här telefonen. Det går inte att ångra.</string>
+    <string name="lifecycle_delete_confirm_ok">Radera</string>
+    <string name="lifecycle_delete_cancel">Avbryt</string>
+    <string name="lifecycle_delete_done">Dina användningsdata har raderats. Delning av användning är avstängd.</string>
+    <string name="lifecycle_delete_failed">Det gick inte att radera just nu. Inget har ändrats. Försök igen senare.</string>
 </resources>

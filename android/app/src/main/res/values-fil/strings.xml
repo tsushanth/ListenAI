@@ -630,4 +630,14 @@
     <string name="gmail_err_api">Error sa Gmail: %1$s</string>
     <string name="model_dl_failed">Nabigo ang pag-download. Suriin ang koneksyon mo at subukang muli.</string>
     <string name="system_tts_engine_name">Mga Boses ng ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Burahin ang aking data sa paggamit</string>
+    <string name="lifecycle_delete_subtitle">Inaalis ang anonymous na talaan ng paggamit na hawak namin para sa install na ito at ino-off ang pagbabahagi ng paggamit.</string>
+    <string name="lifecycle_delete_id">Install ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Burahin ang data sa paggamit?</string>
+    <string name="lifecycle_delete_confirm_body">Buburahin nito sa aming server ang talaan ng paggamit at anumang sagot na hawak namin para sa install ID %1$s, at ino-off ang pagbabahagi ng paggamit sa teleponong ito. Hindi na ito mababawi.</string>
+    <string name="lifecycle_delete_confirm_ok">Burahin</string>
+    <string name="lifecycle_delete_cancel">Kanselahin</string>
+    <string name="lifecycle_delete_done">Nabura na ang iyong data sa paggamit. Naka-off ang pagbabahagi ng paggamit.</string>
+    <string name="lifecycle_delete_failed">Hindi makapagbura ngayon. Walang binago. Subukan ulit mamaya.</string>
 </resources>

@@ -40,7 +40,8 @@ object HeartbeatPayload {
     }
 }
 
-enum class SendOutcome { SENT, RETRY_LATER }
+/** DELETED: the server says this install id was deleted (HTTP 410). The caller switches capture off on the device. */
+enum class SendOutcome { SENT, RETRY_LATER, DELETED }
 
 /**
  * POST {baseUrl}/v1/heartbeat with X-Report-Key. Never throws. 2xx = sent; everything else (network, 4xx, 5xx) = try again
@@ -60,7 +61,7 @@ class HeartbeatSender(
         if (appKey.isBlank()) return SendOutcome.RETRY_LATER
         return try {
             val r = client.post(u, mapOf("Content-Type" to "application/json; charset=utf-8", "X-Report-Key" to appKey), body.toByteArray(Charsets.UTF_8), 8_000, 8_000)
-            if (r.code in 200..299) SendOutcome.SENT else SendOutcome.RETRY_LATER
+            if (r.code in 200..299) SendOutcome.SENT else if (r.code == 410) SendOutcome.DELETED else SendOutcome.RETRY_LATER
         } catch (e: IOException) {
             SendOutcome.RETRY_LATER
         } catch (e: RuntimeException) {
@@ -70,14 +71,14 @@ class HeartbeatSender(
 
     companion object {
         /** https only (http for localhost tests). */
-        fun validUrl(base: String): String? {
+        fun validUrl(base: String, path: String = "/v1/heartbeat"): String? {
             val b = base.trim().trimEnd('/')
             if (b.isEmpty()) return null
             val uri = try { URI(b) } catch (e: Exception) { return null }
             val host = uri.host ?: return null
             val local = host == "localhost" || host == "127.0.0.1"
             if (uri.scheme != "https" && !(uri.scheme == "http" && local)) return null
-            return "$b/v1/heartbeat"
+            return "$b$path"
         }
     }
 }

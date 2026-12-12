@@ -636,4 +636,14 @@
     <string name="gmail_err_api">Ошибка Gmail: %1$s</string>
     <string name="model_dl_failed">Не удалось скачать. Проверьте подключение и повторите попытку.</string>
     <string name="system_tts_engine_name">Голоса ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Удалить мои данные об использовании</string>
+    <string name="lifecycle_delete_subtitle">Удаляет анонимную запись об использовании, которую мы храним для этой установки, и отключает передачу данных об использовании.</string>
+    <string name="lifecycle_delete_id">ID установки: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Удалить данные об использовании?</string>
+    <string name="lifecycle_delete_confirm_body">Это удалит с нашего сервера запись об использовании и все ответы, которые мы храним для ID установки %1$s, и отключит передачу данных об использовании на этом телефоне. Это действие нельзя отменить.</string>
+    <string name="lifecycle_delete_confirm_ok">Удалить</string>
+    <string name="lifecycle_delete_cancel">Отмена</string>
+    <string name="lifecycle_delete_done">Ваши данные об использовании удалены. Передача отключена.</string>
+    <string name="lifecycle_delete_failed">Сейчас удалить не удалось. Ничего не изменилось. Повторите попытку позже.</string>
 </resources>

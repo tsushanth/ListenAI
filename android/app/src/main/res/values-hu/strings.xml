@@ -566,4 +566,14 @@
     <string name="gmail_err_api">Gmail-hiba: %1$s</string>
     <string name="model_dl_failed">A letöltés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="system_tts_engine_name">ReadAloud AI hangok</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Használati adataim törlése</string>
+    <string name="lifecycle_delete_subtitle">Eltávolítja a telepítéshez tárolt névtelen használati rekordot, és kikapcsolja a használati adatok megosztását.</string>
+    <string name="lifecycle_delete_id">Telepítési azonosító: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Törli a használati adatokat?</string>
+    <string name="lifecycle_delete_confirm_body">Ez törli a szerverünkről a(z) %1$s telepítési azonosítóhoz tárolt használati rekordot és minden választ, és kikapcsolja a használati adatok megosztását ezen a telefonon. Ez nem vonható vissza.</string>
+    <string name="lifecycle_delete_confirm_ok">Törlés</string>
+    <string name="lifecycle_delete_cancel">Mégse</string>
+    <string name="lifecycle_delete_done">A használati adataid törölve lettek. A megosztás ki van kapcsolva.</string>
+    <string name="lifecycle_delete_failed">Most nem sikerült törölni. Semmi sem változott. Próbáld újra később.</string>
 </resources>

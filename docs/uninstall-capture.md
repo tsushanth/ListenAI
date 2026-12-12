@@ -20,6 +20,12 @@ captured directly. This feature does the closest things that work:
 
 The install id lives in `noBackupFilesDir` so Auto Backup does not copy it to a new phone.
 
+## Delete my usage data (owner decision 2026-12-11)
+
+Settings, under the analytics switch (visible only while the feature is on and analytics are allowed): shows the install id (selectable), asks to confirm, then `POST {base}/v1/delete {"app","iid"}` with `X-Report-Key`. The server deletes the install row and every feedback row for that id, answers 200 (also on a repeat, so the call is idempotent) and refuses the id afterwards (HTTP 410 `{"ok":false,"deleted":true}` on heartbeat and answers). Only after the server confirms does the app turn analytics off (`AnalyticsConsent.setGranted(false)`: the Firebase choice and the lifecycle record share one switch) and wipe the local id; a failure changes nothing and can be retried. A 410 on the daily heartbeat does the same, so an id deleted by email by the owner also stops sending. Re-enabling the switch creates a new random id with no link to the old one. Not covered: aggregate counts with no install id, anything already sent to Firebase, and queued feedback answers on the phone (they are dropped by the server's 410 if ever sent). Owner-only path by id: `sql/admin_delete_by_install_id.sql` in the report folder.
+`RECEIVE_BOOT_COMPLETED` is allowed in the manifest (WorkManager merges it in anyway) so the daily check-in is rescheduled after a reboot; `FOREGROUND_SERVICE` was already declared for playback.
+Strings: `lifecycle_delete_*` in English and the 29 shipped locales (machine-translated, no native read).
+
 ## Before turning it on
 
 - Consent wording: done in this PR for the consent dialog and the Settings subtitle (`analytics_consent_body_lifecycle`, `settings_analytics_subtitle_lifecycle`) in English and all 29 shipped locales. The translations are machine-written and need a native read. Keys to translate when the feedback prompts are localized: `feedback_prompt_send`, `feedback_prompt_not_now`, `feedback_prompt_never`, `feedback_prompt_note_hint`, `lifecycle_row_title`, `lifecycle_row_subtitle` (all `translatable="false"` today), plus the question and option texts in `ReadAloudSignals`.

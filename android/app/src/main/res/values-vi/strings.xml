@@ -627,4 +627,14 @@
     <string name="gmail_err_api">Lỗi Gmail: %1$s</string>
     <string name="model_dl_failed">Tải xuống thất bại. Hãy kiểm tra kết nối rồi thử lại.</string>
     <string name="system_tts_engine_name">Giọng ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Xóa dữ liệu sử dụng của tôi</string>
+    <string name="lifecycle_delete_subtitle">Xóa bản ghi sử dụng ẩn danh mà chúng tôi lưu cho lần cài đặt này và tắt chia sẻ dữ liệu sử dụng.</string>
+    <string name="lifecycle_delete_id">ID cài đặt: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Xóa dữ liệu sử dụng?</string>
+    <string name="lifecycle_delete_confirm_body">Thao tác này xóa khỏi máy chủ của chúng tôi bản ghi sử dụng và mọi câu trả lời được lưu cho ID cài đặt %1$s, đồng thời tắt chia sẻ dữ liệu sử dụng trên điện thoại này. Không thể hoàn tác.</string>
+    <string name="lifecycle_delete_confirm_ok">Xóa</string>
+    <string name="lifecycle_delete_cancel">Hủy</string>
+    <string name="lifecycle_delete_done">Dữ liệu sử dụng của bạn đã được xóa. Chia sẻ dữ liệu sử dụng đang tắt.</string>
+    <string name="lifecycle_delete_failed">Hiện không thể xóa. Không có gì thay đổi. Vui lòng thử lại sau.</string>
 </resources>

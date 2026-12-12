@@ -630,4 +630,14 @@
     <string name="gmail_err_api">Gmail-Fehler: %1$s</string>
     <string name="model_dl_failed">Download fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="system_tts_engine_name">ReadAloud-AI-Stimmen</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Meine Nutzungsdaten löschen</string>
+    <string name="lifecycle_delete_subtitle">Entfernt den anonymen Nutzungsdatensatz, den wir für diese Installation speichern, und schaltet die Weitergabe von Nutzungsdaten aus.</string>
+    <string name="lifecycle_delete_id">Installations-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Nutzungsdaten löschen?</string>
+    <string name="lifecycle_delete_confirm_body">Dadurch werden der Nutzungsdatensatz und alle Antworten, die wir für die Installations-ID %1$s auf unserem Server speichern, gelöscht und die Weitergabe von Nutzungsdaten auf diesem Telefon ausgeschaltet. Das lässt sich nicht rückgängig machen.</string>
+    <string name="lifecycle_delete_confirm_ok">Löschen</string>
+    <string name="lifecycle_delete_cancel">Abbrechen</string>
+    <string name="lifecycle_delete_done">Deine Nutzungsdaten wurden gelöscht. Die Weitergabe ist ausgeschaltet.</string>
+    <string name="lifecycle_delete_failed">Löschen ist gerade nicht möglich. Es wurde nichts geändert. Bitte versuche es später erneut.</string>
 </resources>

@@ -630,4 +630,14 @@
     <string name="gmail_err_api">Error de Gmail: %1$s</string>
     <string name="model_dl_failed">La descarga falló. Comprueba tu conexión e inténtalo de nuevo.</string>
     <string name="system_tts_engine_name">Voces de ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Eliminar mis datos de uso</string>
+    <string name="lifecycle_delete_subtitle">Elimina el registro de uso anónimo que tenemos de esta instalación y desactiva el uso compartido de datos de uso.</string>
+    <string name="lifecycle_delete_id">ID de instalación: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">¿Eliminar los datos de uso?</string>
+    <string name="lifecycle_delete_confirm_body">Esto elimina de nuestro servidor el registro de uso y las respuestas que tenemos para el ID de instalación %1$s, y desactiva el uso compartido de datos de uso en este teléfono. No se puede deshacer.</string>
+    <string name="lifecycle_delete_confirm_ok">Eliminar</string>
+    <string name="lifecycle_delete_cancel">Cancelar</string>
+    <string name="lifecycle_delete_done">Tus datos de uso se han eliminado. El uso compartido está desactivado.</string>
+    <string name="lifecycle_delete_failed">No se pudo eliminar ahora. No se cambió nada. Inténtalo de nuevo más tarde.</string>
 </resources>

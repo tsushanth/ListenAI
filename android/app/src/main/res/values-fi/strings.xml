@@ -566,4 +566,14 @@
     <string name="gmail_err_api">Gmail-virhe: %1$s</string>
     <string name="model_dl_failed">Lataus epäonnistui. Tarkista yhteytesi ja yritä uudelleen.</string>
     <string name="system_tts_engine_name">ReadAloud AI -äänet</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Poista käyttötietoni</string>
+    <string name="lifecycle_delete_subtitle">Poistaa tästä asennuksesta säilyttämämme anonyymin käyttötietueen ja poistaa käyttötietojen jakamisen käytöstä.</string>
+    <string name="lifecycle_delete_id">Asennuksen tunnus: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Poistetaanko käyttötiedot?</string>
+    <string name="lifecycle_delete_confirm_body">Tämä poistaa palvelimeltamme asennuksen tunnuksen %1$s käyttötietueen ja mahdolliset vastaukset sekä poistaa käyttötietojen jakamisen käytöstä tässä puhelimessa. Tätä ei voi peruuttaa.</string>
+    <string name="lifecycle_delete_confirm_ok">Poista</string>
+    <string name="lifecycle_delete_cancel">Peruuta</string>
+    <string name="lifecycle_delete_done">Käyttötietosi poistettiin. Käyttötietojen jakaminen on pois päältä.</string>
+    <string name="lifecycle_delete_failed">Poistaminen ei onnistunut juuri nyt. Mitään ei muutettu. Yritä myöhemmin uudelleen.</string>
 </resources>

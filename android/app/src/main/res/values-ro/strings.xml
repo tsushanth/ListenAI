@@ -569,4 +569,14 @@
     <string name="gmail_err_api">Eroare Gmail: %1$s</string>
     <string name="model_dl_failed">Descărcarea a eșuat. Verifică conexiunea și încearcă din nou.</string>
     <string name="system_tts_engine_name">Voci ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Șterge datele mele de utilizare</string>
+    <string name="lifecycle_delete_subtitle">Elimină înregistrarea anonimă de utilizare pe care o păstrăm pentru această instalare și dezactivează partajarea datelor de utilizare.</string>
+    <string name="lifecycle_delete_id">ID instalare: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Ștergi datele de utilizare?</string>
+    <string name="lifecycle_delete_confirm_body">Aceasta șterge de pe serverul nostru înregistrarea de utilizare și răspunsurile păstrate pentru ID-ul de instalare %1$s și dezactivează partajarea datelor de utilizare pe acest telefon. Nu poate fi anulată.</string>
+    <string name="lifecycle_delete_confirm_ok">Șterge</string>
+    <string name="lifecycle_delete_cancel">Anulează</string>
+    <string name="lifecycle_delete_done">Datele tale de utilizare au fost șterse. Partajarea este dezactivată.</string>
+    <string name="lifecycle_delete_failed">Acum nu s-a putut șterge. Nu s-a modificat nimic. Încearcă din nou mai târziu.</string>
 </resources>

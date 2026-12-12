@@ -627,4 +627,14 @@
     <string name="gmail_err_api">ข้อผิดพลาดของ Gmail: %1$s</string>
     <string name="model_dl_failed">ดาวน์โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="system_tts_engine_name">เสียง ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">ลบข้อมูลการใช้งานของฉัน</string>
+    <string name="lifecycle_delete_subtitle">ลบบันทึกการใช้งานแบบไม่ระบุตัวตนที่เราเก็บไว้สำหรับการติดตั้งนี้ และปิดการแชร์ข้อมูลการใช้งาน</string>
+    <string name="lifecycle_delete_id">รหัสการติดตั้ง: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">ลบข้อมูลการใช้งานหรือไม่</string>
+    <string name="lifecycle_delete_confirm_body">การดำเนินการนี้จะลบบันทึกการใช้งานและคำตอบใดๆ ที่เราเก็บไว้สำหรับรหัสการติดตั้ง %1$s ออกจากเซิร์ฟเวอร์ของเรา และปิดการแชร์ข้อมูลการใช้งานบนโทรศัพท์เครื่องนี้ ไม่สามารถย้อนกลับได้</string>
+    <string name="lifecycle_delete_confirm_ok">ลบ</string>
+    <string name="lifecycle_delete_cancel">ยกเลิก</string>
+    <string name="lifecycle_delete_done">ลบข้อมูลการใช้งานของคุณแล้ว การแชร์ข้อมูลการใช้งานปิดอยู่</string>
+    <string name="lifecycle_delete_failed">ไม่สามารถลบได้ในขณะนี้ ไม่มีการเปลี่ยนแปลงใดๆ โปรดลองอีกครั้งในภายหลัง</string>
 </resources>

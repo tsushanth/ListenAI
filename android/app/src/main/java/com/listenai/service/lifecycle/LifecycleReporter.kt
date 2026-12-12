@@ -151,10 +151,23 @@ object LifecycleReporter {
         val sender = HeartbeatSender(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY)
         if (!sender.configured) return
         val body = HeartbeatPayload.build(r.snapshot(), facts(c))
-        when (sender.send(body)) {
-            SendOutcome.SENT -> r.markHeartbeatSent(now)
-            SendOutcome.RETRY_LATER -> r.markHeartbeatFailed(now)
-        }
+        LifecycleDeletion.afterHeartbeat(sender.send(body), r, now, ::stopCapture)
+    }
+
+    /**
+     * Settings > "Delete my data". Blocking network call: run it off the main thread. Asks the server to delete every record for
+     * this install id; only when the server confirms does capture switch off on this phone (the local id and counters are wiped).
+     * A failure changes nothing, so the person can try again.
+     */
+    fun deleteMyData(): DeleteOutcome = LifecycleDeletion.deleteMyData(
+        active = on, installId = recorder()?.snapshot()?.installId?.takeIf { it.isNotEmpty() },
+        deleter = DataDeleter(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY), stopCapture = ::stopCapture,
+    )
+
+    /** Capture off on this device after a deletion (the person's, or the server's 410): same path as withdrawing the analytics choice. */
+    private fun stopCapture() {
+        val m = AnalyticsConsent.get()
+        if (m != null) m.setGranted(false) else onConsentChanged(false)
     }
 
     private fun facts(c: Context): DeviceFacts {

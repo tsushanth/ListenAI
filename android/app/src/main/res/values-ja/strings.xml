@@ -627,4 +627,14 @@
     <string name="gmail_err_api">Gmail エラー: %1$s</string>
     <string name="model_dl_failed">ダウンロードに失敗しました。接続を確認してもう一度お試しください。</string>
     <string name="system_tts_engine_name">ReadAloud AI の音声</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">使用データを削除</string>
+    <string name="lifecycle_delete_subtitle">このインストールについて保管している匿名の使用記録を削除し、使用データの共有をオフにします。</string>
+    <string name="lifecycle_delete_id">インストール ID：%1$s</string>
+    <string name="lifecycle_delete_confirm_title">使用データを削除しますか？</string>
+    <string name="lifecycle_delete_confirm_body">インストール ID %1$s について当社サーバーに保管している使用記録と回答をすべて削除し、この端末での使用データの共有をオフにします。この操作は元に戻せません。</string>
+    <string name="lifecycle_delete_confirm_ok">削除</string>
+    <string name="lifecycle_delete_cancel">キャンセル</string>
+    <string name="lifecycle_delete_done">使用データを削除しました。使用データの共有はオフです。</string>
+    <string name="lifecycle_delete_failed">現在は削除できません。何も変更されていません。後でもう一度お試しください。</string>
 </resources>

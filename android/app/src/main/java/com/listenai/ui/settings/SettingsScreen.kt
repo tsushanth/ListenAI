@@ -42,6 +42,7 @@ import com.kreativekoala.crosspromokit.view.CrossPromoSection
 import com.kreativekoala.paywallkit.models.PaywallFeature
 import com.kreativekoala.paywallkit.models.PaywallTheme
 import com.kreativekoala.paywallkit.view.PaywallPreview
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
@@ -430,6 +431,7 @@ fun SettingsScreen(
                 HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
 
                 AnalyticsConsentRow()
+                LifecycleDeleteRow()
 
                 SettingsRow(
                     icon = Icons.Default.Policy,
@@ -1080,6 +1082,74 @@ private fun AnalyticsConsentRow() {
     }
 
     HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
+}
+
+/**
+ * "Delete my usage data": shown only while the install lifecycle record is actually being collected (feature on, analytics allowed),
+ * so it is hidden while the flag is off. Shows the install id (selectable, to copy or email us), asks to confirm, then asks the
+ * server to delete everything for that id and turns capture off on this phone. A failure changes nothing.
+ */
+@Composable
+private fun LifecycleDeleteRow() {
+    val manager = AnalyticsConsent.get() ?: return
+    val consent by manager.state.collectAsState()
+    var confirm by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val installId = remember(consent) {
+        if (com.listenai.service.lifecycle.LifecycleReporter.featureOn && com.listenai.service.lifecycle.LifecycleReporter.enabled)
+            com.listenai.service.lifecycle.LifecycleReporter.installId() else null
+    } ?: return
+
+    SettingsRow(
+        icon = Icons.Default.DeleteSweep,
+        iconColor = Red,
+        title = stringResource(R.string.lifecycle_delete_title),
+        subtitle = stringResource(R.string.lifecycle_delete_subtitle),
+        onClick = { confirm = true }
+    )
+    androidx.compose.foundation.text.selection.SelectionContainer {
+        Text(
+            text = stringResource(R.string.lifecycle_delete_id, installId),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 64.dp, end = 16.dp, bottom = 8.dp)
+        )
+    }
+    HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
+
+    if (confirm) {
+        AlertDialog(
+            onDismissRequest = { if (!busy) confirm = false },
+            title = { Text(stringResource(R.string.lifecycle_delete_confirm_title)) },
+            text = {
+                androidx.compose.foundation.text.selection.SelectionContainer {
+                    Text(stringResource(R.string.lifecycle_delete_confirm_body, installId))
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = !busy,
+                    onClick = {
+                        busy = true
+                        // The toast is posted from this coroutine, not from composition: on success the row leaves the screen (capture is off).
+                        scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                            val out = com.listenai.service.lifecycle.LifecycleReporter.deleteMyData()
+                            val msg = if (out == com.listenai.service.lifecycle.DeleteOutcome.DELETED) R.string.lifecycle_delete_done else R.string.lifecycle_delete_failed
+                            val app = context.applicationContext
+                            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                                android.widget.Toast.makeText(app, app.getString(msg), android.widget.Toast.LENGTH_LONG).show()
+                            }
+                            busy = false
+                            confirm = false
+                        }
+                    }
+                ) { Text(stringResource(R.string.lifecycle_delete_confirm_ok)) }
+            },
+            dismissButton = { TextButton(enabled = !busy, onClick = { confirm = false }) { Text(stringResource(R.string.lifecycle_delete_cancel)) } }
+        )
+    }
 }
 
 @Composable

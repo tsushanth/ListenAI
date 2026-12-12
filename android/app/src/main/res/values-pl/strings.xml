@@ -636,4 +636,14 @@
     <string name="gmail_err_api">Błąd Gmaila: %1$s</string>
     <string name="model_dl_failed">Pobieranie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="system_tts_engine_name">Głosy ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Usuń moje dane o użytkowaniu</string>
+    <string name="lifecycle_delete_subtitle">Usuwa anonimowy rekord użytkowania, który przechowujemy dla tej instalacji, i wyłącza udostępnianie danych o użytkowaniu.</string>
+    <string name="lifecycle_delete_id">ID instalacji: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Usunąć dane o użytkowaniu?</string>
+    <string name="lifecycle_delete_confirm_body">To usuwa z naszego serwera rekord użytkowania i wszystkie odpowiedzi przechowywane dla ID instalacji %1$s oraz wyłącza udostępnianie danych o użytkowaniu na tym telefonie. Nie można tego cofnąć.</string>
+    <string name="lifecycle_delete_confirm_ok">Usuń</string>
+    <string name="lifecycle_delete_cancel">Anuluj</string>
+    <string name="lifecycle_delete_done">Twoje dane o użytkowaniu zostały usunięte. Udostępnianie jest wyłączone.</string>
+    <string name="lifecycle_delete_failed">Nie można teraz usunąć. Nic nie zostało zmienione. Spróbuj ponownie później.</string>
 </resources>

@@ -627,4 +627,14 @@
     <string name="gmail_err_api">Kesalahan Gmail: %1$s</string>
     <string name="model_dl_failed">Unduhan gagal. Periksa koneksi Anda lalu coba lagi.</string>
     <string name="system_tts_engine_name">Suara ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Hapus data penggunaan saya</string>
+    <string name="lifecycle_delete_subtitle">Menghapus catatan penggunaan anonim yang kami simpan untuk instalasi ini dan mematikan berbagi penggunaan.</string>
+    <string name="lifecycle_delete_id">ID instalasi: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Hapus data penggunaan?</string>
+    <string name="lifecycle_delete_confirm_body">Ini menghapus catatan penggunaan dan jawaban apa pun yang kami simpan untuk ID instalasi %1$s dari server kami dan mematikan berbagi penggunaan di ponsel ini. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="lifecycle_delete_confirm_ok">Hapus</string>
+    <string name="lifecycle_delete_cancel">Batal</string>
+    <string name="lifecycle_delete_done">Data penggunaan Anda telah dihapus. Berbagi penggunaan dimatikan.</string>
+    <string name="lifecycle_delete_failed">Tidak dapat menghapus sekarang. Tidak ada yang diubah. Silakan coba lagi nanti.</string>
 </resources>
