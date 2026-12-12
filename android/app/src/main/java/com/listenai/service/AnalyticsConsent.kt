@@ -58,7 +58,7 @@ object AnalyticsConsent {
             override fun read() = prefs.getInt(KEY, 0)
             override fun write(value: Int) { prefs.edit().putInt(KEY, value).apply() }
         }
-        manager = AnalyticsConsentManager(store) { FirebaseAnalyticsHelper.applyConsent(it) }
+        manager = AnalyticsConsentManager(store) { FirebaseAnalyticsHelper.applyConsent(it); com.listenai.service.lifecycle.LifecycleReporter.onConsentChanged(it) }
             .also { it.applyStored() }
     }
 

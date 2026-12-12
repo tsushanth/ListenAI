@@ -24,3 +24,7 @@ project(":ratingkit").projectDir = file("/Users/sushanthtiruvaipati/Documents/Gi
 
 include(":crosspromokit")
 project(":crosspromokit").projectDir = file("/Users/sushanthtiruvaipati/Documents/GitHub/CrossPromoKit-Android/crosspromokit")
+
+// Feedback prompts (headless engine: policy, offline queue, transport). Same sibling-checkout pattern as the kits above.
+include(":usersignal")
+project(":usersignal").projectDir = file("/Users/sushanthtiruvaipati/Documents/GitHub/UserSignalKit-Android/usersignal")

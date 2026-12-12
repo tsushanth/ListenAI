@@ -78,6 +78,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // Install lifecycle + feedback prompts (no-ops while the feature is off). A rotation is not a new session.
+        if (savedInstanceState == null) {
+            val daysAway = com.listenai.service.lifecycle.LifecycleReporter.onSessionStart()
+            com.listenai.service.lifecycle.FeedbackPrompts.onColdStart(this, daysAway)
+        }
+
         // Initialize onboarding manager
         onboardingManager = OnboardingManager.getInstance(this)
 
@@ -111,6 +117,8 @@ class MainActivity : AppCompatActivity() {
             ListenAITheme {
                 // Opt-in analytics choice; draws over everything while unanswered.
                 AnalyticsConsentDialog()
+                // One optional feedback question at a risk moment; draws nothing unless a prompt is pending.
+                com.listenai.ui.feedback.FeedbackPromptHost()
                 val hasCompletedOnboarding by onboardingManager.hasCompletedOnboarding.collectAsState()
                 val isPremium by revenueCatManager.isPremium.collectAsState()
                 val packages by revenueCatManager.packages.collectAsState()
@@ -226,6 +234,11 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        com.listenai.service.lifecycle.FeedbackPrompts.onUiVisible(true)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleOAuthRedirect(intent)
@@ -251,6 +264,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
+        com.listenai.service.lifecycle.FeedbackPrompts.onUiVisible(false)
         // Keep the home-screen widget's "continue listening" card current.
         lifecycleScope.launch { runCatching { ReadAloudWidget().updateAll(applicationContext) } }
     }
