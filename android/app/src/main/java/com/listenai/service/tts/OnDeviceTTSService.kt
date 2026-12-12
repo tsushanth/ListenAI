@@ -312,10 +312,14 @@ class OnDeviceTTSService(private val context: Context) : TTSService {
             return files[0]
         }
 
-        // For multiple files, concatenate them
-        // Note: A full implementation would use MediaMuxer or similar
-        // For simplicity, we'll just return the first file for now
-        // TODO: Implement proper audio concatenation using MediaMuxer
+        // synthesizeToFile writes 16-bit PCM WAV, so join the PCM payloads directly (no MediaMuxer needed).
+        // If an engine produced something else (non-PCM, mismatched rates), keep the old behaviour of
+        // returning the first section rather than failing the whole synthesis.
+        val merged = File(context.cacheDir, "merged_${UUID.randomUUID()}.wav")
+        if (PlatformLanguageSynth.concatWavs(files, merged) != null) {
+            return merged
+        }
+        merged.delete()
         return files[0]
     }
 
