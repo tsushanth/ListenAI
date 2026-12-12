@@ -118,7 +118,8 @@ fun PlayerScreen(
     ttsCoordinator: TTSCoordinator = koinInject(),
     ttsNotificationService: TTSNotificationService = koinInject(),
     voiceCloningService: VoiceCloningService = koinInject(),
-    bookmarkDao: BookmarkDao = koinInject()
+    bookmarkDao: BookmarkDao = koinInject(),
+    settingsManager: com.listenai.service.settings.SettingsManager = koinInject()
 ) {
     var playerState by remember { mutableStateOf<PlayerState>(PlayerState.Loading) }
     // Audio file whose word timings (sidecar next to it) drive word-level highlighting; null = paragraph highlighting only.
@@ -337,6 +338,8 @@ fun PlayerScreen(
     val latestArticle by rememberUpdatedState(currentArticle)
     var resumeAppliedFor by remember { mutableStateOf<String?>(null) }
     var startLoggedFor by remember { mutableStateOf<String?>(null) }
+    // Settings "Sleep timer default" is started once per player session, not again on auto-advanced chapters.
+    var sleepDefaultApplied by remember { mutableStateOf(false) }
 
     fun savePosition(reason: String = "") {
         val article = latestArticle
@@ -363,6 +366,14 @@ fun PlayerScreen(
             language = readingLanguage,
         )
         if (AppOpenTracker.markListened()) FirebaseAnalyticsHelper.logFirstListen()
+        val ps = latestPlayback
+        SleepTimerDefault.minutesToStart(
+            settingsManager.sleepTimerDefault.value, ps.sleepTimerRemaining, ps.stopAtEndOfArticle, sleepDefaultApplied
+        )?.let { minutes ->
+            playbackService.setSleepTimer(minutes)
+            Toast.makeText(context, context.getString(R.string.player_sleep_timer_set, minutes), Toast.LENGTH_SHORT).show()
+        }
+        sleepDefaultApplied = true
     }
 
     // Reopened a partly listened article: jump back to where the user left off.
