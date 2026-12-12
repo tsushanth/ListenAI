@@ -1,6 +1,12 @@
 package com.listenai.ui.playback
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.ScrollState
@@ -15,6 +21,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -47,7 +54,9 @@ import com.listenai.data.models.VoicePreset
 import com.listenai.data.repository.ArticleRepository
 import com.listenai.service.playback.AudioPlaybackService
 import com.listenai.service.playback.AudioPlaybackStatus
+import com.listenai.service.playback.NotificationPermissionPolicy
 import com.listenai.service.playback.PlayerMode
+import com.listenai.service.tts.SynthesisForegroundGuard
 import com.listenai.service.tts.TTSCoordinator
 import com.listenai.service.tts.TTSError
 import com.listenai.service.notification.TTSNotificationService
@@ -87,6 +96,12 @@ sealed class PlayerState {
     data class QuotaExceeded(val remaining: Int, val required: Int, val article: Article) : PlayerState()
     data class RateLimited(val retryAfterSeconds: Int, val article: Article) : PlayerState()
 }
+
+/**
+ * Scope for the synthesis job. Not tied to the screen, so that a preview that is already playing keeps getting its
+ * full audio after the user leaves the screen or the activity is destroyed (see the dispose handler in PlayerScreen).
+ */
+private val synthesisScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -378,7 +393,33 @@ fun PlayerScreen(
     val synthesisJob = remember { com.listenai.service.tts.LatestJob() }
     // The language / voice pick handlers run one at a time too, so a quick second pick replaces the first.
     val selectionJob = remember { com.listenai.service.tts.LatestJob() }
-    DisposableEffect(Unit) { onDispose { synthesisJob.cancel(); selectionJob.cancel() } }
+    // Set when the screen has been left; a synthesis that outlives it must not take over the player from other audio.
+    val screenLeft = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
+    DisposableEffect(Unit) {
+        onDispose {
+            screenLeft.set(true)
+            // Leaving the screen stops a synthesis nobody is listening to. A preview that is already playing keeps
+            // its synthesis, so the audio carries on into the full version while the app is in the background.
+            val playing = playbackService.playbackState.value
+            val previewPlaying = playing.playerMode == PlayerMode.PREVIEW && playing.articleId == currentArticleId &&
+                (playing.status == AudioPlaybackStatus.PLAYING || playing.status == AudioPlaybackStatus.LOADING)
+            if (!previewPlaying) synthesisJob.cancel()
+            selectionJob.cancel()
+        }
+    }
+
+    // Playing in the background shows a media notification with lock-screen controls; Android 13+ needs the user's
+    // OK for notifications. Asked once, at the first play. If the user says no, audio still plays.
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    fun askForNotificationsOnce() {
+        val prefs = context.getSharedPreferences(NotificationPermissionPolicy.PREFS, android.content.Context.MODE_PRIVATE)
+        val granted = Build.VERSION.SDK_INT < 33 ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        if (NotificationPermissionPolicy.shouldAsk(Build.VERSION.SDK_INT, granted, prefs.getBoolean(NotificationPermissionPolicy.KEY_ASKED, false))) {
+            prefs.edit().putBoolean(NotificationPermissionPolicy.KEY_ASKED, true).apply()
+            runCatching { notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) }
+        }
+    }
 
     // Function to start synthesis and play
     fun startSynthesisAndPlay(article: Article) {
@@ -387,6 +428,7 @@ fun PlayerScreen(
         // Reset preview tracking
         hasStartedPreviewPlayback = false
         synthesisJob.cancel()
+        askForNotificationsOnce()
 
         // Check if audio already exists
         if (article.audioFileUrl != null) {
@@ -408,7 +450,7 @@ fun PlayerScreen(
         switchedToOffline = false
         playerState = PlayerState.Synthesizing(article, 0f)
 
-        synthesisJob.launch(scope) { isCurrent ->
+        synthesisJob.launch(synthesisScope) { isCurrent ->
             try {
                 // Articles imported before language detection were all stamped "en"; re-check once
                 // so a Spanish PDF from last month is read in Spanish, not mangled by an English voice.
@@ -433,7 +475,9 @@ fun PlayerScreen(
 
                 android.util.Log.d("PlayerScreen", "Using voice: ${voice.name} (${voice.kokoroVoiceId ?: voice.providerVoiceId})")
 
-                val result = ttsCoordinator.synthesize(
+                // Keeps the process (and its network) alive while the screen is off or the app is in the background.
+                SynthesisForegroundGuard.acquire(context)
+                val result = try { ttsCoordinator.synthesize(
                     text = article.rawText,
                     voice = voice,
                     language = language,
@@ -452,7 +496,7 @@ fun PlayerScreen(
                             android.util.Log.d("PlayerScreen", "Preview ready! Starting preview playback: $previewUrl (${previewDuration}s)")
 
                             // Start preview playback on main thread (ExoPlayer requirement)
-                            scope.launch(Dispatchers.Main) {
+                            synthesisScope.launch(Dispatchers.Main) {
                                 if (!isCurrent()) return@launch
                                 playbackService.play(article, previewUrl, PlayerMode.PREVIEW, previewDuration)
                                 playerState = PlayerState.Playing(article)
@@ -460,7 +504,7 @@ fun PlayerScreen(
                         }
                       }
                     }
-                )
+                ) } finally { SynthesisForegroundGuard.release(context) }
 
                 // A newer synthesis (another voice or language) has replaced this one: its audio is for the wrong
                 // voice or language, so it must not be saved, played or shown.
@@ -499,8 +543,14 @@ fun PlayerScreen(
 
                 // Start playback on main thread (ExoPlayer requirement)
                 withContext(Dispatchers.Main) {
+                    // The user may have left the screen while the preview played and started something else:
+                    // the finished audio is saved, but it must not take over the player.
+                    val nowPlaying = playbackService.playbackState.value
+                    if (screenLeft.get() && nowPlaying.articleId != null && nowPlaying.articleId != article.id && nowPlaying.status != AudioPlaybackStatus.IDLE) {
+                        return@withContext
+                    }
                     // If we were playing preview, seamlessly swap to full audio
-                    if (hasStartedPreviewPlayback && playbackState.playerMode == PlayerMode.PREVIEW) {
+                    if (hasStartedPreviewPlayback && nowPlaying.playerMode == PlayerMode.PREVIEW) {
                         android.util.Log.d("PlayerScreen", "Swapping from preview to full audio")
                         playbackService.swapToFullAudio(audioFile.absolutePath)
                     } else {
@@ -588,7 +638,7 @@ fun PlayerScreen(
         hasStartedPreviewPlayback = false
 
         // Clear existing audio URL and update voice ID immediately
-        synthesisJob.launch(scope) { isCurrent ->
+        synthesisJob.launch(synthesisScope) { isCurrent ->
             // Update voiceId immediately so "Try Again" uses correct voice
             articleRepository.updateSynthesisStatus(
                 id = article.id,
@@ -609,7 +659,8 @@ fun PlayerScreen(
             try {
                 android.util.Log.d("PlayerScreen", "Regenerating with voice: ${voice.name}")
 
-                val result = ttsCoordinator.synthesize(
+                SynthesisForegroundGuard.acquire(context)
+                val result = try { ttsCoordinator.synthesize(
                     text = article.rawText,
                     voice = voice,
                     forceOnDevice = forceOnDevice,
@@ -630,7 +681,7 @@ fun PlayerScreen(
                             android.util.Log.d("PlayerScreen", "Preview ready during regeneration: $previewUrl (${previewDuration}s)")
 
                             // Start preview playback on main thread (ExoPlayer requirement)
-                            scope.launch(Dispatchers.Main) {
+                            synthesisScope.launch(Dispatchers.Main) {
                                 if (!isCurrent()) return@launch
                                 playbackService.play(article, previewUrl, PlayerMode.PREVIEW, previewDuration)
                                 playerState = PlayerState.Playing(article)
@@ -638,7 +689,7 @@ fun PlayerScreen(
                         }
                       }
                     }
-                )
+                ) } finally { SynthesisForegroundGuard.release(context) }
 
                 if (!isCurrent()) {
                     runCatching { result.audioFile.delete() }
@@ -670,6 +721,10 @@ fun PlayerScreen(
                 withContext(Dispatchers.Main) {
                     // If we were playing preview, seamlessly swap to full audio
                     val currentPlaybackState = playbackService.playbackState.value
+                    if (screenLeft.get() && currentPlaybackState.articleId != null && currentPlaybackState.articleId != article.id &&
+                        currentPlaybackState.status != AudioPlaybackStatus.IDLE) {
+                        return@withContext
+                    }
                     if (hasStartedPreviewPlayback && currentPlaybackState.playerMode == PlayerMode.PREVIEW) {
                         android.util.Log.d("PlayerScreen", "Swapping from preview to full audio (regeneration)")
                         playbackService.swapToFullAudio(audioFile.absolutePath)
