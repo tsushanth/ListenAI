@@ -47,4 +47,24 @@ class QueueManagerTest {
 
         assertNull(queue.advanceAfter("a"))
     }
+
+    @Test fun playNextInsertsRightAfterTheCurrentItemSoItPlaysNext() {
+        val queue = QueueManager()
+        queue.addToQueue(article("a"))
+        queue.addToQueue(article("b"))
+        queue.playNext(article("c"))
+
+        assertEquals(listOf("a", "c", "b"), queue.queue.value.map { it.article.id })
+        assertEquals("c", queue.advanceAfter("a")?.id)
+    }
+
+    @Test fun playNextOnAnEmptyQueueBecomesTheCurrentItem() {
+        val queue = QueueManager()
+        queue.playNext(article("a"))
+        queue.playNext(article("b"))
+
+        assertEquals("a", queue.currentItem.value?.article?.id)
+        assertEquals(0, queue.currentIndex.value)
+        assertEquals("b", queue.advanceAfter("a")?.id)
+    }
 }

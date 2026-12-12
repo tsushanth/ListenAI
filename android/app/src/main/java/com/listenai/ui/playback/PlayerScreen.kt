@@ -914,7 +914,7 @@ fun PlayerScreen(
                         val message = if (queueManager.contains(article.id)) {
                             R.string.player_already_in_queue
                         } else {
-                            queueManager.addToQueue(article)
+                            queueManager.playNext(article)
                             R.string.player_added_to_queue
                         }
                         Toast.makeText(context, context.getString(message), Toast.LENGTH_SHORT).show()

@@ -86,6 +86,12 @@ class QueueManager {
         _queue.value = currentList.mapIndexed { index, item ->
             item.copy(position = index)
         }
+
+        // If nothing is playing, set this as current
+        if (_currentItem.value == null) {
+            _currentIndex.value = insertIndex
+            _currentItem.value = _queue.value[insertIndex]
+        }
     }
 
     /**
