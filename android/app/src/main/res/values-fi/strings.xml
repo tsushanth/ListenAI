@@ -576,4 +576,8 @@
     <string name="lifecycle_delete_cancel">Peruuta</string>
     <string name="lifecycle_delete_done">Käyttötietosi poistettiin. Käyttötietojen jakaminen on pois päältä.</string>
     <string name="lifecycle_delete_failed">Poistaminen ei onnistunut juuri nyt. Mitään ei muutettu. Yritä myöhemmin uudelleen.</string>
+    <string name="lifecycle_notice_title">Anonyymit käyttötiedot</string>
+    <string name="lifecycle_notice_body">ReadAloud lähettää kerran päivässä anonyymejä käyttötietoja omalle palvelimellemme ja Google Firebaseen: satunnaisen sovellustunnuksen, sovelluksen version, puhelimen mallin, Android-version, maan sekä viimeisen näkymän tai virhekoodin. Käytämme tietoja ongelmien löytämiseen ja korjaamiseen sekä sen näkemiseen, mitä toimintoja käytetään. Emme koskaan lähetä lukemaasi tai tuomaasi tekstiä, emmekä näytä mainoksia. Voit poistaa tämän käytöstä Asetuksissa milloin tahansa.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Poista käytöstä</string>
 </resources>

@@ -652,4 +652,8 @@
     <string name="lifecycle_delete_cancel">إلغاء</string>
     <string name="lifecycle_delete_done">تم حذف بيانات استخدامك. مشاركة الاستخدام متوقفة.</string>
     <string name="lifecycle_delete_failed">تعذر الحذف الآن. لم يتغير شيء. يُرجى المحاولة لاحقًا.</string>
+    <string name="lifecycle_notice_title">معلومات استخدام مجهولة</string>
+    <string name="lifecycle_notice_body">يرسل ReadAloud معلومات استخدام مجهولة مرة واحدة يوميًا إلى خادمنا الخاص وإلى Google Firebase: معرّف عشوائي للتطبيق، وإصدار التطبيق، وطراز الهاتف، وإصدار Android، والبلد، وآخر شاشة أو رمز خطأ. نستخدمها لاكتشاف المشكلات وإصلاحها ولمعرفة الميزات المستخدمة. لا نرسل أبدًا النص الذي تقرؤه أو تستورده، ولا نعرض أي إعلانات. يمكنك إيقاف ذلك في الإعدادات في أي وقت.</string>
+    <string name="lifecycle_notice_ok">حسنًا</string>
+    <string name="lifecycle_notice_off">إيقاف</string>
 </resources>

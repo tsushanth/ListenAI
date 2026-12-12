@@ -637,4 +637,8 @@
     <string name="lifecycle_delete_cancel">取消</string>
     <string name="lifecycle_delete_done">你的使用資料已刪除，使用資料分享已關閉。</string>
     <string name="lifecycle_delete_failed">目前無法刪除，沒有任何變更。請稍後再試。</string>
+    <string name="lifecycle_notice_title">匿名使用資料</string>
+    <string name="lifecycle_notice_body">ReadAloud 每日一次將匿名使用資料傳送到我們自己的伺服器和 Google Firebase：隨機應用程式 ID、應用程式版本、手機型號、Android 版本、國家或地區，以及最後的畫面或錯誤代碼。我們用這些資料來找出並修正問題，並了解哪些功能被使用。我們絕不會傳送你閱讀或匯入的文字，也不會顯示廣告。你可以隨時在「設定」中關閉。</string>
+    <string name="lifecycle_notice_ok">好</string>
+    <string name="lifecycle_notice_off">關閉</string>
 </resources>

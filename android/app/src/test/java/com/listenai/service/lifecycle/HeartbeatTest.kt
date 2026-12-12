@@ -26,6 +26,12 @@ class HeartbeatTest {
         assertTrue("under 500 bytes", HeartbeatPayload.build(state, facts).toByteArray().size < 500)
     }
 
+    @Test fun `the basis sent is how the person agreed, allow by default, capped at 24 characters`() {
+        assertEquals("allow", JSONObject(HeartbeatPayload.build(state, facts)).getString("basis"))
+        assertEquals("notice", JSONObject(HeartbeatPayload.build(state, facts.copy(basis = ConsentBasis.NOTICE))).getString("basis"))
+        assertEquals(24, JSONObject(HeartbeatPayload.build(state, facts.copy(basis = "x".repeat(40)))).getString("basis").length)
+    }
+
     @Test fun `optional fields are left out when unknown`() {
         val o = JSONObject(HeartbeatPayload.build(LifecycleState(installId = "x"), facts.copy(country = null, lang = "", installedDay = null)))
         assertFalse(o.has("country")); assertFalse(o.has("lang")); assertFalse(o.has("installed_day")); assertFalse(o.has("last_screen")); assertFalse(o.has("last_error"))

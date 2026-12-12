@@ -671,4 +671,8 @@
     <string name="lifecycle_delete_cancel">Cancel</string>
     <string name="lifecycle_delete_done">Your usage data was deleted. Usage sharing is off.</string>
     <string name="lifecycle_delete_failed">Could not delete right now. Nothing was changed. Please try again later.</string>
+    <string name="lifecycle_notice_title">Anonymous usage information</string>
+    <string name="lifecycle_notice_body">ReadAloud sends anonymous usage information once a day to our own server and to Google Firebase: a random app ID, app version, phone model, Android version, country, and the last screen or error code. We use it to find and fix problems and to see which features are used. We never send the text you read or import, and we run no ads. You can turn this off in Settings at any time.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Turn off</string>
 </resources>

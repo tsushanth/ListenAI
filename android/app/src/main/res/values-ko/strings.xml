@@ -637,4 +637,8 @@
     <string name="lifecycle_delete_cancel">취소</string>
     <string name="lifecycle_delete_done">사용 데이터가 삭제되었습니다. 사용 데이터 공유가 꺼져 있습니다.</string>
     <string name="lifecycle_delete_failed">지금은 삭제할 수 없습니다. 변경된 내용은 없습니다. 나중에 다시 시도해 주세요.</string>
+    <string name="lifecycle_notice_title">익명 사용 정보</string>
+    <string name="lifecycle_notice_body">ReadAloud는 하루에 한 번 익명 사용 정보를 자체 서버와 Google Firebase로 보냅니다. 무작위 앱 ID, 앱 버전, 휴대전화 모델, Android 버전, 국가, 마지막 화면 또는 오류 코드가 포함됩니다. 문제를 찾아 해결하고 어떤 기능이 사용되는지 파악하는 데 사용합니다. 읽거나 가져온 텍스트는 절대 보내지 않으며 광고도 표시하지 않습니다. 설정에서 언제든지 끌 수 있습니다.</string>
+    <string name="lifecycle_notice_ok">확인</string>
+    <string name="lifecycle_notice_off">끄기</string>
 </resources>

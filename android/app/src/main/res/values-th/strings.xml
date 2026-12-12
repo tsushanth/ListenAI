@@ -637,4 +637,8 @@
     <string name="lifecycle_delete_cancel">ยกเลิก</string>
     <string name="lifecycle_delete_done">ลบข้อมูลการใช้งานของคุณแล้ว การแชร์ข้อมูลการใช้งานปิดอยู่</string>
     <string name="lifecycle_delete_failed">ไม่สามารถลบได้ในขณะนี้ ไม่มีการเปลี่ยนแปลงใดๆ โปรดลองอีกครั้งในภายหลัง</string>
+    <string name="lifecycle_notice_title">ข้อมูลการใช้งานแบบไม่ระบุตัวตน</string>
+    <string name="lifecycle_notice_body">ReadAloud ส่งข้อมูลการใช้งานแบบไม่ระบุตัวตนวันละหนึ่งครั้งไปยังเซิร์ฟเวอร์ของเราเองและ Google Firebase ได้แก่ รหัสแอปแบบสุ่ม เวอร์ชันแอป รุ่นโทรศัพท์ เวอร์ชัน Android ประเทศ และหน้าจอหรือรหัสข้อผิดพลาดล่าสุด เราใช้ข้อมูลนี้เพื่อค้นหาและแก้ไขปัญหา และดูว่ามีการใช้ฟีเจอร์ใดบ้าง เราไม่เคยส่งข้อความที่คุณอ่านหรือนำเข้า และเราไม่แสดงโฆษณา คุณปิดสิ่งนี้ได้ทุกเมื่อในการตั้งค่า</string>
+    <string name="lifecycle_notice_ok">ตกลง</string>
+    <string name="lifecycle_notice_off">ปิด</string>
 </resources>

@@ -640,4 +640,8 @@
     <string name="lifecycle_delete_cancel">Annuleren</string>
     <string name="lifecycle_delete_done">Je gebruiksgegevens zijn verwijderd. Het delen van gebruik staat uit.</string>
     <string name="lifecycle_delete_failed">Verwijderen lukt nu niet. Er is niets gewijzigd. Probeer het later opnieuw.</string>
+    <string name="lifecycle_notice_title">Anonieme gebruiksgegevens</string>
+    <string name="lifecycle_notice_body">ReadAloud stuurt één keer per dag anonieme gebruiksgegevens naar onze eigen server en naar Google Firebase: een willekeurige app-ID, de app-versie, het telefoonmodel, de Android-versie, het land en het laatste scherm of de laatste foutcode. We gebruiken dit om problemen te vinden en op te lossen en om te zien welke functies worden gebruikt. We sturen nooit de tekst die je leest of importeert en we tonen geen advertenties. Je kunt dit op elk moment uitzetten in Instellingen.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Uitzetten</string>
 </resources>

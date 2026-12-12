@@ -582,4 +582,8 @@
     <string name="lifecycle_delete_cancel">Zrušit</string>
     <string name="lifecycle_delete_done">Vaše data o používání byla smazána. Sdílení je vypnuto.</string>
     <string name="lifecycle_delete_failed">Nyní nelze smazat. Nic se nezměnilo. Zkuste to prosím později.</string>
+    <string name="lifecycle_notice_title">Anonymní údaje o používání</string>
+    <string name="lifecycle_notice_body">ReadAloud jednou denně odesílá anonymní údaje o používání na náš vlastní server a do služby Google Firebase: náhodné ID aplikace, verzi aplikace, model telefonu, verzi Androidu, zemi a poslední obrazovku nebo kód chyby. Používáme je k hledání a opravám problémů a ke zjištění, které funkce se používají. Nikdy neodesíláme text, který čtete nebo importujete, a nezobrazujeme reklamy. Můžete to kdykoli vypnout v Nastavení.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Vypnout</string>
 </resources>

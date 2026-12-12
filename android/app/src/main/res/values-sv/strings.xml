@@ -576,4 +576,8 @@
     <string name="lifecycle_delete_cancel">Avbryt</string>
     <string name="lifecycle_delete_done">Dina användningsdata har raderats. Delning av användning är avstängd.</string>
     <string name="lifecycle_delete_failed">Det gick inte att radera just nu. Inget har ändrats. Försök igen senare.</string>
+    <string name="lifecycle_notice_title">Anonym användningsinformation</string>
+    <string name="lifecycle_notice_body">ReadAloud skickar anonym användningsinformation en gång om dagen till vår egen server och till Google Firebase: ett slumpmässigt app-ID, appversion, telefonmodell, Android-version, land samt senaste skärm eller felkod. Vi använder den för att hitta och åtgärda problem och för att se vilka funktioner som används. Vi skickar aldrig texten du läser eller importerar, och vi visar inga annonser. Du kan stänga av detta i Inställningar när som helst.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Stäng av</string>
 </resources>

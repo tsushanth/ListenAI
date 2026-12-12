@@ -640,4 +640,8 @@
     <string name="lifecycle_delete_cancel">रद्द करें</string>
     <string name="lifecycle_delete_done">आपका उपयोग डेटा हटा दिया गया। उपयोग साझा करना बंद है।</string>
     <string name="lifecycle_delete_failed">अभी हटाया नहीं जा सका। कुछ भी नहीं बदला। कृपया बाद में फिर प्रयास करें।</string>
+    <string name="lifecycle_notice_title">गुमनाम उपयोग जानकारी</string>
+    <string name="lifecycle_notice_body">ReadAloud दिन में एक बार हमारे अपने सर्वर और Google Firebase को गुमनाम उपयोग जानकारी भेजता है: एक रैंडम ऐप आईडी, ऐप संस्करण, फ़ोन मॉडल, Android संस्करण, देश, और आखिरी स्क्रीन या त्रुटि कोड। हम इसका उपयोग समस्याएँ खोजने और ठीक करने तथा यह देखने के लिए करते हैं कि कौन-सी सुविधाएँ इस्तेमाल होती हैं। आप जो टेक्स्ट पढ़ते या इम्पोर्ट करते हैं उसे हम कभी नहीं भेजते, और हम विज्ञापन नहीं दिखाते। आप इसे कभी भी सेटिंग में बंद कर सकते हैं।</string>
+    <string name="lifecycle_notice_ok">ठीक है</string>
+    <string name="lifecycle_notice_off">बंद करें</string>
 </resources>

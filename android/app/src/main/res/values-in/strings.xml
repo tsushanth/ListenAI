@@ -637,4 +637,8 @@
     <string name="lifecycle_delete_cancel">Batal</string>
     <string name="lifecycle_delete_done">Data penggunaan Anda telah dihapus. Berbagi penggunaan dimatikan.</string>
     <string name="lifecycle_delete_failed">Tidak dapat menghapus sekarang. Tidak ada yang diubah. Silakan coba lagi nanti.</string>
+    <string name="lifecycle_notice_title">Informasi penggunaan anonim</string>
+    <string name="lifecycle_notice_body">ReadAloud mengirim informasi penggunaan anonim sekali sehari ke server kami sendiri dan ke Google Firebase: ID aplikasi acak, versi aplikasi, model ponsel, versi Android, negara, serta layar atau kode kesalahan terakhir. Kami menggunakannya untuk menemukan dan memperbaiki masalah serta melihat fitur mana yang digunakan. Kami tidak pernah mengirim teks yang Anda baca atau impor, dan kami tidak menampilkan iklan. Anda dapat mematikannya kapan saja di Pengaturan.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Matikan</string>
 </resources>

@@ -646,4 +646,8 @@
     <string name="lifecycle_delete_cancel">Отмена</string>
     <string name="lifecycle_delete_done">Ваши данные об использовании удалены. Передача отключена.</string>
     <string name="lifecycle_delete_failed">Сейчас удалить не удалось. Ничего не изменилось. Повторите попытку позже.</string>
+    <string name="lifecycle_notice_title">Анонимные данные об использовании</string>
+    <string name="lifecycle_notice_body">ReadAloud раз в день отправляет анонимные данные об использовании на наш собственный сервер и в Google Firebase: случайный идентификатор приложения, версию приложения, модель телефона, версию Android, страну, а также последний экран или код ошибки. Мы используем их, чтобы находить и исправлять проблемы и видеть, какими функциями пользуются. Мы никогда не отправляем текст, который вы читаете или импортируете, и не показываем рекламу. Это можно отключить в Настройках в любой момент.</string>
+    <string name="lifecycle_notice_ok">ОК</string>
+    <string name="lifecycle_notice_off">Отключить</string>
 </resources>

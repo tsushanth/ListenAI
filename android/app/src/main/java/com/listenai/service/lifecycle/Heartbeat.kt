@@ -18,19 +18,18 @@ data class DeviceFacts(
     val lang: String?,
     /** UTC epoch day of PackageInfo.firstInstallTime, or null. Day precision only. */
     val installedDay: Long?,
+    /** How the person agreed: [ConsentBasis.ALLOW] or [ConsentBasis.NOTICE]. */
+    val basis: String = ConsentBasis.ALLOW,
 )
 
 object HeartbeatPayload {
     const val APP = "readaloud"
-    /** What the user agreed to. Read by the server only to tell cohorts apart if the basis ever changes. */
-    const val BASIS = "analytics_opt_in"
-
     /** The body of POST {base}/v1/heartbeat. Short keys, fixed vocabulary, under 400 bytes. */
     fun build(state: LifecycleState, facts: DeviceFacts): String {
         val o = JSONObject()
             .put("app", APP).put("iid", state.installId)
             .put("ver", facts.appVersion).put("vc", facts.versionCode).put("os", facts.osSdk)
-            .put("model", facts.model.take(48)).put("sessions", state.sessions).put("basis", BASIS)
+            .put("model", facts.model.take(48)).put("sessions", state.sessions).put("basis", facts.basis.take(24))
         facts.country?.takeIf { it.length == 2 }?.let { o.put("country", it.uppercase()) }
         facts.lang?.takeIf { it.length in 2..3 }?.let { o.put("lang", it.lowercase()) }
         facts.installedDay?.let { o.put("installed_day", Instant.ofEpochSecond(it * 86_400L).atZone(ZoneOffset.UTC).toLocalDate().toString()) }

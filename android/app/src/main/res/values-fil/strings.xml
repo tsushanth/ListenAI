@@ -640,4 +640,8 @@
     <string name="lifecycle_delete_cancel">Kanselahin</string>
     <string name="lifecycle_delete_done">Nabura na ang iyong data sa paggamit. Naka-off ang pagbabahagi ng paggamit.</string>
     <string name="lifecycle_delete_failed">Hindi makapagbura ngayon. Walang binago. Subukan ulit mamaya.</string>
+    <string name="lifecycle_notice_title">Hindi nagpapakilalang impormasyon sa paggamit</string>
+    <string name="lifecycle_notice_body">Nagpapadala ang ReadAloud ng hindi nagpapakilalang impormasyon sa paggamit isang beses sa isang araw sa sarili naming server at sa Google Firebase: random na app ID, bersyon ng app, modelo ng telepono, bersyon ng Android, bansa, at ang huling screen o error code. Ginagamit namin ito para maghanap at mag-ayos ng mga problema at makita kung aling mga feature ang ginagamit. Hindi namin kailanman ipinapadala ang tekstong binabasa o ini-import mo, at hindi kami nagpapakita ng mga ad. Maaari mo itong i-off anumang oras sa Mga Setting.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">I-off</string>
 </resources>

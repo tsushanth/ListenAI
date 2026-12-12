@@ -15,8 +15,11 @@ captured directly. This feature does the closest things that work:
 
 - reader flavor (never `voice`)
 - `-PlifecycleBaseUrl` and `-PlifecycleAppKey` compiled in (empty in the default build, so nothing can be sent)
-- the user's analytics opt-in (`AnalyticsConsent`) AND acceptance of the new wording that names our own server (`analytics_consent_body_lifecycle`). While the switch is off, the consent text is exactly the old Firebase-only text. Once it is on, new users see the new text and anyone who said yes under the old text is asked once more (declining turns analytics off entirely). Withdrawing consent stops the work and deletes the on-phone record
-- `-PlifecycleDefault=true`, or remote `{"lifecycle":{"enabled":true}}` in `GET /api/config` (the backend does not serve this key yet)
+- the shared analytics switch (`AnalyticsConsent`) is on AND the person has seen or accepted the wording that names our own server. While the flag is off, the consent text is exactly the old Firebase-only text. Once it is on (owner decision 2026-12-12, notice-only consent):
+  - **EU, EEA, UK, Switzerland, and any phone whose country cannot be determined** (language region, system locale list, SIM country, network country: one signal in a listed country is enough; no usable signal = listed) keep the explicit **Allow** step (`analytics_consent_body_lifecycle`; earlier yes-sayers are asked once more; declining turns analytics off entirely). Fails closed.
+  - **Everywhere else** the person sees a one-time dismissible **notice** (`lifecycle_notice_*`, buttons OK and Turn off). Capture is on by default from the moment the notice is shown (it sets the shared switch on and records basis `notice`); the Settings switch turns it off. A person who earlier declined analytics is never switched back on. A stored `notice` basis does not count if the phone later reports an Allow-step region (fail closed). The heartbeat `basis` field says `allow` or `notice`.
+  - Withdrawing consent (Settings switch, Turn off, or Delete my usage data) stops the work and deletes the on-phone record
+- `-PlifecycleDefault=true` (the flag-ON release candidate is built with `-PlifecycleDefault=true -PlifecycleBaseUrl=https://shufmkocfnjnlwshqrue.supabase.co/functions/v1/lifecycle -PlifecycleAppKey=<key>`, the key coming from the Keychain item `LIFECYCLE_KEY_READALOUD` through the environment variable `ORG_GRADLE_PROJECT_lifecycleAppKey`, never written to a file), or remote `{"lifecycle":{"enabled":true}}` in `GET /api/config` (the backend does not serve this key yet)
 
 The install id lives in `noBackupFilesDir` so Auto Backup does not copy it to a new phone.
 

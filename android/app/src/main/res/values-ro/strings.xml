@@ -579,4 +579,8 @@
     <string name="lifecycle_delete_cancel">Anulează</string>
     <string name="lifecycle_delete_done">Datele tale de utilizare au fost șterse. Partajarea este dezactivată.</string>
     <string name="lifecycle_delete_failed">Acum nu s-a putut șterge. Nu s-a modificat nimic. Încearcă din nou mai târziu.</string>
+    <string name="lifecycle_notice_title">Informații de utilizare anonime</string>
+    <string name="lifecycle_notice_body">ReadAloud trimite o dată pe zi informații de utilizare anonime către propriul nostru server și către Google Firebase: un ID aleatoriu al aplicației, versiunea aplicației, modelul telefonului, versiunea Android, țara și ultimul ecran sau cod de eroare. Le folosim pentru a găsi și remedia probleme și pentru a vedea ce funcții sunt folosite. Nu trimitem niciodată textul pe care îl citești sau îl imporți și nu afișăm reclame. Poți dezactiva acest lucru oricând în Setări.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Dezactivează</string>
 </resources>

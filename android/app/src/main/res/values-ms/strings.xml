@@ -637,4 +637,8 @@
     <string name="lifecycle_delete_cancel">Batal</string>
     <string name="lifecycle_delete_done">Data penggunaan anda telah dipadam. Perkongsian penggunaan dimatikan.</string>
     <string name="lifecycle_delete_failed">Tidak dapat memadam sekarang. Tiada apa yang diubah. Sila cuba lagi nanti.</string>
+    <string name="lifecycle_notice_title">Maklumat penggunaan tanpa nama</string>
+    <string name="lifecycle_notice_body">ReadAloud menghantar maklumat penggunaan tanpa nama sekali sehari ke pelayan kami sendiri dan ke Google Firebase: ID apl rawak, versi apl, model telefon, versi Android, negara, dan skrin atau kod ralat terakhir. Kami menggunakannya untuk mencari dan membaiki masalah serta melihat ciri mana yang digunakan. Kami tidak pernah menghantar teks yang anda baca atau import, dan kami tidak memaparkan iklan. Anda boleh mematikannya pada bila-bila masa dalam Tetapan.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Matikan</string>
 </resources>

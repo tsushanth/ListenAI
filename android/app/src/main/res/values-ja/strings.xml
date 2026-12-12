@@ -637,4 +637,8 @@
     <string name="lifecycle_delete_cancel">キャンセル</string>
     <string name="lifecycle_delete_done">使用データを削除しました。使用データの共有はオフです。</string>
     <string name="lifecycle_delete_failed">現在は削除できません。何も変更されていません。後でもう一度お試しください。</string>
+    <string name="lifecycle_notice_title">匿名の利用情報</string>
+    <string name="lifecycle_notice_body">ReadAloud は、匿名の利用情報を 1 日 1 回、当社のサーバーと Google Firebase に送信します。送信する情報は、ランダムなアプリ ID、アプリのバージョン、端末のモデル、Android のバージョン、国、最後に開いた画面またはエラーコードです。問題の発見と修正、どの機能が使われているかの把握に利用します。読んだ文章や取り込んだ文章を送信することはなく、広告も表示しません。この設定は「設定」からいつでもオフにできます。</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">オフにする</string>
 </resources>

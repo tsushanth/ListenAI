@@ -640,4 +640,8 @@
     <string name="lifecycle_delete_cancel">İptal</string>
     <string name="lifecycle_delete_done">Kullanım verileriniz silindi. Kullanım paylaşımı kapalı.</string>
     <string name="lifecycle_delete_failed">Şu anda silinemedi. Hiçbir şey değişmedi. Lütfen daha sonra tekrar deneyin.</string>
+    <string name="lifecycle_notice_title">Anonim kullanım bilgileri</string>
+    <string name="lifecycle_notice_body">ReadAloud, günde bir kez kendi sunucumuza ve Google Firebase\'e anonim kullanım bilgileri gönderir: rastgele bir uygulama kimliği, uygulama sürümü, telefon modeli, Android sürümü, ülke ve son ekran veya hata kodu. Bunları sorunları bulup düzeltmek ve hangi özelliklerin kullanıldığını görmek için kullanırız. Okuduğunuz veya içe aktardığınız metni asla göndermeyiz ve reklam göstermeyiz. Bunu istediğiniz zaman Ayarlar\'dan kapatabilirsiniz.</string>
+    <string name="lifecycle_notice_ok">Tamam</string>
+    <string name="lifecycle_notice_off">Kapat</string>
 </resources>

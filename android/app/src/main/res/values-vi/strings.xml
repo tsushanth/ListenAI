@@ -637,4 +637,8 @@
     <string name="lifecycle_delete_cancel">Hủy</string>
     <string name="lifecycle_delete_done">Dữ liệu sử dụng của bạn đã được xóa. Chia sẻ dữ liệu sử dụng đang tắt.</string>
     <string name="lifecycle_delete_failed">Hiện không thể xóa. Không có gì thay đổi. Vui lòng thử lại sau.</string>
+    <string name="lifecycle_notice_title">Thông tin sử dụng ẩn danh</string>
+    <string name="lifecycle_notice_body">ReadAloud gửi thông tin sử dụng ẩn danh mỗi ngày một lần đến máy chủ riêng của chúng tôi và Google Firebase: ID ứng dụng ngẫu nhiên, phiên bản ứng dụng, mẫu điện thoại, phiên bản Android, quốc gia và màn hình hoặc mã lỗi gần nhất. Chúng tôi dùng thông tin này để tìm và sửa lỗi cũng như xem những tính năng nào được sử dụng. Chúng tôi không bao giờ gửi văn bản bạn đọc hoặc nhập vào và không hiển thị quảng cáo. Bạn có thể tắt tính năng này trong Cài đặt bất cứ lúc nào.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Tắt</string>
 </resources>

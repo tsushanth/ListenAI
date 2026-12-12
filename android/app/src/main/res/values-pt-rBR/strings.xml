@@ -640,4 +640,8 @@
     <string name="lifecycle_delete_cancel">Cancelar</string>
     <string name="lifecycle_delete_done">Seus dados de uso foram excluídos. O compartilhamento está desativado.</string>
     <string name="lifecycle_delete_failed">Não foi possível excluir agora. Nada foi alterado. Tente novamente mais tarde.</string>
+    <string name="lifecycle_notice_title">Informações de uso anônimas</string>
+    <string name="lifecycle_notice_body">O ReadAloud envia informações de uso anônimas uma vez por dia para o nosso próprio servidor e para o Google Firebase: um ID de app aleatório, a versão do app, o modelo do celular, a versão do Android, o país e a última tela ou código de erro. Usamos isso para encontrar e corrigir problemas e para ver quais recursos são usados. Nunca enviamos o texto que você lê ou importa e não exibimos anúncios. Você pode desativar isso nas Configurações a qualquer momento.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Desativar</string>
 </resources>

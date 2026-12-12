@@ -38,21 +38,49 @@ object LifecycleReporter {
     @Volatile private var recorder: LifecycleRecorder? = null
     @Volatile private var on = false
     @Volatile private var switchedOn = false
+    /** Cached at each [refresh] (every process start and every consent change); true until first computed = fail closed. */
+    @Volatile private var allowStep = true
 
     val enabled: Boolean get() = on
 
     /** The switch (flag, endpoint, key) is on, whatever the user has agreed to: the consent screens then show the new wording. */
     val featureOn: Boolean get() = switchedOn
 
-    /** The user accepted the wording that names our own server. */
-    val wordingAcked: Boolean get() = appCtx?.let { prefs(it).getBoolean("ack", false) } == true
+    /** How the person agreed ([ConsentBasis]), or null. Stored per install; wiped when the analytics choice is withdrawn. */
+    private fun storedBasis(): String? = appCtx?.let { prefs(it).getString("ack_basis", null) }
 
-    /** Call when the user taps Allow (or switches the Settings toggle on) while the new wording is shown. No-op while the feature is off. */
-    fun acknowledgeWording() {
+    /** This phone's region needs an explicit Allow step (EU, EEA, UK, CH, or no usable country signal). Fails closed on any error. */
+    val needsAllow: Boolean get() = allowStep
+
+    /** The user accepted wording or a notice that names our own server, and it still counts for this region. */
+    val wordingAcked: Boolean get() = ConsentBasis.satisfied(storedBasis(), needsAllow)
+
+    /** Call when the user taps Allow (or switches the Settings toggle on). No-op while the feature is off. */
+    fun acknowledgeWording() = acknowledge(ConsentBasis.ALLOW)
+
+    /** Call when the one-time notice is shown (notice-only regions). Capture starts now, on by default. No-op while the feature is off. */
+    fun acknowledgeNotice() = acknowledge(ConsentBasis.NOTICE)
+
+    private fun acknowledge(basis: String) {
         val c = appCtx ?: return
         if (!switchedOn) return
-        prefs(c).edit().putBoolean("ack", true).apply()
+        // An Allow always wins over an earlier notice; a notice never replaces an Allow.
+        if (storedBasis() == ConsentBasis.ALLOW && basis == ConsentBasis.NOTICE) { refresh(); return }
+        prefs(c).edit().putString("ack_basis", basis).apply()
         refresh()
+    }
+
+    private fun regionNeedsAllow(c: Context): Boolean = try {
+        val tm = c.getSystemService(Context.TELEPHONY_SERVICE) as? android.telephony.TelephonyManager
+        val sys = android.content.res.Resources.getSystem().configuration.locales
+        val signals = ArrayList<String?>()
+        signals += Locale.getDefault().country
+        for (i in 0 until sys.size()) signals += sys.get(i).country
+        signals += tm?.simCountryIso
+        signals += tm?.networkCountryIso
+        ConsentRegion.needsAllow(signals)
+    } catch (t: Throwable) {
+        true
     }
 
     /** Call once from Application.onCreate, after AnalyticsConsent.init. Cheap; never throws. */
@@ -65,6 +93,7 @@ object LifecycleReporter {
     fun refresh() {
         val c = appCtx ?: return
         try {
+            allowStep = regionNeedsAllow(c)
             val voice = BuildConfig.FLAVOR == "voice"
             switchedOn = LifecycleGate.featureOn(voice, BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY, opt(c, "override"), opt(c, "remote"), BuildConfig.LIFECYCLE_DEFAULT)
             on = LifecycleGate.active(
@@ -95,7 +124,7 @@ object LifecycleReporter {
     fun onConsentChanged(granted: Boolean) {
         if (!granted) {
             recorder?.wipe() ?: appCtx?.let { LifecycleRecorder(FileLifecycleStore(stateFile(it))).wipe() }
-            appCtx?.let { prefs(it).edit().remove("ack").apply() }
+            appCtx?.let { prefs(it).edit().remove("ack_basis").apply() }
         }
         refresh()
     }
@@ -177,6 +206,7 @@ object LifecycleReporter {
             appVersion = BuildConfig.VERSION_NAME, versionCode = BuildConfig.VERSION_CODE, osSdk = Build.VERSION.SDK_INT,
             model = Build.MODEL ?: "", country = locale.country.takeIf { it.length == 2 }, lang = locale.language.takeIf { it.length in 2..3 },
             installedDay = info?.firstInstallTime?.takeIf { it > 0 }?.let { epochDay(it) },
+            basis = storedBasis() ?: ConsentBasis.ALLOW,
         )
     }
 

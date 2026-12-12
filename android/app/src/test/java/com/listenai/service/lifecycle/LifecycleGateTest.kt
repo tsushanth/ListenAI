@@ -47,6 +47,35 @@ class LifecycleGateTest {
         assertEquals(ConsentPrompt.NONE, ConsentWording.prompt(true, ConsentState.DECLINED, false))
     }
 
+    @Test fun `notice-only regions get a one-time notice instead of the Allow step, and a decline is never overridden`() {
+        val n = false // needsAllow
+        assertEquals(ConsentPrompt.NOTICE, ConsentWording.prompt(true, ConsentState.UNSET, false, n))
+        assertEquals(ConsentPrompt.NOTICE, ConsentWording.prompt(true, ConsentState.GRANTED, false, n))
+        assertEquals(ConsentPrompt.NONE, ConsentWording.prompt(true, ConsentState.GRANTED, true, n))
+        assertEquals(ConsentPrompt.NONE, ConsentWording.prompt(true, ConsentState.DECLINED, false, n))
+        // Allow-step regions keep the explicit step
+        assertEquals(ConsentPrompt.ASK, ConsentWording.prompt(true, ConsentState.UNSET, false, true))
+        assertEquals(ConsentPrompt.REASK, ConsentWording.prompt(true, ConsentState.GRANTED, false, true))
+        // flag off: the notice never appears, whatever the region
+        assertEquals(ConsentPrompt.NONE, ConsentWording.prompt(false, ConsentState.GRANTED, false, n))
+        assertEquals(ConsentPrompt.ASK, ConsentWording.prompt(false, ConsentState.UNSET, false, n))
+    }
+
+    @Test fun `a notice counts only where no Allow step is required, an Allow counts everywhere`() {
+        assertTrue(ConsentBasis.satisfied(ConsentBasis.ALLOW, true)); assertTrue(ConsentBasis.satisfied(ConsentBasis.ALLOW, false))
+        assertTrue(ConsentBasis.satisfied(ConsentBasis.NOTICE, false)); assertFalse(ConsentBasis.satisfied(ConsentBasis.NOTICE, true))
+        assertFalse(ConsentBasis.satisfied(null, false)); assertFalse(ConsentBasis.satisfied("whatever", false))
+    }
+
+    @Test fun `consent region - EU EEA UK CH and unknown keep the Allow step, fail closed`() {
+        for (c in listOf("DE", "fr", "IE", "SE", "PL", "IS", "NO", "LI", "GB", "CH", "GI", "RE")) assertTrue(c, ConsentRegion.needsAllow(listOf(c)))
+        for (c in listOf("US", "AU", "NZ", "CA", "IN", "BR", "JP")) assertFalse(c, ConsentRegion.needsAllow(listOf(c)))
+        assertTrue(ConsentRegion.needsAllow(emptyList())); assertTrue(ConsentRegion.needsAllow(listOf(null, "", "  ")))
+        assertTrue(ConsentRegion.needsAllow(listOf("U", "USA", "1S", "u1")))
+        // any single signal in a listed country is enough; junk signals are ignored when a valid one exists
+        assertTrue(ConsentRegion.needsAllow(listOf("US", "de"))); assertFalse(ConsentRegion.needsAllow(listOf("US", "", null, "au")))
+    }
+
     @Test fun `switch part alone ignores consent`() {
         assertTrue(LifecycleGate.featureOn(false, "https://x.supabase.co/functions/v1/lifecycle", "k", null, null, true))
         assertFalse(LifecycleGate.featureOn(true, "https://x.supabase.co/functions/v1/lifecycle", "k", true, null, true))

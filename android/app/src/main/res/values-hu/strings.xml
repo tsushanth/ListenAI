@@ -576,4 +576,8 @@
     <string name="lifecycle_delete_cancel">Mégse</string>
     <string name="lifecycle_delete_done">A használati adataid törölve lettek. A megosztás ki van kapcsolva.</string>
     <string name="lifecycle_delete_failed">Most nem sikerült törölni. Semmi sem változott. Próbáld újra később.</string>
+    <string name="lifecycle_notice_title">Névtelen használati adatok</string>
+    <string name="lifecycle_notice_body">A ReadAloud naponta egyszer névtelen használati adatokat küld saját szerverünkre és a Google Firebase-nek: véletlenszerű alkalmazásazonosítót, az alkalmazás verzióját, a telefon típusát, az Android verzióját, az országot, valamint az utolsó képernyőt vagy hibakódot. Ezekkel megtaláljuk és kijavítjuk a hibákat, és látjuk, mely funkciókat használják. Soha nem küldjük el az Ön által olvasott vagy importált szöveget, és nem jelenítünk meg hirdetéseket. Ezt bármikor kikapcsolhatja a Beállításokban.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Kikapcsolás</string>
 </resources>
