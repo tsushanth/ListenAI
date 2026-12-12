@@ -266,6 +266,10 @@ dependencies {
     implementation("com.google.android.play:review:2.0.1")
     implementation("com.google.android.play:review-ktx:2.0.1")
 
+    // Google Play In-App Updates (flexible prompt, see service/update). 2.1.0 is the current stable release (published 2023-05).
+    implementation("com.google.android.play:app-update:2.1.0")
+    implementation("com.google.android.play:app-update-ktx:2.1.0")
+
     // RevenueCat (In-App Purchases & Subscriptions)
     implementation("com.revenuecat.purchases:purchases:9.22.2")
     implementation("com.revenuecat.purchases:purchases-ui:9.22.2")

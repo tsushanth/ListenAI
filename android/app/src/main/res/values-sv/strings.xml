@@ -564,4 +564,6 @@
     <string name="gmail_err_api">Gmail-fel: %1$s</string>
     <string name="model_dl_failed">Nedladdningen misslyckades. Kontrollera anslutningen och försök igen.</string>
     <string name="system_tts_engine_name">ReadAloud AI-röster</string>
+    <string name="update_ready">Uppdateringen är klar</string>
+    <string name="update_restart">Starta om</string>
 </resources>

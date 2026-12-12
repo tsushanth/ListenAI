@@ -10,6 +10,7 @@ import com.listenai.R
 import com.listenai.data.models.Article
 import com.listenai.ui.common.UiText
 import com.listenai.service.FirebaseAnalyticsHelper
+import com.listenai.service.update.ImportInProgress
 import com.listenai.data.models.SourceType
 import com.listenai.data.repository.ArticleRepository
 import com.listenai.service.import_content.EpubImportService
@@ -49,6 +50,16 @@ class ImportViewModel(
 
     private val _progress = MutableStateFlow(0f)
     val progress: StateFlow<Float> = _progress.asStateFlow()
+
+    init {
+        // Lets the Play update prompt wait while an import runs.
+        viewModelScope.launch { _importState.collect { ImportInProgress.set(this@ImportViewModel, it is ImportState.Loading) } }
+    }
+
+    override fun onCleared() {
+        ImportInProgress.set(this, false)
+        super.onCleared()
+    }
 
     private val httpClient = OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS)

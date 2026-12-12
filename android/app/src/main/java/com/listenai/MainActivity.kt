@@ -45,6 +45,11 @@ import com.kreativekoala.paywallkit.models.PaywallTheme
 import com.kreativekoala.paywallkit.view.PaywallView
 import com.kreativekoala.ratingkit.RatingKit
 import com.listenai.service.review.ReviewAsk
+import com.listenai.service.playback.AudioPlaybackService
+import com.listenai.service.playback.AudioPlaybackStatus
+import com.listenai.service.update.ImportInProgress
+import com.listenai.service.update.InAppUpdateManager
+import com.listenai.ui.update.UpdateReadyBanner
 import com.revenuecat.purchases.PackageType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -60,6 +65,29 @@ class MainActivity : AppCompatActivity() {
 
     /** Tracks whether the user dismissed the paywall this session */
     private var paywallDismissed by mutableStateOf(false)
+
+    private val playbackService: AudioPlaybackService by inject()
+
+    /** True once a Play update has finished downloading; shows the "Update ready / Restart" banner. */
+    private var updateReady by mutableStateOf(false)
+
+    /**
+     * Play in-app update (flexible). The prompt waits while the user is in the middle of something: onboarding, the
+     * paywall, first launch, audio playing or loading, an import running. See UpdatePromptPolicy for the other rules.
+     */
+    private val inAppUpdate = InAppUpdateManager(
+        activity = this,
+        canInterrupt = {
+            val playing = playbackService.playbackState.value.status.let {
+                it == AudioPlaybackStatus.PLAYING || it == AudioPlaybackStatus.LOADING
+            }
+            val paywallUp = showPaywall && !paywallDismissed
+            val onboarded = ::onboardingManager.isInitialized && onboardingManager.hasCompletedOnboarding.value
+            val firstLaunch = AppOpenTracker.getOpenCount() <= 1
+            onboarded && !firstLaunch && !paywallUp && !playing && !ImportInProgress.isActive()
+        },
+        onDownloaded = { ready -> updateReady = ready },
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -120,110 +148,132 @@ class MainActivity : AppCompatActivity() {
                     showPaywall = false
                 }
 
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    when {
-                        // Soft paywall after free limit exceeded
-                        showPaywall && !paywallDismissed -> {
-                            // Wait for products to load
-                            if (packages.isEmpty()) {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .background(Color(0xFF0A0A0F)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    CircularProgressIndicator(color = Color(0xFF6C63FF))
-                                }
-                            } else {
-                                // Map RevenueCat packages to PaywallKit products
-                                val paywallProducts = packages.map { pkg ->
-                                    PaywallProduct(
-                                        id = pkg.product.id,
-                                        localizedPrice = pkg.product.price.formatted,
-                                        price = pkg.product.price.amountMicros / 1_000_000.0,
-                                        currencyCode = pkg.product.price.currencyCode,
-                                        trialDays = 3,
-                                        period = when (pkg.packageType) {
-                                            PackageType.WEEKLY -> PaywallProduct.Period.WEEKLY
-                                            PackageType.MONTHLY -> PaywallProduct.Period.MONTHLY
-                                            PackageType.ANNUAL -> PaywallProduct.Period.YEARLY
-                                            else -> PaywallProduct.Period.MONTHLY
+                Box(modifier = Modifier.fillMaxSize()) {
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+                        when {
+                            // Soft paywall after free limit exceeded
+                            showPaywall && !paywallDismissed -> {
+                                // Wait for products to load
+                                if (packages.isEmpty()) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .background(Color(0xFF0A0A0F)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        CircularProgressIndicator(color = Color(0xFF6C63FF))
+                                    }
+                                } else {
+                                    // Map RevenueCat packages to PaywallKit products
+                                    val paywallProducts = packages.map { pkg ->
+                                        PaywallProduct(
+                                            id = pkg.product.id,
+                                            localizedPrice = pkg.product.price.formatted,
+                                            price = pkg.product.price.amountMicros / 1_000_000.0,
+                                            currencyCode = pkg.product.price.currencyCode,
+                                            trialDays = 3,
+                                            period = when (pkg.packageType) {
+                                                PackageType.WEEKLY -> PaywallProduct.Period.WEEKLY
+                                                PackageType.MONTHLY -> PaywallProduct.Period.MONTHLY
+                                                PackageType.ANNUAL -> PaywallProduct.Period.YEARLY
+                                                else -> PaywallProduct.Period.MONTHLY
+                                            }
+                                        )
+                                    }
+
+                                    val features = listOf(
+                                        PaywallFeature("\uD83D\uDD0A", "Unlimited Listening", "Listen without limits"),
+                                        PaywallFeature("\uD83C\uDF99\uFE0F", "Premium Voices", "Natural AI voices"),
+                                        PaywallFeature("\uD83D\uDCC4", "Any Document", "PDF, ePub, web pages"),
+                                        PaywallFeature("\u26A1", "Speed Controls", "Adjust playback speed"),
+                                        PaywallFeature("\uD83D\uDCE5", "Offline Mode", "Download for offline")
+                                    )
+
+                                    val activity = this@MainActivity as Activity
+
+                                    LaunchedEffect(Unit) {
+                                        AppOpenTracker.markPaywallShown()
+                                        FirebaseAnalyticsHelper.logPaywallViewed("open_policy")
+                                        revenueCatManager.recordPaywallView("open_policy")
+                                    }
+
+                                    PaywallView(
+                                        appId = "readaloudai",
+                                        placement = if (com.kreativekoala.paywallkit.manager.PromoCodeManager.activeCode != null) "promo_code_onboarding" else "onboarding",
+                                        appName = "ReadAloud AI",
+                                        features = features,
+                                        products = paywallProducts,
+                                        theme = PaywallTheme(
+                                            accent = Color(0xFF6C63FF),
+                                            accent2 = Color(0xFF9C27B0)
+                                        ),
+                                        // One dismissal, not the multi-screen win-back chain, for returning users.
+                                        showWinback = false,
+                                        isDismissible = true,
+                                        onPurchase = { productId ->
+                                            val pkg = packages.firstOrNull { it.product.id == productId }
+                                            if (pkg != null) {
+                                                lifecycleScope.launch {
+                                                    revenueCatManager.purchase(activity, pkg)
+                                                    // The review ask follows newPurchases (above), whichever screen sold it.
+                                                }
+                                            }
+                                        },
+                                        onRestore = {
+                                            lifecycleScope.launch {
+                                                revenueCatManager.restorePurchases()
+                                            }
+                                        },
+                                        onRedeemCode = {
+                                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/redeem?code=promo-1month-free"))
+                                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                            try { startActivity(intent) } catch (_: Exception) {}
+                                        },
+                                        onDismiss = {
+                                            paywallDismissed = true
                                         }
                                     )
                                 }
-
-                                val features = listOf(
-                                    PaywallFeature("\uD83D\uDD0A", "Unlimited Listening", "Listen without limits"),
-                                    PaywallFeature("\uD83C\uDF99\uFE0F", "Premium Voices", "Natural AI voices"),
-                                    PaywallFeature("\uD83D\uDCC4", "Any Document", "PDF, ePub, web pages"),
-                                    PaywallFeature("\u26A1", "Speed Controls", "Adjust playback speed"),
-                                    PaywallFeature("\uD83D\uDCE5", "Offline Mode", "Download for offline")
-                                )
-
-                                val activity = this@MainActivity as Activity
-
-                                LaunchedEffect(Unit) {
-                                    AppOpenTracker.markPaywallShown()
-                                    FirebaseAnalyticsHelper.logPaywallViewed("open_policy")
-                                    revenueCatManager.recordPaywallView("open_policy")
-                                }
-
-                                PaywallView(
-                                    appId = "readaloudai",
-                                    placement = if (com.kreativekoala.paywallkit.manager.PromoCodeManager.activeCode != null) "promo_code_onboarding" else "onboarding",
-                                    appName = "ReadAloud AI",
-                                    features = features,
-                                    products = paywallProducts,
-                                    theme = PaywallTheme(
-                                        accent = Color(0xFF6C63FF),
-                                        accent2 = Color(0xFF9C27B0)
-                                    ),
-                                    // One dismissal, not the multi-screen win-back chain, for returning users.
-                                    showWinback = false,
-                                    isDismissible = true,
-                                    onPurchase = { productId ->
-                                        val pkg = packages.firstOrNull { it.product.id == productId }
-                                        if (pkg != null) {
-                                            lifecycleScope.launch {
-                                                revenueCatManager.purchase(activity, pkg)
-                                                // The review ask follows newPurchases (above), whichever screen sold it.
-                                            }
-                                        }
-                                    },
-                                    onRestore = {
-                                        lifecycleScope.launch {
-                                            revenueCatManager.restorePurchases()
-                                        }
-                                    },
-                                    onRedeemCode = {
-                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/redeem?code=promo-1month-free"))
-                                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                        try { startActivity(intent) } catch (_: Exception) {}
-                                    },
-                                    onDismiss = {
-                                        paywallDismissed = true
+                            }
+                            hasCompletedOnboarding -> {
+                                MainScreen()
+                            }
+                            else -> {
+                                OnboardingScreen(
+                                    onboardingManager = onboardingManager,
+                                    onComplete = {
+                                        // State is already updated by OnboardingManager
                                     }
                                 )
                             }
                         }
-                        hasCompletedOnboarding -> {
-                            MainScreen()
-                        }
-                        else -> {
-                            OnboardingScreen(
-                                onboardingManager = onboardingManager,
-                                onComplete = {
-                                    // State is already updated by OnboardingManager
-                                }
-                            )
-                        }
                     }
+                    UpdateReadyBanner(
+                        visible = updateReady,
+                        onRestart = { inAppUpdate.completeUpdate() },
+                        onHide = { updateReady = false },
+                    )
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        inAppUpdate.onResume()
+    }
+
+    override fun onPause() {
+        inAppUpdate.onPause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        inAppUpdate.onDestroy()
+        super.onDestroy()
     }
 
     override fun onNewIntent(intent: Intent) {

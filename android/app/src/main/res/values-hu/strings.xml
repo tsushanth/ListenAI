@@ -564,4 +564,6 @@
     <string name="gmail_err_api">Gmail-hiba: %1$s</string>
     <string name="model_dl_failed">A letöltés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="system_tts_engine_name">ReadAloud AI hangok</string>
+    <string name="update_ready">A frissítés készen áll</string>
+    <string name="update_restart">Újraindítás</string>
 </resources>

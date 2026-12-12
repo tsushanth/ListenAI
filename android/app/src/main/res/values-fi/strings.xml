@@ -564,4 +564,6 @@
     <string name="gmail_err_api">Gmail-virhe: %1$s</string>
     <string name="model_dl_failed">Lataus epäonnistui. Tarkista yhteytesi ja yritä uudelleen.</string>
     <string name="system_tts_engine_name">ReadAloud AI -äänet</string>
+    <string name="update_ready">Päivitys valmis</string>
+    <string name="update_restart">Käynnistä uudelleen</string>
 </resources>
