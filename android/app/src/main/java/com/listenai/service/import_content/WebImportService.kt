@@ -45,13 +45,25 @@ private data class ServerExtractionResponse(
 /**
  * Service for importing content from web URLs
  */
-class WebImportService {
+class WebImportService(
+    /** The whole server extraction call (connect, send, wait for the answer) may take this long before the phone extracts the page itself. */
+    serverCallTimeoutMs: Long = SERVER_CALL_TIMEOUT_MS,
+) {
 
     private val client = OkHttpClient.Builder()
         .addInterceptor(com.listenai.FailureReporterInterceptor())
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .followRedirects(true)
+        .build()
+
+    /**
+     * The same client with a short deadline for the server call. A page the server cannot extract (it answers nothing for some sites)
+     * used to hold the import for the full 30 s read timeout before the local extraction even started.
+     */
+    internal val serverClient: OkHttpClient = client.newBuilder()
+        .connectTimeout(5, TimeUnit.SECONDS)
+        .callTimeout(serverCallTimeoutMs, TimeUnit.MILLISECONDS)
         .build()
 
     private val gson = Gson()
@@ -94,7 +106,7 @@ class WebImportService {
     /**
      * Extract using server-side API
      */
-    private suspend fun extractFromServer(
+    internal suspend fun extractFromServer(
         url: String,
         backendUrl: String,
         tokenProvider: suspend () -> String
@@ -111,9 +123,10 @@ class WebImportService {
             .post(requestBody)
             .build()
 
-        val response = client.newCall(request).execute()
+        val response = serverClient.newCall(request).execute()
 
         if (!response.isSuccessful) {
+            response.close()
             return null
         }
 
@@ -318,5 +331,10 @@ class WebImportService {
         } catch (e: Exception) {
             url
         }
+    }
+
+    companion object {
+        /** Server extraction normally answers in well under a second; past this, extract on the phone. */
+        const val SERVER_CALL_TIMEOUT_MS = 8_000L
     }
 }

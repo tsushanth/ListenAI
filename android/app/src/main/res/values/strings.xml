@@ -7,10 +7,19 @@
     <!-- Analytics consent (Firebase Analytics, opt-in). English only for now; other locales fall back to English. -->
     <string name="analytics_consent_title" tools:ignore="MissingTranslation">Share usage statistics?</string>
     <string name="analytics_consent_body" tools:ignore="MissingTranslation">Allow Google Firebase to count which features are used, tied to a random app ID and not to your name or email. We never send the text you read or import, and we run no ads. You can change this in Settings at any time.</string>
+    <string name="analytics_consent_body_lifecycle">Allow ReadAloud to send anonymous usage information once a day to our own server and to Google Firebase: a random app ID, app version, phone model, Android version, country, and the last screen or error code. We use it to find and fix problems and to see which features are used. We never send the text you read or import, and we run no ads. You can turn this off in Settings at any time.</string>
     <string name="analytics_consent_allow" tools:ignore="MissingTranslation">Allow</string>
     <string name="analytics_consent_decline" tools:ignore="MissingTranslation">No thanks</string>
+    <!-- Feedback prompts (install lifecycle feature, OFF by default). Machine-translated into every shipped locale, no native read. The question and option texts mirror ReadAloudSignals (English there is the fallback and what the JVM tests pin; FeedbackText maps each to its resource). -->
+    <string name="feedback_prompt_send">Send</string>
+    <string name="feedback_prompt_not_now">Not now</string>
+    <string name="feedback_prompt_never">Don\'t ask again</string>
+    <string name="feedback_prompt_note_hint">Anything else? (optional, no personal details)</string>
+    <string name="lifecycle_row_title">Tell us what is not working</string>
+    <string name="lifecycle_row_subtitle">One quick question, anonymous</string>
     <string name="settings_analytics_title" tools:ignore="MissingTranslation">Usage statistics</string>
     <string name="settings_analytics_subtitle" tools:ignore="MissingTranslation">Share anonymous usage statistics with Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Share anonymous usage information with ReadAloud and Google Firebase</string>
 
     <!-- Tab Labels -->
     <string name="tab_home">Home</string>
@@ -652,4 +661,40 @@
     <string name="gmail_err_invalid_response">Invalid response from Gmail</string>
     <string name="gmail_err_api">Gmail error: %1$s</string>
     <string name="model_dl_failed">Download failed. Check your connection and try again.</string>
+    <string name="paywall_unavailable">Plans can\'t be loaded right now. Check your connection and try again.</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Delete my usage data</string>
+    <string name="lifecycle_delete_subtitle">Removes the anonymous usage record we hold for this install and turns usage sharing off.</string>
+    <string name="lifecycle_delete_id">Install ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Delete usage data?</string>
+    <string name="lifecycle_delete_confirm_body">This deletes the usage record and any answers we hold for install ID %1$s from our server and turns usage sharing off on this phone. It cannot be undone.</string>
+    <string name="lifecycle_delete_confirm_ok">Delete</string>
+    <string name="lifecycle_delete_cancel">Cancel</string>
+    <string name="lifecycle_delete_done">Your usage data was deleted. Usage sharing is off.</string>
+    <string name="lifecycle_delete_failed">Could not delete right now. Nothing was changed. Please try again later.</string>
+    <string name="lifecycle_notice_title">Anonymous usage information</string>
+    <string name="lifecycle_notice_body">ReadAloud sends anonymous usage information once a day to our own server and to Google Firebase: a random app ID, app version, phone model, Android version, country, and the last screen or error code. We use it to find and fix problems and to see which features are used. We never send the text you read or import, and we run no ads. You can turn this off in Settings at any time.</string>
+    <string name="lifecycle_notice_ok">OK</string>
+    <string name="lifecycle_notice_off">Turn off</string>
+    <string name="feedback_q_friction">Reading aloud did not work. What happened?</string>
+    <string name="feedback_q_return">Welcome back. What kept you away?</string>
+    <string name="feedback_q_settings">What is not working for you?</string>
+    <string name="feedback_q_exit">Why are you leaving?</string>
+    <string name="feedback_o_no_sound_came_out">No sound came out</string>
+    <string name="feedback_o_too_slow">It was too slow</string>
+    <string name="feedback_o_wrong_voice">Wrong voice or language</string>
+    <string name="feedback_o_something_else">Something else</string>
+    <string name="feedback_o_not_working_well">It was not working well</string>
+    <string name="feedback_o_forgot">I forgot about it</string>
+    <string name="feedback_o_used_another_app">I used another app</string>
+    <string name="feedback_o_busy">Just busy</string>
+    <string name="feedback_o_sound_playback">Sound or playback</string>
+    <string name="feedback_o_voices">The voices</string>
+    <string name="feedback_o_speed">Speed</string>
+    <string name="feedback_o_price">The price</string>
+    <string name="feedback_o_missing">Something is missing</string>
+    <string name="feedback_o_did_not_work">It did not work</string>
+    <string name="feedback_o_found_another_app">I found another app</string>
+    <string name="feedback_o_not_needed">I do not need it</string>
+    <string name="feedback_o_privacy">Privacy</string>
 </resources>

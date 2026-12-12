@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Bundle
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
 import android.util.Log
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -38,6 +39,7 @@ import com.listenai.ui.MainScreen
 import com.listenai.ui.onboarding.OnboardingManager
 import com.listenai.ui.onboarding.OnboardingScreen
 import com.listenai.ui.privacy.AnalyticsConsentDialog
+import com.listenai.ui.subscription.PaywallWaiting
 import com.listenai.ui.theme.ListenAITheme
 import com.kreativekoala.paywallkit.models.PaywallFeature
 import com.kreativekoala.paywallkit.models.PaywallProduct
@@ -78,6 +80,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // Install lifecycle + feedback prompts (no-ops while the feature is off). A rotation is not a new session.
+        if (savedInstanceState == null) {
+            val daysAway = com.listenai.service.lifecycle.LifecycleReporter.onSessionStart()
+            com.listenai.service.lifecycle.FeedbackPrompts.onColdStart(this, daysAway)
+        }
+
         // Initialize onboarding manager
         onboardingManager = OnboardingManager.getInstance(this)
 
@@ -99,6 +107,9 @@ class MainActivity : AppCompatActivity() {
             )
         ) {
             showPaywall = true
+            // Starts the cooldown now, not once the products have loaded: with no network they never do, and the paywall
+            // would come back on every launch.
+            AppOpenTracker.markPaywallShown()
         }
 
         // Handle OAuth redirect if launched from browser
@@ -111,6 +122,8 @@ class MainActivity : AppCompatActivity() {
             ListenAITheme {
                 // Opt-in analytics choice; draws over everything while unanswered.
                 AnalyticsConsentDialog()
+                // One optional feedback question at a risk moment; draws nothing unless a prompt is pending.
+                com.listenai.ui.feedback.FeedbackPromptHost()
                 val hasCompletedOnboarding by onboardingManager.hasCompletedOnboarding.collectAsState()
                 val isPremium by revenueCatManager.isPremium.collectAsState()
                 val packages by revenueCatManager.packages.collectAsState()
@@ -120,6 +133,9 @@ class MainActivity : AppCompatActivity() {
                     showPaywall = false
                 }
 
+                // Back closes the paywall (and only it), whatever it is showing: products, spinner or the error.
+                BackHandler(enabled = showPaywall && !paywallDismissed) { paywallDismissed = true }
+
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -127,16 +143,12 @@ class MainActivity : AppCompatActivity() {
                     when {
                         // Soft paywall after free limit exceeded
                         showPaywall && !paywallDismissed -> {
-                            // Wait for products to load
+                            // Wait for products to load; if they do not (no network, no products in the store), say so with Retry and Close.
                             if (packages.isEmpty()) {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .background(Color(0xFF0A0A0F)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    CircularProgressIndicator(color = Color(0xFF6C63FF))
-                                }
+                                PaywallWaiting(
+                                    onRetry = { lifecycleScope.launch { revenueCatManager.loadOfferings() } },
+                                    onClose = { paywallDismissed = true },
+                                )
                             } else {
                                 // Map RevenueCat packages to PaywallKit products
                                 val paywallProducts = packages.map { pkg ->
@@ -226,6 +238,11 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        com.listenai.service.lifecycle.FeedbackPrompts.onUiVisible(true)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleOAuthRedirect(intent)
@@ -251,6 +268,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
+        com.listenai.service.lifecycle.FeedbackPrompts.onUiVisible(false)
         // Keep the home-screen widget's "continue listening" card current.
         lifecycleScope.launch { runCatching { ReadAloudWidget().updateAll(applicationContext) } }
     }

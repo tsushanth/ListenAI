@@ -133,12 +133,7 @@ class PDFImportService(
         // Content URIs usually end in an opaque id (e.g. a MediaStore row id), which makes a
         // bad title. Only trust the last segment when it looks like a real file name; otherwise
         // return blank so the caller can fall back to the provider's display name.
-        val filename = uri.lastPathSegment?.takeIf { it.contains('.') } ?: return ""
-        return filename
-            .substringBeforeLast(".")
-            .replace("_", " ")
-            .replace("-", " ")
-            .trim()
+        return FileTitles.fromPathSegment(uri.lastPathSegment)
     }
 
     private fun cleanPdfText(text: String): String {
