@@ -96,6 +96,13 @@ internal object PlaybackSpeedRange {
     /** Initial state for a new session, starting at the Settings default speed. */
     fun initialState(defaultSpeed: Float): AudioPlaybackState =
         AudioPlaybackState(speed = clamp(defaultSpeed))
+
+    /**
+     * Speed to use when playback starts. A Settings default changed mid-listen ([pendingDefault])
+     * only takes over when a different article starts; otherwise the session speed is kept.
+     */
+    fun speedOnPlay(current: Float, pendingDefault: Float?, isNewArticle: Boolean): Float =
+        if (isNewArticle && pendingDefault != null) clamp(pendingDefault) else current
 }
 
 /**
@@ -125,9 +132,11 @@ class AudioPlaybackService(private val context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var progressJob: kotlinx.coroutines.Job? = null
 
-    // Playback speed
     // Playback speed: starts at the Settings default; in-player changes are session-only
     private var currentSpeed: Float = _playbackState.value.speed
+
+    // Settings default changed while an article was loaded; applied when the next article starts
+    private var pendingDefaultSpeed: Float? = null
 
     // Sleep timer
     private var sleepTimerJob: kotlinx.coroutines.Job? = null
@@ -185,9 +194,17 @@ class AudioPlaybackService(private val context: Context) {
         initializePlayer()
         // Listens that finish or run long are remembered for the next review-worthy screen.
         ReviewAsk.watch(playbackState, scope)
-        // A new default picked in Settings applies from then on (skip the current value already applied).
+        // A new default picked in Settings (skip the current value already applied) never changes
+        // audio that is already loaded: it applies now if idle, otherwise when the next article starts.
         scope.launch {
-            settingsManager.playbackSpeed.drop(1).collect { setSpeed(it) }
+            settingsManager.playbackSpeed.drop(1).collect { speed ->
+                if (_currentArticle.value == null) {
+                    pendingDefaultSpeed = null
+                    setSpeed(speed)
+                } else {
+                    pendingDefaultSpeed = speed
+                }
+            }
         }
     }
 
@@ -196,7 +213,16 @@ class AudioPlaybackService(private val context: Context) {
             .build()
             .apply {
                 addListener(playerListener)
+                setPlaybackSpeed(currentSpeed)
             }
+    }
+
+    /** Before a play() call: switch to a pending Settings default if a different article is starting. */
+    private fun applySpeedForNewPlay(article: Article) {
+        val isNewArticle = _playbackState.value.articleId != article.id
+        currentSpeed = PlaybackSpeedRange.speedOnPlay(currentSpeed, pendingDefaultSpeed, isNewArticle)
+        if (isNewArticle) pendingDefaultSpeed = null
+        _playbackState.value = _playbackState.value.copy(speed = currentSpeed)
     }
 
     private fun updatePlaybackState(state: Int) {
@@ -247,6 +273,7 @@ class AudioPlaybackService(private val context: Context) {
      * Play an article's audio file
      */
     fun play(article: Article, audioFile: File) {
+        applySpeedForNewPlay(article)
         _currentArticle.value = article
         _playbackState.value = _playbackState.value.copy(
             status = AudioPlaybackStatus.LOADING,
@@ -281,6 +308,7 @@ class AudioPlaybackService(private val context: Context) {
      * @param previewDuration Duration of preview audio (for seek restrictions)
      */
     fun play(article: Article, audioUrl: String, mode: PlayerMode, previewDuration: Double?) {
+        applySpeedForNewPlay(article)
         _currentArticle.value = article
         _playbackState.value = _playbackState.value.copy(
             status = AudioPlaybackStatus.LOADING,
@@ -340,6 +368,9 @@ class AudioPlaybackService(private val context: Context) {
         player?.clearMediaItems()
         _currentArticle.value = null
         _playbackState.value = AudioPlaybackState()
+        // Nothing is loaded now, so a pending Settings default can apply; otherwise keep the speed
+        setSpeed(pendingDefaultSpeed ?: currentSpeed)
+        pendingDefaultSpeed = null
         cancelSleepTimer()
     }
 
