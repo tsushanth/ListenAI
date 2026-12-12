@@ -49,7 +49,9 @@ object TtsSourceFlags {
             val client = OkHttpClient.Builder().addInterceptor(com.listenai.FailureReporterInterceptor()).connectTimeout(5, TimeUnit.SECONDS).readTimeout(5, TimeUnit.SECONDS).build()
             client.newCall(Request.Builder().url("${ListenAIApplication.BACKEND_URL}/api/config").build()).execute().use { resp ->
                 if (!resp.isSuccessful) return
-                val remote = TtsFlagLogic.parseRemote(resp.body?.string().orEmpty())
+                val bodyText = resp.body?.string().orEmpty()
+                val remote = TtsFlagLogic.parseRemote(bodyText)
+                com.listenai.service.lifecycle.LifecycleReporter.storeRemote(c, bodyText)
                 p.edit().apply {
                     // An absent field clears the remote value, so removing it server-side returns the app to its build default.
                     if (remote.apiEnabled == null) remove("remote_api") else putBoolean("remote_api", remote.apiEnabled)

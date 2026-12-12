@@ -503,10 +503,12 @@
     <string name="system_tts_back_content_description">Wstecz</string>
     <string name="analytics_consent_title">Udostępnić statystyki użycia?</string>
     <string name="analytics_consent_body">Zezwól Google Firebase na zliczanie używanych funkcji, powiązanych z losowym identyfikatorem aplikacji, a nie z Twoim imieniem i nazwiskiem ani adresem e-mail. Nigdy nie wysyłamy tekstu, który czytasz lub importujesz, i nie wyświetlamy reklam. Możesz to zmienić w Ustawieniach w dowolnym momencie.</string>
+    <string name="analytics_consent_body_lifecycle">Zezwól, aby ReadAloud raz dziennie wysyłał anonimowe informacje o użyciu na nasz własny serwer i do Google Firebase: losowy identyfikator aplikacji, wersję aplikacji, model telefonu, wersję Androida, kraj oraz ostatni ekran lub kod błędu. Używamy ich do znajdowania i naprawiania problemów oraz do sprawdzania, z których funkcji korzystają użytkownicy. Nigdy nie wysyłamy tekstu, który czytasz lub importujesz, i nie wyświetlamy reklam. Możesz to wyłączyć w Ustawieniach w dowolnym momencie.</string>
     <string name="analytics_consent_allow">Zezwól</string>
     <string name="analytics_consent_decline">Nie, dziękuję</string>
     <string name="settings_analytics_title">Statystyki użycia</string>
     <string name="settings_analytics_subtitle">Udostępniaj anonimowe statystyki użycia Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Udostępniaj anonimowe informacje o użyciu aplikacji ReadAloud i Google Firebase</string>
     <string name="tab_read_text">Czytaj tekst</string>
     <string name="read_text_title">Czytaj tekst</string>
     <string name="read_text_subtitle">Wybierz zdjęcie drukowanego tekstu, a ReadAloud przeczyta go na głos.</string>
@@ -634,4 +636,14 @@
     <string name="gmail_err_api">Błąd Gmaila: %1$s</string>
     <string name="model_dl_failed">Pobieranie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="system_tts_engine_name">Głosy ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Usuń moje dane o użytkowaniu</string>
+    <string name="lifecycle_delete_subtitle">Usuwa anonimowy rekord użytkowania, który przechowujemy dla tej instalacji, i wyłącza udostępnianie danych o użytkowaniu.</string>
+    <string name="lifecycle_delete_id">ID instalacji: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Usunąć dane o użytkowaniu?</string>
+    <string name="lifecycle_delete_confirm_body">To usuwa z naszego serwera rekord użytkowania i wszystkie odpowiedzi przechowywane dla ID instalacji %1$s oraz wyłącza udostępnianie danych o użytkowaniu na tym telefonie. Nie można tego cofnąć.</string>
+    <string name="lifecycle_delete_confirm_ok">Usuń</string>
+    <string name="lifecycle_delete_cancel">Anuluj</string>
+    <string name="lifecycle_delete_done">Twoje dane o użytkowaniu zostały usunięte. Udostępnianie jest wyłączone.</string>
+    <string name="lifecycle_delete_failed">Nie można teraz usunąć. Nic nie zostało zmienione. Spróbuj ponownie później.</string>
 </resources>

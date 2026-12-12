@@ -5,10 +5,12 @@
     <string name="system_tts_back_content_description">Πίσω</string>
     <string name="analytics_consent_title">Κοινοποίηση στατιστικών χρήσης;</string>
     <string name="analytics_consent_body">Επιτρέψτε στο Google Firebase να μετράει ποιες λειτουργίες χρησιμοποιούνται, συνδεδεμένες με ένα τυχαίο αναγνωριστικό εφαρμογής και όχι με το όνομα ή το email σας. Δεν στέλνουμε ποτέ το κείμενο που διαβάζετε ή εισάγετε και δεν εμφανίζουμε διαφημίσεις. Μπορείτε να το αλλάξετε στις Ρυθμίσεις ανά πάσα στιγμή.</string>
+    <string name="analytics_consent_body_lifecycle">Επιτρέψτε στο ReadAloud να στέλνει μία φορά την ημέρα ανώνυμες πληροφορίες χρήσης στον δικό μας διακομιστή και στο Google Firebase: ένα τυχαίο αναγνωριστικό εφαρμογής, την έκδοση της εφαρμογής, το μοντέλο του τηλεφώνου, την έκδοση Android, τη χώρα και την τελευταία οθόνη ή τον τελευταίο κωδικό σφάλματος. Τις χρησιμοποιούμε για να εντοπίζουμε και να διορθώνουμε προβλήματα και για να βλέπουμε ποιες λειτουργίες χρησιμοποιούνται. Δεν στέλνουμε ποτέ το κείμενο που διαβάζετε ή εισάγετε και δεν εμφανίζουμε διαφημίσεις. Μπορείτε να το απενεργοποιήσετε ανά πάσα στιγμή στις Ρυθμίσεις.</string>
     <string name="analytics_consent_allow">Να επιτρέπεται</string>
     <string name="analytics_consent_decline">Όχι, ευχαριστώ</string>
     <string name="settings_analytics_title">Στατιστικά χρήσης</string>
     <string name="settings_analytics_subtitle">Κοινοποίηση ανώνυμων στατιστικών χρήσης στο Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Κοινή χρήση ανώνυμων πληροφοριών χρήσης με το ReadAloud και το Google Firebase</string>
     <string name="tab_home">Αρχική</string>
     <string name="tab_library">Η βιβλιοθήκη μου</string>
     <string name="tab_read_text">Ανάγνωση κειμένου</string>
@@ -564,4 +566,14 @@
     <string name="gmail_err_api">Σφάλμα Gmail: %1$s</string>
     <string name="model_dl_failed">Η λήψη απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="system_tts_engine_name">Φωνές ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Διαγραφή των δεδομένων χρήσης μου</string>
+    <string name="lifecycle_delete_subtitle">Αφαιρεί την ανώνυμη εγγραφή χρήσης που διατηρούμε για αυτή την εγκατάσταση και απενεργοποιεί την κοινοποίηση χρήσης.</string>
+    <string name="lifecycle_delete_id">Αναγνωριστικό εγκατάστασης: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Διαγραφή δεδομένων χρήσης;</string>
+    <string name="lifecycle_delete_confirm_body">Αυτό διαγράφει από τον διακομιστή μας την εγγραφή χρήσης και τυχόν απαντήσεις που διατηρούμε για το αναγνωριστικό εγκατάστασης %1$s και απενεργοποιεί την κοινοποίηση χρήσης σε αυτό το τηλέφωνο. Δεν μπορεί να αναιρεθεί.</string>
+    <string name="lifecycle_delete_confirm_ok">Διαγραφή</string>
+    <string name="lifecycle_delete_cancel">Ακύρωση</string>
+    <string name="lifecycle_delete_done">Τα δεδομένα χρήσης σας διαγράφηκαν. Η κοινοποίηση χρήσης είναι απενεργοποιημένη.</string>
+    <string name="lifecycle_delete_failed">Δεν ήταν δυνατή η διαγραφή αυτή τη στιγμή. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά αργότερα.</string>
 </resources>

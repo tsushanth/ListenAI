@@ -497,10 +497,12 @@
     <string name="system_tts_back_content_description">返回</string>
     <string name="analytics_consent_title">分享使用统计？</string>
     <string name="analytics_consent_body">允许 Google Firebase 统计哪些功能被使用。统计数据只与随机应用 ID 关联，不与您的姓名或邮箱关联。我们绝不会发送您阅读或导入的文本，也不投放广告。您可以随时在“设置”中更改。</string>
+    <string name="analytics_consent_body_lifecycle">允许 ReadAloud 每天一次向我们自己的服务器和 Google Firebase 发送匿名使用信息：随机应用 ID、应用版本、手机型号、Android 版本、国家/地区，以及最后使用的屏幕或错误代码。我们用这些信息来发现并修复问题，了解哪些功能被使用。我们绝不会发送您阅读或导入的文字，也不展示广告。您可以随时在“设置”中关闭。</string>
     <string name="analytics_consent_allow">允许</string>
     <string name="analytics_consent_decline">不用了</string>
     <string name="settings_analytics_title">使用统计</string>
     <string name="settings_analytics_subtitle">与 Google Firebase 分享匿名使用统计</string>
+    <string name="settings_analytics_subtitle_lifecycle">与 ReadAloud 和 Google Firebase 共享匿名使用信息</string>
     <string name="tab_read_text">朗读文字</string>
     <string name="read_text_title">朗读文字</string>
     <string name="read_text_subtitle">选择一张印刷文字的照片，ReadAloud 会把它读出来。</string>
@@ -625,4 +627,14 @@
     <string name="gmail_err_api">Gmail 错误：%1$s</string>
     <string name="model_dl_failed">下载失败。请检查网络连接后重试。</string>
     <string name="system_tts_engine_name">ReadAloud AI 语音</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">删除我的使用数据</string>
+    <string name="lifecycle_delete_subtitle">删除我们为此次安装保存的匿名使用记录，并关闭使用数据共享。</string>
+    <string name="lifecycle_delete_id">安装 ID：%1$s</string>
+    <string name="lifecycle_delete_confirm_title">要删除使用数据吗？</string>
+    <string name="lifecycle_delete_confirm_body">这会从我们的服务器删除安装 ID %1$s 的使用记录和我们保存的所有回答，并在此手机上关闭使用数据共享。此操作无法撤销。</string>
+    <string name="lifecycle_delete_confirm_ok">删除</string>
+    <string name="lifecycle_delete_cancel">取消</string>
+    <string name="lifecycle_delete_done">你的使用数据已删除，使用数据共享已关闭。</string>
+    <string name="lifecycle_delete_failed">目前无法删除，没有任何更改。请稍后再试。</string>
 </resources>

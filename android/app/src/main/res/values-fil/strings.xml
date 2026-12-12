@@ -499,10 +499,12 @@
     <string name="system_tts_back_content_description">Bumalik</string>
     <string name="analytics_consent_title">Ibahagi ang mga istatistika ng paggamit?</string>
     <string name="analytics_consent_body">Payagan ang Google Firebase na bilangin kung aling mga feature ang ginagamit, na nakakabit sa random na app ID at hindi sa iyong pangalan o email. Hindi namin kailanman ipinapadala ang tekstong binabasa o ini-import mo, at wala kaming ipinapakitang ad. Maaari mo itong baguhin sa Mga Setting anumang oras.</string>
+    <string name="analytics_consent_body_lifecycle">Payagan ang ReadAloud na magpadala ng hindi nagpapakilalang impormasyon sa paggamit isang beses sa isang araw sa sarili naming server at sa Google Firebase: random na app ID, bersyon ng app, modelo ng telepono, bersyon ng Android, bansa, at ang huling screen o error code. Ginagamit namin ito para maghanap at mag-ayos ng mga problema at makita kung aling mga feature ang ginagamit. Hindi namin kailanman ipinapadala ang tekstong binabasa o ini-import mo, at hindi kami nagpapakita ng mga ad. Maaari mo itong i-off anumang oras sa Mga Setting.</string>
     <string name="analytics_consent_allow">Payagan</string>
     <string name="analytics_consent_decline">Huwag na lang</string>
     <string name="settings_analytics_title">Mga istatistika ng paggamit</string>
     <string name="settings_analytics_subtitle">Magbahagi ng anonymous na istatistika ng paggamit sa Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Magbahagi ng hindi nagpapakilalang impormasyon sa paggamit sa ReadAloud at Google Firebase</string>
     <string name="tab_read_text">Basahin ang Teksto</string>
     <string name="read_text_title">Basahin ang Teksto</string>
     <string name="read_text_subtitle">Pumili ng larawan ng nakalimbag na teksto at babasahin ito nang malakas ng ReadAloud.</string>
@@ -628,4 +630,14 @@
     <string name="gmail_err_api">Error sa Gmail: %1$s</string>
     <string name="model_dl_failed">Nabigo ang pag-download. Suriin ang koneksyon mo at subukang muli.</string>
     <string name="system_tts_engine_name">Mga Boses ng ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Burahin ang aking data sa paggamit</string>
+    <string name="lifecycle_delete_subtitle">Inaalis ang anonymous na talaan ng paggamit na hawak namin para sa install na ito at ino-off ang pagbabahagi ng paggamit.</string>
+    <string name="lifecycle_delete_id">Install ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Burahin ang data sa paggamit?</string>
+    <string name="lifecycle_delete_confirm_body">Buburahin nito sa aming server ang talaan ng paggamit at anumang sagot na hawak namin para sa install ID %1$s, at ino-off ang pagbabahagi ng paggamit sa teleponong ito. Hindi na ito mababawi.</string>
+    <string name="lifecycle_delete_confirm_ok">Burahin</string>
+    <string name="lifecycle_delete_cancel">Kanselahin</string>
+    <string name="lifecycle_delete_done">Nabura na ang iyong data sa paggamit. Naka-off ang pagbabahagi ng paggamit.</string>
+    <string name="lifecycle_delete_failed">Hindi makapagbura ngayon. Walang binago. Subukan ulit mamaya.</string>
 </resources>

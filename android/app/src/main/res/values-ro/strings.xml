@@ -5,10 +5,12 @@
     <string name="system_tts_back_content_description">Înapoi</string>
     <string name="analytics_consent_title">Partajezi statisticile de utilizare?</string>
     <string name="analytics_consent_body">Permite Google Firebase să numere ce funcții sunt folosite, asociate cu un ID aleatoriu al aplicației și nu cu numele sau e-mailul tău. Nu trimitem niciodată textul pe care îl citești sau îl imporți și nu afișăm reclame. Poți schimba această setare oricând din Setări.</string>
+    <string name="analytics_consent_body_lifecycle">Permite ca ReadAloud să trimită o dată pe zi informații anonime despre utilizare către serverul nostru și către Google Firebase: un ID de aplicație aleatoriu, versiunea aplicației, modelul telefonului, versiunea Android, țara și ultimul ecran sau cod de eroare. Le folosim pentru a găsi și remedia probleme și pentru a vedea ce funcții sunt folosite. Nu trimitem niciodată textul pe care îl citești sau îl imporți și nu afișăm reclame. Poți dezactiva oricând din Setări.</string>
     <string name="analytics_consent_allow">Permite</string>
     <string name="analytics_consent_decline">Nu, mulțumesc</string>
     <string name="settings_analytics_title">Statistici de utilizare</string>
     <string name="settings_analytics_subtitle">Partajează statistici anonime de utilizare cu Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Partajează informații anonime despre utilizare cu ReadAloud și Google Firebase</string>
     <string name="tab_home">Acasă</string>
     <string name="tab_library">Biblioteca mea</string>
     <string name="tab_read_text">Citește textul</string>
@@ -567,4 +569,14 @@
     <string name="gmail_err_api">Eroare Gmail: %1$s</string>
     <string name="model_dl_failed">Descărcarea a eșuat. Verifică conexiunea și încearcă din nou.</string>
     <string name="system_tts_engine_name">Voci ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Șterge datele mele de utilizare</string>
+    <string name="lifecycle_delete_subtitle">Elimină înregistrarea anonimă de utilizare pe care o păstrăm pentru această instalare și dezactivează partajarea datelor de utilizare.</string>
+    <string name="lifecycle_delete_id">ID instalare: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Ștergi datele de utilizare?</string>
+    <string name="lifecycle_delete_confirm_body">Aceasta șterge de pe serverul nostru înregistrarea de utilizare și răspunsurile păstrate pentru ID-ul de instalare %1$s și dezactivează partajarea datelor de utilizare pe acest telefon. Nu poate fi anulată.</string>
+    <string name="lifecycle_delete_confirm_ok">Șterge</string>
+    <string name="lifecycle_delete_cancel">Anulează</string>
+    <string name="lifecycle_delete_done">Datele tale de utilizare au fost șterse. Partajarea este dezactivată.</string>
+    <string name="lifecycle_delete_failed">Acum nu s-a putut șterge. Nu s-a modificat nimic. Încearcă din nou mai târziu.</string>
 </resources>

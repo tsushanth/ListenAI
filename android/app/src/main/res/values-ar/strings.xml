@@ -507,10 +507,12 @@
     <string name="system_tts_back_content_description">رجوع</string>
     <string name="analytics_consent_title">مشاركة إحصاءات الاستخدام؟</string>
     <string name="analytics_consent_body">اسمح لـ Google Firebase بإحصاء الميزات المستخدمة، مرتبطةً بمعرّف تطبيق عشوائي وليس باسمك أو بريدك الإلكتروني. لا نرسل أبدًا النص الذي تقرؤه أو تستورده، ولا نعرض إعلانات. يمكنك تغيير هذا في الإعدادات في أي وقت.</string>
+    <string name="analytics_consent_body_lifecycle">اسمح لـ ReadAloud بإرسال معلومات استخدام مجهولة الهوية مرة واحدة يوميًا إلى خادمنا الخاص وإلى Google Firebase: معرّف تطبيق عشوائي وإصدار التطبيق وطراز الهاتف وإصدار Android والدولة وآخر شاشة أو رمز خطأ. نستخدمها لاكتشاف المشكلات وإصلاحها ومعرفة الميزات المستخدمة. لا نرسل أبدًا النص الذي تقرؤه أو تستورده، ولا نعرض إعلانات. يمكنك إيقاف ذلك في أي وقت من الإعدادات.</string>
     <string name="analytics_consent_allow">السماح</string>
     <string name="analytics_consent_decline">لا، شكرًا</string>
     <string name="settings_analytics_title">إحصاءات الاستخدام</string>
     <string name="settings_analytics_subtitle">شارك إحصاءات استخدام مجهولة الهوية مع Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">مشاركة معلومات استخدام مجهولة الهوية مع ReadAloud وGoogle Firebase</string>
     <string name="tab_read_text">قراءة النص</string>
     <string name="read_text_title">قراءة النص</string>
     <string name="read_text_subtitle">اختر صورة لنص مطبوع وسيقرؤه ReadAloud بصوت عالٍ.</string>
@@ -640,4 +642,14 @@
     <string name="gmail_err_api">خطأ في Gmail: %1$s</string>
     <string name="model_dl_failed">فشل التنزيل. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="system_tts_engine_name">أصوات ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">حذف بيانات استخدامي</string>
+    <string name="lifecycle_delete_subtitle">يزيل سجل الاستخدام المجهول الذي نحتفظ به لهذا التثبيت ويوقف مشاركة الاستخدام.</string>
+    <string name="lifecycle_delete_id">معرّف التثبيت: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">حذف بيانات الاستخدام؟</string>
+    <string name="lifecycle_delete_confirm_body">سيؤدي هذا إلى حذف سجل الاستخدام وأي إجابات نحتفظ بها لمعرّف التثبيت %1$s من خادمنا وإيقاف مشاركة الاستخدام على هذا الهاتف. لا يمكن التراجع عن ذلك.</string>
+    <string name="lifecycle_delete_confirm_ok">حذف</string>
+    <string name="lifecycle_delete_cancel">إلغاء</string>
+    <string name="lifecycle_delete_done">تم حذف بيانات استخدامك. مشاركة الاستخدام متوقفة.</string>
+    <string name="lifecycle_delete_failed">تعذر الحذف الآن. لم يتغير شيء. يُرجى المحاولة لاحقًا.</string>
 </resources>

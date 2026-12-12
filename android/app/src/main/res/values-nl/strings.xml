@@ -499,10 +499,12 @@
     <string name="system_tts_back_content_description">Terug</string>
     <string name="analytics_consent_title">Gebruiksstatistieken delen?</string>
     <string name="analytics_consent_body">Sta toe dat Google Firebase bijhoudt welke functies worden gebruikt, gekoppeld aan een willekeurige app-ID en niet aan je naam of e-mailadres. We sturen nooit de tekst die je leest of importeert en we tonen geen advertenties. Je kunt dit op elk moment wijzigen in Instellingen.</string>
+    <string name="analytics_consent_body_lifecycle">Sta toe dat ReadAloud eenmaal per dag anonieme gebruiksinformatie naar onze eigen server en naar Google Firebase stuurt: een willekeurige app-ID, appversie, telefoonmodel, Android-versie, land en het laatste scherm of de laatste foutcode. We gebruiken dit om problemen te vinden en op te lossen en te zien welke functies worden gebruikt. We sturen nooit de tekst die je leest of importeert en tonen geen advertenties. Je kunt dit op elk moment uitzetten in Instellingen.</string>
     <string name="analytics_consent_allow">Toestaan</string>
     <string name="analytics_consent_decline">Nee, bedankt</string>
     <string name="settings_analytics_title">Gebruiksstatistieken</string>
     <string name="settings_analytics_subtitle">Deel anonieme gebruiksstatistieken met Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Anonieme gebruiksinformatie delen met ReadAloud en Google Firebase</string>
     <string name="tab_read_text">Tekst voorlezen</string>
     <string name="read_text_title">Tekst voorlezen</string>
     <string name="read_text_subtitle">Kies een foto van gedrukte tekst en ReadAloud leest hem voor.</string>
@@ -628,4 +630,14 @@
     <string name="gmail_err_api">Gmail-fout: %1$s</string>
     <string name="model_dl_failed">Downloaden mislukt. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="system_tts_engine_name">ReadAloud AI-stemmen</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Mijn gebruiksgegevens verwijderen</string>
+    <string name="lifecycle_delete_subtitle">Verwijdert het anonieme gebruiksrecord dat we voor deze installatie bewaren en schakelt het delen van gebruik uit.</string>
+    <string name="lifecycle_delete_id">Installatie-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Gebruiksgegevens verwijderen?</string>
+    <string name="lifecycle_delete_confirm_body">Hiermee worden het gebruiksrecord en eventuele antwoorden die we voor installatie-ID %1$s op onze server bewaren verwijderd en wordt het delen van gebruik op deze telefoon uitgeschakeld. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="lifecycle_delete_confirm_ok">Verwijderen</string>
+    <string name="lifecycle_delete_cancel">Annuleren</string>
+    <string name="lifecycle_delete_done">Je gebruiksgegevens zijn verwijderd. Het delen van gebruik staat uit.</string>
+    <string name="lifecycle_delete_failed">Verwijderen lukt nu niet. Er is niets gewijzigd. Probeer het later opnieuw.</string>
 </resources>

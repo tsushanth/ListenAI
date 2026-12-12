@@ -5,10 +5,12 @@
     <string name="system_tts_back_content_description">Zpět</string>
     <string name="analytics_consent_title">Sdílet statistiky používání?</string>
     <string name="analytics_consent_body">Povolte službě Google Firebase počítat, které funkce se používají, a to pod náhodným ID aplikace, nikoli pod vaším jménem nebo e-mailem. Text, který čtete nebo importujete, nikdy neodesíláme a nezobrazujeme žádné reklamy. Můžete to kdykoli změnit v Nastavení.</string>
+    <string name="analytics_consent_body_lifecycle">Povolte, aby ReadAloud jednou denně odesílal anonymní informace o používání na náš vlastní server a do služby Google Firebase: náhodné ID aplikace, verzi aplikace, model telefonu, verzi Androidu, zemi a poslední obrazovku nebo kód chyby. Používáme je k hledání a opravě problémů a ke zjištění, které funkce se používají. Nikdy neodesíláme text, který čtete nebo importujete, a nezobrazujeme reklamy. Můžete to kdykoli vypnout v Nastavení.</string>
     <string name="analytics_consent_allow">Povolit</string>
     <string name="analytics_consent_decline">Ne, děkuji</string>
     <string name="settings_analytics_title">Statistiky používání</string>
     <string name="settings_analytics_subtitle">Sdílet anonymní statistiky používání se službou Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Sdílet anonymní informace o používání s ReadAloud a Google Firebase</string>
     <string name="tab_home">Domů</string>
     <string name="tab_library">Moje knihovna</string>
     <string name="tab_read_text">Číst text</string>
@@ -570,4 +572,14 @@
     <string name="gmail_err_api">Chyba Gmailu: %1$s</string>
     <string name="model_dl_failed">Stahování se nezdařilo. Zkontroluj připojení a zkus to znovu.</string>
     <string name="system_tts_engine_name">Hlasy ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Smazat moje data o používání</string>
+    <string name="lifecycle_delete_subtitle">Odstraní anonymní záznam o používání, který o této instalaci uchováváme, a vypne sdílení dat o používání.</string>
+    <string name="lifecycle_delete_id">ID instalace: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Smazat data o používání?</string>
+    <string name="lifecycle_delete_confirm_body">Tím se z našeho serveru smaže záznam o používání a všechny odpovědi uchované pro ID instalace %1$s a vypne se sdílení dat o používání v tomto telefonu. Nelze to vrátit zpět.</string>
+    <string name="lifecycle_delete_confirm_ok">Smazat</string>
+    <string name="lifecycle_delete_cancel">Zrušit</string>
+    <string name="lifecycle_delete_done">Vaše data o používání byla smazána. Sdílení je vypnuto.</string>
+    <string name="lifecycle_delete_failed">Nyní nelze smazat. Nic se nezměnilo. Zkuste to prosím později.</string>
 </resources>

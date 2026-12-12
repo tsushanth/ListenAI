@@ -499,10 +499,12 @@
     <string name="system_tts_back_content_description">Atrás</string>
     <string name="analytics_consent_title">¿Compartir estadísticas de uso?</string>
     <string name="analytics_consent_body">Permite que Google Firebase cuente qué funciones se usan, asociadas a un ID de app aleatorio y no a tu nombre ni a tu correo. Nunca enviamos el texto que lees o importas y no mostramos anuncios. Puedes cambiarlo en Ajustes en cualquier momento.</string>
+    <string name="analytics_consent_body_lifecycle">Permite que ReadAloud envíe información de uso anónima una vez al día a nuestro propio servidor y a Google Firebase: un ID de app aleatorio, la versión de la app, el modelo del teléfono, la versión de Android, el país y la última pantalla o código de error. La usamos para encontrar y corregir problemas y para ver qué funciones se usan. Nunca enviamos el texto que lees o importas, y no mostramos anuncios. Puedes desactivarlo en Ajustes en cualquier momento.</string>
     <string name="analytics_consent_allow">Permitir</string>
     <string name="analytics_consent_decline">No, gracias</string>
     <string name="settings_analytics_title">Estadísticas de uso</string>
     <string name="settings_analytics_subtitle">Comparte estadísticas de uso anónimas con Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Compartir información de uso anónima con ReadAloud y Google Firebase</string>
     <string name="tab_read_text">Leer texto</string>
     <string name="read_text_title">Leer texto</string>
     <string name="read_text_subtitle">Elige una foto de texto impreso y ReadAloud lo leerá en voz alta.</string>
@@ -628,4 +630,14 @@
     <string name="gmail_err_api">Error de Gmail: %1$s</string>
     <string name="model_dl_failed">La descarga falló. Comprueba tu conexión e inténtalo de nuevo.</string>
     <string name="system_tts_engine_name">Voces de ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Eliminar mis datos de uso</string>
+    <string name="lifecycle_delete_subtitle">Elimina el registro de uso anónimo que tenemos de esta instalación y desactiva el uso compartido de datos de uso.</string>
+    <string name="lifecycle_delete_id">ID de instalación: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">¿Eliminar los datos de uso?</string>
+    <string name="lifecycle_delete_confirm_body">Esto elimina de nuestro servidor el registro de uso y las respuestas que tenemos para el ID de instalación %1$s, y desactiva el uso compartido de datos de uso en este teléfono. No se puede deshacer.</string>
+    <string name="lifecycle_delete_confirm_ok">Eliminar</string>
+    <string name="lifecycle_delete_cancel">Cancelar</string>
+    <string name="lifecycle_delete_done">Tus datos de uso se han eliminado. El uso compartido está desactivado.</string>
+    <string name="lifecycle_delete_failed">No se pudo eliminar ahora. No se cambió nada. Inténtalo de nuevo más tarde.</string>
 </resources>

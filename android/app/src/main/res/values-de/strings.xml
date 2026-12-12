@@ -499,10 +499,12 @@
     <string name="system_tts_back_content_description">Zurück</string>
     <string name="analytics_consent_title">Nutzungsstatistiken teilen?</string>
     <string name="analytics_consent_body">Erlaube Google Firebase zu zählen, welche Funktionen genutzt werden, verknüpft mit einer zufälligen App-ID und nicht mit deinem Namen oder deiner E-Mail-Adresse. Den Text, den du liest oder importierst, senden wir nie, und wir zeigen keine Werbung. Du kannst das jederzeit in den Einstellungen ändern.</string>
+    <string name="analytics_consent_body_lifecycle">Erlaube ReadAloud, einmal täglich anonyme Nutzungsinformationen an unseren eigenen Server und an Google Firebase zu senden: eine zufällige App-ID, App-Version, Handymodell, Android-Version, Land sowie den letzten Bildschirm oder Fehlercode. Wir nutzen das, um Probleme zu finden und zu beheben und um zu sehen, welche Funktionen genutzt werden. Den Text, den du liest oder importierst, senden wir nie, und wir zeigen keine Werbung. Du kannst das jederzeit in den Einstellungen ausschalten.</string>
     <string name="analytics_consent_allow">Erlauben</string>
     <string name="analytics_consent_decline">Nein danke</string>
     <string name="settings_analytics_title">Nutzungsstatistiken</string>
     <string name="settings_analytics_subtitle">Anonyme Nutzungsstatistiken mit Google Firebase teilen</string>
+    <string name="settings_analytics_subtitle_lifecycle">Anonyme Nutzungsinformationen mit ReadAloud und Google Firebase teilen</string>
     <string name="tab_read_text">Text vorlesen</string>
     <string name="read_text_title">Text vorlesen</string>
     <string name="read_text_subtitle">Wähle ein Foto von gedrucktem Text und ReadAloud liest ihn dir vor.</string>
@@ -628,4 +630,14 @@
     <string name="gmail_err_api">Gmail-Fehler: %1$s</string>
     <string name="model_dl_failed">Download fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="system_tts_engine_name">ReadAloud-AI-Stimmen</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Meine Nutzungsdaten löschen</string>
+    <string name="lifecycle_delete_subtitle">Entfernt den anonymen Nutzungsdatensatz, den wir für diese Installation speichern, und schaltet die Weitergabe von Nutzungsdaten aus.</string>
+    <string name="lifecycle_delete_id">Installations-ID: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Nutzungsdaten löschen?</string>
+    <string name="lifecycle_delete_confirm_body">Dadurch werden der Nutzungsdatensatz und alle Antworten, die wir für die Installations-ID %1$s auf unserem Server speichern, gelöscht und die Weitergabe von Nutzungsdaten auf diesem Telefon ausgeschaltet. Das lässt sich nicht rückgängig machen.</string>
+    <string name="lifecycle_delete_confirm_ok">Löschen</string>
+    <string name="lifecycle_delete_cancel">Abbrechen</string>
+    <string name="lifecycle_delete_done">Deine Nutzungsdaten wurden gelöscht. Die Weitergabe ist ausgeschaltet.</string>
+    <string name="lifecycle_delete_failed">Löschen ist gerade nicht möglich. Es wurde nichts geändert. Bitte versuche es später erneut.</string>
 </resources>

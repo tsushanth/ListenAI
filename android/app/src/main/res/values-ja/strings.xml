@@ -497,10 +497,12 @@
     <string name="system_tts_back_content_description">戻る</string>
     <string name="analytics_consent_title">利用統計を共有しますか？</string>
     <string name="analytics_consent_body">Google Firebase が、どの機能が使われたかを集計することを許可します。集計はランダムなアプリ ID に紐づき、お名前やメールアドレスには紐づきません。読んだ文章や取り込んだ文章を送信することはなく、広告も表示しません。この設定は「設定」からいつでも変更できます。</string>
+    <string name="analytics_consent_body_lifecycle">ReadAloud が、匿名の利用情報を 1 日 1 回、当社のサーバーと Google Firebase に送信することを許可します。送信する情報は、ランダムなアプリ ID、アプリのバージョン、端末のモデル、Android のバージョン、国、最後に開いた画面またはエラーコードです。問題の発見と修正、どの機能が使われているかの把握に利用します。読んだ文章や取り込んだ文章を送信することはなく、広告も表示しません。この設定は「設定」からいつでもオフにできます。</string>
     <string name="analytics_consent_allow">許可</string>
     <string name="analytics_consent_decline">いいえ</string>
     <string name="settings_analytics_title">利用統計</string>
     <string name="settings_analytics_subtitle">匿名の利用統計を Google Firebase と共有します</string>
+    <string name="settings_analytics_subtitle_lifecycle">匿名の利用情報を ReadAloud と Google Firebase と共有します</string>
     <string name="tab_read_text">テキストを読む</string>
     <string name="read_text_title">テキストを読む</string>
     <string name="read_text_subtitle">印刷された文章の写真を選ぶと、ReadAloud が読み上げます。</string>
@@ -625,4 +627,14 @@
     <string name="gmail_err_api">Gmail エラー: %1$s</string>
     <string name="model_dl_failed">ダウンロードに失敗しました。接続を確認してもう一度お試しください。</string>
     <string name="system_tts_engine_name">ReadAloud AI の音声</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">使用データを削除</string>
+    <string name="lifecycle_delete_subtitle">このインストールについて保管している匿名の使用記録を削除し、使用データの共有をオフにします。</string>
+    <string name="lifecycle_delete_id">インストール ID：%1$s</string>
+    <string name="lifecycle_delete_confirm_title">使用データを削除しますか？</string>
+    <string name="lifecycle_delete_confirm_body">インストール ID %1$s について当社サーバーに保管している使用記録と回答をすべて削除し、この端末での使用データの共有をオフにします。この操作は元に戻せません。</string>
+    <string name="lifecycle_delete_confirm_ok">削除</string>
+    <string name="lifecycle_delete_cancel">キャンセル</string>
+    <string name="lifecycle_delete_done">使用データを削除しました。使用データの共有はオフです。</string>
+    <string name="lifecycle_delete_failed">現在は削除できません。何も変更されていません。後でもう一度お試しください。</string>
 </resources>

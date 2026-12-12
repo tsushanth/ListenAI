@@ -503,10 +503,12 @@
     <string name="system_tts_back_content_description">Назад</string>
     <string name="analytics_consent_title">Делиться статистикой использования?</string>
     <string name="analytics_consent_body">Разрешите Google Firebase подсчитывать, какие функции используются: данные привязаны к случайному идентификатору приложения, а не к вашему имени или адресу электронной почты. Мы никогда не отправляем текст, который вы читаете или импортируете, и не показываем рекламу. Это можно изменить в Настройках в любое время.</string>
+    <string name="analytics_consent_body_lifecycle">Разрешите ReadAloud раз в день отправлять анонимные сведения об использовании на наш собственный сервер и в Google Firebase: случайный идентификатор приложения, версию приложения, модель телефона, версию Android, страну, а также последний экран или код ошибки. Мы используем их, чтобы находить и исправлять проблемы и видеть, какими функциями пользуются. Мы никогда не отправляем текст, который вы читаете или импортируете, и не показываем рекламу. Это можно отключить в Настройках в любой момент.</string>
     <string name="analytics_consent_allow">Разрешить</string>
     <string name="analytics_consent_decline">Нет, спасибо</string>
     <string name="settings_analytics_title">Статистика использования</string>
     <string name="settings_analytics_subtitle">Делиться анонимной статистикой использования с Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Передавать анонимные сведения об использовании в ReadAloud и Google Firebase</string>
     <string name="tab_read_text">Читать текст</string>
     <string name="read_text_title">Читать текст</string>
     <string name="read_text_subtitle">Выберите фото печатного текста, и ReadAloud прочитает его вслух.</string>
@@ -634,4 +636,14 @@
     <string name="gmail_err_api">Ошибка Gmail: %1$s</string>
     <string name="model_dl_failed">Не удалось скачать. Проверьте подключение и повторите попытку.</string>
     <string name="system_tts_engine_name">Голоса ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Удалить мои данные об использовании</string>
+    <string name="lifecycle_delete_subtitle">Удаляет анонимную запись об использовании, которую мы храним для этой установки, и отключает передачу данных об использовании.</string>
+    <string name="lifecycle_delete_id">ID установки: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Удалить данные об использовании?</string>
+    <string name="lifecycle_delete_confirm_body">Это удалит с нашего сервера запись об использовании и все ответы, которые мы храним для ID установки %1$s, и отключит передачу данных об использовании на этом телефоне. Это действие нельзя отменить.</string>
+    <string name="lifecycle_delete_confirm_ok">Удалить</string>
+    <string name="lifecycle_delete_cancel">Отмена</string>
+    <string name="lifecycle_delete_done">Ваши данные об использовании удалены. Передача отключена.</string>
+    <string name="lifecycle_delete_failed">Сейчас удалить не удалось. Ничего не изменилось. Повторите попытку позже.</string>
 </resources>

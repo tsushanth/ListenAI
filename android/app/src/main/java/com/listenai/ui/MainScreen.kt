@@ -35,6 +35,11 @@ fun MainScreen() {
     // Get current route to determine if we should show mini player
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+    // Last screen for the install lifecycle record (route name only, arguments are dropped); no-op while the feature is off.
+    androidx.compose.runtime.LaunchedEffect(currentRoute) {
+        com.listenai.service.lifecycle.LifecycleReporter.onScreen(currentRoute)
+        com.listenai.service.lifecycle.FeedbackPrompts.onNavigation()
+    }
 
     // Show mini player when:
     // 1. There's an article loaded

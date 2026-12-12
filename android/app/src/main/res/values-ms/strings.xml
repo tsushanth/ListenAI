@@ -497,10 +497,12 @@
     <string name="system_tts_back_content_description">Kembali</string>
     <string name="analytics_consent_title">Kongsi statistik penggunaan?</string>
     <string name="analytics_consent_body">Benarkan Google Firebase mengira ciri yang digunakan, dikaitkan dengan ID apl rawak dan bukan dengan nama atau e-mel anda. Kami tidak pernah menghantar teks yang anda baca atau import, dan kami tidak memaparkan iklan. Anda boleh menukarnya dalam Tetapan pada bila-bila masa.</string>
+    <string name="analytics_consent_body_lifecycle">Benarkan ReadAloud menghantar maklumat penggunaan tanpa nama sekali sehari ke pelayan kami sendiri dan ke Google Firebase: ID apl rawak, versi apl, model telefon, versi Android, negara, serta skrin atau kod ralat terakhir. Kami menggunakannya untuk mencari dan membaiki masalah serta melihat ciri yang digunakan. Kami tidak pernah menghantar teks yang anda baca atau import, dan kami tidak memaparkan iklan. Anda boleh mematikannya pada bila-bila masa dalam Tetapan.</string>
     <string name="analytics_consent_allow">Benarkan</string>
     <string name="analytics_consent_decline">Tidak, terima kasih</string>
     <string name="settings_analytics_title">Statistik penggunaan</string>
     <string name="settings_analytics_subtitle">Kongsi statistik penggunaan tanpa nama dengan Google Firebase</string>
+    <string name="settings_analytics_subtitle_lifecycle">Kongsi maklumat penggunaan tanpa nama dengan ReadAloud dan Google Firebase</string>
     <string name="tab_read_text">Baca Teks</string>
     <string name="read_text_title">Baca Teks</string>
     <string name="read_text_subtitle">Pilih foto teks bercetak dan ReadAloud akan membacakannya.</string>
@@ -625,4 +627,14 @@
     <string name="gmail_err_api">Ralat Gmail: %1$s</string>
     <string name="model_dl_failed">Muat turun gagal. Semak sambungan anda dan cuba lagi.</string>
     <string name="system_tts_engine_name">Suara ReadAloud AI</string>
+    <!-- Delete my usage data (machine-translated, no native read) -->
+    <string name="lifecycle_delete_title">Padam data penggunaan saya</string>
+    <string name="lifecycle_delete_subtitle">Mengalih keluar rekod penggunaan tanpa nama yang kami simpan untuk pemasangan ini dan mematikan perkongsian penggunaan.</string>
+    <string name="lifecycle_delete_id">ID pemasangan: %1$s</string>
+    <string name="lifecycle_delete_confirm_title">Padam data penggunaan?</string>
+    <string name="lifecycle_delete_confirm_body">Ini memadam rekod penggunaan dan sebarang jawapan yang kami simpan untuk ID pemasangan %1$s daripada pelayan kami dan mematikan perkongsian penggunaan pada telefon ini. Ia tidak boleh dibuat asal.</string>
+    <string name="lifecycle_delete_confirm_ok">Padam</string>
+    <string name="lifecycle_delete_cancel">Batal</string>
+    <string name="lifecycle_delete_done">Data penggunaan anda telah dipadam. Perkongsian penggunaan dimatikan.</string>
+    <string name="lifecycle_delete_failed">Tidak dapat memadam sekarang. Tiada apa yang diubah. Sila cuba lagi nanti.</string>
 </resources>
