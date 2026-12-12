@@ -627,6 +627,7 @@
     <string name="gmail_err_api">ข้อผิดพลาดของ Gmail: %1$s</string>
     <string name="model_dl_failed">ดาวน์โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="system_tts_engine_name">เสียง ReadAloud AI</string>
+    <string name="paywall_unavailable">ไม่สามารถโหลดแพ็กเกจได้ในขณะนี้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <!-- Delete my usage data (machine-translated, no native read) -->
     <string name="lifecycle_delete_title">ลบข้อมูลการใช้งานของฉัน</string>
     <string name="lifecycle_delete_subtitle">ลบบันทึกการใช้งานแบบไม่ระบุตัวตนที่เราเก็บไว้สำหรับการติดตั้งนี้ และปิดการแชร์ข้อมูลการใช้งาน</string>

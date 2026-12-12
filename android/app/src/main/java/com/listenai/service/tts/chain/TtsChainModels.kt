@@ -168,6 +168,9 @@ data class ChainConfig(
     val cooldownTransientMs: Long = 30_000,
     val cooldownRateLimitMs: Long = 60_000,
     val cooldownQuotaMs: Long = 10 * 60_000,
+    /** A chunk that every source failed on because the cloud said "rate limited" waits this long (or its Retry-After, up to [rateLimitMaxWaitMs]) and tries again once. */
+    val rateLimitRetryWaitMs: Long = 6_000,
+    val rateLimitMaxWaitMs: Long = 20_000,
     /**
      * The cloud voices for languages other than English do not stream inside a sentence: the first audio is the whole chunk, and
      * a long sentence takes seconds. So those reads use shorter chunks, and the first chunk gets a longer deadline (a speech

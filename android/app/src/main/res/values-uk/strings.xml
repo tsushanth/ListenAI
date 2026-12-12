@@ -572,6 +572,7 @@
     <string name="gmail_err_api">Помилка Gmail: %1$s</string>
     <string name="model_dl_failed">Не вдалося завантажити. Перевірте підключення й спробуйте ще раз.</string>
     <string name="system_tts_engine_name">Голоси ReadAloud AI</string>
+    <string name="paywall_unavailable">Зараз не вдається завантажити плани. Перевірте з\'єднання й спробуйте ще раз.</string>
     <!-- Delete my usage data (machine-translated, no native read) -->
     <string name="lifecycle_delete_title">Видалити мої дані про використання</string>
     <string name="lifecycle_delete_subtitle">Видаляє анонімний запис про використання, який ми зберігаємо для цього встановлення, і вимикає передавання даних про використання.</string>

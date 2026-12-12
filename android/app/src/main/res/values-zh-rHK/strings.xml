@@ -627,6 +627,7 @@
     <string name="gmail_err_api">Gmail 錯誤：%1$s</string>
     <string name="model_dl_failed">下載失敗。請檢查網絡連接後重試。</string>
     <string name="system_tts_engine_name">ReadAloud AI 語音</string>
+    <string name="paywall_unavailable">目前無法載入方案。請檢查網絡連線後再試一次。</string>
     <!-- Delete my usage data (machine-translated, no native read) -->
     <string name="lifecycle_delete_title">刪除我的使用資料</string>
     <string name="lifecycle_delete_subtitle">移除我們為此安裝保存的匿名使用記錄，並關閉使用資料分享。</string>
