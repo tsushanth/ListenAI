@@ -567,4 +567,5 @@
     <string name="gmail_err_api">Eroare Gmail: %1$s</string>
     <string name="model_dl_failed">Descărcarea a eșuat. Verifică conexiunea și încearcă din nou.</string>
     <string name="system_tts_engine_name">Voci ReadAloud AI</string>
+    <string name="paywall_unavailable">Planurile nu pot fi încărcate acum. Verifică conexiunea și încearcă din nou.</string>
 </resources>

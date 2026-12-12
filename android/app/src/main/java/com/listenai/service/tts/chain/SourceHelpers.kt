@@ -47,11 +47,17 @@ object TtsEnginePicker {
     private val OWN_PREFIX = "com.listenai"
 
     /** [installed] are the packages that declare a TTS service. Null when there is nothing usable. */
-    fun pick(installed: Collection<String>, ownPackage: String? = null): String? {
+    fun pick(installed: Collection<String>, ownPackage: String? = null): String? = order(installed, ownPackage).firstOrNull()
+
+    /**
+     * Every usable engine, in the order to try them: Google, then Samsung, then the rest by name. Never our own engine.
+     * A language one engine lacks (Google with only English data) is often spoken by another one (Samsung's Spanish), so
+     * the phone source asks them in this order and uses the first that can speak the language.
+     */
+    fun order(installed: Collection<String>, ownPackage: String? = null): List<String> {
         fun isOwn(p: String) = p.startsWith(OWN_PREFIX) || p == ownPackage
-        val usable = installed.filterNot(::isOwn)
-        PREFERRED.firstOrNull { it in usable }?.let { return it }
-        return usable.sorted().firstOrNull()
+        val usable = installed.filterNot(::isOwn).distinct()
+        return PREFERRED.filter { it in usable } + usable.filter { it !in PREFERRED }.sorted()
     }
 }
 

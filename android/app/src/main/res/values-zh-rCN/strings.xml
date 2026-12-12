@@ -625,4 +625,5 @@
     <string name="gmail_err_api">Gmail 错误：%1$s</string>
     <string name="model_dl_failed">下载失败。请检查网络连接后重试。</string>
     <string name="system_tts_engine_name">ReadAloud AI 语音</string>
+    <string name="paywall_unavailable">目前无法加载订阅方案。请检查网络连接后重试。</string>
 </resources>

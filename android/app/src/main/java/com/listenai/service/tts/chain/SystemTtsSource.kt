@@ -18,11 +18,14 @@ import java.util.UUID
 import kotlin.coroutines.resume
 
 /**
- * The phone's own TextToSpeech engine, chosen explicitly (see [TtsEnginePicker]): never the system default, which
+ * The phone's own TextToSpeech engines, chosen explicitly (see [TtsEnginePicker]): never the system default, which
  * may be ReadAloud's own engine and would send this request straight back into the API path.
  *
- * Before speaking it checks that the engine can really speak the language now: `isLanguageAvailable`, and that the
- * default voice for it is installed and (when we are offline) does not need the network.
+ * A phone can have several engines (Google's, Samsung's) and each has its own languages: Google with only English
+ * data does not speak Spanish while Samsung's Spanish voice is installed. So for a language this asks the engines in
+ * order (Google, Samsung, the rest) and uses the first that can really speak it now: `isLanguageAvailable`, and the
+ * default voice for it is installed and (when we are offline) does not need the network. An engine is only started
+ * when the ones before it could not speak the language, so English on a Google phone never starts a second engine.
  */
 class SystemTtsSource(
     context: Context,
@@ -35,8 +38,14 @@ class SystemTtsSource(
     override val id = SourceId.SYSTEM
 
     private val lock = Mutex()
-    private var engine: TextToSpeech? = null
-    private var enginePackage: String? = null
+    private val engines = LinkedHashMap<String, TextToSpeech>()
+    /** Engines that did not start (or timed out): not asked again until [refresh]. */
+    private val failedInit = HashSet<String>()
+    /** The engine that last spoke a language, asked first next time. */
+    private val engineForLanguage = HashMap<String, String>()
+
+    /** An engine and whether it can speak the language asked about. */
+    private class Located(val tts: TextToSpeech, val pkg: String, val usable: Boolean)
 
     /** Packages that declare a TextToSpeechService. Needs the TTS_SERVICE `<queries>` entry in the manifest. */
     fun installedEngines(): List<String> {
@@ -46,15 +55,22 @@ class SystemTtsSource(
         return pm.queryIntentServices(intent, 0).mapNotNull { it.serviceInfo?.packageName }.distinct()
     }
 
-    fun chosenEngine(): String? {
+    /** Every engine this source may use, in the order to try them. */
+    fun candidateEngines(): List<String> {
         val installed = installedEngines()
-        if (forcedEngine != null && forcedEngine in installed && !forcedEngine.startsWith("com.listenai")) return forcedEngine
-        return TtsEnginePicker.pick(installed, app.packageName)
+        val order = TtsEnginePicker.order(installed, app.packageName)
+        if (forcedEngine != null && forcedEngine in installed && !forcedEngine.startsWith("com.listenai")) {
+            return listOf(forcedEngine) + order.filter { it != forcedEngine }
+        }
+        return order
     }
 
-    private suspend fun ensureEngine(): TextToSpeech? {
-        engine?.let { return it }
-        val pkg = chosenEngine() ?: return null
+    /** The engine to send the user to for installing voice data: the first in the order, not necessarily the one that speaks a language. */
+    fun chosenEngine(): String? = candidateEngines().firstOrNull()
+
+    private suspend fun open(pkg: String): TextToSpeech? {
+        engines[pkg]?.let { return it }
+        if (pkg in failedInit) return null
         val tts = withTimeoutOrNull(INIT_TIMEOUT_MS) {
             suspendCancellableCoroutine<TextToSpeech?> { cont ->
                 var created: TextToSpeech? = null
@@ -64,24 +80,59 @@ class SystemTtsSource(
                 cont.invokeOnCancellation { created?.shutdown() }
             }
         }
-        if (tts != null) { engine = tts; enginePackage = pkg }
+        if (tts != null) engines[pkg] = tts else failedInit += pkg
         return tts
     }
 
-    override suspend fun unavailableReason(request: TtsRequest): FallbackReason? = lock.withLock {
-        val tts = ensureEngine() ?: return FallbackReason.ENGINE_MISSING
-        val locale = localeFor(request.language)
-        val avail = tts.isLanguageAvailable(locale)
-        if (avail < TextToSpeech.LANG_AVAILABLE) return FallbackReason.LANGUAGE_MISSING
+    /** True when [tts] can speak [language] now: the language is available, and its voice is installed (a network voice only counts online). */
+    private fun canSpeak(tts: TextToSpeech, language: String): Boolean {
+        val avail = try { tts.isLanguageAvailable(localeFor(language)) } catch (e: Exception) { TextToSpeech.LANG_NOT_SUPPORTED }
+        if (avail < TextToSpeech.LANG_AVAILABLE) return false
         // The language can be "available" yet its voice not installed, or installed only as a network voice.
-        if (VoiceSelection.status(voiceInfosOf(tts), request.language, isOnline()) == VoiceSelection.Status.NOT_USABLE) {
-            return FallbackReason.LANGUAGE_MISSING
+        return VoiceSelection.status(voiceInfosOf(tts), language, isOnline()) != VoiceSelection.Status.NOT_USABLE
+    }
+
+    /**
+     * The engine to speak [language] with: the one holding the user's [preferredVoice] if it can speak it, else the first
+     * engine in order that can (the one that spoke it last time first). When none can, the first engine that started, marked
+     * not usable. Null when no engine starts at all.
+     */
+    private suspend fun engineFor(language: String, preferredVoice: String? = null): Located? {
+        val candidates = candidateEngines()
+        if (candidates.isEmpty()) return null
+        val key = LanguageKey.of(language)
+        val ordered = (listOfNotNull(engineForLanguage[key]).filter { it in candidates } + candidates).distinct()
+        if (!preferredVoice.isNullOrBlank()) {
+            for (pkg in ordered) {
+                val tts = open(pkg) ?: continue
+                if (rawVoices(tts).any { it.name == preferredVoice } && canSpeak(tts, language)) {
+                    engineForLanguage[key] = pkg
+                    return Located(tts, pkg, true)
+                }
+            }
         }
+        var fallback: Located? = null
+        for (pkg in ordered) {
+            val tts = open(pkg) ?: continue
+            if (canSpeak(tts, language)) {
+                engineForLanguage[key] = pkg
+                return Located(tts, pkg, true)
+            }
+            if (fallback == null) fallback = Located(tts, pkg, false)
+        }
+        return fallback
+    }
+
+    override suspend fun unavailableReason(request: TtsRequest): FallbackReason? = lock.withLock {
+        val found = engineFor(request.language, LanguagePrefs.get(app).preferredVoice(request.language)) ?: return FallbackReason.ENGINE_MISSING
+        if (!found.usable) return FallbackReason.LANGUAGE_MISSING
         null
     }
 
     override suspend fun synthesize(text: String, request: TtsRequest): PcmChunk = lock.withLock {
-        val tts = ensureEngine() ?: throw SourceFailure(FallbackReason.ENGINE_MISSING)
+        val found = engineFor(request.language, LanguagePrefs.get(app).preferredVoice(request.language)) ?: throw SourceFailure(FallbackReason.ENGINE_MISSING)
+        if (!found.usable) throw SourceFailure(FallbackReason.LANGUAGE_MISSING)
+        val tts = found.tts
         val locale = localeFor(request.language)
         tts.language = locale
         chooseVoice(tts, request.language)
@@ -153,42 +204,55 @@ class SystemTtsSource(
 
     /**
      * What became of the user's stored voice pick for [language]: see [VoiceSelection.PickState]. The ReadAloud
-     * synthesizer uses it so a voice that was uninstalled stops steering the order of sources.
+     * synthesizer uses it so a voice that was uninstalled stops steering the order of sources. The pick belongs to one
+     * engine, so it is valid if any engine has it; stale only when every engine that answered lists voices without it.
      */
     suspend fun pickState(language: String, preferredName: String?): VoiceSelection.PickState = lock.withLock {
-        val tts = ensureEngine() ?: return VoiceSelection.PickState.UNUSABLE_NOW
-        VoiceSelection.pickState(voiceInfosOf(tts), language, preferredName, isOnline())
+        if (preferredName.isNullOrBlank()) return VoiceSelection.PickState.NONE
+        val states = candidateEngines().mapNotNull { open(it) }
+            .map { VoiceSelection.pickState(voiceInfosOf(it), language, preferredName, isOnline()) }
+        when {
+            states.isEmpty() -> VoiceSelection.PickState.UNUSABLE_NOW
+            VoiceSelection.PickState.VALID in states -> VoiceSelection.PickState.VALID
+            VoiceSelection.PickState.UNUSABLE_NOW in states -> VoiceSelection.PickState.UNUSABLE_NOW
+            else -> VoiceSelection.PickState.GONE
+        }
     }
 
-    /** Voices that work now for [language], best first, for the voice picker. */
+    /** Voices that work now for [language], best first within each engine (the first engine's first), for the voice picker. */
     suspend fun voicesFor(language: String): List<SystemVoiceInfo> = lock.withLock {
-        val tts = ensureEngine() ?: return emptyList()
-        VoiceSelection.usable(voiceInfosOf(tts), language, isOnline(), Locale.getDefault().country)
+        candidateEngines().mapNotNull { open(it) }
+            .flatMap { VoiceSelection.usable(voiceInfosOf(it), language, isOnline(), Locale.getDefault().country) }
+            .distinctBy { it.name }
     }
 
     /**
-     * 2-letter codes of the languages this phone can speak now: those with a working voice, or, when the engine lists
-     * no voices at all, the languages it says it supports. Empty when there is no engine.
+     * 2-letter codes of the languages this phone can speak now, over all its engines: those with a working voice, or, when
+     * an engine lists no voices at all, the languages it says it supports. Empty when there is no engine.
      */
     suspend fun supportedLanguages(): Set<String> = lock.withLock {
-        val tts = ensureEngine() ?: return emptySet()
-        val infos = voiceInfosOf(tts)
-        if (infos.isNotEmpty()) return VoiceSelection.speakableLanguages(infos, isOnline())
-        try { tts.availableLanguages?.map { it.language }?.filter { it.isNotBlank() }?.toSet() ?: emptySet() } catch (e: Exception) { emptySet() }
+        candidateEngines().mapNotNull { open(it) }.flatMapTo(HashSet()) { tts ->
+            val infos = voiceInfosOf(tts)
+            if (infos.isNotEmpty()) VoiceSelection.speakableLanguages(infos, isOnline())
+            else try { tts.availableLanguages?.map { it.language }?.filter { it.isNotBlank() }?.toSet() ?: emptySet() } catch (e: Exception) { emptySet() }
+        }
     }
 
-    /** Whether this phone can speak [language] now (see [LanguageVoiceState]). Used at import and when the user comes back from installing voices. */
+    /** Whether this phone can speak [language] now (see [LanguageVoiceState]), by the best of its engines. Used at import and when the user comes back from installing voices. */
     suspend fun voiceState(language: String): LanguageVoiceState = lock.withLock {
-        val tts = ensureEngine() ?: return LanguageVoiceState.NO_ENGINE
-        val available = try { tts.isLanguageAvailable(localeFor(language)) >= TextToSpeech.LANG_AVAILABLE } catch (e: Exception) { false }
-        LanguageVoiceState.from(true, available, VoiceSelection.status(voiceInfosOf(tts), language, isOnline()))
+        val ttsList = candidateEngines().mapNotNull { open(it) }
+        LanguageVoiceState.best(ttsList.map { tts ->
+            val available = try { tts.isLanguageAvailable(localeFor(language)) >= TextToSpeech.LANG_AVAILABLE } catch (e: Exception) { false }
+            LanguageVoiceState.from(true, available, VoiceSelection.status(voiceInfosOf(tts), language, isOnline()))
+        })
     }
 
-    /** Drops the engine connection so the next call sees voice data installed in the meantime. */
+    /** Drops the engine connections so the next call sees voice data installed in the meantime. */
     suspend fun refresh() = lock.withLock { release() }
 
     fun release() {
-        engine?.shutdown(); engine = null; enginePackage = null
+        engines.values.forEach { runCatching { it.shutdown() } }
+        engines.clear(); failedInit.clear(); engineForLanguage.clear()
     }
 
     companion object {

@@ -255,6 +255,13 @@ class AudioPlaybackService(private val context: Context) {
             else -> AudioPlaybackStatus.IDLE
         }
 
+        // The end of a preview is not the end of the article: the rest is still being made. Wait for the longer audio
+        // (see extendPreview) instead of reporting a finished listen, which would mark the article completed.
+        if (state == Player.STATE_ENDED && _playbackState.value.playerMode == PlayerMode.PREVIEW) {
+            _playbackState.value = _playbackState.value.copy(status = AudioPlaybackStatus.PAUSED, isAwaitingFullAudio = true)
+            return
+        }
+
         _playbackState.value = _playbackState.value.copy(status = status)
 
         if (state == Player.STATE_READY) {
@@ -422,8 +429,10 @@ class AudioPlaybackService(private val context: Context) {
      * Used when full audio becomes available while playing preview.
      */
     fun swapToFullAudio(fullAudioUrl: String) {
+        // A preview that ran out while waiting continues from its end, playing.
+        val ranOut = _playbackState.value.isAwaitingFullAudio
         val currentPosition = player?.currentPosition ?: 0L
-        val wasPlaying = player?.isPlaying == true
+        val wasPlaying = player?.isPlaying == true || ranOut
 
         android.util.Log.d("AudioPlaybackService", "Swapping to full audio at position ${currentPosition}ms, wasPlaying=$wasPlaying")
 
@@ -435,6 +444,24 @@ class AudioPlaybackService(private val context: Context) {
             previewDuration = null,
             isAwaitingFullAudio = false
         )
+    }
+
+    /**
+     * Replaces the preview being played with a longer one ([audioUrl] holds [durationSec] seconds of the same audio), at the same
+     * position. Playing stays playing, paused stays paused; a preview that ran out while the longer one was being made carries on
+     * from its end. Does nothing unless a preview of [articleId] is the current audio.
+     */
+    fun extendPreview(articleId: String, audioUrl: String, durationSec: Double) {
+        val state = _playbackState.value
+        val p = player ?: return
+        if (state.playerMode != PlayerMode.PREVIEW || state.articleId != articleId) return
+        val target = PreviewTransition.target(
+            ranOut = state.isAwaitingFullAudio || p.playbackState == Player.STATE_ENDED,
+            currentMs = p.currentPosition, playerDurationMs = p.duration, previewDurationSec = state.previewDuration,
+            wasPlaying = p.isPlaying, loading = state.status == AudioPlaybackStatus.LOADING,
+        )
+        _playbackState.value = state.copy(previewDuration = durationSec, isAwaitingFullAudio = false)
+        load(_currentArticle.value, audioUrl, seekToMs = target.positionMs, play = target.play)
     }
 
     /**

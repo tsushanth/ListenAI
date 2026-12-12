@@ -625,4 +625,5 @@
     <string name="gmail_err_api">Gmail エラー: %1$s</string>
     <string name="model_dl_failed">ダウンロードに失敗しました。接続を確認してもう一度お試しください。</string>
     <string name="system_tts_engine_name">ReadAloud AI の音声</string>
+    <string name="paywall_unavailable">現在プランを読み込めません。接続を確認して、もう一度お試しください。</string>
 </resources>

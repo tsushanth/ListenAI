@@ -53,6 +53,8 @@ class TtsSourceChain(
         @Volatile var minIndex = 0
         val reasons = java.util.Collections.synchronizedList(ArrayList<Pair<SourceId, FallbackReason>>())
         val lastReason = ConcurrentHashMap<SourceId, FallbackReason>()
+        /** For a source that answered "rate limited": how long it asked us to wait (or our default). Set by the chunk that met it. */
+        val rateLimitWait = ConcurrentHashMap<SourceId, Long>()
         val bySource = ConcurrentHashMap<SourceId, Int>()
         @Volatile var cacheHits = 0
         // Availability of a source does not change within a session; ask once.
@@ -166,6 +168,9 @@ class TtsSourceChain(
             }
         }
         val failures = LinkedHashMap<SourceId, FallbackReason>()
+        var round = 0
+        while (true) {
+        failures.clear()
         var i = s.minIndex
         while (i < s.order.size) {
             val id = s.order[i]
@@ -174,6 +179,7 @@ class TtsSourceChain(
             val coolingReason = activeCooldown(id, s.lang)
             if (coolingReason != null) {
                 val why = coolingReason
+                if (why == FallbackReason.RATE_LIMITED && s.rateLimitWait[id] == null) s.rateLimitWait[id] = config.rateLimitRetryWaitMs
                 failures[id] = why
                 if (s.lastReason[id] == null) s.note(id, why)
                 s.demote(id)
@@ -214,6 +220,7 @@ class TtsSourceChain(
                     failures[id] = e.reason
                     val transient = e.reason == FallbackReason.TIMEOUT || e.reason == FallbackReason.SERVER_ERROR
                     if (transient && attempt < attempts) { delay(config.retryBackoffMs); continue }
+                    if (e.reason == FallbackReason.RATE_LIMITED) s.rateLimitWait[id] = e.retryAfterMs ?: config.rateLimitRetryWaitMs
                     s.note(id, e.reason); coolDown(id, s.lang, e, refused = true)
                 } catch (e: Exception) {
                     failures[id] = FallbackReason.UNKNOWN
@@ -224,7 +231,20 @@ class TtsSourceChain(
             s.demote(id)
             i++
         }
-        throw NoSourceAvailableException(failures, actionFor(failures, s.request))
+        // A source an earlier chunk of this read already gave up on was not asked again, but it is part of why nothing could speak.
+        for ((id, reason) in s.lastReason) failures.putIfAbsent(id, reason)
+        // Every source failed. A source that said "rate limited" usually recovers within seconds, so wait for it once (a read
+        // that lost its voice to a busy moment is better delayed than ended), then try the sources again from that one.
+        val waitMs = if (round == 0) failures.keys.filter { failures[it] == FallbackReason.RATE_LIMITED }
+            .mapNotNull { s.rateLimitWait[it] }.minOrNull()?.takeIf { it <= config.rateLimitMaxWaitMs } else null
+        if (waitMs == null) throw NoSourceAvailableException(failures, actionFor(failures, s.request))
+        round++
+        delay(waitMs)
+        for (id in failures.keys.filter { failures[it] == FallbackReason.RATE_LIMITED }) {
+            cooldownUntil.remove(id to ANY_LANGUAGE)
+            s.minIndex = minOf(s.minIndex, s.order.indexOf(id).coerceAtLeast(0))
+        }
+        }
     }
 
     private fun activeCooldown(id: SourceId, lang: String): FallbackReason? {
@@ -288,6 +308,9 @@ class TtsSourceChain(
         val all = failures.values
         val lang = request.language.substringBefore('-').lowercase()
         return when {
+            // The cloud voice could read it but was busy, and the phone has no voice for the language: "try again in a moment" is the
+            // true answer (and it is what fixes it), not "install a voice".
+            failures[SourceId.API] == FallbackReason.RATE_LIMITED -> UserAction.TryLater
             FallbackReason.LANGUAGE_MISSING in all -> UserAction.InstallVoiceData(lang)
             failures[SourceId.SYSTEM] == FallbackReason.ENGINE_MISSING -> UserAction.InstallEngine
             FallbackReason.OFFLINE in all -> UserAction.CheckConnection

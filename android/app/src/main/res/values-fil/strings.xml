@@ -628,4 +628,5 @@
     <string name="gmail_err_api">Error sa Gmail: %1$s</string>
     <string name="model_dl_failed">Nabigo ang pag-download. Suriin ang koneksyon mo at subukang muli.</string>
     <string name="system_tts_engine_name">Mga Boses ng ReadAloud AI</string>
+    <string name="paywall_unavailable">Hindi ma-load ang mga plano ngayon. Suriin ang iyong koneksyon at subukan muli.</string>
 </resources>

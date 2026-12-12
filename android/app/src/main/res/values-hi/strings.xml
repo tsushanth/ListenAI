@@ -628,4 +628,5 @@
     <string name="gmail_err_api">Gmail त्रुटि: %1$s</string>
     <string name="model_dl_failed">डाउनलोड विफल रहा। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
     <string name="system_tts_engine_name">ReadAloud AI आवाज़ें</string>
+    <string name="paywall_unavailable">प्लान अभी लोड नहीं हो पा रहे हैं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
 </resources>

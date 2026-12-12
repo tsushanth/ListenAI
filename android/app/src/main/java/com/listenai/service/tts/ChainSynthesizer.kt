@@ -50,6 +50,8 @@ object ChainSynthesizer {
         val spoken = StringBuilder()
         var charsDone = 0
         val total = text.length
+        var previewsMade = 0
+        var lastPreviewSec: Double? = null
 
         try {
             RandomAccessFile(file, "rw").use { raf ->
@@ -64,14 +66,35 @@ object ChainSynthesizer {
                     pcmBytes += c.audio.pcm.size
                     sourceUsed = sourceUsed ?: c.source
                     charsDone += c.chars
+                    // A long read plays as soon as the first part is ready: publish a playable copy of what is made so far, and a
+                    // longer one each time the audio has doubled (see PreviewSchedule). The player swaps to each at its position.
+                    val elapsedMs = System.currentTimeMillis() - started
+                    val remainingSec = PreviewSchedule.remainingSec(elapsedMs, charsDone, total)
+                    val audioSec = pcmBytes / 2.0 / rate
+                    var previewPath: String? = null
+                    if (c.index + 1 < c.total && PreviewSchedule.shouldPublish(audioSec, elapsedMs, remainingSec?.let { (it * 1000).toLong() }, lastPreviewSec)) {
+                        val target = WavPrefix.previewFile(file, ++previewsMade)
+                        try {
+                            WavPrefix.writePrefix(file, pcmBytes, rate, target)
+                            previewPath = target.absolutePath
+                            lastPreviewSec = audioSec
+                            // Keep this one and the one the player is on; older ones are no longer needed.
+                            if (previewsMade > 2) WavPrefix.previewFile(file, previewsMade - 2).delete()
+                        } catch (e: java.io.IOException) {
+                            target.delete() // no room or no file: keep making the full audio, just without a preview
+                        }
+                    }
                     onProgress(
                         SynthesisProgress.INITIAL.copy(
                             overallProgress = (charsDone.toFloat() / total.coerceAtLeast(1)).coerceAtMost(0.99f),
                             sectionsCompleted = c.index + 1,
                             totalSections = c.total,
+                            estimatedTimeRemaining = remainingSec,
                             statusMessage = context.getString(R.string.player_generating_audio),
                             charactersProcessed = charsDone,
                             totalCharacters = total,
+                            previewUrl = previewPath,
+                            previewDurationSec = previewPath?.let { audioSec },
                         )
                     )
                 }
@@ -82,14 +105,14 @@ object ChainSynthesizer {
                 })
             }
         } catch (e: NoSourceAvailableException) {
-            file.delete()
+            file.delete(); WavPrefix.deletePreviews(file)
             val unavailable = speechUnavailable(e)
             runCatching { FirebaseAnalyticsHelper.logVoiceFallback(language, voiceFallbackReason(unavailable.kind)) }
             com.listenai.service.tts.chain.TtsFailureSignals.noAudio(e.failures, language)
                 ?.let { com.listenai.FailureReporter.failure(it.flow, message = it.code, context = it.context) }
             throw unavailable
         } catch (e: Throwable) {
-            file.delete()
+            file.delete(); WavPrefix.deletePreviews(file)
             throw e
         }
 

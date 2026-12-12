@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Bundle
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
 import android.util.Log
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -38,6 +39,7 @@ import com.listenai.ui.MainScreen
 import com.listenai.ui.onboarding.OnboardingManager
 import com.listenai.ui.onboarding.OnboardingScreen
 import com.listenai.ui.privacy.AnalyticsConsentDialog
+import com.listenai.ui.subscription.PaywallWaiting
 import com.listenai.ui.theme.ListenAITheme
 import com.kreativekoala.paywallkit.models.PaywallFeature
 import com.kreativekoala.paywallkit.models.PaywallProduct
@@ -99,6 +101,9 @@ class MainActivity : AppCompatActivity() {
             )
         ) {
             showPaywall = true
+            // Starts the cooldown now, not once the products have loaded: with no network they never do, and the paywall
+            // would come back on every launch.
+            AppOpenTracker.markPaywallShown()
         }
 
         // Handle OAuth redirect if launched from browser
@@ -120,6 +125,9 @@ class MainActivity : AppCompatActivity() {
                     showPaywall = false
                 }
 
+                // Back closes the paywall (and only it), whatever it is showing: products, spinner or the error.
+                BackHandler(enabled = showPaywall && !paywallDismissed) { paywallDismissed = true }
+
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -127,16 +135,12 @@ class MainActivity : AppCompatActivity() {
                     when {
                         // Soft paywall after free limit exceeded
                         showPaywall && !paywallDismissed -> {
-                            // Wait for products to load
+                            // Wait for products to load; if they do not (no network, no products in the store), say so with Retry and Close.
                             if (packages.isEmpty()) {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .background(Color(0xFF0A0A0F)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    CircularProgressIndicator(color = Color(0xFF6C63FF))
-                                }
+                                PaywallWaiting(
+                                    onRetry = { lifecycleScope.launch { revenueCatManager.loadOfferings() } },
+                                    onClose = { paywallDismissed = true },
+                                )
                             } else {
                                 // Map RevenueCat packages to PaywallKit products
                                 val paywallProducts = packages.map { pkg ->

@@ -628,4 +628,5 @@
     <string name="gmail_err_api">Gmail-Fehler: %1$s</string>
     <string name="model_dl_failed">Download fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="system_tts_engine_name">ReadAloud-AI-Stimmen</string>
+    <string name="paywall_unavailable">Die Tarife können gerade nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
 </resources>
