@@ -63,6 +63,8 @@ class ListenAIApplication : Application() {
             // Applies the stored choice (off if never asked or declined) and, when allowed,
             // logs app_open and the device_language property.
             AnalyticsConsent.init(this)
+            // Install lifecycle heartbeat + feedback prompts: inert unless the flag, endpoint, key and analytics opt-in are all present.
+            com.listenai.service.lifecycle.LifecycleReporter.init(this)
             // Pick up any server-side paywall tuning for the next start; never blocks launch.
             Thread { com.listenai.service.PaywallRemoteConfig.refresh(this) }.start()
         }

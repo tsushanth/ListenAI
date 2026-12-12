@@ -110,6 +110,8 @@ object ChainSynthesizer {
             runCatching { FirebaseAnalyticsHelper.logVoiceFallback(language, voiceFallbackReason(unavailable.kind)) }
             com.listenai.service.tts.chain.TtsFailureSignals.noAudio(e.failures, language)
                 ?.let { com.listenai.FailureReporter.failure(it.flow, message = it.code, context = it.context) }
+            com.listenai.service.lifecycle.LifecycleReporter.onError("tts_no_audio")
+            com.listenai.service.lifecycle.FeedbackPrompts.onTtsNoAudio()
             throw unavailable
         } catch (e: Throwable) {
             file.delete(); WavPrefix.deletePreviews(file)

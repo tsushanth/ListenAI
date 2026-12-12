@@ -170,6 +170,7 @@ class AudioPlaybackService(private val context: Context) {
         initializePlayer()
         // Listens that finish or run long are remembered for the next review-worthy screen.
         ReviewAsk.watch(playbackState, scope)
+        com.listenai.service.lifecycle.FeedbackPrompts.watchPlayback(playbackState, scope)
     }
 
     private fun initializePlayer() {
