@@ -156,7 +156,10 @@ class OnDeviceTTSService(private val context: Context) : TTSService {
                     endTime = currentTime + duration
                 ))
 
-                currentTime += duration + section.type.pauseAfterSeconds
+                // The merged WAV joins section PCM back-to-back with no silence between
+                // sections, so don't add section.type.pauseAfterSeconds here or the
+                // timestamps would drift ahead of the audio.
+                currentTime += duration
                 charactersProcessed += section.text.length
             }
 
