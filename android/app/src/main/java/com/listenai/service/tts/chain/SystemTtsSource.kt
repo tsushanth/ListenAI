@@ -85,11 +85,15 @@ class SystemTtsSource(
     }
 
     /** True when [tts] can speak [language] now: the language is available, and its voice is installed (a network voice only counts online). */
-    private fun canSpeak(tts: TextToSpeech, language: String): Boolean {
+    private fun canSpeak(tts: TextToSpeech, language: String, pkg: String = ""): Boolean {
         val avail = try { tts.isLanguageAvailable(localeFor(language)) } catch (e: Exception) { TextToSpeech.LANG_NOT_SUPPORTED }
-        if (avail < TextToSpeech.LANG_AVAILABLE) return false
+        val infos = if (avail >= TextToSpeech.LANG_AVAILABLE) voiceInfosOf(tts) else emptyList()
         // The language can be "available" yet its voice not installed, or installed only as a network voice.
-        return VoiceSelection.status(voiceInfosOf(tts), language, isOnline()) != VoiceSelection.Status.NOT_USABLE
+        val status = VoiceSelection.status(infos, language, isOnline())
+        val ok = avail >= TextToSpeech.LANG_AVAILABLE && status != VoiceSelection.Status.NOT_USABLE
+        // One line per check, no text: which engine was asked about which language, and what it answered.
+        Log.i("TTS_CHAIN", "engine=$pkg lang=${LanguageKey.of(language)} available=$avail voices=${VoiceSelection.forLanguage(infos, language).size} status=$status speak=$ok")
+        return ok
     }
 
     /**
@@ -105,7 +109,7 @@ class SystemTtsSource(
         if (!preferredVoice.isNullOrBlank()) {
             for (pkg in ordered) {
                 val tts = open(pkg) ?: continue
-                if (rawVoices(tts).any { it.name == preferredVoice } && canSpeak(tts, language)) {
+                if (rawVoices(tts).any { it.name == preferredVoice } && canSpeak(tts, language, pkg)) {
                     engineForLanguage[key] = pkg
                     return Located(tts, pkg, true)
                 }
@@ -113,8 +117,9 @@ class SystemTtsSource(
         }
         var fallback: Located? = null
         for (pkg in ordered) {
-            val tts = open(pkg) ?: continue
-            if (canSpeak(tts, language)) {
+            val tts = open(pkg)
+            if (tts == null) { Log.i("TTS_CHAIN", "engine=$pkg did not start"); continue }
+            if (canSpeak(tts, language, pkg)) {
                 engineForLanguage[key] = pkg
                 return Located(tts, pkg, true)
             }

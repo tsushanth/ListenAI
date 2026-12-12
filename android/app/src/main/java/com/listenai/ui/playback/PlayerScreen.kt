@@ -952,9 +952,12 @@ fun PlayerScreen(
         },
         bottomBar = {
             currentArticle?.let { article ->
+                // While the rest is still being made, a preview of this article is the audio the user is listening to: the
+                // controls work on it (pause, seek inside it) instead of showing an hourglass.
+                val previewActive = playbackState.playerMode == PlayerMode.PREVIEW && playbackState.articleId == article.id
                 PlayerBar(
                     isPlaying = playbackState.status == AudioPlaybackStatus.PLAYING,
-                    isSynthesizing = playerState is PlayerState.Synthesizing,
+                    isSynthesizing = playerState is PlayerState.Synthesizing && !previewActive,
                     synthesisProgress = synthesisProgress,
                     progress = playbackState.progress,
                     currentTime = playbackState.currentTime,
@@ -971,6 +974,9 @@ fun PlayerScreen(
                             }
                             is PlayerState.Playing -> {
                                 playbackService.togglePlayPause()
+                            }
+                            is PlayerState.Synthesizing -> {
+                                if (previewActive) playbackService.togglePlayPause()
                             }
                             else -> { }
                         }
