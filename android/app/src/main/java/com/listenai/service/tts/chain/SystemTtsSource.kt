@@ -41,6 +41,14 @@ class SystemTtsSource(
     private val engines = LinkedHashMap<String, TextToSpeech>()
     /** Engines that did not start (or timed out): not asked again until [refresh]. */
     private val failedInit = HashSet<String>()
+    /** "engine/language" pairs already logged, so a long read does not log every chunk. */
+    private val logged = HashSet<String>()
+    /**
+     * Voice names of each started engine. Some engines refuse other apps (Samsung's "private engine": Android then binds
+     * the default engine instead), and an engine that answers with exactly another's voices is that same engine again:
+     * it is dropped, not asked twice.
+     */
+    private val voiceSets = HashMap<String, Set<String>>()
     /** The engine that last spoke a language, asked first next time. */
     private val engineForLanguage = HashMap<String, String>()
 
@@ -80,7 +88,16 @@ class SystemTtsSource(
                 cont.invokeOnCancellation { created?.shutdown() }
             }
         }
-        if (tts != null) engines[pkg] = tts else failedInit += pkg
+        if (tts == null) { failedInit += pkg; return null }
+        val names = rawVoices(tts).map { it.name }.toSet()
+        if (names.isNotEmpty() && voiceSets.values.any { it == names }) {
+            Log.i("TTS_CHAIN", "engine=$pkg answered with another engine's voices (not allowed to bind?); not used")
+            runCatching { tts.shutdown() }
+            failedInit += pkg
+            return null
+        }
+        voiceSets[pkg] = names
+        engines[pkg] = tts
         return tts
     }
 
@@ -91,8 +108,10 @@ class SystemTtsSource(
         // The language can be "available" yet its voice not installed, or installed only as a network voice.
         val status = VoiceSelection.status(infos, language, isOnline())
         val ok = avail >= TextToSpeech.LANG_AVAILABLE && status != VoiceSelection.Status.NOT_USABLE
-        // One line per check, no text: which engine was asked about which language, and what it answered.
-        Log.i("TTS_CHAIN", "engine=$pkg lang=${LanguageKey.of(language)} available=$avail voices=${VoiceSelection.forLanguage(infos, language).size} status=$status speak=$ok")
+        // One line per engine and language the first time, and whenever it cannot speak it; no text.
+        if (!ok || logged.add("$pkg/${LanguageKey.of(language)}")) {
+            Log.i("TTS_CHAIN", "engine=$pkg lang=${LanguageKey.of(language)} available=$avail voices=${VoiceSelection.forLanguage(infos, language).size} status=$status speak=$ok")
+        }
         return ok
     }
 
@@ -257,7 +276,7 @@ class SystemTtsSource(
 
     fun release() {
         engines.values.forEach { runCatching { it.shutdown() } }
-        engines.clear(); failedInit.clear(); engineForLanguage.clear()
+        engines.clear(); failedInit.clear(); engineForLanguage.clear(); voiceSets.clear(); logged.clear()
     }
 
     companion object {
