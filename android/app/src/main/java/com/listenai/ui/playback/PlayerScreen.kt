@@ -75,6 +75,7 @@ import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import com.listenai.service.playback.ResumePolicy
 import com.listenai.service.settings.SettingsManager
+import com.listenai.service.playback.QueueManager
 import com.listenai.service.FirebaseAnalyticsHelper
 import com.listenai.service.AppOpenTracker
 import com.listenai.data.local.BookmarkDao
@@ -120,7 +121,8 @@ fun PlayerScreen(
     ttsNotificationService: TTSNotificationService = koinInject(),
     voiceCloningService: VoiceCloningService = koinInject(),
     bookmarkDao: BookmarkDao = koinInject(),
-    settingsManager: SettingsManager = koinInject()
+    settingsManager: SettingsManager = koinInject(),
+    queueManager: QueueManager = koinInject()
 ) {
     var playerState by remember { mutableStateOf<PlayerState>(PlayerState.Loading) }
     // Audio file whose word timings (sidecar next to it) drive word-level highlighting; null = paragraph highlighting only.
@@ -1058,7 +1060,9 @@ fun PlayerScreen(
                     showMoreOptions = false
                 },
                 onAddToQueue = {
-                    // TODO: Implement queue functionality
+                    if (!queueManager.contains(currentArticle.id)) {
+                        queueManager.addToQueue(currentArticle)
+                    }
                     Toast.makeText(context, context.getString(R.string.player_added_to_queue), Toast.LENGTH_SHORT).show()
                     showMoreOptions = false
                 },
