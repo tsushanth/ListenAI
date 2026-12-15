@@ -26,6 +26,11 @@ test('policy names the speech service, crash reports, RevenueCat and Google sign
   assert.match(privacy, /Google sign-in/)
 })
 
+test('policy does not offer Gmail import: the current app has none', () => {
+  assert.match(privacy, /The current app has no Gmail import/)
+  assert.doesNotMatch(privacy, /if you connect Gmail|Gmail \(optional\)/)
+})
+
 test('policy does not name providers the product no longer uses', () => {
   for (const [name, src] of [['privacy', privacy], ['terms', terms]] as const) {
     assert.doesNotMatch(src, /ElevenLabs|OpenAI|RunPod/i, `${name}: stale provider`)
@@ -49,6 +54,6 @@ test('terms do not promise a trial or money-back guarantee that checkout does no
 })
 
 test('last-updated dates are current', () => {
-  assert.match(privacy, /Last updated: November 15, 2026/)
+  assert.match(privacy, /Last updated: December 15, 2026/)
   assert.match(terms, /Last updated: November 10, 2026/)
 })

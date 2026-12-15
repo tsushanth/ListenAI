@@ -11,7 +11,7 @@ export default function PrivacyPage() {
         <h1 className="text-4xl font-bold text-white mb-8">Privacy Policy</h1>
 
         <div className="prose prose-invert max-w-none">
-          <p className="text-gray-400 mb-6">Last updated: November 15, 2026</p>
+          <p className="text-gray-400 mb-6">Last updated: December 15, 2026</p>
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-white mb-4">1. Information We Collect</h2>
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
               <li>The app first asks our backend (listenai-backend.fly.dev) for a short-lived session token. That request does not contain your text, your account or your name.</li>
               <li>The app then sends the text, in sentence-sized pieces, together with the voice and speed you picked, directly to the ReadAloud speech service (api.readaloudai.org) over an encrypted connection, and plays the audio that comes back. The speech service runs an open-source speech model that we operate on cloud servers (Fly.io and Modal).</li>
               <li>Like any internet connection, this shows your IP address to those servers. We do not attach your account to these requests.</li>
-              <li>This covers everything the app reads aloud: text you paste, documents and web pages you import, and, if you connect Gmail, the emails you open.</li>
+              <li>This covers everything the app reads aloud: text you paste, and documents and web pages you import.</li>
               <li>Audio that comes back is also kept on your phone (up to about 150 MB, oldest removed first) so that re-reading the same text does not need the network.</li>
             </ul>
             <p className="text-gray-300 mt-3 mb-3">
@@ -130,7 +130,7 @@ export default function PrivacyPage() {
             <h3 className="text-xl font-semibold text-white mb-3 mt-6">Backend &amp; Authentication</h3>
             <ul className="list-disc pl-6 text-gray-300 space-y-2">
               <li><strong>Supabase</strong> (supabase.com) &mdash; provides authentication, database, and file storage services</li>
-              <li><strong>Google</strong> &mdash; Google sign-in, and Gmail access if you connect it (Section 9)</li>
+              <li><strong>Google</strong> &mdash; Google sign-in (Section 9)</li>
             </ul>
 
             <h3 className="text-xl font-semibold text-white mb-3 mt-6">On-Device Processing</h3>
@@ -201,7 +201,7 @@ export default function PrivacyPage() {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-2xl font-semibold text-white mb-4">9. Android App: Sign-In, Gmail, Statistics, Crash Reports and Purchases</h2>
+            <h2 className="text-2xl font-semibold text-white mb-4">9. Android App: Sign-In, Statistics, Crash Reports and Purchases</h2>
             <ul className="list-disc pl-6 text-gray-300 space-y-2">
               <li>
                 <strong>Google sign-in.</strong> Sign-in is optional and is needed for voice cloning and for syncing your plan. When you sign in, Google
@@ -210,11 +210,10 @@ export default function PrivacyPage() {
                 backend with some requests (sign-in, linking your device to your account, and browsing the voice marketplace).
               </li>
               <li>
-                <strong>Gmail (optional).</strong> If you connect Gmail to import emails, the app asks Google for the <code>gmail.modify</code> permission,
-                which is broader than reading. The app only lists and reads messages; it does not send, delete or change email. Your Google access
-                token is stored in encrypted storage on your phone and emails are fetched from Google directly to your phone, not through our servers.
-                If you then listen to an email, its text is processed like any other text (Section 3). You can disconnect at any time in your
-                Google Account settings under third-party access.
+                <strong>Gmail (older versions only).</strong> The current app has no Gmail import and does not ask for access to your email. Older versions
+                could import emails if you connected Gmail: they asked Google for the <code>gmail.modify</code> permission, only listed and read messages,
+                kept the access token in encrypted storage on your phone, and fetched emails from Google directly to your phone, not through our servers.
+                Updating the app deletes that token from your phone. You can also remove the access in your Google Account settings under third-party access.
               </li>
               <li>
                 <strong>Usage statistics (optional, off until you say yes).</strong> The first time you open the app it asks whether to share usage
