@@ -6,6 +6,7 @@
 import { claimNextSoundEffectJob, updateSoundEffectJobStatus, uploadSoundEffectAudio, DBSoundEffectJob, supabase } from '../lib/supabaseClient.js';
 import { generateSoundEffectAudioPath } from '../lib/cacheKey.js';
 import { logger } from '../lib/logger.js';
+import { personalFailures } from '../lib/personalFailures.js';
 import { signalMediaJobFailed, signalStuckJobsReaped, signalProviderFailureFromStatus } from '../lib/failureSignals.js';
 import { reportSoundEffectGenerationUsage } from '../lib/realtimeTtsBilling.js';
 
@@ -63,6 +64,7 @@ export async function processOneJob(deps: SoundEffectWorkerDeps = defaultDeps): 
     const audioPath = generateSoundEffectAudioPath(job.id);
     await deps.uploadAudio(audioPath, audioBuffer);
     await deps.updateStatus(job.id, 'ready', { audioPath });
+    personalFailures.jobDone(job.user_id, 'sound_effect');
     workerLogger.info({ jobId: job.id, audioPath }, 'Sound effect job ready');
     // Billed per second of generated audio (rounded up, with a minimum), see AUDIO_JOB_PRICING.
     await reportSoundEffectGenerationUsage(job.user_id, job.duration_sec, job.id).catch((err) => {
@@ -74,6 +76,7 @@ export async function processOneJob(deps: SoundEffectWorkerDeps = defaultDeps): 
     await deps.updateStatus(job.id, 'failed', { errorCode: 'GENERATION_FAILED', errorMessage: message });
     // Owner signal: stable class only (the raw message can echo the prompt). A 401/402/5xx from the Modal worker is provider-wide.
     signalMediaJobFailed('sound_effect');
+    personalFailures.jobFailed(job.user_id, 'sound_effect', 'GENERATION_FAILED');
     const upstream = /returned (\d{3})/.exec(message);
     signalProviderFailureFromStatus('modal_sound_effect_worker', upstream ? Number(upstream[1]) : undefined, /ETIMEDOUT|ECONNREFUSED|ECONNRESET|ENOTFOUND/.exec(message)?.[0]);
   }

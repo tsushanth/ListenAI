@@ -23,6 +23,7 @@
 // than importing it, to keep this file's dependency surface small. Worth consolidating as a follow-up.
 
 import { publicMessage } from '../lib/publicText.js';
+import { personalFailures } from '../lib/personalFailures.js';
 import { signalMediaJobFailed } from '../lib/failureSignals.js';
 import { Router, Request, Response, NextFunction, RequestHandler } from 'express';
 import { randomUUID } from 'crypto';
@@ -448,6 +449,7 @@ async function runDubJob(
     job.audioUrl = audioUrl ?? undefined;
     job.status = 'ready';
     touchJob(job);
+    personalFailures.jobDone(job.userId, 'dub');
 
     dubLogger.info(
       { jobId: job.id, lang: lang.code, segments: segmentResults.length, dropped: dropped.length, maxDriftSec: fit.maxDriftSec, bytes: finalAudio.length },
@@ -469,6 +471,7 @@ async function runDubJob(
     touchJob(job);
     dubLogger.error({ jobId: job.id, error }, 'Dubbing job failed');
     signalMediaJobFailed('dub');
+    personalFailures.jobFailed(job.userId, 'dub', 'DUB_FAILED');
   }
 }
 
