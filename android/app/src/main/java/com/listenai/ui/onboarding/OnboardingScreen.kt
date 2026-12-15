@@ -981,11 +981,7 @@ private fun PaywallPage(
             isDismissible = true,
             onPurchase = { productId ->
                 val pkg = supportedPackages.firstOrNull { it.product.id == productId }
-                if (pkg != null && activity != null) {
-                    scope.launch {
-                        revenueCatManager.purchase(activity, pkg)
-                    }
-                }
+                revenueCatManager.purchaseFromPaywall(activity, pkg)
             },
             onRestore = {
                 scope.launch {

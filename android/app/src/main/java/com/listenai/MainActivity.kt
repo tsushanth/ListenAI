@@ -198,12 +198,8 @@ class MainActivity : AppCompatActivity() {
                                     isDismissible = true,
                                     onPurchase = { productId ->
                                         val pkg = packages.firstOrNull { it.product.id == productId }
-                                        if (pkg != null) {
-                                            lifecycleScope.launch {
-                                                revenueCatManager.purchase(activity, pkg)
-                                                // The review ask follows newPurchases (above), whichever screen sold it.
-                                            }
-                                        }
+                                        // The review ask follows newPurchases (above), whichever screen sold it.
+                                        revenueCatManager.purchaseFromPaywall(activity, pkg)
                                     },
                                     onRestore = {
                                         lifecycleScope.launch {

@@ -85,9 +85,7 @@ fun HardPaywallScreen(
         isDismissible = false,
         onPurchase = { productId ->
             val pkg = packages.firstOrNull { it.product.id == productId }
-            if (pkg != null && activity != null) {
-                scope.launch { revenueCatManager.purchase(activity, pkg) }
-            }
+            revenueCatManager.purchaseFromPaywall(activity, pkg)
         },
         onRestore = {
             scope.launch { revenueCatManager.restorePurchases() }
