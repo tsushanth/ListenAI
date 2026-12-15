@@ -1,6 +1,7 @@
 // Speech-to-speech voice conversion: self-serve per-user Modal deployments.
 // The backend deploys a Modal Seed-VC app on behalf of each user (with their own GPU container)
 // and tears it down when requested.  This keeps audio off our servers and gives users cost control.
+import { personalFailures } from '../lib/personalFailures.js';
 import { publicWorkerStatus } from '../lib/publicText.js';
 import express, { Router, Request, Response, NextFunction } from 'express';
 import rateLimit from 'express-rate-limit';
@@ -439,8 +440,12 @@ export const voiceConvertRouter: Router = (() => {
           .eq('modal_job_id', req.params.id)
           .eq('user_id', userId);
         // Tell the owner once, on the first transition to failed (a client re-polling a failed job must not re-signal).
-        if (st.status === 'failed' && prior?.status !== 'failed') signalVoiceConversionFailure();
+        if (st.status === 'failed' && prior?.status !== 'failed') {
+          signalVoiceConversionFailure();
+          personalFailures.jobFailed(userId, 'voice_conversion', 'VOICE_CONVERSION_FAILED');
+        }
         if (st.status === 'done' && prior?.status !== 'done') {
+          personalFailures.jobDone(userId, 'voice_conversion');
           // Billed per second of SOURCE audio (rounded up, with a minimum), see AUDIO_JOB_PRICING.
           const sourceSeconds = typeof st.source_seconds === 'number' ? st.source_seconds : (prior?.source_seconds as number | null | undefined);
           reportVoiceConvertUsage(userId, sourceSeconds, req.params.id).catch((err: unknown) => log.warn({ err }, 'voice convert billing report failed (non-critical)'));

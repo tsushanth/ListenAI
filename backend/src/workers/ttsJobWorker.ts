@@ -43,6 +43,7 @@ import {
 import type { AudioFormat, DBVoice, TTSProvider } from '../types/index.js';
 import { getCloneDeps, eligibilityForSynthesis } from '../lib/voiceCloning/runtime.js';
 import { CLONE_MODEL_ID, getUsableVoice, recordOutput } from '../lib/voiceCloning/service.js';
+import { personalFailures } from '../lib/personalFailures.js';
 import { signalTtsJobFailure } from '../lib/jobFailureSignal.js';
 
 // ============================================================================
@@ -1264,6 +1265,7 @@ async function processJob(message: TTSJobMessage): Promise<void> {
 
     // Track success for failure rate metrics
     trackJobResult(voiceId, modelId, true);
+    personalFailures.jobDone(jobData.user_id, jobData.cloned_voice_id && jobData.cloning_model ? 'clone' : 'tts');
 
     workerLogger.info({ jobId, attempt }, 'Job completed successfully');
 
@@ -1302,13 +1304,15 @@ async function processJob(message: TTSJobMessage): Promise<void> {
         });
       } finally {
         // Tell the owner (class name + provider/attempts/size bucket only; no content). Fire-and-forget.
-        signalTtsJobFailure({
-          kind: jobData.cloned_voice_id && jobData.cloning_model ? 'clone' : 'tts',
+        const kind = jobData.cloned_voice_id && jobData.cloning_model ? 'clone' : 'tts';
+        const cls = signalTtsJobFailure({
+          kind,
           rawMessage: errorMessage,
           modelId,
           attempts: attempt,
           charCount,
         });
+        personalFailures.jobFailed(jobData.user_id, kind, cls);
       }
 
       workerLogger.error({ jobId, attempt }, 'Job failed permanently after max retries');
@@ -1592,7 +1596,7 @@ async function checkForStuckJobs(): Promise<void> {
   // false-positive failures on 5/31 + 6/2.
   const { data: stuckProcessingJobs, error: processingError } = await supabase
     .from('tts_jobs')
-    .select('id, started_at, retry_count, status, model_id, input_char_count, cloned_voice_id')
+    .select('id, user_id, started_at, retry_count, status, model_id, input_char_count, cloned_voice_id')
     .eq('status', 'processing')
     .lt('started_at', cutoffTime);
 
@@ -1630,6 +1634,7 @@ async function checkForStuckJobs(): Promise<void> {
           attempts: retryCount,
           charCount: job.input_char_count,
         });
+        personalFailures.jobFailed(job.user_id, job.cloned_voice_id ? 'clone' : 'tts', 'STUCK_JOB');
       }
       workerLogger.error({ jobId: job.id, retryCount, stuckType: job.stuckType }, 'Stuck job marked as failed');
     } else {
