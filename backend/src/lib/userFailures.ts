@@ -3,7 +3,7 @@
  * same action later works. The reporter never mails these one by one: it lists a person whose same action keeps failing as one line in the
  * owner's daily digest (app-failure-reporter, worker/src/stuck.ts). Canonical copy: app-failure-reporter/node/userFailures.ts.
  *
- * - Only signed-in people (a 4xx to anyone else is a scanner or an expired session) and only actions (not GET).
+ * - Only signed-in people (a 4xx to anyone else is a scanner or an expired session) and only actions (GET only with `reads`).
  * - What is sent: method and route TEMPLATE, status, the answer's machine code and limit. Never the answer's text, the body, or a path with ids.
  * - The account id goes out only when `sendRef()` is true. Each app's privacy text must say so first; until then refusals are only counted.
  * - 5xx answers are reported by the app's own reporter; here they are only remembered, so that the later success can be told. With `tell5xx` they
@@ -22,6 +22,8 @@ export interface UserFailureOptions {
   /** An action whose success also ends other flows, e.g. {'POST /api/recordings/:id/complete': ['recording_upload']} for a flow the app reports. */
   ends?: Record<string, string[]>;
   tell5xx?: boolean;
+  /** Also watch GET requests (not 404): for apps where reading is the action, such as opening a mailbox. */
+  reads?: boolean;
   now?: () => number;
 }
 export interface Answer { method: string; route: string | undefined; status: number; userRef: string | undefined; code?: string; limit?: string; field?: string }
@@ -101,7 +103,8 @@ export function createUserFailures(opts: UserFailureOptions) {
 
   /** One finished answer. */
   function note(a: Answer): void {
-    if (!a.route || a.method === 'GET' || a.method === 'HEAD' || a.method === 'OPTIONS') return;
+    if (!a.route || a.method === 'HEAD' || a.method === 'OPTIONS') return;
+    if (a.method === 'GET' && (!opts.reads || a.status === 404)) return;
     if (!valid(a.userRef) || NOT_AN_ACTION.test(a.route) || opts.skip?.test(a.route)) return;
     const flow = `${a.method} ${a.route}`;
     if (a.status < 400) {
