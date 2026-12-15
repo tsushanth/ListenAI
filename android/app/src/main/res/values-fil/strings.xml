@@ -49,12 +49,6 @@
     <string name="settings_change_voice">Palitan ang Boses</string>
     <string name="settings_app_language">Wika ng App</string>
     <string name="settings_request_feature">Humiling ng Feature</string>
-    <string name="settings_linked_accounts">Mga Naka-link na Account</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">I-sync ang mga artikulo sa iba\'t ibang device</string>
-    <string name="settings_google_connected">Nakakonekta</string>
-    <string name="settings_connect">Ikonekta</string>
-    <string name="settings_disconnect">I-disconnect</string>
     <string name="settings_share">Ibahagi</string>
     <string name="settings_share_app">Ibahagi ang ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Sabihin sa mga kaibigan ang tungkol sa ReadAloud AI</string>

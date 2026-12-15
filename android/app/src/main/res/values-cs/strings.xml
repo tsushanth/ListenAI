@@ -71,12 +71,6 @@
     <string name="settings_change_voice">Změnit hlas</string>
     <string name="settings_app_language">Jazyk aplikace</string>
     <string name="settings_request_feature">Navrhnout funkci</string>
-    <string name="settings_linked_accounts">Propojené účty</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Synchronizace článků mezi zařízeními</string>
-    <string name="settings_google_connected">Připojeno</string>
-    <string name="settings_connect">Připojit</string>
-    <string name="settings_disconnect">Odpojit</string>
     <string name="settings_share">Sdílet</string>
     <string name="settings_share_app">Sdílet ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Řekněte přátelům o ReadAloud AI</string>

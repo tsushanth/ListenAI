@@ -49,12 +49,6 @@
     <string name="settings_change_voice">आवाज़ बदलें</string>
     <string name="settings_app_language">ऐप की भाषा</string>
     <string name="settings_request_feature">सुविधा का अनुरोध करें</string>
-    <string name="settings_linked_accounts">लिंक किए गए खाते</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">सभी डिवाइसों पर लेख सिंक करें</string>
-    <string name="settings_google_connected">कनेक्टेड</string>
-    <string name="settings_connect">कनेक्ट करें</string>
-    <string name="settings_disconnect">डिस्कनेक्ट करें</string>
     <string name="settings_share">शेयर करें</string>
     <string name="settings_share_app">ReadAloud AI शेयर करें</string>
     <string name="settings_share_app_subtitle">दोस्तों को ReadAloud AI के बारे में बताएँ</string>

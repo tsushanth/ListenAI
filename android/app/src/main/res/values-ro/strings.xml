@@ -71,12 +71,6 @@
     <string name="settings_change_voice">Schimbă vocea</string>
     <string name="settings_app_language">Limba aplicației</string>
     <string name="settings_request_feature">Solicită o funcție</string>
-    <string name="settings_linked_accounts">Conturi conectate</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Sincronizează articolele între dispozitive</string>
-    <string name="settings_google_connected">Conectat</string>
-    <string name="settings_connect">Conectează</string>
-    <string name="settings_disconnect">Deconectează</string>
     <string name="settings_share">Distribuie</string>
     <string name="settings_share_app">Distribuie ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Spune prietenilor despre ReadAloud AI</string>

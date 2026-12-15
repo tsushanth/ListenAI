@@ -49,12 +49,6 @@
     <string name="settings_change_voice">Sesi Değiştir</string>
     <string name="settings_app_language">Uygulama Dili</string>
     <string name="settings_request_feature">Özellik Talep Et</string>
-    <string name="settings_linked_accounts">Bağlı Hesaplar</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Makaleleri cihazlar arasında senkronize edin</string>
-    <string name="settings_google_connected">Bağlı</string>
-    <string name="settings_connect">Bağlan</string>
-    <string name="settings_disconnect">Bağlantıyı Kes</string>
     <string name="settings_share">Paylaş</string>
     <string name="settings_share_app">ReadAloud AI\'ı Paylaş</string>
     <string name="settings_share_app_subtitle">Arkadaşlarınıza ReadAloud AI\'dan bahsedin</string>

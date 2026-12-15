@@ -49,12 +49,6 @@
     <string name="settings_change_voice">更改语音</string>
     <string name="settings_app_language">应用语言</string>
     <string name="settings_request_feature">功能请求</string>
-    <string name="settings_linked_accounts">关联账户</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">跨设备同步文章</string>
-    <string name="settings_google_connected">已连接</string>
-    <string name="settings_connect">连接</string>
-    <string name="settings_disconnect">断开连接</string>
     <string name="settings_share">分享</string>
     <string name="settings_share_app">分享ReadAloud AI</string>
     <string name="settings_share_app_subtitle">向朋友推荐ReadAloud AI</string>

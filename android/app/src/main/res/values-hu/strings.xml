@@ -71,12 +71,6 @@
     <string name="settings_change_voice">Hang módosítása</string>
     <string name="settings_app_language">Alkalmazás nyelve</string>
     <string name="settings_request_feature">Funkció kérése</string>
-    <string name="settings_linked_accounts">Összekapcsolt fiókok</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Cikkek szinkronizálása az eszközök között</string>
-    <string name="settings_google_connected">Összekapcsolva</string>
-    <string name="settings_connect">Kapcsolódás</string>
-    <string name="settings_disconnect">Leválasztás</string>
     <string name="settings_share">Megosztás</string>
     <string name="settings_share_app">ReadAloud AI megosztása</string>
     <string name="settings_share_app_subtitle">Meséld el a barátaidnak a ReadAloud AI-t</string>

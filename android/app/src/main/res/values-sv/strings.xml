@@ -71,12 +71,6 @@
     <string name="settings_change_voice">Byt röst</string>
     <string name="settings_app_language">Appspråk</string>
     <string name="settings_request_feature">Föreslå en funktion</string>
-    <string name="settings_linked_accounts">Länkade konton</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Synkronisera artiklar mellan enheter</string>
-    <string name="settings_google_connected">Ansluten</string>
-    <string name="settings_connect">Anslut</string>
-    <string name="settings_disconnect">Koppla från</string>
     <string name="settings_share">Dela</string>
     <string name="settings_share_app">Dela ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Berätta för vänner om ReadAloud AI</string>

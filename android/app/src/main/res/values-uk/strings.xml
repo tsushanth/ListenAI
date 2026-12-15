@@ -71,12 +71,6 @@
     <string name="settings_change_voice">Змінити голос</string>
     <string name="settings_app_language">Мова застосунку</string>
     <string name="settings_request_feature">Запропонувати функцію</string>
-    <string name="settings_linked_accounts">Пов’язані облікові записи</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Синхронізація статей між пристроями</string>
-    <string name="settings_google_connected">Підключено</string>
-    <string name="settings_connect">Підключити</string>
-    <string name="settings_disconnect">Відключити</string>
     <string name="settings_share">Поділитися</string>
     <string name="settings_share_app">Поділитися ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Розкажіть друзям про ReadAloud AI</string>

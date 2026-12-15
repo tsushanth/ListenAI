@@ -49,12 +49,6 @@
     <string name="settings_change_voice">음성 변경</string>
     <string name="settings_app_language">앱 언어</string>
     <string name="settings_request_feature">기능 요청</string>
-    <string name="settings_linked_accounts">연결된 계정</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">기기 간 기사 동기화</string>
-    <string name="settings_google_connected">연결됨</string>
-    <string name="settings_connect">연결</string>
-    <string name="settings_disconnect">연결 해제</string>
     <string name="settings_share">공유</string>
     <string name="settings_share_app">ReadAloud AI 공유</string>
     <string name="settings_share_app_subtitle">친구에게 ReadAloud AI 알려주기</string>
