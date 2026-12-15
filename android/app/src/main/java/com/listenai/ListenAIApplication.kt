@@ -69,6 +69,9 @@ class ListenAIApplication : Application() {
             Thread { com.listenai.service.PaywallRemoteConfig.refresh(this) }.start()
         }
 
+        // Gmail import is gone: drop the Gmail tokens an older version stored. A no-op once the file is deleted.
+        Thread { deleteSharedPreferences(com.listenai.service.auth.GoogleAuthService.OLD_GMAIL_PREFS) }.start()
+
         // Remote switch for the default speech source (GET /api/config -> tts.apiEnabled); both flavors.
         Thread { com.listenai.service.tts.chain.TtsSourceFlags.refreshRemote(this) }.start()
 

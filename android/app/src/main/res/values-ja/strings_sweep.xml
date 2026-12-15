@@ -13,9 +13,6 @@
     <string name="import_err_import_epub">EPUBをインポートできませんでした</string>
     <string name="import_err_save_article">記事を保存できませんでした</string>
     <string name="import_err_import_clipboard">クリップボードからインポートできませんでした</string>
-    <string name="mail_err_start_signin">Gmailのサインインを開始できませんでした</string>
-    <string name="mail_err_signin_flow">サインインフローを開始できません</string>
-    <string name="mail_err_fetch_email">メールを取得できませんでした</string>
     <string name="marketplace_sort_popular">人気順</string>
     <string name="marketplace_sort_newest">新着順</string>
     <string name="marketplace_sort_rating">高評価順</string>
@@ -52,7 +49,6 @@
     <string name="rewards_error_claim">リワードを受け取れませんでした</string>
     <string name="rewards_minutes_format">%1$.1f分</string>
     <string name="rewards_minutes_earned_format">+%1$.2f分</string>
-    <string name="dismiss">閉じる</string>
     <string name="tts_notif_channel_name">TTS通知</string>
     <string name="tts_notif_channel_description">音声の生成が完了したときの通知</string>
     <string name="tts_notif_ready_title">音声の準備ができました</string>

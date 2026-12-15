@@ -1,6 +1,6 @@
 ReadAloud AI - Synthèse vocale pour la dyslexie, le TDAH et tous ceux qui préfèrent écouter
 
-Lire est difficile quand le cerveau ou les yeux ne suivent pas. ReadAloud AI transforme articles, PDF, livres EPUB, documents, e-mails et texte collé en audio naturel, pour que vous écoutiez au lieu de lire. L'appli fonctionne avec TalkBack et lit de 0,5x à 2x.
+Lire est difficile quand le cerveau ou les yeux ne suivent pas. ReadAloud AI transforme articles, PDF, livres EPUB, documents et texte collé en audio naturel, pour que vous écoutiez au lieu de lire. L'appli fonctionne avec TalkBack et lit de 0,5x à 2x.
 
 Conçue pour :
 • Les personnes dyslexiques qui retiennent mieux en écoutant
@@ -12,7 +12,6 @@ Conçue pour :
 Ajoutez tout ce que vous voulez entendre
 • Collez un lien web et écoutez l'article
 • Ouvrez des fichiers PDF, EPUB, DOCX et TXT depuis votre téléphone
-• Importez des e-mails depuis Gmail (connexion avec Google)
 • Collez ou saisissez du texte, ou importez ce que vous venez de copier
 • Sélectionnez du texte dans une autre appli et choisissez Lire à voix haute, ou partagez un lien ou un fichier vers ReadAloud
 
@@ -37,7 +36,7 @@ Lecture intelligente
 • Widget d'accueil pour reprendre votre dernier article ou lire ce que vous avez copié
 
 Comment ça marche :
-1. Ajoutez du contenu par lien, fichier, e-mail, texte collé ou menu de partage
+1. Ajoutez du contenu par lien, fichier, texte collé ou menu de partage
 2. Vérifiez la langue et choisissez une voix
 3. Appuyez sur lecture et écoutez où vous voulez
 

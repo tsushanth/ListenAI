@@ -45,8 +45,6 @@
     <string name="action_web_link_subtitle">Convertește adrese URL în audio</string>
     <string name="action_text">Scrie sau lipește text</string>
     <string name="action_text_subtitle">Introdu sau lipește text de ascultat</string>
-    <string name="action_mail">Mail</string>
-    <string name="action_mail_subtitle">Ascultă cu ușurință e-mailurile</string>
     <string name="library_title">Biblioteca mea</string>
     <string name="filter_all">Toate</string>
     <string name="filter_in_progress">În curs</string>
@@ -150,12 +148,9 @@
     <string name="library_empty_in_progress_description">Începe să asculți pentru a vedea aici elementele în curs</string>
     <string name="library_empty_favorites_title">Nicio favorită</string>
     <string name="library_empty_favorites_description">Marchează articole ca favorite pentru a le găsi rapid</string>
-    <string name="library_empty_email_title">Niciun e-mail</string>
-    <string name="library_empty_email_description">Importă e-mailuri din Gmail pentru a le asculta</string>
     <string name="library_empty_archived_title">Niciun articol arhivat</string>
     <string name="library_empty_archived_description">Arhivează articolele terminate pentru a păstra biblioteca ordonată</string>
     <string name="library_add_content_button">Adaugă conținut</string>
-    <string name="filter_email">E-mailuri</string>
     <string name="remove_from_favorites">Elimină din favorite</string>
     <string name="add_to_favorites">Adaugă la favorite</string>
     <string name="unarchive">Dezarhivează</string>
@@ -166,25 +161,8 @@
     <string name="feedback_subtitle">Feedbackul tău ne ajută să îmbunătățim aplicația pentru toți.</string>
     <string name="feedback_button_negative">Nu prea</string>
     <string name="feedback_button_positive">Da!</string>
-    <string name="mail_import_title">Gmail</string>
     <string name="back">Înapoi</string>
     <string name="refresh">Reîmprospătează</string>
-    <string name="loading_emails">Se încarcă e-mailurile…</string>
-    <string name="load_more">Încarcă mai multe</string>
-    <string name="loading_email">Se încarcă e-mailul…</string>
-    <string name="no_subject">(Fără subiect)</string>
-    <string name="email_from_format">De la: %s &lt;%s&gt;</string>
-    <string name="no_content">(Fără conținut)</string>
-    <string name="email_import_button">Importă și ascultă</string>
-    <string name="gmail_connect_title">Conectează Gmail</string>
-    <string name="gmail_connect_description">Conectează-te cu Google pentru a-ți importa și asculta e-mailurile</string>
-    <string name="gmail_signin_button">Conectează-te cu Google</string>
-    <string name="gmail_privacy_notice">Solicităm doar acces de citire la e-mailurile tale. Datele tale rămân private.</string>
-    <string name="mail_search_placeholder">Caută în mail</string>
-    <string name="no_emails_found">Nu s-a găsit niciun e-mail</string>
-    <string name="no_emails_search_suggestion">Încearcă un alt termen de căutare</string>
-    <string name="clear_search">Șterge căutarea</string>
-    <string name="inbox_empty">Căsuța ta de e-mail pare goală</string>
     <string name="marketplace_title">Piața de voci</string>
     <string name="my_shares">Partajările mele</string>
     <string name="rewards">Recompense</string>
@@ -530,7 +508,7 @@
         <item quantity="few">Text, %1$d cuvinte</item>
         <item quantity="other">Text, %1$d de cuvinte</item>
     </plurals>
-    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Cererea nu a putut fi procesată. Încearcă din nou.</string>
     <string name="srv_err_text_too_long">Acest text este prea lung pentru planul tău. Încearcă un text mai scurt sau treci la un plan superior.</string>
     <string name="srv_err_sign_in">Conectează-te din nou pentru a continua.</string>
@@ -562,11 +540,6 @@
     <string name="tag_professional">Profesională</string>
     <string name="tag_casual">Relaxată</string>
     <string name="tag_storytelling">Narativă</string>
-    <string name="gmail_err_not_signed_in">Nu ești conectat cu Google</string>
-    <string name="gmail_err_unauthorized">Accesul la Gmail nu este autorizat</string>
-    <string name="gmail_err_fetch_failed">Nu s-au putut prelua e-mailurile</string>
-    <string name="gmail_err_invalid_response">Răspuns nevalid de la Gmail</string>
-    <string name="gmail_err_api">Eroare Gmail: %1$s</string>
     <string name="model_dl_failed">Descărcarea a eșuat. Verifică conexiunea și încearcă din nou.</string>
     <string name="system_tts_engine_name">Voci ReadAloud AI</string>
     <string name="paywall_unavailable">Planurile nu pot fi încărcate acum. Verifică conexiunea și încearcă din nou.</string>

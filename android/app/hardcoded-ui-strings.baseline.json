@@ -1,15 +1,14 @@
 {
   "_note": "Per-file count of hard-coded user-visible English literals in src/main. NoHardcodedUiStringsTest fails if a count rises or a new file adds any. Lower counts are fine. Regenerate deliberately with scripts/update-hardcoded-baseline.sh; see docs/hardcoded-ui-strings-guard.md.",
-  "total": 152,
+  "total": 150,
   "files": {
-    "src/main/java/com/listenai/FailureReporterInterceptor.kt": {"count": 1, "h": ["a4a14917"]},
     "src/main/java/com/listenai/data/models/Article.kt": {"count": 7, "h": ["001faf09", "0021699c", "0021699c", "0027b94d", "03ff5b7c", "180dfd76", "d57da186"]},
     "src/main/java/com/listenai/data/models/PlaybackModels.kt": {"count": 6, "h": ["0001354f", "049b2e0d", "300d9f5f", "4e5bb9fa", "5dccaf4d", "caa9c432"]},
     "src/main/java/com/listenai/data/models/SubscriptionModels.kt": {"count": 19, "h": ["00013a8d", "00218a8c", "00252358", "04d51ef6", "0bd89629", "0c923e6a", "152f3f05", "39dab944", "4c4a08e6", "4ce39a0c", "5210c562", "74946b26", "7cd5f298", "848ad3ba", "a03a17aa", "ba412db7", "d13778e7", "e7f978c1", "fc82e8b9"]},
     "src/main/java/com/listenai/data/models/UsageModels.kt": {"count": 11, "h": ["1484ca29", "2db2e966", "5561e3f4", "6016eb14", "720e3437", "7f3d2b6c", "84760d74", "9ec4a7cb", "b8e476d7", "d41da280", "f6610e0c"]},
     "src/main/java/com/listenai/data/models/VoicePreset.kt": {"count": 20, "h": ["000008fc", "00218a8c", "03c8933a", "0bd48199", "0cf05f97", "125cc952", "1ccf6c5c", "2506bc0b", "26cd0bf6", "2fe0ce4f", "30dcfae7", "46f90f81", "474c6481", "503d6637", "535931b5", "7db74993", "e803b5fd", "ef60a479", "fbf0fa47", "fcdf679e"]},
     "src/main/java/com/listenai/service/auth/AuthService.kt": {"count": 6, "h": ["29702f0f", "2ee5e1d4", "42ef437c", "eda2380f", "f739c0e4", "fb2f5ed9"]},
-    "src/main/java/com/listenai/service/auth/GoogleAuthService.kt": {"count": 8, "h": ["03f94c4f", "226b4a6a", "29702f0f", "8852cd50", "92d4b98e", "9509d1e0", "dc26bccd", "f4d5e49a"]},
+    "src/main/java/com/listenai/service/auth/GoogleAuthService.kt": {"count": 7, "h": ["03f94c4f", "226b4a6a", "29702f0f", "92d4b98e", "9509d1e0", "dc26bccd", "f4d5e49a"]},
     "src/main/java/com/listenai/service/billing/RevenueCatManager.kt": {"count": 5, "h": ["05a7dedb", "25576e29", "3ba3d81b", "afe8fcf3", "f2d3409a"]},
     "src/main/java/com/listenai/service/marketplace/VoiceMarketplaceService.kt": {"count": 12, "h": ["130ad8cc", "28831267", "2ee5e1d4", "2ee5e1d4", "2ee5e1d4", "2ee5e1d4", "2ee5e1d4", "2ee5e1d4", "2ee5e1d4", "70694501", "88ee2357", "ed5c9413"]},
     "src/main/java/com/listenai/service/playback/AudioPlaybackService.kt": {"count": 1, "h": ["dca1d517"]},

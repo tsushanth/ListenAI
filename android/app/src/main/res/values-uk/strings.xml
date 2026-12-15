@@ -45,8 +45,6 @@
     <string name="action_web_link_subtitle">Перетворення URL-адрес на аудіо</string>
     <string name="action_text">Ввести або вставити текст</string>
     <string name="action_text_subtitle">Введіть або вставте текст для прослуховування</string>
-    <string name="action_mail">Пошта</string>
-    <string name="action_mail_subtitle">Зручно слухайте листи</string>
     <string name="library_title">Моя бібліотека</string>
     <string name="filter_all">Усі</string>
     <string name="filter_in_progress">У процесі</string>
@@ -150,12 +148,9 @@
     <string name="library_empty_in_progress_description">Почніть слухати, і незавершені елементи з’являться тут</string>
     <string name="library_empty_favorites_title">Немає обраного</string>
     <string name="library_empty_favorites_description">Позначайте статті як обрані, щоб швидко їх знаходити</string>
-    <string name="library_empty_email_title">Немає листів</string>
-    <string name="library_empty_email_description">Імпортуйте листи з Gmail, щоб слухати їх</string>
     <string name="library_empty_archived_title">Немає архівних статей</string>
     <string name="library_empty_archived_description">Архівуйте прослухані статті, щоб бібліотека була охайною</string>
     <string name="library_add_content_button">Додати вміст</string>
-    <string name="filter_email">Листи</string>
     <string name="remove_from_favorites">Вилучити з обраного</string>
     <string name="add_to_favorites">Додати до обраного</string>
     <string name="unarchive">Повернути з архіву</string>
@@ -166,25 +161,8 @@
     <string name="feedback_subtitle">Ваш відгук допомагає нам покращувати застосунок для всіх.</string>
     <string name="feedback_button_negative">Не дуже</string>
     <string name="feedback_button_positive">Так!</string>
-    <string name="mail_import_title">Gmail</string>
     <string name="back">Назад</string>
     <string name="refresh">Оновити</string>
-    <string name="loading_emails">Завантаження листів…</string>
-    <string name="load_more">Завантажити більше</string>
-    <string name="loading_email">Завантаження листа…</string>
-    <string name="no_subject">(Без теми)</string>
-    <string name="email_from_format">Від: %s &lt;%s&gt;</string>
-    <string name="no_content">(Без вмісту)</string>
-    <string name="email_import_button">Імпортувати й слухати</string>
-    <string name="gmail_connect_title">Підключити Gmail</string>
-    <string name="gmail_connect_description">Увійдіть через Google, щоб імпортувати та слухати свої листи</string>
-    <string name="gmail_signin_button">Увійти через Google</string>
-    <string name="gmail_privacy_notice">Ми запитуємо лише доступ до читання ваших листів. Ваші дані залишаються приватними.</string>
-    <string name="mail_search_placeholder">Пошук у пошті</string>
-    <string name="no_emails_found">Листів не знайдено</string>
-    <string name="no_emails_search_suggestion">Спробуйте інший пошуковий запит</string>
-    <string name="clear_search">Очистити пошук</string>
-    <string name="inbox_empty">Схоже, ваша скринька порожня</string>
     <string name="marketplace_title">Маркетплейс голосів</string>
     <string name="my_shares">Мої публікації</string>
     <string name="rewards">Винагороди</string>
@@ -533,7 +511,7 @@
         <item quantity="many">Текст, %1$d слів</item>
         <item quantity="other">Текст, %1$d слова</item>
     </plurals>
-    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Не вдалося обробити запит. Спробуйте ще раз.</string>
     <string name="srv_err_text_too_long">Цей текст задовгий для вашого тарифу. Спробуйте коротший текст або перейдіть на вищий тариф.</string>
     <string name="srv_err_sign_in">Увійдіть знову, щоб продовжити.</string>
@@ -565,11 +543,6 @@
     <string name="tag_professional">Діловий</string>
     <string name="tag_casual">Невимушений</string>
     <string name="tag_storytelling">Розповідний</string>
-    <string name="gmail_err_not_signed_in">Вхід через Google не виконано</string>
-    <string name="gmail_err_unauthorized">Доступ до Gmail не дозволено</string>
-    <string name="gmail_err_fetch_failed">Не вдалося отримати листи</string>
-    <string name="gmail_err_invalid_response">Недійсна відповідь від Gmail</string>
-    <string name="gmail_err_api">Помилка Gmail: %1$s</string>
     <string name="model_dl_failed">Не вдалося завантажити. Перевірте підключення й спробуйте ще раз.</string>
     <string name="system_tts_engine_name">Голоси ReadAloud AI</string>
     <string name="paywall_unavailable">Зараз не вдається завантажити плани. Перевірте з\'єднання й спробуйте ще раз.</string>

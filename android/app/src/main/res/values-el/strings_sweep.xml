@@ -13,9 +13,6 @@
     <string name="import_err_import_epub">Αποτυχία εισαγωγής του EPUB</string>
     <string name="import_err_save_article">Αποτυχία αποθήκευσης του άρθρου</string>
     <string name="import_err_import_clipboard">Αποτυχία εισαγωγής από το πρόχειρο</string>
-    <string name="mail_err_start_signin">Αποτυχία έναρξης της σύνδεσης στο Gmail</string>
-    <string name="mail_err_signin_flow">Δεν είναι δυνατή η έναρξη της διαδικασίας σύνδεσης</string>
-    <string name="mail_err_fetch_email">Αποτυχία λήψης του email</string>
     <string name="marketplace_sort_popular">Πιο δημοφιλή</string>
     <string name="marketplace_sort_newest">Νεότερα</string>
     <string name="marketplace_sort_rating">Με την υψηλότερη βαθμολογία</string>
@@ -54,7 +51,6 @@
     <string name="rewards_error_claim">Αποτυχία διεκδίκησης ανταμοιβών</string>
     <string name="rewards_minutes_format">%1$.1f λ</string>
     <string name="rewards_minutes_earned_format">+%1$.2f λ</string>
-    <string name="dismiss">Απόρριψη</string>
     <string name="tts_notif_channel_name">Ειδοποιήσεις TTS</string>
     <string name="tts_notif_channel_description">Ειδοποιήσεις όταν ολοκληρωθεί η δημιουργία ήχου</string>
     <string name="tts_notif_ready_title">Ο ήχος είναι έτοιμος</string>

@@ -13,9 +13,6 @@
     <string name="import_err_import_epub">EPUB importeren mislukt</string>
     <string name="import_err_save_article">Artikel opslaan mislukt</string>
     <string name="import_err_import_clipboard">Importeren vanaf klembord mislukt</string>
-    <string name="mail_err_start_signin">Gmail-inloggen starten mislukt</string>
-    <string name="mail_err_signin_flow">Inlogproces kan niet worden gestart</string>
-    <string name="mail_err_fetch_email">E-mail ophalen mislukt</string>
     <string name="marketplace_sort_popular">Meest Populair</string>
     <string name="marketplace_sort_newest">Nieuwste</string>
     <string name="marketplace_sort_rating">Hoogst Beoordeeld</string>
@@ -54,7 +51,6 @@
     <string name="rewards_error_claim">Beloningen claimen mislukt</string>
     <string name="rewards_minutes_format">%1$.1f min</string>
     <string name="rewards_minutes_earned_format">+%1$.2f min</string>
-    <string name="dismiss">Sluiten</string>
     <string name="tts_notif_channel_name">TTS-meldingen</string>
     <string name="tts_notif_channel_description">Meldingen wanneer het genereren van audio is voltooid</string>
     <string name="tts_notif_ready_title">Audio Klaar</string>

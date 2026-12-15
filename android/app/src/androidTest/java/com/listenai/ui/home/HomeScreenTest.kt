@@ -62,8 +62,7 @@ class HomeScreenTest {
             "Type or Paste Text" to "text",
             "Document" to "document",
             "Scan Text" to "scan",
-            "Web Link" to "url",
-            "Mail" to "mail"
+            "Web Link" to "url"
         )
         expected.forEach { (label, _) ->
             composeTestRule.onNodeWithText(label).performScrollTo().performClick()

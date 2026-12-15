@@ -45,8 +45,6 @@
     <string name="action_web_link_subtitle">Muunna URL-osoitteet ääneksi</string>
     <string name="action_text">Kirjoita tai liitä teksti</string>
     <string name="action_text_subtitle">Kirjoita tai liitä kuunneltava teksti</string>
-    <string name="action_mail">Posti</string>
-    <string name="action_mail_subtitle">Kuuntele sähköposteja helposti</string>
     <string name="library_title">Kirjastoni</string>
     <string name="filter_all">Kaikki</string>
     <string name="filter_in_progress">Kesken</string>
@@ -150,12 +148,9 @@
     <string name="library_empty_in_progress_description">Aloita kuuntelu, niin keskeneräiset kohteet näkyvät tässä</string>
     <string name="library_empty_favorites_title">Ei suosikkeja</string>
     <string name="library_empty_favorites_description">Merkitse artikkeleita suosikeiksi löytääksesi ne nopeasti</string>
-    <string name="library_empty_email_title">Ei sähköposteja</string>
-    <string name="library_empty_email_description">Tuo sähköposteja Gmailista kuunneltavaksi</string>
     <string name="library_empty_archived_title">Ei arkistoituja artikkeleita</string>
     <string name="library_empty_archived_description">Arkistoi loppuun kuuntelemasi artikkelit, niin kirjasto pysyy siistinä</string>
     <string name="library_add_content_button">Lisää sisältöä</string>
-    <string name="filter_email">Sähköpostit</string>
     <string name="remove_from_favorites">Poista suosikeista</string>
     <string name="add_to_favorites">Lisää suosikkeihin</string>
     <string name="unarchive">Palauta arkistosta</string>
@@ -166,25 +161,8 @@
     <string name="feedback_subtitle">Palautteesi auttaa meitä parantamaan sovellusta kaikille.</string>
     <string name="feedback_button_negative">Ei oikeastaan</string>
     <string name="feedback_button_positive">Kyllä!</string>
-    <string name="mail_import_title">Gmail</string>
     <string name="back">Takaisin</string>
     <string name="refresh">Päivitä</string>
-    <string name="loading_emails">Ladataan sähköposteja…</string>
-    <string name="load_more">Lataa lisää</string>
-    <string name="loading_email">Ladataan sähköpostia…</string>
-    <string name="no_subject">(Ei aihetta)</string>
-    <string name="email_from_format">Lähettäjä: %s &lt;%s&gt;</string>
-    <string name="no_content">(Ei sisältöä)</string>
-    <string name="email_import_button">Tuo ja kuuntele</string>
-    <string name="gmail_connect_title">Yhdistä Gmail</string>
-    <string name="gmail_connect_description">Kirjaudu sisään Googlella tuodaksesi ja kuunnellaksesi sähköpostejasi</string>
-    <string name="gmail_signin_button">Kirjaudu sisään Googlella</string>
-    <string name="gmail_privacy_notice">Pyydämme vain lukuoikeutta sähköposteihisi. Tietosi pysyvät yksityisinä.</string>
-    <string name="mail_search_placeholder">Hae postista</string>
-    <string name="no_emails_found">Sähköposteja ei löytynyt</string>
-    <string name="no_emails_search_suggestion">Kokeile toista hakusanaa</string>
-    <string name="clear_search">Tyhjennä haku</string>
-    <string name="inbox_empty">Saapuneet-kansiosi näyttää olevan tyhjä</string>
     <string name="marketplace_title">Äänitori</string>
     <string name="my_shares">Jakamani</string>
     <string name="rewards">Palkkiot</string>
@@ -527,7 +505,7 @@
         <item quantity="one">Teksti, %1$d sana</item>
         <item quantity="other">Teksti, %1$d sanaa</item>
     </plurals>
-    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Pyyntöä ei voitu käsitellä. Yritä uudelleen.</string>
     <string name="srv_err_text_too_long">Teksti on liian pitkä tilauksellesi. Kokeile lyhyempää tekstiä tai päivitä tilaus.</string>
     <string name="srv_err_sign_in">Kirjaudu sisään uudelleen jatkaaksesi.</string>
@@ -559,11 +537,6 @@
     <string name="tag_professional">Ammattimainen</string>
     <string name="tag_casual">Rento</string>
     <string name="tag_storytelling">Kertova</string>
-    <string name="gmail_err_not_signed_in">Et ole kirjautunut Googlella</string>
-    <string name="gmail_err_unauthorized">Gmail-käyttöä ei ole sallittu</string>
-    <string name="gmail_err_fetch_failed">Sähköpostien hakeminen epäonnistui</string>
-    <string name="gmail_err_invalid_response">Virheellinen vastaus Gmailista</string>
-    <string name="gmail_err_api">Gmail-virhe: %1$s</string>
     <string name="model_dl_failed">Lataus epäonnistui. Tarkista yhteytesi ja yritä uudelleen.</string>
     <string name="system_tts_engine_name">ReadAloud AI -äänet</string>
     <string name="paywall_unavailable">Tilauksia ei voi ladata juuri nyt. Tarkista yhteytesi ja yritä uudelleen.</string>

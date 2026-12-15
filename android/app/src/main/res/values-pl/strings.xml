@@ -19,8 +19,6 @@
     <string name="action_web_link_subtitle">Konwertuj URL-e na audio</string>
     <string name="action_text">Wpisz lub wklej tekst</string>
     <string name="action_text_subtitle">Wprowadź lub wklej tekst do odsłuchania</string>
-    <string name="action_mail">Poczta</string>
-    <string name="action_mail_subtitle">Łatwo słuchaj e-maili</string>
 
     <!-- Library Screen -->
     <string name="library_title">Moja Biblioteka</string>
@@ -141,12 +139,9 @@
     <string name="library_empty_in_progress_description">Zacznij słuchać, aby zobaczyć tutaj elementy w trakcie</string>
     <string name="library_empty_favorites_title">Brak ulubionych</string>
     <string name="library_empty_favorites_description">Oznacz artykuły jako ulubione, aby szybko je znaleźć</string>
-    <string name="library_empty_email_title">Brak e-maili</string>
-    <string name="library_empty_email_description">Importuj e-maile z Gmaila, aby ich słuchać</string>
     <string name="library_empty_archived_title">Brak zarchiwizowanych artykułów</string>
     <string name="library_empty_archived_description">Archiwizuj ukończone artykuły, aby utrzymać porządek w bibliotece</string>
     <string name="library_add_content_button">Dodaj treść</string>
-    <string name="filter_email">E-maile</string>
     <string name="remove_from_favorites">Usuń z ulubionych</string>
     <string name="add_to_favorites">Dodaj do ulubionych</string>
     <string name="unarchive">Przywróć z archiwum</string>
@@ -160,26 +155,8 @@
     <string name="feedback_button_negative">Nie bardzo</string>
     <string name="feedback_button_positive">Tak!</string>
 
-    <!-- Mail Import -->
-    <string name="mail_import_title">Gmail</string>
     <string name="back">Wstecz</string>
     <string name="refresh">Odśwież</string>
-    <string name="loading_emails">Ładowanie e-maili…</string>
-    <string name="load_more">Załaduj więcej</string>
-    <string name="loading_email">Ładowanie e-maila…</string>
-    <string name="no_subject">(Brak tematu)</string>
-    <string name="email_from_format">Od: %s &lt;%s&gt;</string>
-    <string name="no_content">(Brak treści)</string>
-    <string name="email_import_button">Importuj i słuchaj</string>
-    <string name="gmail_connect_title">Połącz Gmail</string>
-    <string name="gmail_connect_description">Zaloguj się przez Google, aby importować i słuchać e-maili</string>
-    <string name="gmail_signin_button">Zaloguj się przez Google</string>
-    <string name="gmail_privacy_notice">Prosimy jedynie o dostęp do odczytu e-maili. Twoje dane pozostają prywatne.</string>
-    <string name="mail_search_placeholder">Szukaj w poczcie</string>
-    <string name="no_emails_found">Nie znaleziono e-maili</string>
-    <string name="no_emails_search_suggestion">Spróbuj innego wyszukiwania</string>
-    <string name="clear_search">Wyczyść wyszukiwanie</string>
-    <string name="inbox_empty">Twoja skrzynka odbiorcza wydaje się pusta</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">Rynek głosów</string>
@@ -597,7 +574,7 @@
         <item quantity="many">Tekst, %1$d słów</item>
         <item quantity="other">Tekst, %1$d słowa</item>
     </plurals>
-    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Nie udało się przetworzyć żądania. Spróbuj ponownie.</string>
     <string name="srv_err_text_too_long">Ten tekst jest zbyt długi dla Twojego planu. Spróbuj krótszego tekstu lub przejdź na wyższy plan.</string>
     <string name="srv_err_sign_in">Zaloguj się ponownie, aby kontynuować.</string>
@@ -629,11 +606,6 @@
     <string name="tag_professional">Profesjonalny</string>
     <string name="tag_casual">Swobodny</string>
     <string name="tag_storytelling">Narracyjny</string>
-    <string name="gmail_err_not_signed_in">Nie zalogowano przez Google</string>
-    <string name="gmail_err_unauthorized">Dostęp do Gmaila nie jest autoryzowany</string>
-    <string name="gmail_err_fetch_failed">Nie udało się pobrać wiadomości e-mail</string>
-    <string name="gmail_err_invalid_response">Nieprawidłowa odpowiedź z Gmaila</string>
-    <string name="gmail_err_api">Błąd Gmaila: %1$s</string>
     <string name="model_dl_failed">Pobieranie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="system_tts_engine_name">Głosy ReadAloud AI</string>
     <string name="paywall_unavailable">Nie można teraz wczytać planów. Sprawdź połączenie i spróbuj ponownie.</string>

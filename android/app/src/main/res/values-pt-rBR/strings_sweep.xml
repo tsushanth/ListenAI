@@ -13,9 +13,6 @@
     <string name="import_err_import_epub">Falha ao importar o EPUB</string>
     <string name="import_err_save_article">Falha ao salvar o artigo</string>
     <string name="import_err_import_clipboard">Falha ao importar da área de transferência</string>
-    <string name="mail_err_start_signin">Falha ao iniciar o login no Gmail</string>
-    <string name="mail_err_signin_flow">Não foi possível iniciar o fluxo de login</string>
-    <string name="mail_err_fetch_email">Falha ao buscar o e-mail</string>
     <string name="marketplace_sort_popular">Mais Populares</string>
     <string name="marketplace_sort_newest">Mais Recentes</string>
     <string name="marketplace_sort_rating">Mais Bem Avaliadas</string>
@@ -54,7 +51,6 @@
     <string name="rewards_error_claim">Falha ao resgatar as recompensas</string>
     <string name="rewards_minutes_format">%1$.1f min</string>
     <string name="rewards_minutes_earned_format">+%1$.2f min</string>
-    <string name="dismiss">Dispensar</string>
     <string name="tts_notif_channel_name">Notificações de TTS</string>
     <string name="tts_notif_channel_description">Notificações quando a geração de áudio for concluída</string>
     <string name="tts_notif_ready_title">Áudio Pronto</string>

@@ -60,8 +60,6 @@
     <string name="action_web_link_subtitle">Convert URLs to audio</string>
     <string name="action_text">Type or Paste Text</string>
     <string name="action_text_subtitle">Input or paste text to listen</string>
-    <string name="action_mail">Mail</string>
-    <string name="action_mail_subtitle">Listen to e-mails easily</string>
 
     <!-- Library Screen -->
     <string name="library_title">My Library</string>
@@ -182,12 +180,9 @@
     <string name="library_empty_in_progress_description">Start listening to see your in-progress items here</string>
     <string name="library_empty_favorites_title">No Favorites</string>
     <string name="library_empty_favorites_description">Mark articles as favorites to find them quickly</string>
-    <string name="library_empty_email_title">No Emails</string>
-    <string name="library_empty_email_description">Import emails from Gmail to listen to them</string>
     <string name="library_empty_archived_title">No Archived Articles</string>
     <string name="library_empty_archived_description">Archive articles you\'ve finished to keep your library clean</string>
     <string name="library_add_content_button">Add Content</string>
-    <string name="filter_email">Emails</string>
     <string name="remove_from_favorites">Remove from Favorites</string>
     <string name="add_to_favorites">Add to Favorites</string>
     <string name="unarchive">Unarchive</string>
@@ -201,26 +196,8 @@
     <string name="feedback_button_negative">Not Really</string>
     <string name="feedback_button_positive">Yes!</string>
 
-    <!-- Mail Import -->
-    <string name="mail_import_title">Gmail</string>
     <string name="back">Back</string>
     <string name="refresh">Refresh</string>
-    <string name="loading_emails">Loading emails…</string>
-    <string name="load_more">Load More</string>
-    <string name="loading_email">Loading email…</string>
-    <string name="no_subject">(No Subject)</string>
-    <string name="email_from_format">From: %s &lt;%s&gt;</string>
-    <string name="no_content">(No content)</string>
-    <string name="email_import_button">Import &amp; Listen</string>
-    <string name="gmail_connect_title">Connect Gmail</string>
-    <string name="gmail_connect_description">Sign in with Google to import and listen to your emails</string>
-    <string name="gmail_signin_button">Sign in with Google</string>
-    <string name="gmail_privacy_notice">We only request read access to your emails. Your data stays private.</string>
-    <string name="mail_search_placeholder">Search in mail</string>
-    <string name="no_emails_found">No emails found</string>
-    <string name="no_emails_search_suggestion">Try a different search term</string>
-    <string name="clear_search">Clear Search</string>
-    <string name="inbox_empty">Your inbox appears to be empty</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">Voice Marketplace</string>
@@ -623,7 +600,7 @@
     <string name="delete_account_done_body" tools:ignore="MissingTranslation">Your account and cloud data were deleted and you have been signed out on this device.</string>
     <string name="delete_account_done_play" tools:ignore="MissingTranslation">Your Google Play subscription is still active. Cancel it in Google Play to stop being charged.</string>
     <string name="delete_account_done_stripe" tools:ignore="MissingTranslation">Your web subscription is still active. Email support@kreativekoala.llc to have it cancelled and stop being charged.</string>
-    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
     <string name="srv_err_invalid_request">The request couldn\'t be processed. Please try again.</string>
     <string name="srv_err_text_too_long">This text is too long for your plan. Try a shorter text or upgrade.</string>
     <string name="srv_err_sign_in">Please sign in again to continue.</string>
@@ -655,11 +632,6 @@
     <string name="tag_professional">Professional</string>
     <string name="tag_casual">Casual</string>
     <string name="tag_storytelling">Storytelling</string>
-    <string name="gmail_err_not_signed_in">Not signed in with Google</string>
-    <string name="gmail_err_unauthorized">Gmail access isn\'t authorized</string>
-    <string name="gmail_err_fetch_failed">Couldn\'t fetch emails</string>
-    <string name="gmail_err_invalid_response">Invalid response from Gmail</string>
-    <string name="gmail_err_api">Gmail error: %1$s</string>
     <string name="model_dl_failed">Download failed. Check your connection and try again.</string>
     <string name="paywall_unavailable">Plans can\'t be loaded right now. Check your connection and try again.</string>
     <!-- Delete my usage data (machine-translated, no native read) -->

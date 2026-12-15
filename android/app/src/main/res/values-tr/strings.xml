@@ -19,8 +19,6 @@
     <string name="action_web_link_subtitle">URL\'leri sese dönüştürün</string>
     <string name="action_text">Metin Yazın veya Yapıştırın</string>
     <string name="action_text_subtitle">Dinlemek için metin girin veya yapıştırın</string>
-    <string name="action_mail">Posta</string>
-    <string name="action_mail_subtitle">E-postaları kolayca dinleyin</string>
 
     <!-- Library Screen -->
     <string name="library_title">Kütüphanem</string>
@@ -139,12 +137,9 @@
     <string name="library_empty_in_progress_description">Devam eden öğelerinizi burada görmek için dinlemeye başlayın</string>
     <string name="library_empty_favorites_title">Favori Yok</string>
     <string name="library_empty_favorites_description">Makaleleri hızlı bulmak için favori olarak işaretleyin</string>
-    <string name="library_empty_email_title">E-posta Yok</string>
-    <string name="library_empty_email_description">Dinlemek için Gmail\'den e-postaları içe aktarın</string>
     <string name="library_empty_archived_title">Arşivlenmiş Makale Yok</string>
     <string name="library_empty_archived_description">Kütüphanenizi düzenli tutmak için bitirdiğiniz makaleleri arşivleyin</string>
     <string name="library_add_content_button">İçerik Ekle</string>
-    <string name="filter_email">E-postalar</string>
     <string name="remove_from_favorites">Favorilerden Kaldır</string>
     <string name="add_to_favorites">Favorilere Ekle</string>
     <string name="unarchive">Arşivden Çıkar</string>
@@ -158,26 +153,8 @@
     <string name="feedback_button_negative">Pek değil</string>
     <string name="feedback_button_positive">Evet!</string>
 
-    <!-- Mail Import -->
-    <string name="mail_import_title">Gmail</string>
     <string name="back">Geri</string>
     <string name="refresh">Yenile</string>
-    <string name="loading_emails">E-postalar yükleniyor…</string>
-    <string name="load_more">Daha Fazla Yükle</string>
-    <string name="loading_email">E-posta yükleniyor…</string>
-    <string name="no_subject">(Konu Yok)</string>
-    <string name="email_from_format">Kimden: %s &lt;%s&gt;</string>
-    <string name="no_content">(İçerik yok)</string>
-    <string name="email_import_button">İçe Aktar ve Dinle</string>
-    <string name="gmail_connect_title">Gmail\'i Bağla</string>
-    <string name="gmail_connect_description">E-postalarınızı içe aktarmak ve dinlemek için Google ile giriş yapın</string>
-    <string name="gmail_signin_button">Google ile Giriş Yap</string>
-    <string name="gmail_privacy_notice">Yalnızca e-postalarınıza okuma erişimi istiyoruz. Verileriniz gizli kalır.</string>
-    <string name="mail_search_placeholder">Postada ara</string>
-    <string name="no_emails_found">E-posta bulunamadı</string>
-    <string name="no_emails_search_suggestion">Farklı bir arama terimi deneyin</string>
-    <string name="clear_search">Aramayı Temizle</string>
-    <string name="inbox_empty">Gelen kutunuz boş görünüyor</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">Ses Pazarı</string>
@@ -591,7 +568,7 @@
         <item quantity="one">Metin, %1$d kelime</item>
         <item quantity="other">Metin, %1$d kelime</item>
     </plurals>
-    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
     <string name="srv_err_invalid_request">İstek işlenemedi. Lütfen tekrar deneyin.</string>
     <string name="srv_err_text_too_long">Bu metin planınız için çok uzun. Daha kısa bir metin deneyin veya planınızı yükseltin.</string>
     <string name="srv_err_sign_in">Devam etmek için lütfen yeniden oturum açın.</string>
@@ -623,11 +600,6 @@
     <string name="tag_professional">Profesyonel</string>
     <string name="tag_casual">Rahat</string>
     <string name="tag_storytelling">Anlatıcı</string>
-    <string name="gmail_err_not_signed_in">Google ile oturum açılmadı</string>
-    <string name="gmail_err_unauthorized">Gmail erişimi yetkilendirilmedi</string>
-    <string name="gmail_err_fetch_failed">E-postalar alınamadı</string>
-    <string name="gmail_err_invalid_response">Gmail\'den geçersiz yanıt</string>
-    <string name="gmail_err_api">Gmail hatası: %1$s</string>
     <string name="model_dl_failed">İndirme başarısız oldu. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="system_tts_engine_name">ReadAloud AI Sesleri</string>
     <string name="paywall_unavailable">Planlar şu anda yüklenemiyor. Bağlantınızı kontrol edip tekrar deneyin.</string>

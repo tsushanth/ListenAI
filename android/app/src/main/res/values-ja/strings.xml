@@ -19,8 +19,6 @@
     <string name="action_web_link_subtitle">URLを音声に変換</string>
     <string name="action_text">テキストを入力または貼り付け</string>
     <string name="action_text_subtitle">テキストを入力または貼り付けて聴く</string>
-    <string name="action_mail">メール</string>
-    <string name="action_mail_subtitle">メールを簡単に聴く</string>
 
     <!-- Library Screen -->
     <string name="library_title">マイライブラリ</string>
@@ -138,12 +136,9 @@
     <string name="library_empty_in_progress_description">再生を開始すると、再生中のアイテムがここに表示されます</string>
     <string name="library_empty_favorites_title">お気に入りはありません</string>
     <string name="library_empty_favorites_description">記事をお気に入りに追加して素早く見つけましょう</string>
-    <string name="library_empty_email_title">メールはありません</string>
-    <string name="library_empty_email_description">Gmailからメールをインポートして聴きましょう</string>
     <string name="library_empty_archived_title">アーカイブされた記事はありません</string>
     <string name="library_empty_archived_description">完了した記事をアーカイブしてライブラリを整理しましょう</string>
     <string name="library_add_content_button">コンテンツを追加</string>
-    <string name="filter_email">メール</string>
     <string name="remove_from_favorites">お気に入りから削除</string>
     <string name="add_to_favorites">お気に入りに追加</string>
     <string name="unarchive">アーカイブ解除</string>
@@ -157,26 +152,8 @@
     <string name="feedback_button_negative">あまり</string>
     <string name="feedback_button_positive">はい！</string>
 
-    <!-- Mail Import -->
-    <string name="mail_import_title">Gmail</string>
     <string name="back">戻る</string>
     <string name="refresh">更新</string>
-    <string name="loading_emails">メールを読み込み中…</string>
-    <string name="load_more">もっと読み込む</string>
-    <string name="loading_email">メールを読み込み中…</string>
-    <string name="no_subject">（件名なし）</string>
-    <string name="email_from_format">差出人: %s &lt;%s&gt;</string>
-    <string name="no_content">（内容なし）</string>
-    <string name="email_import_button">インポート &amp; 聴く</string>
-    <string name="gmail_connect_title">Gmailに接続</string>
-    <string name="gmail_connect_description">Googleでサインインしてメールをインポートして聴きましょう</string>
-    <string name="gmail_signin_button">Googleでサインイン</string>
-    <string name="gmail_privacy_notice">メールの読み取りアクセスのみを要求します。あなたのデータはプライベートに保たれます。</string>
-    <string name="mail_search_placeholder">メール内を検索</string>
-    <string name="no_emails_found">メールが見つかりません</string>
-    <string name="no_emails_search_suggestion">別の検索キーワードを試してください</string>
-    <string name="clear_search">検索をクリア</string>
-    <string name="inbox_empty">受信トレイは空のようです</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">ボイスマーケットプレイス</string>
@@ -588,7 +565,7 @@
     <plurals name="incoming_source_text">
         <item quantity="other">テキスト、%1$d語</item>
     </plurals>
-    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
     <string name="srv_err_invalid_request">リクエストを処理できませんでした。もう一度お試しください。</string>
     <string name="srv_err_text_too_long">このテキストはご利用のプランには長すぎます。短いテキストにするか、プランをアップグレードしてください。</string>
     <string name="srv_err_sign_in">続行するには、もう一度サインインしてください。</string>
@@ -620,11 +597,6 @@
     <string name="tag_professional">プロフェッショナル</string>
     <string name="tag_casual">カジュアル</string>
     <string name="tag_storytelling">語り</string>
-    <string name="gmail_err_not_signed_in">Google でサインインしていません</string>
-    <string name="gmail_err_unauthorized">Gmail へのアクセスが許可されていません</string>
-    <string name="gmail_err_fetch_failed">メールを取得できませんでした</string>
-    <string name="gmail_err_invalid_response">Gmail から無効な応答がありました</string>
-    <string name="gmail_err_api">Gmail エラー: %1$s</string>
     <string name="model_dl_failed">ダウンロードに失敗しました。接続を確認してもう一度お試しください。</string>
     <string name="system_tts_engine_name">ReadAloud AI の音声</string>
     <string name="paywall_unavailable">現在プランを読み込めません。接続を確認して、もう一度お試しください。</string>
