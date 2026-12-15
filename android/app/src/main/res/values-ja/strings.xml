@@ -47,12 +47,6 @@
     <string name="settings_change_voice">音声を変更</string>
     <string name="settings_app_language">アプリの言語</string>
     <string name="settings_request_feature">機能をリクエスト</string>
-    <string name="settings_linked_accounts">連携アカウント</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">デバイス間で記事を同期</string>
-    <string name="settings_google_connected">接続済み</string>
-    <string name="settings_connect">接続</string>
-    <string name="settings_disconnect">切断</string>
     <string name="settings_share">共有</string>
     <string name="settings_share_app">ReadAloud AIを共有</string>
     <string name="settings_share_app_subtitle">友達にReadAloud AIを紹介する</string>

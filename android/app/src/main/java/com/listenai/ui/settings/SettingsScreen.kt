@@ -282,11 +282,6 @@ fun SettingsScreen(
                 )
             }
 
-            // Linked Accounts Section
-            SettingsSection(title = stringResource(R.string.settings_linked_accounts)) {
-                GoogleConnectRow()
-            }
-
             // Account Section: in-app account deletion (Google Play requirement)
             if (isSignedIn) {
                 SettingsSection(title = stringResource(R.string.settings_account)) {
@@ -1149,78 +1144,5 @@ private fun LifecycleDeleteRow() {
             },
             dismissButton = { TextButton(enabled = !busy, onClick = { confirm = false }) { Text(stringResource(R.string.lifecycle_delete_cancel)) } }
         )
-    }
-}
-
-@Composable
-private fun GoogleConnectRow() {
-    var isConnected by remember { mutableStateOf(false) }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { isConnected = !isConnected }
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        // Google Icon
-        Box(
-            modifier = Modifier
-                .size(36.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(
-                    if (isConnected) Red.copy(alpha = 0.15f)
-                    else Blue.copy(alpha = 0.15f)
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Default.Email, // Using email as Google substitute
-                contentDescription = null,
-                tint = if (isConnected) Red else Blue,
-                modifier = Modifier.size(20.dp)
-            )
-        }
-
-        // Text
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.settings_google),
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium
-            )
-            Text(
-                text = if (isConnected) {
-                    stringResource(R.string.settings_google_connected)
-                } else {
-                    stringResource(R.string.settings_google_subtitle)
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-
-        // Connect/Disconnect Button
-        Button(
-            onClick = { isConnected = !isConnected },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = if (isConnected) Red else Blue
-            ),
-            shape = RoundedCornerShape(8.dp),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
-        ) {
-            Text(
-                text = if (isConnected) {
-                    stringResource(R.string.settings_disconnect)
-                } else {
-                    stringResource(R.string.settings_connect)
-                },
-                style = MaterialTheme.typography.labelMedium
-            )
-        }
     }
 }

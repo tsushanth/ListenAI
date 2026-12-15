@@ -69,12 +69,6 @@
     <string name="settings_change_voice">Vaihda ääni</string>
     <string name="settings_app_language">Sovelluksen kieli</string>
     <string name="settings_request_feature">Ehdota ominaisuutta</string>
-    <string name="settings_linked_accounts">Yhdistetyt tilit</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Synkronoi artikkelit laitteiden välillä</string>
-    <string name="settings_google_connected">Yhdistetty</string>
-    <string name="settings_connect">Yhdistä</string>
-    <string name="settings_disconnect">Katkaise yhteys</string>
     <string name="settings_share">Jaa</string>
     <string name="settings_share_app">Jaa ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Kerro ystäville ReadAloud AI:sta</string>
