@@ -47,12 +47,6 @@
     <string name="settings_change_voice">เปลี่ยนเสียง</string>
     <string name="settings_app_language">ภาษาแอป</string>
     <string name="settings_request_feature">ขอฟีเจอร์</string>
-    <string name="settings_linked_accounts">บัญชีที่เชื่อมต่อ</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">ซิงค์บทความข้ามอุปกรณ์</string>
-    <string name="settings_google_connected">เชื่อมต่อแล้ว</string>
-    <string name="settings_connect">เชื่อมต่อ</string>
-    <string name="settings_disconnect">ยกเลิกการเชื่อมต่อ</string>
     <string name="settings_share">แชร์</string>
     <string name="settings_share_app">แชร์ ReadAloud AI</string>
     <string name="settings_share_app_subtitle">บอกเพื่อนเกี่ยวกับ ReadAloud AI</string>

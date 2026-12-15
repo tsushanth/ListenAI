@@ -47,12 +47,6 @@
     <string name="settings_change_voice">Alterar Voz</string>
     <string name="settings_app_language">Idioma do App</string>
     <string name="settings_request_feature">Solicitar Recurso</string>
-    <string name="settings_linked_accounts">Contas Vinculadas</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Sincronize artigos entre dispositivos</string>
-    <string name="settings_google_connected">Conectado</string>
-    <string name="settings_connect">Conectar</string>
-    <string name="settings_disconnect">Desconectar</string>
     <string name="settings_share">Compartilhar</string>
     <string name="settings_share_app">Compartilhar ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Conte aos amigos sobre o ReadAloud AI</string>

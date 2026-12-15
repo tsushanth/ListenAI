@@ -47,12 +47,6 @@
     <string name="settings_change_voice">Đổi giọng nói</string>
     <string name="settings_app_language">Ngôn ngữ ứng dụng</string>
     <string name="settings_request_feature">Yêu cầu tính năng</string>
-    <string name="settings_linked_accounts">Tài khoản liên kết</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Đồng bộ bài viết giữa các thiết bị</string>
-    <string name="settings_google_connected">Đã kết nối</string>
-    <string name="settings_connect">Kết nối</string>
-    <string name="settings_disconnect">Ngắt kết nối</string>
     <string name="settings_share">Chia sẻ</string>
     <string name="settings_share_app">Chia sẻ ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Giới thiệu ReadAloud AI cho bạn bè</string>

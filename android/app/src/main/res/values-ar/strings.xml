@@ -47,12 +47,6 @@
     <string name="settings_change_voice">تغيير الصوت</string>
     <string name="settings_app_language">لغة التطبيق</string>
     <string name="settings_request_feature">طلب ميزة</string>
-    <string name="settings_linked_accounts">الحسابات المرتبطة</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">مزامنة المقالات عبر الأجهزة</string>
-    <string name="settings_google_connected">متصل</string>
-    <string name="settings_connect">اتصال</string>
-    <string name="settings_disconnect">قطع الاتصال</string>
     <string name="settings_share">مشاركة</string>
     <string name="settings_share_app">شارك ReadAloud AI</string>
     <string name="settings_share_app_subtitle">أخبر أصدقاءك عن ReadAloud AI</string>

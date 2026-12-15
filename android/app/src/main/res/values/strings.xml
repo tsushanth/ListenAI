@@ -88,12 +88,6 @@
     <string name="settings_change_voice">Change Voice</string>
     <string name="settings_app_language">App Language</string>
     <string name="settings_request_feature">Request Feature</string>
-    <string name="settings_linked_accounts">Linked Accounts</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Sync articles across devices</string>
-    <string name="settings_google_connected">Connected</string>
-    <string name="settings_connect">Connect</string>
-    <string name="settings_disconnect">Disconnect</string>
     <string name="settings_share">Share</string>
     <string name="settings_share_app">Share ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Tell friends about ReadAloud AI</string>

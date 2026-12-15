@@ -47,12 +47,6 @@
     <string name="settings_change_voice">Ubah Suara</string>
     <string name="settings_app_language">Bahasa Aplikasi</string>
     <string name="settings_request_feature">Minta Fitur</string>
-    <string name="settings_linked_accounts">Akun Terhubung</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Sinkronkan artikel antar perangkat</string>
-    <string name="settings_google_connected">Terhubung</string>
-    <string name="settings_connect">Hubungkan</string>
-    <string name="settings_disconnect">Putuskan</string>
     <string name="settings_share">Bagikan</string>
     <string name="settings_share_app">Bagikan ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Beritahu teman tentang ReadAloud AI</string>

@@ -69,12 +69,6 @@
     <string name="settings_change_voice">Αλλαγή φωνής</string>
     <string name="settings_app_language">Γλώσσα εφαρμογής</string>
     <string name="settings_request_feature">Αίτημα λειτουργίας</string>
-    <string name="settings_linked_accounts">Συνδεδεμένοι λογαριασμοί</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Συγχρονισμός άρθρων μεταξύ συσκευών</string>
-    <string name="settings_google_connected">Συνδεδεμένο</string>
-    <string name="settings_connect">Σύνδεση</string>
-    <string name="settings_disconnect">Αποσύνδεση</string>
     <string name="settings_share">Κοινοποίηση</string>
     <string name="settings_share_app">Κοινοποίηση του ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Πείτε στους φίλους σας για το ReadAloud AI</string>
