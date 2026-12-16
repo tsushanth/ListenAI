@@ -19,6 +19,8 @@
     <string name="action_web_link_subtitle">Преобразуйте URL в аудио</string>
     <string name="action_text">Введите или вставьте текст</string>
     <string name="action_text_subtitle">Введите или вставьте текст для прослушивания</string>
+    <string name="action_mail">Почта</string>
+    <string name="action_mail_subtitle">Легко слушайте электронные письма</string>
 
     <!-- Library Screen -->
     <string name="library_title">Моя библиотека</string>
@@ -133,9 +135,12 @@
     <string name="library_empty_in_progress_description">Начните слушать, чтобы увидеть здесь элементы в процессе</string>
     <string name="library_empty_favorites_title">Нет избранного</string>
     <string name="library_empty_favorites_description">Отмечайте статьи как избранные для быстрого доступа</string>
+    <string name="library_empty_email_title">Нет писем</string>
+    <string name="library_empty_email_description">Импортируйте письма из Gmail, чтобы слушать их</string>
     <string name="library_empty_archived_title">Нет архивных статей</string>
     <string name="library_empty_archived_description">Архивируйте прочитанные статьи, чтобы поддерживать порядок в библиотеке</string>
     <string name="library_add_content_button">Добавить контент</string>
+    <string name="filter_email">Письма</string>
     <string name="remove_from_favorites">Удалить из избранного</string>
     <string name="add_to_favorites">Добавить в избранное</string>
     <string name="unarchive">Разархивировать</string>
@@ -149,8 +154,26 @@
     <string name="feedback_button_negative">Не совсем</string>
     <string name="feedback_button_positive">Да!</string>
 
+    <!-- Mail Import -->
+    <string name="mail_import_title">Gmail</string>
     <string name="back">Назад</string>
     <string name="refresh">Обновить</string>
+    <string name="loading_emails">Загрузка писем…</string>
+    <string name="load_more">Загрузить ещё</string>
+    <string name="loading_email">Загрузка письма…</string>
+    <string name="no_subject">(Без темы)</string>
+    <string name="email_from_format">От: %s &lt;%s&gt;</string>
+    <string name="no_content">(Нет содержимого)</string>
+    <string name="email_import_button">Импорт и прослушивание</string>
+    <string name="gmail_connect_title">Подключить Gmail</string>
+    <string name="gmail_connect_description">Войдите через Google, чтобы импортировать и слушать письма</string>
+    <string name="gmail_signin_button">Войти через Google</string>
+    <string name="gmail_privacy_notice">Мы запрашиваем только доступ на чтение ваших писем. Ваши данные остаются конфиденциальными.</string>
+    <string name="mail_search_placeholder">Поиск в почте</string>
+    <string name="no_emails_found">Письма не найдены</string>
+    <string name="no_emails_search_suggestion">Попробуйте другой поисковый запрос</string>
+    <string name="clear_search">Очистить поиск</string>
+    <string name="inbox_empty">Ваш почтовый ящик пуст</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">Магазин голосов</string>
@@ -568,7 +591,7 @@
         <item quantity="many">Текст, %1$d слов</item>
         <item quantity="other">Текст, %1$d слова</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Не удалось обработать запрос. Повторите попытку.</string>
     <string name="srv_err_text_too_long">Этот текст слишком длинный для вашего тарифа. Попробуйте более короткий текст или перейдите на более высокий тариф.</string>
     <string name="srv_err_sign_in">Войдите снова, чтобы продолжить.</string>
@@ -600,6 +623,11 @@
     <string name="tag_professional">Деловой</string>
     <string name="tag_casual">Непринуждённый</string>
     <string name="tag_storytelling">Повествовательный</string>
+    <string name="gmail_err_not_signed_in">Вход через Google не выполнен</string>
+    <string name="gmail_err_unauthorized">Доступ к Gmail не разрешён</string>
+    <string name="gmail_err_fetch_failed">Не удалось получить письма</string>
+    <string name="gmail_err_invalid_response">Недопустимый ответ от Gmail</string>
+    <string name="gmail_err_api">Ошибка Gmail: %1$s</string>
     <string name="model_dl_failed">Не удалось скачать. Проверьте подключение и повторите попытку.</string>
     <string name="system_tts_engine_name">Голоса ReadAloud AI</string>
     <string name="paywall_unavailable">Сейчас не удаётся загрузить тарифы. Проверьте подключение и повторите попытку.</string>

@@ -13,6 +13,9 @@
     <string name="import_err_import_epub">Nu s-a putut importa EPUB-ul</string>
     <string name="import_err_save_article">Nu s-a putut salva articolul</string>
     <string name="import_err_import_clipboard">Nu s-a putut importa din clipboard</string>
+    <string name="mail_err_start_signin">Nu s-a putut porni conectarea la Gmail</string>
+    <string name="mail_err_signin_flow">Nu se poate porni procesul de conectare</string>
+    <string name="mail_err_fetch_email">Nu s-a putut prelua e-mailul</string>
     <string name="marketplace_sort_popular">Cele mai populare</string>
     <string name="marketplace_sort_newest">Cele mai noi</string>
     <string name="marketplace_sort_rating">Cele mai bine evaluate</string>
@@ -53,6 +56,7 @@
     <string name="rewards_error_claim">Nu s-au putut revendica recompensele</string>
     <string name="rewards_minutes_format">%1$.1f min</string>
     <string name="rewards_minutes_earned_format">+%1$.2f min</string>
+    <string name="dismiss">Închide</string>
     <string name="tts_notif_channel_name">Notificări TTS</string>
     <string name="tts_notif_channel_description">Notificări când generarea audio s-a încheiat</string>
     <string name="tts_notif_ready_title">Audio pregătit</string>

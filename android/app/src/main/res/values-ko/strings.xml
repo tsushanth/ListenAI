@@ -19,6 +19,8 @@
     <string name="action_web_link_subtitle">URL을 오디오로 변환</string>
     <string name="action_text">텍스트 입력 또는 붙여넣기</string>
     <string name="action_text_subtitle">텍스트를 입력하거나 붙여넣어 듣기</string>
+    <string name="action_mail">메일</string>
+    <string name="action_mail_subtitle">이메일을 쉽게 듣기</string>
 
     <!-- Library Screen -->
     <string name="library_title">내 라이브러리</string>
@@ -130,9 +132,12 @@
     <string name="library_empty_in_progress_description">듣기를 시작하면 진행 중인 항목이 여기에 표시됩니다</string>
     <string name="library_empty_favorites_title">즐겨찾기 없음</string>
     <string name="library_empty_favorites_description">기사를 즐겨찾기에 추가하여 빠르게 찾으세요</string>
+    <string name="library_empty_email_title">이메일 없음</string>
+    <string name="library_empty_email_description">Gmail에서 이메일을 가져와서 들으세요</string>
     <string name="library_empty_archived_title">보관된 기사 없음</string>
     <string name="library_empty_archived_description">완료한 기사를 보관하여 라이브러리를 깔끔하게 유지하세요</string>
     <string name="library_add_content_button">콘텐츠 추가</string>
+    <string name="filter_email">이메일</string>
     <string name="remove_from_favorites">즐겨찾기에서 제거</string>
     <string name="add_to_favorites">즐겨찾기에 추가</string>
     <string name="unarchive">보관 취소</string>
@@ -146,8 +151,26 @@
     <string name="feedback_button_negative">아니요</string>
     <string name="feedback_button_positive">네!</string>
 
+    <!-- Mail Import -->
+    <string name="mail_import_title">Gmail</string>
     <string name="back">뒤로</string>
     <string name="refresh">새로고침</string>
+    <string name="loading_emails">이메일 로딩 중…</string>
+    <string name="load_more">더 보기</string>
+    <string name="loading_email">이메일 로딩 중…</string>
+    <string name="no_subject">(제목 없음)</string>
+    <string name="email_from_format">보낸 사람: %s &lt;%s&gt;</string>
+    <string name="no_content">(내용 없음)</string>
+    <string name="email_import_button">가져오기 &amp; 듣기</string>
+    <string name="gmail_connect_title">Gmail 연결</string>
+    <string name="gmail_connect_description">Google로 로그인하여 이메일을 가져오고 들으세요</string>
+    <string name="gmail_signin_button">Google로 로그인</string>
+    <string name="gmail_privacy_notice">이메일 읽기 권한만 요청합니다. 데이터는 비공개로 유지됩니다.</string>
+    <string name="mail_search_placeholder">메일에서 검색</string>
+    <string name="no_emails_found">이메일을 찾을 수 없습니다</string>
+    <string name="no_emails_search_suggestion">다른 검색어를 시도해 보세요</string>
+    <string name="clear_search">검색 지우기</string>
+    <string name="inbox_empty">받은편지함이 비어 있는 것 같습니다</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">음성 마켓플레이스</string>
@@ -559,7 +582,7 @@
     <plurals name="incoming_source_text">
         <item quantity="other">텍스트, %1$d단어</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">요청을 처리하지 못했습니다. 다시 시도해 주세요.</string>
     <string name="srv_err_text_too_long">이 텍스트는 현재 요금제에 비해 너무 깁니다. 더 짧은 텍스트를 사용하거나 업그레이드하세요.</string>
     <string name="srv_err_sign_in">계속하려면 다시 로그인해 주세요.</string>
@@ -591,6 +614,11 @@
     <string name="tag_professional">전문적인</string>
     <string name="tag_casual">캐주얼한</string>
     <string name="tag_storytelling">이야기하는</string>
+    <string name="gmail_err_not_signed_in">Google로 로그인되어 있지 않습니다</string>
+    <string name="gmail_err_unauthorized">Gmail 접근이 승인되지 않았습니다</string>
+    <string name="gmail_err_fetch_failed">이메일을 가져오지 못했습니다</string>
+    <string name="gmail_err_invalid_response">Gmail에서 잘못된 응답을 받았습니다</string>
+    <string name="gmail_err_api">Gmail 오류: %1$s</string>
     <string name="model_dl_failed">다운로드하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.</string>
     <string name="system_tts_engine_name">ReadAloud AI 음성</string>
     <string name="paywall_unavailable">지금은 요금제를 불러올 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>

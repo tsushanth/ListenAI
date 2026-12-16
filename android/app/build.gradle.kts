@@ -247,6 +247,9 @@ dependencies {
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
+    // Google Sign-In / Auth
+    implementation("com.google.android.gms:play-services-auth:21.0.0")
+
     // ML Kit Text Recognition — used by the Read Text screen for on-device OCR. All five script models are the
     // Play-services-hosted variants: the model is downloaded by Play Services the first time a script is used and
     // shared across apps, so the APK grows by about 260 KB per script and architecture (the bundled variants would

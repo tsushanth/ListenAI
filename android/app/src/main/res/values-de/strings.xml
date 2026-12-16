@@ -19,6 +19,8 @@
     <string name="action_web_link_subtitle">URLs in Audio umwandeln</string>
     <string name="action_text">Text eingeben oder einf\u00fcgen</string>
     <string name="action_text_subtitle">Text eingeben oder einf\u00fcgen zum Anh\u00f6ren</string>
+    <string name="action_mail">E-Mail</string>
+    <string name="action_mail_subtitle">E-Mails einfach anh\u00f6ren</string>
 
     <!-- Library Screen -->
     <string name="library_title">Meine Bibliothek</string>
@@ -131,9 +133,12 @@
     <string name="library_empty_in_progress_description">Beginne zuzuh\u00f6ren, um deine laufenden Elemente hier zu sehen</string>
     <string name="library_empty_favorites_title">Keine Favoriten</string>
     <string name="library_empty_favorites_description">Markiere Artikel als Favoriten, um sie schnell zu finden</string>
+    <string name="library_empty_email_title">Keine E-Mails</string>
+    <string name="library_empty_email_description">Importiere E-Mails aus Gmail, um sie anzuh\u00f6ren</string>
     <string name="library_empty_archived_title">Keine archivierten Artikel</string>
     <string name="library_empty_archived_description">Archiviere beendete Artikel, um deine Bibliothek aufger\u00e4umt zu halten</string>
     <string name="library_add_content_button">Inhalt hinzuf\u00fcgen</string>
+    <string name="filter_email">E-Mails</string>
     <string name="remove_from_favorites">Aus Favoriten entfernen</string>
     <string name="add_to_favorites">Zu Favoriten hinzuf\u00fcgen</string>
     <string name="unarchive">Dearchivieren</string>
@@ -147,8 +152,26 @@
     <string name="feedback_button_negative">Nicht wirklich</string>
     <string name="feedback_button_positive">Ja!</string>
 
+    <!-- Mail Import -->
+    <string name="mail_import_title">Gmail</string>
     <string name="back">Zur\u00fcck</string>
     <string name="refresh">Aktualisieren</string>
+    <string name="loading_emails">E-Mails werden geladen\u2026</string>
+    <string name="load_more">Mehr laden</string>
+    <string name="loading_email">E-Mail wird geladen\u2026</string>
+    <string name="no_subject">(Kein Betreff)</string>
+    <string name="email_from_format">Von: %s &lt;%s&gt;</string>
+    <string name="no_content">(Kein Inhalt)</string>
+    <string name="email_import_button">Importieren &amp; Anh\u00f6ren</string>
+    <string name="gmail_connect_title">Gmail verbinden</string>
+    <string name="gmail_connect_description">Melde dich mit Google an, um deine E-Mails zu importieren und anzuh\u00f6ren</string>
+    <string name="gmail_signin_button">Mit Google anmelden</string>
+    <string name="gmail_privacy_notice">Wir fordern nur Lesezugriff auf deine E-Mails an. Deine Daten bleiben privat.</string>
+    <string name="mail_search_placeholder">In E-Mails suchen</string>
+    <string name="no_emails_found">Keine E-Mails gefunden</string>
+    <string name="no_emails_search_suggestion">Versuche einen anderen Suchbegriff</string>
+    <string name="clear_search">Suche l\u00f6schen</string>
+    <string name="inbox_empty">Dein Posteingang scheint leer zu sein</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">Stimmen-Marktplatz</string>
@@ -562,7 +585,7 @@
         <item quantity="one">Text, %1$d Wort</item>
         <item quantity="other">Text, %1$d Wörter</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Die Anfrage konnte nicht verarbeitet werden. Bitte versuche es erneut.</string>
     <string name="srv_err_text_too_long">Dieser Text ist für deinen Tarif zu lang. Verwende einen kürzeren Text oder wechsle zu einem höheren Tarif.</string>
     <string name="srv_err_sign_in">Bitte melde dich erneut an, um fortzufahren.</string>
@@ -594,6 +617,11 @@
     <string name="tag_professional">Professionell</string>
     <string name="tag_casual">Locker</string>
     <string name="tag_storytelling">Erzählend</string>
+    <string name="gmail_err_not_signed_in">Nicht mit Google angemeldet</string>
+    <string name="gmail_err_unauthorized">Gmail-Zugriff nicht autorisiert</string>
+    <string name="gmail_err_fetch_failed">E-Mails konnten nicht abgerufen werden</string>
+    <string name="gmail_err_invalid_response">Ungültige Antwort von Gmail</string>
+    <string name="gmail_err_api">Gmail-Fehler: %1$s</string>
     <string name="model_dl_failed">Download fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="system_tts_engine_name">ReadAloud-AI-Stimmen</string>
     <string name="paywall_unavailable">Die Tarife können gerade nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>

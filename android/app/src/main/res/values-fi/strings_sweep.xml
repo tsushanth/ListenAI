@@ -13,6 +13,9 @@
     <string name="import_err_import_epub">EPUB-tiedoston tuonti epäonnistui</string>
     <string name="import_err_save_article">Artikkelin tallentaminen epäonnistui</string>
     <string name="import_err_import_clipboard">Tuonti leikepöydältä epäonnistui</string>
+    <string name="mail_err_start_signin">Gmail-kirjautumisen aloittaminen epäonnistui</string>
+    <string name="mail_err_signin_flow">Kirjautumisen aloittaminen ei onnistu</string>
+    <string name="mail_err_fetch_email">Sähköpostin noutaminen epäonnistui</string>
     <string name="marketplace_sort_popular">Suosituimmat</string>
     <string name="marketplace_sort_newest">Uusimmat</string>
     <string name="marketplace_sort_rating">Parhaiten arvioidut</string>
@@ -51,6 +54,7 @@
     <string name="rewards_error_claim">Palkkioiden lunastaminen epäonnistui</string>
     <string name="rewards_minutes_format">%1$.1f min</string>
     <string name="rewards_minutes_earned_format">+%1$.2f min</string>
+    <string name="dismiss">Sulje</string>
     <string name="tts_notif_channel_name">TTS-ilmoitukset</string>
     <string name="tts_notif_channel_description">Ilmoitukset, kun äänen luonti on valmis</string>
     <string name="tts_notif_ready_title">Ääni valmis</string>

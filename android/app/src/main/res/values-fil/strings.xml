@@ -19,6 +19,8 @@
     <string name="action_web_link_subtitle">Gawing audio ang mga URL</string>
     <string name="action_text">Mag-type o Mag-paste ng Teksto</string>
     <string name="action_text_subtitle">Maglagay o mag-paste ng teksto para pakinggan</string>
+    <string name="action_mail">Mail</string>
+    <string name="action_mail_subtitle">Madaling makinig ng mga email</string>
 
     <!-- Library Screen -->
     <string name="library_title">Aking Library</string>
@@ -131,9 +133,12 @@
     <string name="library_empty_in_progress_description">Magsimulang makinig para makita ang iyong kasalukuyang mga item dito</string>
     <string name="library_empty_favorites_title">Walang Paborito</string>
     <string name="library_empty_favorites_description">Markahan ang mga artikulo bilang paborito para mabilis na mahanap</string>
+    <string name="library_empty_email_title">Walang Email</string>
+    <string name="library_empty_email_description">Mag-import ng email mula sa Gmail para pakinggan</string>
     <string name="library_empty_archived_title">Walang Naka-archive na Artikulo</string>
     <string name="library_empty_archived_description">I-archive ang mga natapos na artikulo para mapanatiling malinis ang iyong library</string>
     <string name="library_add_content_button">Magdagdag ng Nilalaman</string>
+    <string name="filter_email">Mga Email</string>
     <string name="remove_from_favorites">Alisin sa Mga Paborito</string>
     <string name="add_to_favorites">Idagdag sa Mga Paborito</string>
     <string name="unarchive">I-unarchive</string>
@@ -147,8 +152,26 @@
     <string name="feedback_button_negative">Hindi Naman</string>
     <string name="feedback_button_positive">Oo!</string>
 
+    <!-- Mail Import -->
+    <string name="mail_import_title">Gmail</string>
     <string name="back">Bumalik</string>
     <string name="refresh">I-refresh</string>
+    <string name="loading_emails">Nilo-load ang mga email…</string>
+    <string name="load_more">Mag-load pa</string>
+    <string name="loading_email">Nilo-load ang email…</string>
+    <string name="no_subject">(Walang Paksa)</string>
+    <string name="email_from_format">Mula sa: %s &lt;%s&gt;</string>
+    <string name="no_content">(Walang nilalaman)</string>
+    <string name="email_import_button">I-import at Makinig</string>
+    <string name="gmail_connect_title">Ikonekta ang Gmail</string>
+    <string name="gmail_connect_description">Mag-sign in gamit ang Google para mag-import at makinig ng iyong mga email</string>
+    <string name="gmail_signin_button">Mag-sign in gamit ang Google</string>
+    <string name="gmail_privacy_notice">Hinihingi lang namin ang access para basahin ang iyong mga email. Pribado ang iyong data.</string>
+    <string name="mail_search_placeholder">Maghanap sa mail</string>
+    <string name="no_emails_found">Walang nahanap na email</string>
+    <string name="no_emails_search_suggestion">Subukan ang ibang search term</string>
+    <string name="clear_search">I-clear ang Paghahanap</string>
+    <string name="inbox_empty">Mukhang walang laman ang iyong inbox</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">Voice Marketplace</string>
@@ -562,7 +585,7 @@
         <item quantity="one">Teksto, %1$d salita</item>
         <item quantity="other">Teksto, %1$d salita</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Hindi naproseso ang kahilingan. Pakisubukang muli.</string>
     <string name="srv_err_text_too_long">Masyadong mahaba ang text na ito para sa plan mo. Subukan ang mas maikling text o mag-upgrade.</string>
     <string name="srv_err_sign_in">Mag-sign in muli para magpatuloy.</string>
@@ -594,6 +617,11 @@
     <string name="tag_professional">Propesyonal</string>
     <string name="tag_casual">Kaswal</string>
     <string name="tag_storytelling">Pagkukuwento</string>
+    <string name="gmail_err_not_signed_in">Hindi naka-sign in gamit ang Google</string>
+    <string name="gmail_err_unauthorized">Hindi awtorisado ang access sa Gmail</string>
+    <string name="gmail_err_fetch_failed">Hindi nakuha ang mga email</string>
+    <string name="gmail_err_invalid_response">Di-wastong tugon mula sa Gmail</string>
+    <string name="gmail_err_api">Error sa Gmail: %1$s</string>
     <string name="model_dl_failed">Nabigo ang pag-download. Suriin ang koneksyon mo at subukang muli.</string>
     <string name="system_tts_engine_name">Mga Boses ng ReadAloud AI</string>
     <string name="paywall_unavailable">Hindi ma-load ang mga plano ngayon. Suriin ang iyong koneksyon at subukan muli.</string>

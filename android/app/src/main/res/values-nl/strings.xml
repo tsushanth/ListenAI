@@ -19,6 +19,8 @@
     <string name="action_web_link_subtitle">Zet URL\'s om naar audio</string>
     <string name="action_text">Typ of Plak Tekst</string>
     <string name="action_text_subtitle">Voer tekst in of plak om te luisteren</string>
+    <string name="action_mail">E-mail</string>
+    <string name="action_mail_subtitle">Luister gemakkelijk naar e-mails</string>
 
     <!-- Library Screen -->
     <string name="library_title">Mijn Bibliotheek</string>
@@ -131,9 +133,12 @@
     <string name="library_empty_in_progress_description">Begin met luisteren om je lopende items hier te zien</string>
     <string name="library_empty_favorites_title">Geen Favorieten</string>
     <string name="library_empty_favorites_description">Markeer artikelen als favoriet om ze snel te vinden</string>
+    <string name="library_empty_email_title">Geen E-mails</string>
+    <string name="library_empty_email_description">Importeer e-mails van Gmail om ernaar te luisteren</string>
     <string name="library_empty_archived_title">Geen Gearchiveerde Artikelen</string>
     <string name="library_empty_archived_description">Archiveer voltooide artikelen om je bibliotheek overzichtelijk te houden</string>
     <string name="library_add_content_button">Inhoud Toevoegen</string>
+    <string name="filter_email">E-mails</string>
     <string name="remove_from_favorites">Verwijderen uit Favorieten</string>
     <string name="add_to_favorites">Toevoegen aan Favorieten</string>
     <string name="unarchive">Dearchiveren</string>
@@ -147,8 +152,26 @@
     <string name="feedback_button_negative">Niet echt</string>
     <string name="feedback_button_positive">Ja!</string>
 
+    <!-- Mail Import -->
+    <string name="mail_import_title">Gmail</string>
     <string name="back">Terug</string>
     <string name="refresh">Vernieuwen</string>
+    <string name="loading_emails">E-mails laden…</string>
+    <string name="load_more">Meer Laden</string>
+    <string name="loading_email">E-mail laden…</string>
+    <string name="no_subject">(Geen Onderwerp)</string>
+    <string name="email_from_format">Van: %s &lt;%s&gt;</string>
+    <string name="no_content">(Geen inhoud)</string>
+    <string name="email_import_button">Importeren &amp; Luisteren</string>
+    <string name="gmail_connect_title">Gmail Verbinden</string>
+    <string name="gmail_connect_description">Log in met Google om je e-mails te importeren en te beluisteren</string>
+    <string name="gmail_signin_button">Inloggen met Google</string>
+    <string name="gmail_privacy_notice">We vragen alleen leestoegang tot je e-mails. Je gegevens blijven privé.</string>
+    <string name="mail_search_placeholder">Zoeken in mail</string>
+    <string name="no_emails_found">Geen e-mails gevonden</string>
+    <string name="no_emails_search_suggestion">Probeer een andere zoekterm</string>
+    <string name="clear_search">Zoekopdracht Wissen</string>
+    <string name="inbox_empty">Je inbox lijkt leeg te zijn</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">Stemmenmarkt</string>
@@ -562,7 +585,7 @@
         <item quantity="one">Tekst, %1$d woord</item>
         <item quantity="other">Tekst, %1$d woorden</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Het verzoek kon niet worden verwerkt. Probeer het opnieuw.</string>
     <string name="srv_err_text_too_long">Deze tekst is te lang voor je abonnement. Probeer een kortere tekst of upgrade.</string>
     <string name="srv_err_sign_in">Meld je opnieuw aan om door te gaan.</string>
@@ -594,6 +617,11 @@
     <string name="tag_professional">Professioneel</string>
     <string name="tag_casual">Casual</string>
     <string name="tag_storytelling">Vertellend</string>
+    <string name="gmail_err_not_signed_in">Niet aangemeld met Google</string>
+    <string name="gmail_err_unauthorized">Gmail-toegang is niet geautoriseerd</string>
+    <string name="gmail_err_fetch_failed">E-mails ophalen is mislukt</string>
+    <string name="gmail_err_invalid_response">Ongeldig antwoord van Gmail</string>
+    <string name="gmail_err_api">Gmail-fout: %1$s</string>
     <string name="model_dl_failed">Downloaden mislukt. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="system_tts_engine_name">ReadAloud AI-stemmen</string>
     <string name="paywall_unavailable">De abonnementen kunnen nu niet worden geladen. Controleer je verbinding en probeer het opnieuw.</string>

@@ -19,6 +19,8 @@
     <string name="action_web_link_subtitle">แปลง URL เป็นเสียง</string>
     <string name="action_text">พิมพ์หรือวางข้อความ</string>
     <string name="action_text_subtitle">ป้อนหรือวางข้อความเพื่อฟัง</string>
+    <string name="action_mail">เมล</string>
+    <string name="action_mail_subtitle">ฟังอีเมลได้ง่ายๆ</string>
 
     <!-- Library Screen -->
     <string name="library_title">ห้องสมุดของฉัน</string>
@@ -130,9 +132,12 @@
     <string name="library_empty_in_progress_description">เริ่มฟังเพื่อดูรายการที่กำลังดำเนินการที่นี่</string>
     <string name="library_empty_favorites_title">ไม่มีรายการโปรด</string>
     <string name="library_empty_favorites_description">ทำเครื่องหมายบทความเป็นรายการโปรดเพื่อค้นหาได้อย่างรวดเร็ว</string>
+    <string name="library_empty_email_title">ไม่มีอีเมล</string>
+    <string name="library_empty_email_description">นำเข้าอีเมลจาก Gmail เพื่อฟัง</string>
     <string name="library_empty_archived_title">ไม่มีบทความที่เก็บถาวร</string>
     <string name="library_empty_archived_description">เก็บถาวรบทความที่อ่านเสร็จแล้วเพื่อรักษาห้องสมุดให้เป็นระเบียบ</string>
     <string name="library_add_content_button">เพิ่มเนื้อหา</string>
+    <string name="filter_email">อีเมล</string>
     <string name="remove_from_favorites">ลบออกจากรายการโปรด</string>
     <string name="add_to_favorites">เพิ่มในรายการโปรด</string>
     <string name="unarchive">ยกเลิกการเก็บถาวร</string>
@@ -146,8 +151,26 @@
     <string name="feedback_button_negative">ไม่ค่อย</string>
     <string name="feedback_button_positive">ใช่!</string>
 
+    <!-- Mail Import -->
+    <string name="mail_import_title">Gmail</string>
     <string name="back">กลับ</string>
     <string name="refresh">รีเฟรช</string>
+    <string name="loading_emails">กำลังโหลดอีเมล…</string>
+    <string name="load_more">โหลดเพิ่ม</string>
+    <string name="loading_email">กำลังโหลดอีเมล…</string>
+    <string name="no_subject">(ไม่มีหัวข้อ)</string>
+    <string name="email_from_format">จาก: %s &lt;%s&gt;</string>
+    <string name="no_content">(ไม่มีเนื้อหา)</string>
+    <string name="email_import_button">นำเข้า &amp; ฟัง</string>
+    <string name="gmail_connect_title">เชื่อมต่อ Gmail</string>
+    <string name="gmail_connect_description">ลงชื่อเข้าใช้ด้วย Google เพื่อนำเข้าและฟังอีเมลของคุณ</string>
+    <string name="gmail_signin_button">ลงชื่อเข้าใช้ด้วย Google</string>
+    <string name="gmail_privacy_notice">เราขอเฉพาะสิทธิ์อ่านอีเมลของคุณเท่านั้น ข้อมูลของคุณยังคงเป็นส่วนตัว</string>
+    <string name="mail_search_placeholder">ค้นหาในเมล</string>
+    <string name="no_emails_found">ไม่พบอีเมล</string>
+    <string name="no_emails_search_suggestion">ลองใช้คำค้นหาอื่น</string>
+    <string name="clear_search">ล้างการค้นหา</string>
+    <string name="inbox_empty">กล่องจดหมายของคุณว่างเปล่า</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">ตลาดเสียง</string>
@@ -559,7 +582,7 @@
     <plurals name="incoming_source_text">
         <item quantity="other">ข้อความ, %1$d คำ</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">ไม่สามารถประมวลผลคำขอได้ โปรดลองอีกครั้ง</string>
     <string name="srv_err_text_too_long">ข้อความนี้ยาวเกินไปสำหรับแพ็กเกจของคุณ ลองใช้ข้อความที่สั้นลงหรืออัปเกรด</string>
     <string name="srv_err_sign_in">โปรดลงชื่อเข้าใช้อีกครั้งเพื่อดำเนินการต่อ</string>
@@ -591,6 +614,11 @@
     <string name="tag_professional">มืออาชีพ</string>
     <string name="tag_casual">เป็นกันเอง</string>
     <string name="tag_storytelling">เล่าเรื่อง</string>
+    <string name="gmail_err_not_signed_in">ยังไม่ได้ลงชื่อเข้าใช้ด้วย Google</string>
+    <string name="gmail_err_unauthorized">ไม่ได้รับอนุญาตให้เข้าถึง Gmail</string>
+    <string name="gmail_err_fetch_failed">ดึงอีเมลไม่สำเร็จ</string>
+    <string name="gmail_err_invalid_response">การตอบกลับจาก Gmail ไม่ถูกต้อง</string>
+    <string name="gmail_err_api">ข้อผิดพลาดของ Gmail: %1$s</string>
     <string name="model_dl_failed">ดาวน์โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="system_tts_engine_name">เสียง ReadAloud AI</string>
     <string name="paywall_unavailable">ไม่สามารถโหลดแพ็กเกจได้ในขณะนี้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>

@@ -29,6 +29,7 @@ import com.listenai.service.AppOpenTracker
 import com.listenai.service.FirebaseAnalyticsHelper
 import com.listenai.service.PaywallPolicy
 import com.listenai.service.PaywallRemoteConfig
+import com.listenai.service.auth.GoogleAuthService
 import com.listenai.service.billing.RevenueCatManager
 import com.listenai.service.import_content.IncomingContentHolder
 import com.listenai.service.import_content.IncomingContentParser
@@ -49,10 +50,12 @@ import com.listenai.service.review.ReviewAsk
 import com.revenuecat.purchases.PackageType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var onboardingManager: OnboardingManager
+    private val authService: GoogleAuthService by inject()
 
     /** Tracks whether the soft paywall should be shown */
     private var showPaywall by mutableStateOf(false)
@@ -280,7 +283,15 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleOAuthRedirect(intent: Intent?) {
         val uri = intent?.data ?: return
-        // Supabase browser OAuth (PKCE) callback for voice-cloning sign-in.
-        com.listenai.service.auth.GoogleAuthCallbacks.deliver(uri.toString())
+        if (com.listenai.service.auth.GoogleAuthCallbacks.deliver(uri.toString())) {
+            // Supabase browser OAuth (PKCE) callback for voice-cloning sign-in.
+            return
+        }
+        if (uri.scheme?.startsWith("com.googleusercontent.apps") == true) {
+            Log.d("MainActivity", "Handling OAuth redirect: $uri")
+            lifecycleScope.launch {
+                authService.handleOAuthRedirect(uri)
+            }
+        }
     }
 }

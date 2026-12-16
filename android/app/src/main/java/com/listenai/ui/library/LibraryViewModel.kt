@@ -78,9 +78,9 @@ class LibraryViewModel(
             initialValue = emptyList()
         )
 
-    // Article count for badge
+    // Article count for badge (excludes emails from count too)
     val articleCount: StateFlow<Int> = allArticles
-        .map { it.filter { article -> !article.isArchived }.size }
+        .map { it.filter { article -> !article.isArchived && article.sourceType != SourceType.EMAIL }.size }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
@@ -93,11 +93,12 @@ class LibraryViewModel(
         query: String
     ): List<Article> {
         var result = when (filter) {
-            LibraryFilter.ALL -> articles.filter { !it.isArchived }
+            LibraryFilter.ALL -> articles.filter { !it.isArchived && it.sourceType != SourceType.EMAIL }
             LibraryFilter.IN_PROGRESS -> articles.filter {
-                !it.isCompleted && it.listenedDuration > 0 && !it.isArchived
+                !it.isCompleted && it.listenedDuration > 0 && !it.isArchived && it.sourceType != SourceType.EMAIL
             }
             LibraryFilter.FAVORITES -> articles.filter { it.isFavorite && !it.isArchived }
+            LibraryFilter.EMAIL -> articles.filter { it.sourceType == SourceType.EMAIL && !it.isArchived }
             LibraryFilter.ARCHIVED -> articles.filter { it.isArchived }
         }
 

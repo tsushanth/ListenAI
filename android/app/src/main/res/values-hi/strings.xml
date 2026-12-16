@@ -19,6 +19,8 @@
     <string name="action_web_link_subtitle">URL को ऑडियो में बदलें</string>
     <string name="action_text">टाइप या पेस्ट करें</string>
     <string name="action_text_subtitle">सुनने के लिए टेक्स्ट डालें या पेस्ट करें</string>
+    <string name="action_mail">मेल</string>
+    <string name="action_mail_subtitle">ई-मेल आसानी से सुनें</string>
 
     <!-- Library Screen -->
     <string name="library_title">मेरी लाइब्रेरी</string>
@@ -131,9 +133,12 @@
     <string name="library_empty_in_progress_description">अपने जारी आइटम यहाँ देखने के लिए सुनना शुरू करें</string>
     <string name="library_empty_favorites_title">कोई पसंदीदा नहीं</string>
     <string name="library_empty_favorites_description">लेखों को पसंदीदा के रूप में चिह्नित करें ताकि उन्हें जल्दी से खोज सकें</string>
+    <string name="library_empty_email_title">कोई ई-मेल नहीं</string>
+    <string name="library_empty_email_description">सुनने के लिए Gmail से ई-मेल आयात करें</string>
     <string name="library_empty_archived_title">कोई संग्रहीत लेख नहीं</string>
     <string name="library_empty_archived_description">अपनी लाइब्रेरी को व्यवस्थित रखने के लिए पूर्ण किए गए लेखों को संग्रहित करें</string>
     <string name="library_add_content_button">सामग्री जोड़ें</string>
+    <string name="filter_email">ई-मेल</string>
     <string name="remove_from_favorites">पसंदीदा से हटाएँ</string>
     <string name="add_to_favorites">पसंदीदा में जोड़ें</string>
     <string name="unarchive">असंग्रहित करें</string>
@@ -147,8 +152,26 @@
     <string name="feedback_button_negative">नहीं</string>
     <string name="feedback_button_positive">हाँ!</string>
 
+    <!-- Mail Import -->
+    <string name="mail_import_title">Gmail</string>
     <string name="back">वापस</string>
     <string name="refresh">रिफ़्रेश</string>
+    <string name="loading_emails">ई-मेल लोड हो रहे हैं…</string>
+    <string name="load_more">और लोड करें</string>
+    <string name="loading_email">ई-मेल लोड हो रहा है…</string>
+    <string name="no_subject">(कोई विषय नहीं)</string>
+    <string name="email_from_format">से: %s &lt;%s&gt;</string>
+    <string name="no_content">(कोई सामग्री नहीं)</string>
+    <string name="email_import_button">आयात करें &amp; सुनें</string>
+    <string name="gmail_connect_title">Gmail कनेक्ट करें</string>
+    <string name="gmail_connect_description">अपने ई-मेल आयात करने और सुनने के लिए Google से साइन इन करें</string>
+    <string name="gmail_signin_button">Google से साइन इन करें</string>
+    <string name="gmail_privacy_notice">हम केवल आपके ई-मेल तक पढ़ने की पहुँच का अनुरोध करते हैं। आपका डेटा निजी रहता है।</string>
+    <string name="mail_search_placeholder">मेल में खोजें</string>
+    <string name="no_emails_found">कोई ई-मेल नहीं मिला</string>
+    <string name="no_emails_search_suggestion">कोई अलग खोज शब्द आज़माएँ</string>
+    <string name="clear_search">खोज साफ़ करें</string>
+    <string name="inbox_empty">आपका इनबॉक्स खाली लगता है</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">वॉइस मार्केटप्लेस</string>
@@ -562,7 +585,7 @@
         <item quantity="one">टेक्स्ट, %1$d शब्द</item>
         <item quantity="other">टेक्स्ट, %1$d शब्द</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">अनुरोध संसाधित नहीं हो सका। कृपया फिर से कोशिश करें।</string>
     <string name="srv_err_text_too_long">यह टेक्स्ट आपके प्लान के लिए बहुत लंबा है। छोटा टेक्स्ट आज़माएँ या अपग्रेड करें।</string>
     <string name="srv_err_sign_in">जारी रखने के लिए कृपया फिर से साइन इन करें।</string>
@@ -594,6 +617,11 @@
     <string name="tag_professional">पेशेवर</string>
     <string name="tag_casual">अनौपचारिक</string>
     <string name="tag_storytelling">कथावाचन</string>
+    <string name="gmail_err_not_signed_in">Google से साइन इन नहीं किया है</string>
+    <string name="gmail_err_unauthorized">Gmail एक्सेस अधिकृत नहीं है</string>
+    <string name="gmail_err_fetch_failed">ईमेल लाने में विफल</string>
+    <string name="gmail_err_invalid_response">Gmail से अमान्य प्रतिक्रिया</string>
+    <string name="gmail_err_api">Gmail त्रुटि: %1$s</string>
     <string name="model_dl_failed">डाउनलोड विफल रहा। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
     <string name="system_tts_engine_name">ReadAloud AI आवाज़ें</string>
     <string name="paywall_unavailable">प्लान अभी लोड नहीं हो पा रहे हैं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>

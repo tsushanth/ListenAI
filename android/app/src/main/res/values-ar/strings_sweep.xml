@@ -13,6 +13,9 @@
     <string name="import_err_import_epub">تعذّر استيراد ملف EPUB</string>
     <string name="import_err_save_article">تعذّر حفظ المقال</string>
     <string name="import_err_import_clipboard">تعذّر الاستيراد من الحافظة</string>
+    <string name="mail_err_start_signin">تعذّر بدء تسجيل الدخول إلى Gmail</string>
+    <string name="mail_err_signin_flow">تعذّر بدء عملية تسجيل الدخول</string>
+    <string name="mail_err_fetch_email">تعذّر جلب الرسالة</string>
     <string name="marketplace_sort_popular">الأكثر شيوعًا</string>
     <string name="marketplace_sort_newest">الأحدث</string>
     <string name="marketplace_sort_rating">الأعلى تقييمًا</string>
@@ -59,6 +62,7 @@
     <string name="rewards_error_claim">تعذّرت المطالبة بالمكافآت</string>
     <string name="rewards_minutes_format">%1$.1f د</string>
     <string name="rewards_minutes_earned_format">+%1$.2f د</string>
+    <string name="dismiss">إغلاق</string>
     <string name="tts_notif_channel_name">إشعارات TTS</string>
     <string name="tts_notif_channel_description">إشعارات عند اكتمال إنشاء الصوت</string>
     <string name="tts_notif_ready_title">الصوت جاهز</string>

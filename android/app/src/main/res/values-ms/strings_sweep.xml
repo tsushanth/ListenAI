@@ -13,6 +13,9 @@
     <string name="import_err_import_epub">Gagal mengimport EPUB</string>
     <string name="import_err_save_article">Gagal menyimpan artikel</string>
     <string name="import_err_import_clipboard">Gagal mengimport daripada papan klip</string>
+    <string name="mail_err_start_signin">Gagal memulakan log masuk Gmail</string>
+    <string name="mail_err_signin_flow">Tidak dapat memulakan proses log masuk</string>
+    <string name="mail_err_fetch_email">Gagal mendapatkan e-mel</string>
     <string name="marketplace_sort_popular">Paling Popular</string>
     <string name="marketplace_sort_newest">Terbaharu</string>
     <string name="marketplace_sort_rating">Penilaian Tertinggi</string>
@@ -49,6 +52,7 @@
     <string name="rewards_error_claim">Gagal menuntut ganjaran</string>
     <string name="rewards_minutes_format">%1$.1f min</string>
     <string name="rewards_minutes_earned_format">+%1$.2f min</string>
+    <string name="dismiss">Tutup</string>
     <string name="tts_notif_channel_name">Pemberitahuan TTS</string>
     <string name="tts_notif_channel_description">Pemberitahuan apabila penjanaan audio selesai</string>
     <string name="tts_notif_ready_title">Audio Sedia</string>

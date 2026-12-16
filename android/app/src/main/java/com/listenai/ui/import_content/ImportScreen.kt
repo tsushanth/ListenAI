@@ -30,7 +30,7 @@ import com.listenai.ui.theme.*
 import org.koin.androidx.compose.koinViewModel
 
 enum class ImportMode {
-    URL, DOCUMENT, TEXT, CLIPBOARD
+    URL, DOCUMENT, TEXT, CLIPBOARD, EMAIL
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -39,7 +39,8 @@ fun ImportScreen(
     viewModel: ImportViewModel = koinViewModel(),
     initialMode: ImportMode = ImportMode.URL,
     onNavigateBack: () -> Unit = {},
-    onImportComplete: (String) -> Unit = {}
+    onImportComplete: (String) -> Unit = {},
+    onNavigateToEmail: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var selectedMode by remember { mutableStateOf(initialMode) }
@@ -125,7 +126,8 @@ fun ImportScreen(
             // Import mode selector
             ImportModeSelector(
                 selectedMode = selectedMode,
-                onModeSelected = { selectedMode = it }
+                onModeSelected = { selectedMode = it },
+                onEmailClick = onNavigateToEmail
             )
 
             // Error message
@@ -222,6 +224,11 @@ fun ImportScreen(
                     },
                     onImport = { viewModel.importFromClipboard(clipboardText) }
                 )
+
+                ImportMode.EMAIL -> {
+                    // Email mode navigates to separate screen
+                    // This case shouldn't be reached since clicking Email triggers navigation
+                }
             }
         }
     }
@@ -230,7 +237,8 @@ fun ImportScreen(
 @Composable
 private fun ImportModeSelector(
     selectedMode: ImportMode,
-    onModeSelected: (ImportMode) -> Unit
+    onModeSelected: (ImportMode) -> Unit,
+    onEmailClick: () -> Unit
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -268,7 +276,7 @@ private fun ImportModeSelector(
             )
         }
 
-        // Second row - Clipboard
+        // Second row - Clipboard and Email
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -282,8 +290,17 @@ private fun ImportModeSelector(
                 modifier = Modifier.weight(1f)
             )
 
+            ImportModeChip(
+                icon = Icons.Default.Email,
+                label = stringResource(R.string.import_mode_email),
+                isSelected = false,
+                color = Red,
+                onClick = onEmailClick,
+                modifier = Modifier.weight(1f)
+            )
+
             // Spacer to balance the row
-            Spacer(modifier = Modifier.weight(2f))
+            Spacer(modifier = Modifier.weight(1f))
         }
     }
 }

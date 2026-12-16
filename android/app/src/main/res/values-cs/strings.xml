@@ -45,6 +45,8 @@
     <string name="action_web_link_subtitle">Převod adres URL na zvuk</string>
     <string name="action_text">Napsat nebo vložit text</string>
     <string name="action_text_subtitle">Zadejte nebo vložte text k poslechu</string>
+    <string name="action_mail">Pošta</string>
+    <string name="action_mail_subtitle">Snadný poslech e-mailů</string>
     <string name="library_title">Moje knihovna</string>
     <string name="filter_all">Vše</string>
     <string name="filter_in_progress">Rozpracované</string>
@@ -142,9 +144,12 @@
     <string name="library_empty_in_progress_description">Začněte poslouchat a rozpracované položky se zobrazí tady</string>
     <string name="library_empty_favorites_title">Žádné oblíbené</string>
     <string name="library_empty_favorites_description">Označte články jako oblíbené, abyste je rychle našli</string>
+    <string name="library_empty_email_title">Žádné e-maily</string>
+    <string name="library_empty_email_description">Importujte e-maily z Gmailu a poslouchejte je</string>
     <string name="library_empty_archived_title">Žádné archivované články</string>
     <string name="library_empty_archived_description">Archivujte dokončené články, aby byla knihovna přehledná</string>
     <string name="library_add_content_button">Přidat obsah</string>
+    <string name="filter_email">E-maily</string>
     <string name="remove_from_favorites">Odebrat z oblíbených</string>
     <string name="add_to_favorites">Přidat do oblíbených</string>
     <string name="unarchive">Obnovit z archivu</string>
@@ -155,8 +160,25 @@
     <string name="feedback_subtitle">Vaše zpětná vazba nám pomáhá aplikaci zlepšovat pro všechny.</string>
     <string name="feedback_button_negative">Moc ne</string>
     <string name="feedback_button_positive">Ano!</string>
+    <string name="mail_import_title">Gmail</string>
     <string name="back">Zpět</string>
     <string name="refresh">Obnovit</string>
+    <string name="loading_emails">Načítání e-mailů…</string>
+    <string name="load_more">Načíst další</string>
+    <string name="loading_email">Načítání e-mailu…</string>
+    <string name="no_subject">(Bez předmětu)</string>
+    <string name="email_from_format">Od: %s &lt;%s&gt;</string>
+    <string name="no_content">(Bez obsahu)</string>
+    <string name="email_import_button">Importovat a poslouchat</string>
+    <string name="gmail_connect_title">Připojit Gmail</string>
+    <string name="gmail_connect_description">Přihlaste se přes Google a importujte a poslouchejte své e-maily</string>
+    <string name="gmail_signin_button">Přihlásit se přes Google</string>
+    <string name="gmail_privacy_notice">Žádáme pouze o přístup ke čtení vašich e-mailů. Vaše data zůstávají soukromá.</string>
+    <string name="mail_search_placeholder">Hledat v poště</string>
+    <string name="no_emails_found">Nenalezeny žádné e-maily</string>
+    <string name="no_emails_search_suggestion">Zkuste jiný hledaný výraz</string>
+    <string name="clear_search">Vymazat hledání</string>
+    <string name="inbox_empty">Vaše schránka je zřejmě prázdná</string>
     <string name="marketplace_title">Tržiště hlasů</string>
     <string name="my_shares">Moje sdílení</string>
     <string name="rewards">Odměny</string>
@@ -505,7 +527,7 @@
         <item quantity="many">Text, %1$d slova</item>
         <item quantity="other">Text, %1$d slov</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Požadavek se nepodařilo zpracovat. Zkus to znovu.</string>
     <string name="srv_err_text_too_long">Tento text je pro tvůj tarif příliš dlouhý. Zkus kratší text nebo přejdi na vyšší tarif.</string>
     <string name="srv_err_sign_in">Pro pokračování se přihlas znovu.</string>
@@ -537,6 +559,11 @@
     <string name="tag_professional">Profesionální</string>
     <string name="tag_casual">Neformální</string>
     <string name="tag_storytelling">Vyprávěcí</string>
+    <string name="gmail_err_not_signed_in">Nejsi přihlášen přes Google</string>
+    <string name="gmail_err_unauthorized">Přístup ke Gmailu není povolen</string>
+    <string name="gmail_err_fetch_failed">E-maily se nepodařilo načíst</string>
+    <string name="gmail_err_invalid_response">Neplatná odpověď od Gmailu</string>
+    <string name="gmail_err_api">Chyba Gmailu: %1$s</string>
     <string name="model_dl_failed">Stahování se nezdařilo. Zkontroluj připojení a zkus to znovu.</string>
     <string name="system_tts_engine_name">Hlasy ReadAloud AI</string>
     <string name="paywall_unavailable">Tarify se teď nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>

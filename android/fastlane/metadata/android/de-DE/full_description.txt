@@ -1,6 +1,6 @@
 ReadAloud AI - Text-zu-Sprache für Legasthenie, ADHS und alle, die lieber zuhören
 
-Lesen ist schwer, wenn Gehirn oder Augen nicht mitspielen. ReadAloud AI wandelt Artikel, PDFs, EPUB-Bücher, Dokumente und eingefügten Text in natürlich klingendes Audio um, damit du zuhören statt lesen kannst. Die App funktioniert mit TalkBack und spielt mit 0,5x bis 2x Geschwindigkeit ab.
+Lesen ist schwer, wenn Gehirn oder Augen nicht mitspielen. ReadAloud AI wandelt Artikel, PDFs, EPUB-Bücher, Dokumente, E-Mails und eingefügten Text in natürlich klingendes Audio um, damit du zuhören statt lesen kannst. Die App funktioniert mit TalkBack und spielt mit 0,5x bis 2x Geschwindigkeit ab.
 
 Gemacht für:
 • Menschen mit Legasthenie, die Inhalte besser durch Zuhören aufnehmen
@@ -12,6 +12,7 @@ Gemacht für:
 Alles hinzufügen, was du hören willst
 • Weblink einfügen und den Artikel hören
 • PDF-, EPUB-, DOCX- und TXT-Dateien vom Handy öffnen
+• E-Mails aus Gmail importieren (Anmeldung mit Google)
 • Text einfügen oder eintippen, oder gerade Kopiertes importieren
 • In einer anderen App Text markieren und "Vorlesen" wählen oder einen Link oder eine Datei mit ReadAloud teilen
 
@@ -36,7 +37,7 @@ Intelligente Wiedergabe
 • Startbildschirm-Widget, um den letzten Artikel fortzusetzen oder Kopiertes vorzulesen
 
 So funktioniert's:
-1. Inhalt per Link, Datei, eingefügtem Text oder Teilen-Menü hinzufügen
+1. Inhalt per Link, Datei, E-Mail, eingefügtem Text oder Teilen-Menü hinzufügen
 2. Sprache prüfen und eine Stimme wählen
 3. Auf Play tippen und überall zuhören
 

@@ -267,6 +267,15 @@ private fun QuickActionsSection(
                     subtitle = stringResource(R.string.action_web_link_subtitle),
                     onClick = { onActionClick("url") }
                 )
+
+                Divider(color = ListenCardBorder, modifier = Modifier.padding(start = 76.dp))
+
+                QuickActionRow(
+                    icon = Icons.Default.Email,
+                    title = stringResource(R.string.action_mail),
+                    subtitle = stringResource(R.string.action_mail_subtitle),
+                    onClick = { onActionClick("mail") }
+                )
             }
         }
     }

@@ -13,6 +13,9 @@
     <string name="import_err_import_epub">Import EPUB se nezdařil</string>
     <string name="import_err_save_article">Nepodařilo se uložit článek</string>
     <string name="import_err_import_clipboard">Import ze schránky se nezdařil</string>
+    <string name="mail_err_start_signin">Nepodařilo se zahájit přihlášení ke Gmailu</string>
+    <string name="mail_err_signin_flow">Nepodařilo se zahájit proces přihlášení</string>
+    <string name="mail_err_fetch_email">Nepodařilo se načíst e-mail</string>
     <string name="marketplace_sort_popular">Nejoblíbenější</string>
     <string name="marketplace_sort_newest">Nejnovější</string>
     <string name="marketplace_sort_rating">Nejlépe hodnocené</string>
@@ -55,6 +58,7 @@
     <string name="rewards_error_claim">Odměny se nepodařilo uplatnit</string>
     <string name="rewards_minutes_format">%1$.1f min</string>
     <string name="rewards_minutes_earned_format">+%1$.2f min</string>
+    <string name="dismiss">Zavřít</string>
     <string name="tts_notif_channel_name">Oznámení TTS</string>
     <string name="tts_notif_channel_description">Oznámení po dokončení generování zvuku</string>
     <string name="tts_notif_ready_title">Zvuk je připraven</string>
