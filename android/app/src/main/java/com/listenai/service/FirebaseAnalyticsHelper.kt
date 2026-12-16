@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import com.google.firebase.analytics.FirebaseAnalytics
+import com.kreativekoala.crosspromokit.analytics.CrossPromoEvent
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
 
@@ -222,6 +223,14 @@ object FirebaseAnalyticsHelper {
 
     /** A RatingKit step (rating_ask = requested, rating_flow = finished, rating_request_failed = failed): counters and reasons. */
     fun logRating(name: String, params: Map<String, String>) = logEvent(name, params.toBundle())
+
+    // Cross-promotion
+
+    /**
+     * A tap on a "More from us" row (CrossPromoKit). [params] come from CrossPromoEvent.params: the tapped app's package
+     * name, a placement code and this app's id. Nothing personal. Dropped like every event unless the user allowed analytics.
+     */
+    fun logCrossPromoTap(params: Map<String, String>) = logEvent(CrossPromoEvent.NAME, params.toBundle())
 
     // Playback Events
 

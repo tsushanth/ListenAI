@@ -29,6 +29,7 @@ import androidx.core.os.LocaleListCompat
 import com.listenai.BuildConfig
 import com.listenai.R
 import com.listenai.service.AnalyticsConsent
+import com.listenai.service.FirebaseAnalyticsHelper
 import com.listenai.service.ConsentState
 import com.listenai.service.account.AccountDeletionFailure
 import com.listenai.service.billing.RevenueCatManager
@@ -37,6 +38,7 @@ import com.listenai.service.settings.SettingsManager
 import com.listenai.service.tts.KokoroModelDownloader
 import com.listenai.service.tts.KokoroOnDeviceService
 import com.listenai.ui.theme.*
+import com.kreativekoala.crosspromokit.analytics.CrossPromoEvent
 import com.kreativekoala.crosspromokit.models.AppId
 import com.kreativekoala.crosspromokit.view.CrossPromoSection
 import com.kreativekoala.paywallkit.models.PaywallFeature
@@ -473,7 +475,12 @@ fun SettingsScreen(
                 )
             }
 
-            CrossPromoSection(currentApp = AppId.READALOUD)
+            CrossPromoSection(
+                currentApp = AppId.READALOUD,
+                onPromoTapped = { app ->
+                    FirebaseAnalyticsHelper.logCrossPromoTap(CrossPromoEvent.params(AppId.READALOUD, app, placement = "settings"))
+                },
+            )
 
             Spacer(modifier = Modifier.height(32.dp))
         }
