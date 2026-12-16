@@ -37,8 +37,8 @@ android {
         applicationId = "com.listenai"
         minSdk = 26
         targetSdk = 36
-        versionCode = 114
-        versionName = "2.15.1"
+        versionCode = 113
+        versionName = "2.14.69"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -246,6 +246,9 @@ dependencies {
 
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+
+    // Google Sign-In / Auth
+    implementation("com.google.android.gms:play-services-auth:21.0.0")
 
     // ML Kit Text Recognition — used by the Read Text screen for on-device OCR. All five script models are the
     // Play-services-hosted variants: the model is downloaded by Play Services the first time a script is used and

@@ -13,6 +13,9 @@
     <string name="import_err_import_epub">Hindi na-import ang EPUB</string>
     <string name="import_err_save_article">Hindi na-save ang artikulo</string>
     <string name="import_err_import_clipboard">Hindi na-import mula sa clipboard</string>
+    <string name="mail_err_start_signin">Hindi nasimulan ang pag-sign in sa Gmail</string>
+    <string name="mail_err_signin_flow">Hindi masimulan ang proseso ng pag-sign in</string>
+    <string name="mail_err_fetch_email">Hindi nakuha ang email</string>
     <string name="marketplace_sort_popular">Pinakapopular</string>
     <string name="marketplace_sort_newest">Pinakabago</string>
     <string name="marketplace_sort_rating">Pinakamataas ang Rating</string>
@@ -51,6 +54,7 @@
     <string name="rewards_error_claim">Hindi na-claim ang mga reward</string>
     <string name="rewards_minutes_format">%1$.1f min</string>
     <string name="rewards_minutes_earned_format">+%1$.2f min</string>
+    <string name="dismiss">Isara</string>
     <string name="tts_notif_channel_name">Mga Notification ng TTS</string>
     <string name="tts_notif_channel_description">Mga notification kapag tapos nang gawin ang audio</string>
     <string name="tts_notif_ready_title">Handa na ang Audio</string>

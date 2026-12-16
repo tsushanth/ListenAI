@@ -13,6 +13,9 @@
     <string name="import_err_import_epub">Nem sikerült importálni az EPUB-ot</string>
     <string name="import_err_save_article">Nem sikerült menteni a cikket</string>
     <string name="import_err_import_clipboard">Nem sikerült importálni a vágólapról</string>
+    <string name="mail_err_start_signin">Nem sikerült elindítani a Gmail-bejelentkezést</string>
+    <string name="mail_err_signin_flow">A bejelentkezési folyamat nem indítható el</string>
+    <string name="mail_err_fetch_email">Nem sikerült lekérni az e-mailt</string>
     <string name="marketplace_sort_popular">Legnépszerűbb</string>
     <string name="marketplace_sort_newest">Legújabb</string>
     <string name="marketplace_sort_rating">Legjobbra értékelt</string>
@@ -51,6 +54,7 @@
     <string name="rewards_error_claim">Nem sikerült átvenni a jutalmakat</string>
     <string name="rewards_minutes_format">%1$.1f perc</string>
     <string name="rewards_minutes_earned_format">+%1$.2f perc</string>
+    <string name="dismiss">Bezárás</string>
     <string name="tts_notif_channel_name">TTS-értesítések</string>
     <string name="tts_notif_channel_description">Értesítések a hang elkészültekor</string>
     <string name="tts_notif_ready_title">A hang kész</string>

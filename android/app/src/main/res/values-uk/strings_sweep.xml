@@ -13,6 +13,9 @@
     <string name="import_err_import_epub">Не вдалося імпортувати EPUB</string>
     <string name="import_err_save_article">Не вдалося зберегти статтю</string>
     <string name="import_err_import_clipboard">Не вдалося імпортувати з буфера обміну</string>
+    <string name="mail_err_start_signin">Не вдалося почати вхід у Gmail</string>
+    <string name="mail_err_signin_flow">Не вдалося почати процес входу</string>
+    <string name="mail_err_fetch_email">Не вдалося отримати лист</string>
     <string name="marketplace_sort_popular">Найпопулярніші</string>
     <string name="marketplace_sort_newest">Найновіші</string>
     <string name="marketplace_sort_rating">Найвище оцінені</string>
@@ -55,6 +58,7 @@
     <string name="rewards_error_claim">Не вдалося отримати винагороди</string>
     <string name="rewards_minutes_format">%1$.1f хв</string>
     <string name="rewards_minutes_earned_format">+%1$.2f хв</string>
+    <string name="dismiss">Закрити</string>
     <string name="tts_notif_channel_name">Сповіщення TTS</string>
     <string name="tts_notif_channel_description">Сповіщення про завершення створення аудіо</string>
     <string name="tts_notif_ready_title">Аудіо готове</string>

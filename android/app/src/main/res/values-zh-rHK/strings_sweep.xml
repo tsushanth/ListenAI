@@ -13,6 +13,9 @@
     <string name="import_err_import_epub">導入 EPUB 失敗</string>
     <string name="import_err_save_article">保存文章失敗</string>
     <string name="import_err_import_clipboard">從剪貼板導入失敗</string>
+    <string name="mail_err_start_signin">無法啟動 Gmail 登錄</string>
+    <string name="mail_err_signin_flow">無法啟動登錄流程</string>
+    <string name="mail_err_fetch_email">獲取郵件失敗</string>
     <string name="marketplace_sort_popular">最受歡迎</string>
     <string name="marketplace_sort_newest">最新</string>
     <string name="marketplace_sort_rating">評分最高</string>
@@ -49,6 +52,7 @@
     <string name="rewards_error_claim">領取獎勵失敗</string>
     <string name="rewards_minutes_format">%1$.1f分鐘</string>
     <string name="rewards_minutes_earned_format">+%1$.2f分鐘</string>
+    <string name="dismiss">關閉</string>
     <string name="tts_notif_channel_name">TTS 通知</string>
     <string name="tts_notif_channel_description">音頻生成完成時的通知</string>
     <string name="tts_notif_ready_title">音頻已就緒</string>

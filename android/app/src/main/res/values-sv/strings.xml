@@ -45,6 +45,8 @@
     <string name="action_web_link_subtitle">Gör webbadresser till ljud</string>
     <string name="action_text">Skriv eller klistra in text</string>
     <string name="action_text_subtitle">Skriv eller klistra in text att lyssna på</string>
+    <string name="action_mail">E-post</string>
+    <string name="action_mail_subtitle">Lyssna enkelt på e-post</string>
     <string name="library_title">Mitt bibliotek</string>
     <string name="filter_all">Alla</string>
     <string name="filter_in_progress">Pågående</string>
@@ -69,6 +71,12 @@
     <string name="settings_change_voice">Byt röst</string>
     <string name="settings_app_language">Appspråk</string>
     <string name="settings_request_feature">Föreslå en funktion</string>
+    <string name="settings_linked_accounts">Länkade konton</string>
+    <string name="settings_google">Google</string>
+    <string name="settings_google_subtitle">Synkronisera artiklar mellan enheter</string>
+    <string name="settings_google_connected">Ansluten</string>
+    <string name="settings_connect">Anslut</string>
+    <string name="settings_disconnect">Koppla från</string>
     <string name="settings_share">Dela</string>
     <string name="settings_share_app">Dela ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Berätta för vänner om ReadAloud AI</string>
@@ -142,9 +150,12 @@
     <string name="library_empty_in_progress_description">Börja lyssna så visas dina pågående objekt här</string>
     <string name="library_empty_favorites_title">Inga favoriter</string>
     <string name="library_empty_favorites_description">Markera artiklar som favoriter för att hitta dem snabbt</string>
+    <string name="library_empty_email_title">Ingen e-post</string>
+    <string name="library_empty_email_description">Importera e-post från Gmail för att lyssna på den</string>
     <string name="library_empty_archived_title">Inga arkiverade artiklar</string>
     <string name="library_empty_archived_description">Arkivera artiklar du har lyssnat klart på för att hålla biblioteket rent</string>
     <string name="library_add_content_button">Lägg till innehåll</string>
+    <string name="filter_email">E-post</string>
     <string name="remove_from_favorites">Ta bort från favoriter</string>
     <string name="add_to_favorites">Lägg till i favoriter</string>
     <string name="unarchive">Avarkivera</string>
@@ -155,8 +166,25 @@
     <string name="feedback_subtitle">Din feedback hjälper oss att göra appen bättre för alla.</string>
     <string name="feedback_button_negative">Inte direkt</string>
     <string name="feedback_button_positive">Ja!</string>
+    <string name="mail_import_title">Gmail</string>
     <string name="back">Tillbaka</string>
     <string name="refresh">Uppdatera</string>
+    <string name="loading_emails">Läser in e-post…</string>
+    <string name="load_more">Läs in fler</string>
+    <string name="loading_email">Läser in e-post…</string>
+    <string name="no_subject">(Ingen ämnesrad)</string>
+    <string name="email_from_format">Från: %s &lt;%s&gt;</string>
+    <string name="no_content">(Inget innehåll)</string>
+    <string name="email_import_button">Importera och lyssna</string>
+    <string name="gmail_connect_title">Anslut Gmail</string>
+    <string name="gmail_connect_description">Logga in med Google för att importera och lyssna på din e-post</string>
+    <string name="gmail_signin_button">Logga in med Google</string>
+    <string name="gmail_privacy_notice">Vi begär bara läsbehörighet till din e-post. Dina data förblir privata.</string>
+    <string name="mail_search_placeholder">Sök i e-post</string>
+    <string name="no_emails_found">Ingen e-post hittades</string>
+    <string name="no_emails_search_suggestion">Prova en annan sökterm</string>
+    <string name="clear_search">Rensa sökning</string>
+    <string name="inbox_empty">Din inkorg verkar vara tom</string>
     <string name="marketplace_title">Rösttorget</string>
     <string name="my_shares">Mina delningar</string>
     <string name="rewards">Belöningar</string>
@@ -499,7 +527,7 @@
         <item quantity="one">Text, %1$d ord</item>
         <item quantity="other">Text, %1$d ord</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Begäran kunde inte behandlas. Försök igen.</string>
     <string name="srv_err_text_too_long">Texten är för lång för ditt abonnemang. Prova en kortare text eller uppgradera.</string>
     <string name="srv_err_sign_in">Logga in igen för att fortsätta.</string>
@@ -531,6 +559,11 @@
     <string name="tag_professional">Professionell</string>
     <string name="tag_casual">Avslappnad</string>
     <string name="tag_storytelling">Berättande</string>
+    <string name="gmail_err_not_signed_in">Inte inloggad med Google</string>
+    <string name="gmail_err_unauthorized">Gmail-åtkomsten är inte godkänd</string>
+    <string name="gmail_err_fetch_failed">Det gick inte att hämta e-post</string>
+    <string name="gmail_err_invalid_response">Ogiltigt svar från Gmail</string>
+    <string name="gmail_err_api">Gmail-fel: %1$s</string>
     <string name="model_dl_failed">Nedladdningen misslyckades. Kontrollera anslutningen och försök igen.</string>
     <string name="system_tts_engine_name">ReadAloud AI-röster</string>
     <string name="paywall_unavailable">Planerna kan inte laddas just nu. Kontrollera anslutningen och försök igen.</string>

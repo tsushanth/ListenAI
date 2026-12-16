@@ -12,6 +12,7 @@ Pensada para:
 Añade lo que quieras escuchar
 • Pega un enlace web y escucha el artículo
 • Abre archivos PDF, EPUB, DOCX y TXT de tu teléfono
+• Importa correos de Gmail (inicias sesión con Google)
 • Pega o escribe texto, o importa lo que acabas de copiar
 • Selecciona texto en otra app y elige Leer en voz alta, o comparte un enlace o archivo con ReadAloud
 

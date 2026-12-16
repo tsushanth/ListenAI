@@ -19,6 +19,8 @@
     <string name="action_web_link_subtitle">将URL转换为音频</string>
     <string name="action_text">输入或粘贴文本</string>
     <string name="action_text_subtitle">输入或粘贴文本来收听</string>
+    <string name="action_mail">邮件</string>
+    <string name="action_mail_subtitle">轻松收听电子邮件</string>
 
     <!-- Library Screen -->
     <string name="library_title">我的库</string>
@@ -47,6 +49,12 @@
     <string name="settings_change_voice">更改语音</string>
     <string name="settings_app_language">应用语言</string>
     <string name="settings_request_feature">功能请求</string>
+    <string name="settings_linked_accounts">关联账户</string>
+    <string name="settings_google">Google</string>
+    <string name="settings_google_subtitle">跨设备同步文章</string>
+    <string name="settings_google_connected">已连接</string>
+    <string name="settings_connect">连接</string>
+    <string name="settings_disconnect">断开连接</string>
     <string name="settings_share">分享</string>
     <string name="settings_share_app">分享ReadAloud AI</string>
     <string name="settings_share_app_subtitle">向朋友推荐ReadAloud AI</string>
@@ -130,9 +138,12 @@
     <string name="library_empty_in_progress_description">开始收听后，进行中的项目将显示在此处</string>
     <string name="library_empty_favorites_title">没有收藏</string>
     <string name="library_empty_favorites_description">将文章标记为收藏以便快速查找</string>
+    <string name="library_empty_email_title">没有邮件</string>
+    <string name="library_empty_email_description">从Gmail导入邮件来收听</string>
     <string name="library_empty_archived_title">没有已归档的文章</string>
     <string name="library_empty_archived_description">归档已完成的文章以保持库的整洁</string>
     <string name="library_add_content_button">添加内容</string>
+    <string name="filter_email">邮件</string>
     <string name="remove_from_favorites">从收藏中移除</string>
     <string name="add_to_favorites">添加到收藏</string>
     <string name="unarchive">取消归档</string>
@@ -146,8 +157,26 @@
     <string name="feedback_button_negative">不太喜欢</string>
     <string name="feedback_button_positive">喜欢！</string>
 
+    <!-- Mail Import -->
+    <string name="mail_import_title">Gmail</string>
     <string name="back">返回</string>
     <string name="refresh">刷新</string>
+    <string name="loading_emails">正在加载邮件…</string>
+    <string name="load_more">加载更多</string>
+    <string name="loading_email">正在加载邮件…</string>
+    <string name="no_subject">（无主题）</string>
+    <string name="email_from_format">发件人: %s &lt;%s&gt;</string>
+    <string name="no_content">（无内容）</string>
+    <string name="email_import_button">导入 &amp; 收听</string>
+    <string name="gmail_connect_title">连接Gmail</string>
+    <string name="gmail_connect_description">使用Google登录以导入和收听您的邮件</string>
+    <string name="gmail_signin_button">使用Google登录</string>
+    <string name="gmail_privacy_notice">我们仅请求对您邮件的读取权限。您的数据将保持私密。</string>
+    <string name="mail_search_placeholder">在邮件中搜索</string>
+    <string name="no_emails_found">未找到邮件</string>
+    <string name="no_emails_search_suggestion">尝试不同的搜索关键词</string>
+    <string name="clear_search">清除搜索</string>
+    <string name="inbox_empty">您的收件箱似乎为空</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">语音市场</string>
@@ -559,7 +588,7 @@
     <plurals name="incoming_source_text">
         <item quantity="other">文本，%1$d个字</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">无法处理该请求，请重试。</string>
     <string name="srv_err_text_too_long">此文本对您的套餐来说太长。请尝试较短的文本或升级套餐。</string>
     <string name="srv_err_sign_in">请重新登录以继续。</string>
@@ -591,6 +620,11 @@
     <string name="tag_professional">专业</string>
     <string name="tag_casual">随性</string>
     <string name="tag_storytelling">叙事</string>
+    <string name="gmail_err_not_signed_in">尚未使用 Google 登录</string>
+    <string name="gmail_err_unauthorized">未获得 Gmail 访问授权</string>
+    <string name="gmail_err_fetch_failed">无法获取邮件</string>
+    <string name="gmail_err_invalid_response">Gmail 返回了无效响应</string>
+    <string name="gmail_err_api">Gmail 错误：%1$s</string>
     <string name="model_dl_failed">下载失败。请检查网络连接后重试。</string>
     <string name="system_tts_engine_name">ReadAloud AI 语音</string>
     <string name="paywall_unavailable">目前无法加载订阅方案。请检查网络连接后重试。</string>

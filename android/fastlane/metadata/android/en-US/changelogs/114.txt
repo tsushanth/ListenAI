@@ -1,1 +1,1 @@
-ReadAloud no longer connects to Gmail; importing mail has ended. Documents, web pages and everything else you listen to work as before. New: tap a paragraph in the player to start listening from there.
+New: tap a paragraph in the player to start listening from there.

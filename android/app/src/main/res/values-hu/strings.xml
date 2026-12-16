@@ -45,6 +45,8 @@
     <string name="action_web_link_subtitle">URL-ek átalakítása hanggá</string>
     <string name="action_text">Szöveg beírása vagy beillesztése</string>
     <string name="action_text_subtitle">Írj be vagy illessz be hallgatandó szöveget</string>
+    <string name="action_mail">Levelezés</string>
+    <string name="action_mail_subtitle">E-mailek egyszerű meghallgatása</string>
     <string name="library_title">Könyvtáram</string>
     <string name="filter_all">Összes</string>
     <string name="filter_in_progress">Folyamatban</string>
@@ -69,6 +71,12 @@
     <string name="settings_change_voice">Hang módosítása</string>
     <string name="settings_app_language">Alkalmazás nyelve</string>
     <string name="settings_request_feature">Funkció kérése</string>
+    <string name="settings_linked_accounts">Összekapcsolt fiókok</string>
+    <string name="settings_google">Google</string>
+    <string name="settings_google_subtitle">Cikkek szinkronizálása az eszközök között</string>
+    <string name="settings_google_connected">Összekapcsolva</string>
+    <string name="settings_connect">Kapcsolódás</string>
+    <string name="settings_disconnect">Leválasztás</string>
     <string name="settings_share">Megosztás</string>
     <string name="settings_share_app">ReadAloud AI megosztása</string>
     <string name="settings_share_app_subtitle">Meséld el a barátaidnak a ReadAloud AI-t</string>
@@ -142,9 +150,12 @@
     <string name="library_empty_in_progress_description">Kezdj el hallgatni, és a folyamatban lévő elemek itt jelennek meg</string>
     <string name="library_empty_favorites_title">Nincsenek kedvencek</string>
     <string name="library_empty_favorites_description">Jelölj meg cikkeket kedvencként, hogy gyorsan megtaláld őket</string>
+    <string name="library_empty_email_title">Nincsenek e-mailek</string>
+    <string name="library_empty_email_description">Importálj e-maileket a Gmailből, hogy meghallgathasd őket</string>
     <string name="library_empty_archived_title">Nincsenek archivált cikkek</string>
     <string name="library_empty_archived_description">Archiváld a befejezett cikkeket, hogy rendezett maradjon a könyvtár</string>
     <string name="library_add_content_button">Tartalom hozzáadása</string>
+    <string name="filter_email">E-mailek</string>
     <string name="remove_from_favorites">Eltávolítás a kedvencekből</string>
     <string name="add_to_favorites">Hozzáadás a kedvencekhez</string>
     <string name="unarchive">Visszaállítás az archívumból</string>
@@ -155,8 +166,25 @@
     <string name="feedback_subtitle">A visszajelzésed segít, hogy mindenki számára jobbá tegyük az alkalmazást.</string>
     <string name="feedback_button_negative">Nem igazán</string>
     <string name="feedback_button_positive">Igen!</string>
+    <string name="mail_import_title">Gmail</string>
     <string name="back">Vissza</string>
     <string name="refresh">Frissítés</string>
+    <string name="loading_emails">E-mailek betöltése…</string>
+    <string name="load_more">Továbbiak betöltése</string>
+    <string name="loading_email">E-mail betöltése…</string>
+    <string name="no_subject">(Nincs tárgy)</string>
+    <string name="email_from_format">Feladó: %s &lt;%s&gt;</string>
+    <string name="no_content">(Nincs tartalom)</string>
+    <string name="email_import_button">Importálás és hallgatás</string>
+    <string name="gmail_connect_title">Gmail csatlakoztatása</string>
+    <string name="gmail_connect_description">Jelentkezz be Google-fiókkal az e-mailjeid importálásához és meghallgatásához</string>
+    <string name="gmail_signin_button">Bejelentkezés Google-fiókkal</string>
+    <string name="gmail_privacy_notice">Csak olvasási hozzáférést kérünk az e-mailjeidhez. Az adataid privátak maradnak.</string>
+    <string name="mail_search_placeholder">Keresés a levelezésben</string>
+    <string name="no_emails_found">Nem található e-mail</string>
+    <string name="no_emails_search_suggestion">Próbálj másik keresőkifejezést</string>
+    <string name="clear_search">Keresés törlése</string>
+    <string name="inbox_empty">A postaládád üresnek tűnik</string>
     <string name="marketplace_title">Hangpiactér</string>
     <string name="my_shares">Megosztásaim</string>
     <string name="rewards">Jutalmak</string>
@@ -499,7 +527,7 @@
         <item quantity="one">Szöveg, %1$d szó</item>
         <item quantity="other">Szöveg, %1$d szó</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">A kérést nem sikerült feldolgozni. Kérjük, próbáld újra.</string>
     <string name="srv_err_text_too_long">Ez a szöveg túl hosszú a csomagodhoz. Próbálj rövidebb szöveget, vagy válts magasabb csomagra.</string>
     <string name="srv_err_sign_in">A folytatáshoz jelentkezz be újra.</string>
@@ -531,6 +559,11 @@
     <string name="tag_professional">Professzionális</string>
     <string name="tag_casual">Laza</string>
     <string name="tag_storytelling">Mesélő</string>
+    <string name="gmail_err_not_signed_in">Nem vagy bejelentkezve Google-fiókkal</string>
+    <string name="gmail_err_unauthorized">A Gmail-hozzáférés nincs engedélyezve</string>
+    <string name="gmail_err_fetch_failed">Az e-mailek lekérése nem sikerült</string>
+    <string name="gmail_err_invalid_response">Érvénytelen válasz a Gmailtől</string>
+    <string name="gmail_err_api">Gmail-hiba: %1$s</string>
     <string name="model_dl_failed">A letöltés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="system_tts_engine_name">ReadAloud AI hangok</string>
     <string name="paywall_unavailable">A csomagok most nem tölthetők be. Ellenőrizd a kapcsolatot, és próbáld újra.</string>

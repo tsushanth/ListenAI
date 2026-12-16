@@ -6,6 +6,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.listenai.data.local.ListenAIDatabase
 import com.listenai.data.repository.ArticleRepository
 import com.listenai.data.repository.UsageRepository
+import com.listenai.service.import_content.GmailService
 import com.listenai.service.import_content.EpubImportService
 import com.listenai.service.import_content.PDFImportService
 import com.listenai.service.import_content.TextCleaningService
@@ -128,6 +129,9 @@ val serviceModule = module {
     // for the consent-gated voice cloning API.
     single { AuthService(androidContext()) }
     single<VoiceCloneAuth> { SupabaseVoiceCloneAuth(lazy { get<GoogleAuthService>() }, lazy { get<AuthService>() }) }
+
+    // Gmail Service
+    single { GmailService(get()) }
 
     // Voice Cloning Service (configured with backend URL)
     // createdAtStart: other code reaches the singleton via getInstance(context), so it must be

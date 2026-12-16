@@ -11,6 +11,7 @@ import com.listenai.ui.home.HomeScreen
 import org.koin.compose.koinInject
 import com.listenai.ui.import_content.ImportMode
 import com.listenai.ui.import_content.ImportScreen
+import com.listenai.ui.import_content.MailImportScreen
 import com.listenai.ui.library.LibraryScreen
 import com.listenai.ui.playback.PlayerScreen
 import com.listenai.ui.read_text.ReadTextScreen
@@ -43,6 +44,7 @@ sealed class Screen(val route: String) {
         fun createRoute(mode: ImportMode? = null) =
             if (mode == null) "import" else "import?mode=${mode.name}"
     }
+    object MailImport : Screen("mail_import")
     object VoicePicker : Screen("voice_picker")
     object Playlist : Screen("playlist/{playlistId}") {
         fun createRoute(playlistId: String) = "playlist/$playlistId"
@@ -79,6 +81,7 @@ fun NavGraph(
                     when (action) {
                         "text" -> navController.navigate(Screen.Import.createRoute(ImportMode.TEXT))
                         "document" -> navController.navigate(Screen.Import.createRoute(ImportMode.DOCUMENT))
+                        "mail" -> navController.navigate(Screen.MailImport.route)
                         // Read Text is a bottom tab; navigate the same way the tab bar does.
                         "scan" -> navController.navigate(Screen.ReadText.route) {
                             popUpTo(Screen.Home.route)
@@ -137,6 +140,20 @@ fun NavGraph(
                 onNavigateBack = { navController.popBackStack() },
                 onImportComplete = { articleId ->
                     // Pop ImportScreen so when user goes back from Player, they return to Library
+                    navController.popBackStack()
+                    navController.navigate(Screen.Player.createRoute(articleId))
+                },
+                onNavigateToEmail = {
+                    navController.navigate(Screen.MailImport.route)
+                }
+            )
+        }
+
+        composable(Screen.MailImport.route) {
+            MailImportScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onImportComplete = { articleId ->
+                    // Pop MailImportScreen so when user goes back from Player, they return to Library
                     navController.popBackStack()
                     navController.navigate(Screen.Player.createRoute(articleId))
                 }

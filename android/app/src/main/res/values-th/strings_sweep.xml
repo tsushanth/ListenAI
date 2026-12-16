@@ -13,6 +13,9 @@
     <string name="import_err_import_epub">นำเข้า EPUB ไม่สำเร็จ</string>
     <string name="import_err_save_article">บันทึกบทความไม่สำเร็จ</string>
     <string name="import_err_import_clipboard">นำเข้าจากคลิปบอร์ดไม่สำเร็จ</string>
+    <string name="mail_err_start_signin">เริ่มการลงชื่อเข้าใช้ Gmail ไม่สำเร็จ</string>
+    <string name="mail_err_signin_flow">ไม่สามารถเริ่มขั้นตอนการลงชื่อเข้าใช้ได้</string>
+    <string name="mail_err_fetch_email">ดึงอีเมลไม่สำเร็จ</string>
     <string name="marketplace_sort_popular">ยอดนิยมที่สุด</string>
     <string name="marketplace_sort_newest">ใหม่ที่สุด</string>
     <string name="marketplace_sort_rating">คะแนนสูงสุด</string>
@@ -49,6 +52,7 @@
     <string name="rewards_error_claim">รับรางวัลไม่สำเร็จ</string>
     <string name="rewards_minutes_format">%1$.1f นาที</string>
     <string name="rewards_minutes_earned_format">+%1$.2f นาที</string>
+    <string name="dismiss">ปิด</string>
     <string name="tts_notif_channel_name">การแจ้งเตือน TTS</string>
     <string name="tts_notif_channel_description">การแจ้งเตือนเมื่อสร้างเสียงเสร็จ</string>
     <string name="tts_notif_ready_title">เสียงพร้อมแล้ว</string>

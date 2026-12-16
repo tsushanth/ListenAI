@@ -19,6 +19,8 @@
     <string name="action_web_link_subtitle">Convertir des URLs en audio</string>
     <string name="action_text">Saisir ou coller du texte</string>
     <string name="action_text_subtitle">Entrez ou collez du texte \u00e0 \u00e9couter</string>
+    <string name="action_mail">Courrier</string>
+    <string name="action_mail_subtitle">\u00c9coutez vos e-mails facilement</string>
 
     <!-- Library Screen -->
     <string name="library_title">Ma Biblioth\u00e8que</string>
@@ -47,6 +49,12 @@
     <string name="settings_change_voice">Changer de voix</string>
     <string name="settings_app_language">Langue de l\'application</string>
     <string name="settings_request_feature">Demander une fonctionnalit\u00e9</string>
+    <string name="settings_linked_accounts">Comptes li\u00e9s</string>
+    <string name="settings_google">Google</string>
+    <string name="settings_google_subtitle">Synchroniser les articles entre les appareils</string>
+    <string name="settings_google_connected">Connect\u00e9</string>
+    <string name="settings_connect">Connecter</string>
+    <string name="settings_disconnect">D\u00e9connecter</string>
     <string name="settings_share">Partager</string>
     <string name="settings_share_app">Partager ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Parlez de ReadAloud AI \u00e0 vos amis</string>
@@ -131,9 +139,12 @@
     <string name="library_empty_in_progress_description">Commencez \u00e0 \u00e9couter pour voir vos \u00e9l\u00e9ments en cours ici</string>
     <string name="library_empty_favorites_title">Aucun favori</string>
     <string name="library_empty_favorites_description">Marquez des articles comme favoris pour les retrouver rapidement</string>
+    <string name="library_empty_email_title">Aucun e-mail</string>
+    <string name="library_empty_email_description">Importez des e-mails depuis Gmail pour les \u00e9couter</string>
     <string name="library_empty_archived_title">Aucun article archiv\u00e9</string>
     <string name="library_empty_archived_description">Archivez les articles termin\u00e9s pour garder votre biblioth\u00e8que propre</string>
     <string name="library_add_content_button">Ajouter du contenu</string>
+    <string name="filter_email">E-mails</string>
     <string name="remove_from_favorites">Retirer des favoris</string>
     <string name="add_to_favorites">Ajouter aux favoris</string>
     <string name="unarchive">D\u00e9sarchiver</string>
@@ -147,8 +158,26 @@
     <string name="feedback_button_negative">Pas vraiment</string>
     <string name="feedback_button_positive">Oui !</string>
 
+    <!-- Mail Import -->
+    <string name="mail_import_title">Gmail</string>
     <string name="back">Retour</string>
     <string name="refresh">Actualiser</string>
+    <string name="loading_emails">Chargement des e-mails\u2026</string>
+    <string name="load_more">Charger plus</string>
+    <string name="loading_email">Chargement de l\'e-mail\u2026</string>
+    <string name="no_subject">(Pas de sujet)</string>
+    <string name="email_from_format">De\u00a0: %s &lt;%s&gt;</string>
+    <string name="no_content">(Pas de contenu)</string>
+    <string name="email_import_button">Importer &amp; \u00c9couter</string>
+    <string name="gmail_connect_title">Connecter Gmail</string>
+    <string name="gmail_connect_description">Connectez-vous avec Google pour importer et \u00e9couter vos e-mails</string>
+    <string name="gmail_signin_button">Se connecter avec Google</string>
+    <string name="gmail_privacy_notice">Nous ne demandons qu\'un acc\u00e8s en lecture \u00e0 vos e-mails. Vos donn\u00e9es restent priv\u00e9es.</string>
+    <string name="mail_search_placeholder">Rechercher dans le courrier</string>
+    <string name="no_emails_found">Aucun e-mail trouv\u00e9</string>
+    <string name="no_emails_search_suggestion">Essayez un autre terme de recherche</string>
+    <string name="clear_search">Effacer la recherche</string>
+    <string name="inbox_empty">Votre bo\u00eete de r\u00e9ception semble vide</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">March\u00e9 des voix</string>
@@ -562,7 +591,7 @@
         <item quantity="one">Texte, %1$d mot</item>
         <item quantity="other">Texte, %1$d mots</item>
     </plurals>
-    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
     <string name="srv_err_invalid_request">La requête n\'a pas pu être traitée. Veuillez réessayer.</string>
     <string name="srv_err_text_too_long">Ce texte est trop long pour votre forfait. Essayez un texte plus court ou passez à un forfait supérieur.</string>
     <string name="srv_err_sign_in">Veuillez vous reconnecter pour continuer.</string>
@@ -594,6 +623,11 @@
     <string name="tag_professional">Professionnelle</string>
     <string name="tag_casual">Décontractée</string>
     <string name="tag_storytelling">Narrative</string>
+    <string name="gmail_err_not_signed_in">Non connecté avec Google</string>
+    <string name="gmail_err_unauthorized">L\'accès à Gmail n\'est pas autorisé</string>
+    <string name="gmail_err_fetch_failed">Impossible de récupérer les e-mails</string>
+    <string name="gmail_err_invalid_response">Réponse non valide de Gmail</string>
+    <string name="gmail_err_api">Erreur Gmail : %1$s</string>
     <string name="model_dl_failed">Échec du téléchargement. Vérifiez votre connexion et réessayez.</string>
     <string name="system_tts_engine_name">Voix ReadAloud AI</string>
     <string name="paywall_unavailable">Impossible de charger les offres pour le moment. Vérifiez votre connexion et réessayez.</string>
