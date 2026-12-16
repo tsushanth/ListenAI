@@ -7,6 +7,7 @@ import { safeEvent, recordEvent } from '../lib/eventLog.js';
 import { activateBillingFromCheckout, deactivateBillingForSubscription, syncBillingFromSubscription } from '../lib/realtimeTtsBilling.js';
 import { handleStripeEvent, webProEntitlementEnabled, type EntitlementStore } from '../lib/webEntitlement.js';
 import { supabaseEntitlementStore } from '../lib/webEntitlementStore.js';
+import { isReadAloudCheckout, isReadAloudSubscription, invoiceIsReadAloud, logOtherApp } from '../lib/stripeOwnApp.js';
 
 // realtime-tts checkouts/subscriptions are tagged with this metadata so they
 // can be routed away from ReadAloud's own "pro" subscription handlers below
@@ -45,6 +46,16 @@ async function applyWebProEvent(event: Stripe.Event): Promise<void> {
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
   apiVersion: '2023-10-16',
 });
+
+/** Line items of a checkout session (one page is plenty: ReadAloud sells one item per session). Throws on Stripe trouble -> 5xx -> retried. */
+async function checkoutLineItems(sessionId: string) {
+  const list = await stripe.checkout.sessions.listLineItems(sessionId, { limit: 20 });
+  return list?.data ?? [];
+}
+
+/** Statuses that can only take access away. Another app's subscription may still end a row that already holds it. */
+const REVOKING_STATUSES = new Set(['canceled', 'unpaid', 'incomplete_expired', 'paused']);
+const revokes = (type: string, sub: Stripe.Subscription) => type === 'customer.subscription.deleted' || REVOKING_STATUSES.has(sub.status);
 
 // Stripe webhook handler
 // Note: This route needs raw body, not JSON parsed
@@ -87,6 +98,8 @@ router.post('/stripe', async (req: Request, res: Response): Promise<void> => {
         const session = event.data.object as Stripe.Checkout.Session;
         if (isRealtimeTtsEvent(session.metadata)) {
           await activateBillingFromCheckout(session);
+        } else if (!(await isReadAloudCheckout(session, checkoutLineItems))) {
+          logOtherApp(event.type, session.id);
         } else if (webProEntitlementEnabled()) {
           await applyWebProEvent(event);
         } else {
@@ -99,7 +112,12 @@ router.post('/stripe', async (req: Request, res: Response): Promise<void> => {
       case 'customer.subscription.updated': {
         const subscription = event.data.object as Stripe.Subscription;
         if (!isRealtimeTtsEvent(subscription.metadata)) {
-          if (webProEntitlementEnabled()) await applyWebProEvent(event);
+          if (!isReadAloudSubscription(subscription)) {
+            // Not a ReadAloud price. Only ending access on a row that already holds this subscription is still applied.
+            if (!revokes(event.type, subscription)) logOtherApp(event.type, subscription.id);
+            else if (webProEntitlementEnabled()) await applyWebProEvent(event);
+            else await revokeHeldSubscription(event.type, subscription);
+          } else if (webProEntitlementEnabled()) await applyWebProEvent(event);
           else await handleSubscriptionUpdate(subscription);
         } else if (event.type === 'customer.subscription.updated') {
           // canceled/unpaid/incomplete_expired deactivate; active again (with a payment method) re-activates;
@@ -114,7 +132,10 @@ router.post('/stripe', async (req: Request, res: Response): Promise<void> => {
         if (isRealtimeTtsEvent(subscription.metadata)) {
           await deactivateBillingForSubscription(subscription.id);
         } else if (webProEntitlementEnabled()) {
+          // The web Pro ledger finds the row by subscription id, so another app's cancellation can only end a row it holds.
           await applyWebProEvent(event);
+        } else if (!isReadAloudSubscription(subscription)) {
+          await revokeHeldSubscription(event.type, subscription);
         } else {
           await handleSubscriptionCancelled(subscription);
         }
@@ -129,7 +150,9 @@ router.post('/stripe', async (req: Request, res: Response): Promise<void> => {
 
       case 'invoice.payment_failed': {
         const invoice = event.data.object as Stripe.Invoice;
+        // The web Pro ledger only acts on an invoice for a subscription it already holds.
         if (webProEntitlementEnabled()) await applyWebProEvent(event);
+        else if (!invoiceIsReadAloud(invoice)) logOtherApp(event.type, invoice.id);
         else await handlePaymentFailed(invoice);
         break;
       }
@@ -193,6 +216,27 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
   } else {
     logger.info({ userId: user.id }, 'User subscription activated');
   }
+}
+
+// Another app's subscription ended: downgrade only a row that holds exactly this subscription (never match by customer,
+// which several apps share). Anything else is another app's business.
+async function revokeHeldSubscription(type: string, subscription: Stripe.Subscription) {
+  const { data: user, error: findError } = await supabase
+    .from('users')
+    .select('id')
+    .eq('stripe_subscription_id', subscription.id)
+    .maybeSingle();
+  if (findError) throw new Error(`users lookup failed: ${findError.message}`);
+  if (!user) {
+    logOtherApp(type, subscription.id);
+    return;
+  }
+  const { error: updateError } = await supabase
+    .from('users')
+    .update({ subscription_tier: 'free', updated_at: new Date().toISOString() })
+    .eq('id', user.id);
+  if (updateError) logger.error({ userId: user.id, error: updateError }, 'Failed to end a held subscription');
+  else logger.info({ userId: user.id, subscriptionId: subscription.id }, 'Held subscription ended (not a ReadAloud price)');
 }
 
 // Handle subscription updates
