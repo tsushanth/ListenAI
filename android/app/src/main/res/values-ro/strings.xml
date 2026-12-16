@@ -605,4 +605,10 @@
     <string name="feedback_o_found_another_app">Am găsit altă aplicație</string>
     <string name="feedback_o_not_needed">Nu am nevoie de ea</string>
     <string name="feedback_o_privacy">Confidențialitate</string>
+    <string name="settings_linked_accounts">Conturi conectate</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Importă e-mailuri și ascultă-le</string>
+    <string name="settings_google_connected">Conectat</string>
+    <string name="settings_connect">Conectează</string>
+    <string name="settings_disconnect">Deconectează</string>
 </resources>

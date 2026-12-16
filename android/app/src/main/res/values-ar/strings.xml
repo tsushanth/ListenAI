@@ -678,4 +678,10 @@
     <string name="feedback_o_found_another_app">وجدت تطبيقًا آخر</string>
     <string name="feedback_o_not_needed">لا أحتاج إليه</string>
     <string name="feedback_o_privacy">الخصوصية</string>
+    <string name="settings_linked_accounts">الحسابات المرتبطة</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">استورد رسائل البريد واستمع إليها</string>
+    <string name="settings_google_connected">متصل</string>
+    <string name="settings_connect">اتصال</string>
+    <string name="settings_disconnect">قطع الاتصال</string>
 </resources>

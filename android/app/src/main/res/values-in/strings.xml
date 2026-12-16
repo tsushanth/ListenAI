@@ -663,4 +663,10 @@
     <string name="feedback_o_found_another_app">Saya menemukan aplikasi lain</string>
     <string name="feedback_o_not_needed">Saya tidak membutuhkannya</string>
     <string name="feedback_o_privacy">Privasi</string>
+    <string name="settings_linked_accounts">Akun Terhubung</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Impor email dan dengarkan</string>
+    <string name="settings_google_connected">Terhubung</string>
+    <string name="settings_connect">Hubungkan</string>
+    <string name="settings_disconnect">Putuskan</string>
 </resources>

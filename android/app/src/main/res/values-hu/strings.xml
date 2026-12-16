@@ -602,4 +602,10 @@
     <string name="feedback_o_found_another_app">Találtam másik alkalmazást</string>
     <string name="feedback_o_not_needed">Nincs rá szükségem</string>
     <string name="feedback_o_privacy">Adatvédelem</string>
+    <string name="settings_linked_accounts">Összekapcsolt fiókok</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">E-mailek importálása és meghallgatása</string>
+    <string name="settings_google_connected">Összekapcsolva</string>
+    <string name="settings_connect">Kapcsolódás</string>
+    <string name="settings_disconnect">Leválasztás</string>
 </resources>

@@ -663,4 +663,10 @@
     <string name="feedback_o_found_another_app">我搵到另一個應用程式</string>
     <string name="feedback_o_not_needed">我唔需要</string>
     <string name="feedback_o_privacy">私隱</string>
+    <string name="settings_linked_accounts">關聯賬戶</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">匯入電郵並收聽</string>
+    <string name="settings_google_connected">已連接</string>
+    <string name="settings_connect">連接</string>
+    <string name="settings_disconnect">斷開連接</string>
 </resources>

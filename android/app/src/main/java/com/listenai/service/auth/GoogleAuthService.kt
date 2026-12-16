@@ -394,6 +394,18 @@ class GoogleAuthService(private val context: Context) {
     /**
      * Check if we have Gmail access (valid access token)
      */
+    /**
+     * Disconnect Gmail on this phone: forget the Gmail access and refresh tokens and mark Gmail as not connected.
+     * The rest of the Google sign-in (used for voice cloning) is left alone. Nothing is revoked at Google: a revoke
+     * covers the whole Google Cloud project, which TidyMail shares, so the user removes access in their Google Account
+     * if they want that too. Emails imported earlier stay in the library.
+     */
+    fun disconnectGmail() {
+        encryptedPrefs.edit().remove(KEY_ACCESS_TOKEN).remove(KEY_REFRESH_TOKEN).apply()
+        _gmailConnected.value = false
+        Log.d(TAG, "Gmail disconnected on this device")
+    }
+
     fun hasGmailAccess(): Boolean {
         return getAccessToken() != null
     }

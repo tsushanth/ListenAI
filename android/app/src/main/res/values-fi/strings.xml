@@ -602,4 +602,10 @@
     <string name="feedback_o_found_another_app">Löysin toisen sovelluksen</string>
     <string name="feedback_o_not_needed">En tarvitse sitä</string>
     <string name="feedback_o_privacy">Tietosuoja</string>
+    <string name="settings_linked_accounts">Yhdistetyt tilit</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Tuo sähköpostit ja kuuntele niitä</string>
+    <string name="settings_google_connected">Yhdistetty</string>
+    <string name="settings_connect">Yhdistä</string>
+    <string name="settings_disconnect">Katkaise yhteys</string>
 </resources>

@@ -663,4 +663,10 @@
     <string name="feedback_o_found_another_app">다른 앱을 찾았다</string>
     <string name="feedback_o_not_needed">필요하지 않다</string>
     <string name="feedback_o_privacy">개인정보 보호</string>
+    <string name="settings_linked_accounts">연결된 계정</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">이메일을 가져와서 들어 보세요</string>
+    <string name="settings_google_connected">연결됨</string>
+    <string name="settings_connect">연결</string>
+    <string name="settings_disconnect">연결 해제</string>
 </resources>

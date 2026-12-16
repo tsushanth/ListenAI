@@ -666,4 +666,10 @@
     <string name="feedback_o_found_another_app">Başka bir uygulama buldum</string>
     <string name="feedback_o_not_needed">Buna ihtiyacım yok</string>
     <string name="feedback_o_privacy">Gizlilik</string>
+    <string name="settings_linked_accounts">Bağlı Hesaplar</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">E-postaları içe aktarın ve dinleyin</string>
+    <string name="settings_google_connected">Bağlı</string>
+    <string name="settings_connect">Bağlan</string>
+    <string name="settings_disconnect">Bağlantıyı Kes</string>
 </resources>

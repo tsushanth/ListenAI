@@ -666,4 +666,10 @@
     <string name="feedback_o_found_another_app">J\'ai trouvé une autre application</string>
     <string name="feedback_o_not_needed">Je n\'en ai pas besoin</string>
     <string name="feedback_o_privacy">La confidentialité</string>
+    <string name="settings_linked_accounts">Comptes li\u00e9s</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Importez vos e-mails et écoutez-les</string>
+    <string name="settings_google_connected">Connect\u00e9</string>
+    <string name="settings_connect">Connecter</string>
+    <string name="settings_disconnect">D\u00e9connecter</string>
 </resources>

@@ -663,4 +663,10 @@
     <string name="feedback_o_found_another_app">Tôi tìm được ứng dụng khác</string>
     <string name="feedback_o_not_needed">Tôi không cần nó</string>
     <string name="feedback_o_privacy">Quyền riêng tư</string>
+    <string name="settings_linked_accounts">Tài khoản liên kết</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Nhập email và nghe</string>
+    <string name="settings_google_connected">Đã kết nối</string>
+    <string name="settings_connect">Kết nối</string>
+    <string name="settings_disconnect">Ngắt kết nối</string>
 </resources>
