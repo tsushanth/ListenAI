@@ -45,8 +45,6 @@
     <string name="action_web_link_subtitle">Μετατροπή URL σε ήχο</string>
     <string name="action_text">Πληκτρολόγηση ή επικόλληση κειμένου</string>
     <string name="action_text_subtitle">Εισαγάγετε ή επικολλήστε κείμενο για ακρόαση</string>
-    <string name="action_mail">Αλληλογραφία</string>
-    <string name="action_mail_subtitle">Ακούστε εύκολα τα email σας</string>
     <string name="library_title">Η βιβλιοθήκη μου</string>
     <string name="filter_all">Όλα</string>
     <string name="filter_in_progress">Σε εξέλιξη</string>
@@ -71,12 +69,6 @@
     <string name="settings_change_voice">Αλλαγή φωνής</string>
     <string name="settings_app_language">Γλώσσα εφαρμογής</string>
     <string name="settings_request_feature">Αίτημα λειτουργίας</string>
-    <string name="settings_linked_accounts">Συνδεδεμένοι λογαριασμοί</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Συγχρονισμός άρθρων μεταξύ συσκευών</string>
-    <string name="settings_google_connected">Συνδεδεμένο</string>
-    <string name="settings_connect">Σύνδεση</string>
-    <string name="settings_disconnect">Αποσύνδεση</string>
     <string name="settings_share">Κοινοποίηση</string>
     <string name="settings_share_app">Κοινοποίηση του ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Πείτε στους φίλους σας για το ReadAloud AI</string>
@@ -150,12 +142,9 @@
     <string name="library_empty_in_progress_description">Ξεκινήστε να ακούτε και τα στοιχεία σε εξέλιξη θα εμφανιστούν εδώ</string>
     <string name="library_empty_favorites_title">Κανένα αγαπημένο</string>
     <string name="library_empty_favorites_description">Σημειώστε άρθρα ως αγαπημένα για να τα βρίσκετε γρήγορα</string>
-    <string name="library_empty_email_title">Κανένα email</string>
-    <string name="library_empty_email_description">Εισαγάγετε email από το Gmail για να τα ακούσετε</string>
     <string name="library_empty_archived_title">Κανένα αρχειοθετημένο άρθρο</string>
     <string name="library_empty_archived_description">Αρχειοθετήστε τα άρθρα που ολοκληρώσατε για να διατηρείτε τη βιβλιοθήκη σας τακτοποιημένη</string>
     <string name="library_add_content_button">Προσθήκη περιεχομένου</string>
-    <string name="filter_email">Email</string>
     <string name="remove_from_favorites">Αφαίρεση από τα αγαπημένα</string>
     <string name="add_to_favorites">Προσθήκη στα αγαπημένα</string>
     <string name="unarchive">Αναίρεση αρχειοθέτησης</string>
@@ -166,25 +155,8 @@
     <string name="feedback_subtitle">Τα σχόλιά σας μας βοηθούν να βελτιώνουμε την εφαρμογή για όλους.</string>
     <string name="feedback_button_negative">Όχι πολύ</string>
     <string name="feedback_button_positive">Ναι!</string>
-    <string name="mail_import_title">Gmail</string>
     <string name="back">Πίσω</string>
     <string name="refresh">Ανανέωση</string>
-    <string name="loading_emails">Φόρτωση email…</string>
-    <string name="load_more">Φόρτωση περισσότερων</string>
-    <string name="loading_email">Φόρτωση email…</string>
-    <string name="no_subject">(Χωρίς θέμα)</string>
-    <string name="email_from_format">Από: %s &lt;%s&gt;</string>
-    <string name="no_content">(Χωρίς περιεχόμενο)</string>
-    <string name="email_import_button">Εισαγωγή και ακρόαση</string>
-    <string name="gmail_connect_title">Σύνδεση του Gmail</string>
-    <string name="gmail_connect_description">Συνδεθείτε με Google για να εισαγάγετε και να ακούτε τα email σας</string>
-    <string name="gmail_signin_button">Σύνδεση με Google</string>
-    <string name="gmail_privacy_notice">Ζητάμε μόνο δικαίωμα ανάγνωσης των email σας. Τα δεδομένα σας παραμένουν ιδιωτικά.</string>
-    <string name="mail_search_placeholder">Αναζήτηση στην αλληλογραφία</string>
-    <string name="no_emails_found">Δεν βρέθηκαν email</string>
-    <string name="no_emails_search_suggestion">Δοκιμάστε διαφορετικό όρο αναζήτησης</string>
-    <string name="clear_search">Εκκαθάριση αναζήτησης</string>
-    <string name="inbox_empty">Τα εισερχόμενά σας φαίνεται να είναι άδεια</string>
     <string name="marketplace_title">Αγορά φωνών</string>
     <string name="my_shares">Οι κοινοποιήσεις μου</string>
     <string name="rewards">Ανταμοιβές</string>
@@ -527,7 +499,7 @@
         <item quantity="one">Κείμενο, %1$d λέξη</item>
         <item quantity="other">Κείμενο, %1$d λέξεις</item>
     </plurals>
-    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Δεν ήταν δυνατή η επεξεργασία του αιτήματος. Δοκιμάστε ξανά.</string>
     <string name="srv_err_text_too_long">Αυτό το κείμενο είναι πολύ μεγάλο για το πλάνο σας. Δοκιμάστε πιο σύντομο κείμενο ή αναβαθμίστε.</string>
     <string name="srv_err_sign_in">Συνδεθείτε ξανά για να συνεχίσετε.</string>
@@ -559,11 +531,6 @@
     <string name="tag_professional">Επαγγελματική</string>
     <string name="tag_casual">Χαλαρή</string>
     <string name="tag_storytelling">Αφηγηματική</string>
-    <string name="gmail_err_not_signed_in">Δεν έχετε συνδεθεί με Google</string>
-    <string name="gmail_err_unauthorized">Η πρόσβαση στο Gmail δεν είναι εξουσιοδοτημένη</string>
-    <string name="gmail_err_fetch_failed">Δεν ήταν δυνατή η λήψη των email</string>
-    <string name="gmail_err_invalid_response">Μη έγκυρη απάντηση από το Gmail</string>
-    <string name="gmail_err_api">Σφάλμα Gmail: %1$s</string>
     <string name="model_dl_failed">Η λήψη απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="system_tts_engine_name">Φωνές ReadAloud AI</string>
     <string name="paywall_unavailable">Τα πακέτα δεν μπορούν να φορτωθούν αυτή τη στιγμή. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>

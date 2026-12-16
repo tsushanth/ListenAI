@@ -13,9 +13,6 @@
     <string name="import_err_import_epub">EPUB를 가져오지 못했습니다</string>
     <string name="import_err_save_article">기사를 저장하지 못했습니다</string>
     <string name="import_err_import_clipboard">클립보드에서 가져오지 못했습니다</string>
-    <string name="mail_err_start_signin">Gmail 로그인을 시작하지 못했습니다</string>
-    <string name="mail_err_signin_flow">로그인 과정을 시작할 수 없습니다</string>
-    <string name="mail_err_fetch_email">이메일을 가져오지 못했습니다</string>
     <string name="marketplace_sort_popular">인기순</string>
     <string name="marketplace_sort_newest">최신순</string>
     <string name="marketplace_sort_rating">평점순</string>
@@ -52,7 +49,6 @@
     <string name="rewards_error_claim">리워드를 받지 못했습니다</string>
     <string name="rewards_minutes_format">%1$.1f분</string>
     <string name="rewards_minutes_earned_format">+%1$.2f분</string>
-    <string name="dismiss">닫기</string>
     <string name="tts_notif_channel_name">TTS 알림</string>
     <string name="tts_notif_channel_description">오디오 생성이 완료되면 알려 주는 알림</string>
     <string name="tts_notif_ready_title">오디오 준비 완료</string>

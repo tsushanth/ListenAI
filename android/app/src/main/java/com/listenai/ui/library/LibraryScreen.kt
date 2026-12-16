@@ -32,7 +32,7 @@ import com.listenai.ui.theme.*
 import org.koin.androidx.compose.koinViewModel
 
 enum class LibraryFilter {
-    ALL, IN_PROGRESS, FAVORITES, EMAIL, ARCHIVED
+    ALL, IN_PROGRESS, FAVORITES, ARCHIVED
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -152,11 +152,6 @@ private fun EmptyLibraryState(
                     Icons.Default.Favorite,
                     stringResource(R.string.library_empty_favorites_title),
                     stringResource(R.string.library_empty_favorites_description)
-                )
-                LibraryFilter.EMAIL -> Triple(
-                    Icons.Default.Email,
-                    stringResource(R.string.library_empty_email_title),
-                    stringResource(R.string.library_empty_email_description)
                 )
                 LibraryFilter.ARCHIVED -> Triple(
                     Icons.Default.Archive,
@@ -304,16 +299,6 @@ private fun FilterChipsRow(
                 selected = selectedFilter == LibraryFilter.FAVORITES,
                 onClick = { onFilterSelected(LibraryFilter.FAVORITES) },
                 label = { Text(stringResource(R.string.filter_favorites)) }
-            )
-        }
-        item {
-            FilterChip(
-                selected = selectedFilter == LibraryFilter.EMAIL,
-                onClick = { onFilterSelected(LibraryFilter.EMAIL) },
-                label = { Text(stringResource(R.string.filter_email)) },
-                leadingIcon = if (selectedFilter == LibraryFilter.EMAIL) {
-                    { Icon(Icons.Default.Email, contentDescription = null, modifier = Modifier.size(18.dp)) }
-                } else null
             )
         }
         item {

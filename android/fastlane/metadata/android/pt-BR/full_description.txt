@@ -1,6 +1,6 @@
 ReadAloud AI - Texto em voz para dislexia, TDAH e quem prefere ouvir
 
-Ler é difícil quando o cérebro ou a visão não ajudam. O ReadAloud AI transforma artigos, PDFs, livros EPUB, documentos, e-mails e texto colado em áudio de som natural, para você ouvir em vez de ler. Funciona com o TalkBack e reproduz de 0,5x a 2x de velocidade.
+Ler é difícil quando o cérebro ou a visão não ajudam. O ReadAloud AI transforma artigos, PDFs, livros EPUB, documentos e texto colado em áudio de som natural, para você ouvir em vez de ler. Funciona com o TalkBack e reproduz de 0,5x a 2x de velocidade.
 
 Feito para:
 • Pessoas com dislexia que absorvem melhor ouvindo
@@ -12,7 +12,6 @@ Feito para:
 Adicione o que você quer ouvir
 • Cole um link da web e ouça o artigo
 • Abra arquivos PDF, EPUB, DOCX e TXT do celular
-• Importe e-mails do Gmail (você entra com o Google)
 • Cole ou digite texto, ou importe o que acabou de copiar
 • Selecione texto em outro app e escolha Ler em voz alta, ou compartilhe um link ou arquivo com o ReadAloud
 
@@ -37,7 +36,7 @@ Reprodução inteligente
 • Widget na tela inicial para continuar o último artigo ou ler o que você copiou
 
 Como funciona:
-1. Adicione conteúdo por link, arquivo, e-mail, texto colado ou menu de compartilhamento
+1. Adicione conteúdo por link, arquivo, texto colado ou menu de compartilhamento
 2. Confira o idioma e escolha uma voz
 3. Toque em reproduzir e ouça onde quiser
 

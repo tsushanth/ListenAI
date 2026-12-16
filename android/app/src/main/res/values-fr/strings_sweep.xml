@@ -13,9 +13,6 @@
     <string name="import_err_import_epub">Échec de l\'importation de l\'EPUB</string>
     <string name="import_err_save_article">Échec de l\'enregistrement de l\'article</string>
     <string name="import_err_import_clipboard">Échec de l\'importation depuis le presse-papiers</string>
-    <string name="mail_err_start_signin">Échec du démarrage de la connexion à Gmail</string>
-    <string name="mail_err_signin_flow">Impossible de démarrer la connexion</string>
-    <string name="mail_err_fetch_email">Échec de la récupération de l\'e-mail</string>
     <string name="marketplace_sort_popular">Les plus populaires</string>
     <string name="marketplace_sort_newest">Les plus récentes</string>
     <string name="marketplace_sort_rating">Les mieux notées</string>
@@ -54,7 +51,6 @@
     <string name="rewards_error_claim">Échec de la réclamation des récompenses</string>
     <string name="rewards_minutes_format">%1$.1f min</string>
     <string name="rewards_minutes_earned_format">+%1$.2f min</string>
-    <string name="dismiss">Fermer</string>
     <string name="tts_notif_channel_name">Notifications TTS</string>
     <string name="tts_notif_channel_description">Notifications lorsque la génération audio est terminée</string>
     <string name="tts_notif_ready_title">Audio prêt</string>

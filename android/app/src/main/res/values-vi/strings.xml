@@ -19,8 +19,6 @@
     <string name="action_web_link_subtitle">Chuyển URL thành âm thanh</string>
     <string name="action_text">Nhập hoặc dán văn bản</string>
     <string name="action_text_subtitle">Nhập hoặc dán văn bản để nghe</string>
-    <string name="action_mail">Thư</string>
-    <string name="action_mail_subtitle">Nghe email dễ dàng</string>
 
     <!-- Library Screen -->
     <string name="library_title">Thư viện</string>
@@ -49,12 +47,6 @@
     <string name="settings_change_voice">Đổi giọng nói</string>
     <string name="settings_app_language">Ngôn ngữ ứng dụng</string>
     <string name="settings_request_feature">Yêu cầu tính năng</string>
-    <string name="settings_linked_accounts">Tài khoản liên kết</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Đồng bộ bài viết giữa các thiết bị</string>
-    <string name="settings_google_connected">Đã kết nối</string>
-    <string name="settings_connect">Kết nối</string>
-    <string name="settings_disconnect">Ngắt kết nối</string>
     <string name="settings_share">Chia sẻ</string>
     <string name="settings_share_app">Chia sẻ ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Giới thiệu ReadAloud AI cho bạn bè</string>
@@ -138,12 +130,9 @@
     <string name="library_empty_in_progress_description">Bắt đầu nghe để xem các mục đang nghe ở đây</string>
     <string name="library_empty_favorites_title">Không có yêu thích</string>
     <string name="library_empty_favorites_description">Đánh dấu bài viết là yêu thích để tìm nhanh</string>
-    <string name="library_empty_email_title">Không có email</string>
-    <string name="library_empty_email_description">Nhập email từ Gmail để nghe</string>
     <string name="library_empty_archived_title">Không có bài lưu trữ</string>
     <string name="library_empty_archived_description">Lưu trữ bài viết đã xong để giữ thư viện gọn gàng</string>
     <string name="library_add_content_button">Thêm nội dung</string>
-    <string name="filter_email">Email</string>
     <string name="remove_from_favorites">Xóa khỏi yêu thích</string>
     <string name="add_to_favorites">Thêm vào yêu thích</string>
     <string name="unarchive">Bỏ lưu trữ</string>
@@ -157,26 +146,8 @@
     <string name="feedback_button_negative">Không hẳn</string>
     <string name="feedback_button_positive">Có!</string>
 
-    <!-- Mail Import -->
-    <string name="mail_import_title">Gmail</string>
     <string name="back">Quay lại</string>
     <string name="refresh">Làm mới</string>
-    <string name="loading_emails">Đang tải email…</string>
-    <string name="load_more">Tải thêm</string>
-    <string name="loading_email">Đang tải email…</string>
-    <string name="no_subject">(Không có chủ đề)</string>
-    <string name="email_from_format">Từ: %s &lt;%s&gt;</string>
-    <string name="no_content">(Không có nội dung)</string>
-    <string name="email_import_button">Nhập &amp; Nghe</string>
-    <string name="gmail_connect_title">Kết nối Gmail</string>
-    <string name="gmail_connect_description">Đăng nhập bằng Google để nhập và nghe email của bạn</string>
-    <string name="gmail_signin_button">Đăng nhập bằng Google</string>
-    <string name="gmail_privacy_notice">Chúng tôi chỉ yêu cầu quyền đọc email. Dữ liệu của bạn luôn riêng tư.</string>
-    <string name="mail_search_placeholder">Tìm trong thư</string>
-    <string name="no_emails_found">Không tìm thấy email</string>
-    <string name="no_emails_search_suggestion">Thử từ khóa tìm kiếm khác</string>
-    <string name="clear_search">Xóa tìm kiếm</string>
-    <string name="inbox_empty">Hộp thư đến của bạn có vẻ trống</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">Chợ giọng nói</string>
@@ -588,7 +559,7 @@
     <plurals name="incoming_source_text">
         <item quantity="other">Văn bản, %1$d từ</item>
     </plurals>
-    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
     <string name="srv_err_invalid_request">Không thể xử lý yêu cầu. Vui lòng thử lại.</string>
     <string name="srv_err_text_too_long">Văn bản này quá dài so với gói của bạn. Hãy thử văn bản ngắn hơn hoặc nâng cấp.</string>
     <string name="srv_err_sign_in">Vui lòng đăng nhập lại để tiếp tục.</string>
@@ -620,11 +591,6 @@
     <string name="tag_professional">Chuyên nghiệp</string>
     <string name="tag_casual">Thân mật</string>
     <string name="tag_storytelling">Kể chuyện</string>
-    <string name="gmail_err_not_signed_in">Chưa đăng nhập bằng Google</string>
-    <string name="gmail_err_unauthorized">Quyền truy cập Gmail chưa được cho phép</string>
-    <string name="gmail_err_fetch_failed">Không thể tải email</string>
-    <string name="gmail_err_invalid_response">Phản hồi không hợp lệ từ Gmail</string>
-    <string name="gmail_err_api">Lỗi Gmail: %1$s</string>
     <string name="model_dl_failed">Tải xuống thất bại. Hãy kiểm tra kết nối rồi thử lại.</string>
     <string name="system_tts_engine_name">Giọng ReadAloud AI</string>
     <string name="paywall_unavailable">Hiện không thể tải các gói. Hãy kiểm tra kết nối và thử lại.</string>

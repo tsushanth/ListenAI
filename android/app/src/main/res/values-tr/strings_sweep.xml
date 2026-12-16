@@ -13,9 +13,6 @@
     <string name="import_err_import_epub">EPUB içe aktarılamadı</string>
     <string name="import_err_save_article">Makale kaydedilemedi</string>
     <string name="import_err_import_clipboard">Panodan içe aktarılamadı</string>
-    <string name="mail_err_start_signin">Gmail girişi başlatılamadı</string>
-    <string name="mail_err_signin_flow">Giriş akışı başlatılamıyor</string>
-    <string name="mail_err_fetch_email">E-posta alınamadı</string>
     <string name="marketplace_sort_popular">En Popüler</string>
     <string name="marketplace_sort_newest">En Yeni</string>
     <string name="marketplace_sort_rating">En Yüksek Puanlı</string>
@@ -54,7 +51,6 @@
     <string name="rewards_error_claim">Ödüller alınamadı</string>
     <string name="rewards_minutes_format">%1$.1f dk</string>
     <string name="rewards_minutes_earned_format">+%1$.2f dk</string>
-    <string name="dismiss">Kapat</string>
     <string name="tts_notif_channel_name">TTS Bildirimleri</string>
     <string name="tts_notif_channel_description">Ses oluşturma tamamlandığında bildirimler</string>
     <string name="tts_notif_ready_title">Ses Hazır</string>

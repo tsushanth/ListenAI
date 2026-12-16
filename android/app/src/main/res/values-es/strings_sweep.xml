@@ -13,9 +13,6 @@
     <string name="import_err_import_epub">No se pudo importar el EPUB</string>
     <string name="import_err_save_article">No se pudo guardar el artículo</string>
     <string name="import_err_import_clipboard">No se pudo importar desde el portapapeles</string>
-    <string name="mail_err_start_signin">No se pudo iniciar sesión en Gmail</string>
-    <string name="mail_err_signin_flow">No se puede iniciar el proceso de inicio de sesión</string>
-    <string name="mail_err_fetch_email">No se pudo obtener el correo</string>
     <string name="marketplace_sort_popular">Más populares</string>
     <string name="marketplace_sort_newest">Más recientes</string>
     <string name="marketplace_sort_rating">Mejor valoradas</string>
@@ -54,7 +51,6 @@
     <string name="rewards_error_claim">No se pudieron reclamar las recompensas</string>
     <string name="rewards_minutes_format">%1$.1f min</string>
     <string name="rewards_minutes_earned_format">+%1$.2f min</string>
-    <string name="dismiss">Cerrar</string>
     <string name="tts_notif_channel_name">Notificaciones de TTS</string>
     <string name="tts_notif_channel_description">Notificaciones cuando termina de generarse el audio</string>
     <string name="tts_notif_ready_title">Audio listo</string>

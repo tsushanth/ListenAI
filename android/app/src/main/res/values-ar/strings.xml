@@ -19,8 +19,6 @@
     <string name="action_web_link_subtitle">حوّل الروابط إلى صوت</string>
     <string name="action_text">اكتب أو الصق نصًا</string>
     <string name="action_text_subtitle">أدخل أو الصق نصًا للاستماع</string>
-    <string name="action_mail">البريد</string>
-    <string name="action_mail_subtitle">استمع إلى رسائل البريد الإلكتروني بسهولة</string>
 
     <!-- Library Screen -->
     <string name="library_title">مكتبتي</string>
@@ -49,12 +47,6 @@
     <string name="settings_change_voice">تغيير الصوت</string>
     <string name="settings_app_language">لغة التطبيق</string>
     <string name="settings_request_feature">طلب ميزة</string>
-    <string name="settings_linked_accounts">الحسابات المرتبطة</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">مزامنة المقالات عبر الأجهزة</string>
-    <string name="settings_google_connected">متصل</string>
-    <string name="settings_connect">اتصال</string>
-    <string name="settings_disconnect">قطع الاتصال</string>
     <string name="settings_share">مشاركة</string>
     <string name="settings_share_app">شارك ReadAloud AI</string>
     <string name="settings_share_app_subtitle">أخبر أصدقاءك عن ReadAloud AI</string>
@@ -143,12 +135,9 @@
     <string name="library_empty_in_progress_description">ابدأ الاستماع لرؤية عناصرك قيد التقدم هنا</string>
     <string name="library_empty_favorites_title">لا توجد مفضلة</string>
     <string name="library_empty_favorites_description">ضع علامة على المقالات كمفضلة للعثور عليها بسرعة</string>
-    <string name="library_empty_email_title">لا توجد رسائل بريد</string>
-    <string name="library_empty_email_description">استورد رسائل البريد من Gmail للاستماع إليها</string>
     <string name="library_empty_archived_title">لا توجد مقالات مؤرشفة</string>
     <string name="library_empty_archived_description">أرشف المقالات التي أنهيتها للحفاظ على مكتبتك نظيفة</string>
     <string name="library_add_content_button">إضافة محتوى</string>
-    <string name="filter_email">البريد الإلكتروني</string>
     <string name="remove_from_favorites">إزالة من المفضلة</string>
     <string name="add_to_favorites">إضافة إلى المفضلة</string>
     <string name="unarchive">إلغاء الأرشفة</string>
@@ -162,26 +151,8 @@
     <string name="feedback_button_negative">ليس حقًا</string>
     <string name="feedback_button_positive">نعم!</string>
 
-    <!-- Mail Import -->
-    <string name="mail_import_title">Gmail</string>
     <string name="back">رجوع</string>
     <string name="refresh">تحديث</string>
-    <string name="loading_emails">جارٍ تحميل الرسائل…</string>
-    <string name="load_more">تحميل المزيد</string>
-    <string name="loading_email">جارٍ تحميل الرسالة…</string>
-    <string name="no_subject">(بدون موضوع)</string>
-    <string name="email_from_format">من: %s &lt;%s&gt;</string>
-    <string name="no_content">(لا يوجد محتوى)</string>
-    <string name="email_import_button">استيراد واستماع</string>
-    <string name="gmail_connect_title">ربط Gmail</string>
-    <string name="gmail_connect_description">سجّل الدخول بحساب Google لاستيراد رسائل البريد والاستماع إليها</string>
-    <string name="gmail_signin_button">تسجيل الدخول بحساب Google</string>
-    <string name="gmail_privacy_notice">نطلب فقط إذن القراءة لرسائلك. بياناتك تبقى خاصة.</string>
-    <string name="mail_search_placeholder">البحث في البريد</string>
-    <string name="no_emails_found">لم يتم العثور على رسائل</string>
-    <string name="no_emails_search_suggestion">جرّب مصطلح بحث مختلف</string>
-    <string name="clear_search">مسح البحث</string>
-    <string name="inbox_empty">يبدو أن صندوق الوارد فارغ</string>
 
     <!-- Voice Marketplace -->
     <string name="marketplace_title">سوق الأصوات</string>
@@ -603,7 +574,7 @@
         <item quantity="many">نص،%1$d كلمة</item>
         <item quantity="other">نص،%1$d كلمة</item>
     </plurals>
-    <!-- Server error codes, marketplace tags, Gmail errors (fix/localized-errors) -->
+    <!-- Server error codes, marketplace tags (fix/localized-errors) -->
     <string name="srv_err_invalid_request">تعذّرت معالجة الطلب. يرجى المحاولة مرة أخرى.</string>
     <string name="srv_err_text_too_long">هذا النص طويل جدًا لخطتك. جرّب نصًا أقصر أو قم بالترقية.</string>
     <string name="srv_err_sign_in">يرجى تسجيل الدخول مرة أخرى للمتابعة.</string>
@@ -635,11 +606,6 @@
     <string name="tag_professional">احترافي</string>
     <string name="tag_casual">غير رسمي</string>
     <string name="tag_storytelling">قصصي</string>
-    <string name="gmail_err_not_signed_in">لم تسجّل الدخول باستخدام Google</string>
-    <string name="gmail_err_unauthorized">الوصول إلى Gmail غير مصرّح به</string>
-    <string name="gmail_err_fetch_failed">تعذّر جلب رسائل البريد الإلكتروني</string>
-    <string name="gmail_err_invalid_response">استجابة غير صالحة من Gmail</string>
-    <string name="gmail_err_api">خطأ في Gmail: %1$s</string>
     <string name="model_dl_failed">فشل التنزيل. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="system_tts_engine_name">أصوات ReadAloud AI</string>
     <string name="paywall_unavailable">تعذّر تحميل الخطط الآن. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
