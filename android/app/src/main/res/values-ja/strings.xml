@@ -663,4 +663,10 @@
     <string name="feedback_o_found_another_app">別のアプリを見つけた</string>
     <string name="feedback_o_not_needed">必要ない</string>
     <string name="feedback_o_privacy">プライバシー</string>
+    <string name="settings_linked_accounts">連携アカウント</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">メールを取り込んで聴く</string>
+    <string name="settings_google_connected">接続済み</string>
+    <string name="settings_connect">接続</string>
+    <string name="settings_disconnect">切断</string>
 </resources>

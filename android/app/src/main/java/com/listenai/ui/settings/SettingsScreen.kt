@@ -43,6 +43,7 @@ import com.kreativekoala.paywallkit.models.PaywallFeature
 import com.kreativekoala.paywallkit.models.PaywallTheme
 import com.kreativekoala.paywallkit.view.PaywallPreview
 import kotlinx.coroutines.launch
+import com.listenai.service.auth.GoogleAuthService
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
@@ -280,6 +281,11 @@ fun SettingsScreen(
                     subtitle = stringResource(currentLanguageRes),
                     onClick = { showLanguageDialog = true }
                 )
+            }
+
+            // Linked Accounts: Gmail for the Mail import (real state from GoogleAuthService)
+            SettingsSection(title = stringResource(R.string.settings_linked_accounts)) {
+                GmailConnectRow()
             }
 
             // Account Section: in-app account deletion (Google Play requirement)
@@ -1144,5 +1150,73 @@ private fun LifecycleDeleteRow() {
             },
             dismissButton = { TextButton(enabled = !busy, onClick = { confirm = false }) { Text(stringResource(R.string.lifecycle_delete_cancel)) } }
         )
+    }
+}
+
+
+/** Gmail for the Mail import. Shows the real connection state; Connect starts the same sign-in as the Mail screen. */
+@Composable
+private fun GmailConnectRow(authService: GoogleAuthService = koinInject()) {
+    val isConnected by authService.gmailConnected.collectAsState()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var isConnecting by remember { mutableStateOf(false) }
+    val connect: () -> Unit = {
+        val activity = context as? android.app.Activity
+        if (activity != null && !isConnecting) {
+            isConnecting = true
+            scope.launch {
+                val result = authService.startGmailOAuthFlow(activity)
+                isConnecting = false
+                if (result.isFailure) {
+                    android.widget.Toast.makeText(context, context.getString(R.string.mail_err_start_signin), android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+    val onClick: () -> Unit = { if (isConnected) authService.disconnectGmail() else connect() }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(enabled = !isConnecting, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(if (isConnected) Red.copy(alpha = 0.15f) else Blue.copy(alpha = 0.15f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Default.Email,
+                contentDescription = null,
+                tint = if (isConnected) Red else Blue,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(text = stringResource(R.string.settings_google), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+            Text(
+                text = stringResource(if (isConnected) R.string.settings_google_connected else R.string.settings_google_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Button(
+            onClick = onClick,
+            enabled = !isConnecting,
+            colors = ButtonDefaults.buttonColors(containerColor = if (isConnected) Red else Blue),
+            shape = RoundedCornerShape(8.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+        ) {
+            Text(
+                text = stringResource(if (isConnected) R.string.settings_disconnect else R.string.settings_connect),
+                style = MaterialTheme.typography.labelMedium
+            )
+        }
     }
 }

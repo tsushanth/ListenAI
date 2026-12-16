@@ -666,4 +666,10 @@
     <string name="feedback_o_found_another_app">Nakahanap ako ng ibang app</string>
     <string name="feedback_o_not_needed">Hindi ko ito kailangan</string>
     <string name="feedback_o_privacy">Privacy</string>
+    <string name="settings_linked_accounts">Mga Naka-link na Account</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Mag-import ng email at pakinggan ang mga ito</string>
+    <string name="settings_google_connected">Nakakonekta</string>
+    <string name="settings_connect">Ikonekta</string>
+    <string name="settings_disconnect">I-disconnect</string>
 </resources>

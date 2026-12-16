@@ -672,4 +672,10 @@
     <string name="feedback_o_found_another_app">Znalazłem(am) inną aplikację</string>
     <string name="feedback_o_not_needed">Nie potrzebuję jej</string>
     <string name="feedback_o_privacy">Prywatność</string>
+    <string name="settings_linked_accounts">Powiązane konta</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Importuj e-maile i słuchaj ich</string>
+    <string name="settings_google_connected">Połączono</string>
+    <string name="settings_connect">Połącz</string>
+    <string name="settings_disconnect">Rozłącz</string>
 </resources>

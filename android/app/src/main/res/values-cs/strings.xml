@@ -608,4 +608,10 @@
     <string name="feedback_o_found_another_app">Našel(la) jsem jinou aplikaci</string>
     <string name="feedback_o_not_needed">Nepotřebuji ji</string>
     <string name="feedback_o_privacy">Soukromí</string>
+    <string name="settings_linked_accounts">Propojené účty</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Importujte e-maily a poslouchejte je</string>
+    <string name="settings_google_connected">Připojeno</string>
+    <string name="settings_connect">Připojit</string>
+    <string name="settings_disconnect">Odpojit</string>
 </resources>
