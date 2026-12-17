@@ -27,9 +27,7 @@ const plans = [
   {
     name: 'Pro Yearly',
     price: '$27.99',
-    originalPrice: '$39.99',
     period: 'per year',
-    discount: '30% OFF',
     description: 'For people who listen a lot',
     features: [
       'No daily limit on the ReadAloud voice',
@@ -91,15 +89,7 @@ export default function Pricing() {
 
               <div className="text-center mb-6">
                 <h3 className="text-xl font-semibold text-white mb-2">{plan.name}</h3>
-                {plan.discount && (
-                  <span className="inline-block bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full mb-2">
-                    {plan.discount}
-                  </span>
-                )}
                 <div className="flex items-baseline justify-center space-x-2">
-                  {plan.originalPrice && (
-                    <span className="text-xl text-gray-500 line-through">{plan.originalPrice}</span>
-                  )}
                   <span className="text-4xl font-bold text-white">{plan.price}</span>
                 </div>
                 <span className="text-gray-400">/{plan.period}</span>
