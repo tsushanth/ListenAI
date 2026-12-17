@@ -41,9 +41,6 @@ import com.listenai.ui.theme.*
 import com.kreativekoala.crosspromokit.analytics.CrossPromoEvent
 import com.kreativekoala.crosspromokit.models.AppId
 import com.kreativekoala.crosspromokit.view.CrossPromoSection
-import com.kreativekoala.paywallkit.models.PaywallFeature
-import com.kreativekoala.paywallkit.models.PaywallTheme
-import com.kreativekoala.paywallkit.view.PaywallPreview
 import kotlinx.coroutines.launch
 import com.listenai.service.auth.GoogleAuthService
 import org.koin.androidx.compose.koinViewModel
@@ -69,8 +66,6 @@ fun SettingsScreen(
     var showSkipIntervalDialog by remember { mutableStateOf(false) }
     var showSleepTimerDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
-    var tapCount by remember { mutableIntStateOf(0) }
-    var showPaywallPreview by remember { mutableStateOf(false) }
 
     // Settings state from SettingsManager (persisted)
     val playbackSpeed by settingsManager.playbackSpeed.collectAsState()
@@ -138,23 +133,6 @@ fun SettingsScreen(
     val shareChooserTitle = stringResource(R.string.share_chooser_title)
     val feedbackEmailSubject = stringResource(R.string.feedback_email_subject)
 
-    if (showPaywallPreview) {
-        PaywallPreview(
-            appId = "readaloudai",
-            appName = "ReadAloud AI",
-            features = listOf(
-                PaywallFeature("\uD83D\uDD0A", "Unlimited Listening"),
-                PaywallFeature("\uD83C\uDFA4", "Premium Voices"),
-                PaywallFeature("\uD83D\uDCC4", "Any Document"),
-                PaywallFeature("⚡", "Speed Controls"),
-                PaywallFeature("\uD83D\uDCE5", "Offline Mode")
-            ),
-            theme = PaywallTheme(accent = Color(0xFF6C63FF), accent2 = Color(0xFF9C27B0)),
-            onDone = { showPaywallPreview = false }
-        )
-        return
-    }
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -165,7 +143,8 @@ fun SettingsScreen(
                     )
                 },
                 actions = {
-                    ProBadge()
+                    // Only for subscribers: ReadAloud is free, so a PRO badge for everyone would say nothing true.
+                    if (isPremium) ProBadge()
                 }
             )
         }
@@ -178,29 +157,6 @@ fun SettingsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            // Subscription Section
-            if (!isPremium) {
-                SettingsSection(title = stringResource(R.string.settings_subscription)) {
-                    SettingsRow(
-                        icon = Icons.Default.WorkspacePremium,
-                        iconColor = Purple,
-                        title = stringResource(R.string.settings_upgrade_to_pro),
-                        subtitle = stringResource(R.string.settings_upgrade_to_pro_subtitle),
-                        onClick = onNavigateToSubscription
-                    )
-                }
-            } else {
-                SettingsSection(title = stringResource(R.string.settings_subscription)) {
-                    SettingsRow(
-                        icon = Icons.Default.WorkspacePremium,
-                        iconColor = Green,
-                        title = stringResource(R.string.settings_readaloud_pro),
-                        subtitle = stringResource(R.string.settings_pro_member_subtitle),
-                        onClick = onNavigateToSubscription
-                    )
-                }
-            }
-
             // Preferences Section
             SettingsSection(title = stringResource(R.string.settings_preferences)) {
                 SettingsRow(
@@ -410,6 +366,18 @@ fun SettingsScreen(
                 )
             }
 
+            // Subscription: a plain row near the bottom, not a promo at the top. ReadAloud is free; Pro only removes the daily
+            // limit on the AI voice.
+            SettingsSection(title = stringResource(R.string.settings_subscription)) {
+                SettingsRow(
+                    icon = Icons.Default.WorkspacePremium,
+                    iconColor = if (isPremium) Green else Color.Gray,
+                    title = stringResource(if (isPremium) R.string.settings_readaloud_pro else R.string.settings_upgrade_to_pro),
+                    subtitle = stringResource(if (isPremium) R.string.settings_pro_member_subtitle else R.string.settings_upgrade_subtitle_limits),
+                    onClick = onNavigateToSubscription
+                )
+            }
+
             // About Section
             SettingsSection(title = stringResource(R.string.settings_about)) {
                 SettingsRow(
@@ -417,19 +385,8 @@ fun SettingsScreen(
                     iconColor = Blue,
                     title = stringResource(R.string.settings_version),
                     subtitle = "1.0.0",
-                    onClick = { tapCount++ }
+                    onClick = {}
                 )
-
-                if (tapCount >= 5) {
-                    Button(
-                        onClick = { showPaywallPreview = true },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp)
-                    ) {
-                        Text("Preview Paywalls")
-                    }
-                }
 
                 HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
 

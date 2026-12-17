@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">A kép betöltése nem sikerült: %1$s</string>
     <string name="player_generating_audio">Hang létrehozása…</string>
     <string name="promo_title">Tölts le, és hallgasd bármikor, bárhol</string>
-    <string name="promo_button">Próbáld ki ingyen</string>
     <string name="quick_actions_title">Mit szeretnél ma hallgatni?</string>
     <string name="action_document">Dokumentum</string>
     <string name="action_document_subtitle">Fájlok feltöltése a Drive-ról vagy az eszközről</string>
@@ -608,4 +607,6 @@
     <string name="settings_google_connected">Összekapcsolva</string>
     <string name="settings_connect">Kapcsolódás</string>
     <string name="settings_disconnect">Leválasztás</string>
+    <string name="free_limit_reached">Elérted a mai ingyenes korlátot. Válts nagyobb csomagra, vagy gyere vissza holnap.</string>
+    <string name="settings_upgrade_subtitle_limits">Nincs napi korlát az MI-hangra</string>
 </resources>

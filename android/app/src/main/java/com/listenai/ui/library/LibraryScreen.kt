@@ -67,7 +67,9 @@ fun LibraryScreen(
                     }
                 },
                 actions = {
-                    ProBadge()
+                    // Only for subscribers: ReadAloud is free, so a PRO badge for everyone would say nothing true.
+                    val isPremium by remember { com.listenai.service.billing.RevenueCatManager.getInstance() }.isPremium.collectAsState()
+                    if (isPremium) ProBadge()
                 }
             )
         },

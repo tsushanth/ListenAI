@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">Muat turun dan dengar bila-bila masa, di mana sahaja</string>
-    <string name="promo_button">Cuba percuma</string>
     <string name="quick_actions_title">Apa yang anda ingin dengar hari ini?</string>
     <string name="action_document">Dokumen</string>
     <string name="action_document_subtitle">Muat naik fail dari Drive atau peranti</string>
@@ -669,4 +668,6 @@
     <string name="settings_google_connected">Disambungkan</string>
     <string name="settings_connect">Sambung</string>
     <string name="settings_disconnect">Putuskan Sambungan</string>
+    <string name="free_limit_reached">Anda telah mencapai had percuma hari ini. Naik taraf atau kembali esok.</string>
+    <string name="settings_upgrade_subtitle_limits">Tiada had harian untuk suara AI</string>
 </resources>

@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">Скачайте и слушайте в любое время и в любом месте</string>
-    <string name="promo_button">Попробовать бесплатно</string>
     <string name="quick_actions_title">Что вы хотите послушать сегодня?</string>
     <string name="action_document">Документ</string>
     <string name="action_document_subtitle">Загрузите файлы с Drive или устройства</string>
@@ -678,4 +677,6 @@
     <string name="settings_google_connected">Подключено</string>
     <string name="settings_connect">Подключить</string>
     <string name="settings_disconnect">Отключить</string>
+    <string name="free_limit_reached">Вы достигли сегодняшнего бесплатного лимита. Оформите подписку или возвращайтесь завтра.</string>
+    <string name="settings_upgrade_subtitle_limits">Без дневного лимита на ИИ-голос</string>
 </resources>

@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">İndirin ve her zaman, her yerde dinleyin</string>
-    <string name="promo_button">Ücretsiz deneyin</string>
     <string name="quick_actions_title">Bugün ne dinlemek istiyorsunuz?</string>
     <string name="action_document">Belge</string>
     <string name="action_document_subtitle">Drive veya cihazdan dosya yükleyin</string>
@@ -672,4 +671,6 @@
     <string name="settings_google_connected">Bağlı</string>
     <string name="settings_connect">Bağlan</string>
     <string name="settings_disconnect">Bağlantıyı Kes</string>
+    <string name="free_limit_reached">Bugünkü ücretsiz sınıra ulaştın. Yükselt veya yarın tekrar gel.</string>
+    <string name="settings_upgrade_subtitle_limits">Yapay zeka sesinde günlük sınır yok</string>
 </resources>

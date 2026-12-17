@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">Tải xuống và nghe mọi lúc, mọi nơi</string>
-    <string name="promo_button">Dùng thử miễn phí</string>
     <string name="quick_actions_title">Hôm nay bạn muốn nghe gì?</string>
     <string name="action_document">Tài liệu</string>
     <string name="action_document_subtitle">Tải lên tệp từ Drive hoặc thiết bị</string>
@@ -669,4 +668,6 @@
     <string name="settings_google_connected">Đã kết nối</string>
     <string name="settings_connect">Kết nối</string>
     <string name="settings_disconnect">Ngắt kết nối</string>
+    <string name="free_limit_reached">Bạn đã dùng hết giới hạn miễn phí hôm nay. Nâng cấp hoặc quay lại vào ngày mai.</string>
+    <string name="settings_upgrade_subtitle_limits">Không giới hạn hằng ngày cho giọng AI</string>
 </resources>

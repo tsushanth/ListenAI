@@ -1,5 +1,6 @@
 package com.listenai.service.tts.chain
 
+import com.listenai.service.billing.FreeLimit
 import android.util.Log
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -47,6 +48,10 @@ class ReadAloudApiSource(
     private val nowMs: () -> Long = System::currentTimeMillis,
     /** Signed install token for the backend's per-install quota; null = the app sends none, as before. */
     private val installTokens: InstallTokens? = null,
+    /** True when the user has Pro: the authorize call then carries [FreeLimit.PRO_HEADER] and the server skips the free daily limit. */
+    private val isPro: () -> Boolean = { false },
+    /** Called when the server answers the free-limit 402 (the paywall offer); reading still falls back to the phone's voice. */
+    private val onFreeLimit: () -> Unit = {},
 ) : TtsSource {
 
     override val id = SourceId.API
@@ -179,11 +184,15 @@ class ReadAloudApiSource(
             // Same anonymous bearer the app has always sent here; the backend holds the platform key.
             .addHeader("Authorization", "Bearer ")
             .apply { installTokens?.ensure(http, backendBaseUrl)?.let { addHeader(InstallTokens.HEADER, it) } }
+            .apply { if (runCatching(isPro).getOrDefault(false)) addHeader(FreeLimit.PRO_HEADER, "1") }
             .build()
         try {
             http.newCall(req).execute().use { resp ->
                 val text = resp.body?.string().orEmpty()
-                if (!resp.isSuccessful) throw ApiFailureMapping.fromHttp(resp.code, resp.header("Retry-After"), isOnline())
+                if (!resp.isSuccessful) {
+                    if (FreeLimit.isFreeLimit(resp.code, text)) runCatching(onFreeLimit)
+                    throw ApiFailureMapping.fromHttp(resp.code, resp.header("Retry-After"), isOnline())
+                }
                 val j = JSONObject(text)
                 return Auth(j.getString("token"), j.getString("url"), alignment && j.optBoolean("alignment", false))
             }

@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">ダウンロードしていつでもどこでも聴こう</string>
-    <string name="promo_button">無料で試す</string>
     <string name="quick_actions_title">今日は何を聴きますか？</string>
     <string name="action_document">ドキュメント</string>
     <string name="action_document_subtitle">ドライブやデバイスからファイルをアップロード</string>
@@ -669,4 +668,6 @@
     <string name="settings_google_connected">接続済み</string>
     <string name="settings_connect">接続</string>
     <string name="settings_disconnect">切断</string>
+    <string name="free_limit_reached">本日の無料上限に達しました。アップグレードするか、明日またお試しください。</string>
+    <string name="settings_upgrade_subtitle_limits">AI音声の1日の上限なし</string>
 </resources>

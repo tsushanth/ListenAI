@@ -54,6 +54,8 @@ object TtsChainProvider {
             voiceFor = ::voiceFor,
             catalog = catalog,
             installTokens = InstallTokens(SharedPrefsInstallStore(app)),
+            isPro = { com.listenai.service.billing.RevenueCatManager.getInstance().isPremium.value },
+            onFreeLimit = { com.listenai.service.billing.FreeLimit.report() },
         )
         val system = SystemTtsSource(app, online)
         val onDevice = OnDeviceModelSource(app)

@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">Unduh dan dengarkan kapan saja, di mana saja</string>
-    <string name="promo_button">Coba gratis</string>
     <string name="quick_actions_title">Apa yang ingin Anda dengarkan hari ini?</string>
     <string name="action_document">Dokumen</string>
     <string name="action_document_subtitle">Unggah file dari Drive atau perangkat</string>
@@ -669,4 +668,6 @@
     <string name="settings_google_connected">Terhubung</string>
     <string name="settings_connect">Hubungkan</string>
     <string name="settings_disconnect">Putuskan</string>
+    <string name="free_limit_reached">Anda telah mencapai batas gratis hari ini. Upgrade atau kembali besok.</string>
+    <string name="settings_upgrade_subtitle_limits">Tanpa batas harian untuk suara AI</string>
 </resources>

@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">Не вдалося завантажити зображення: %1$s</string>
     <string name="player_generating_audio">Створення аудіо…</string>
     <string name="promo_title">Завантажуйте та слухайте будь-коли й будь-де</string>
-    <string name="promo_button">Спробувати безкоштовно</string>
     <string name="quick_actions_title">Що ви хочете послухати сьогодні?</string>
     <string name="action_document">Документ</string>
     <string name="action_document_subtitle">Завантажуйте файли з Диска або пристрою</string>
@@ -614,4 +613,6 @@
     <string name="settings_google_connected">Підключено</string>
     <string name="settings_connect">Підключити</string>
     <string name="settings_disconnect">Відключити</string>
+    <string name="free_limit_reached">Ви досягли сьогоднішнього безкоштовного ліміту. Оновіть план або поверніться завтра.</string>
+    <string name="settings_upgrade_subtitle_limits">Без денного ліміту на ШІ-голос</string>
 </resources>

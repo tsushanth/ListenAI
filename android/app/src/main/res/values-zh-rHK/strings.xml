@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">下載後隨時隨地收聽</string>
-    <string name="promo_button">免費試用</string>
     <string name="quick_actions_title">今天想聽什麼？</string>
     <string name="action_document">文檔</string>
     <string name="action_document_subtitle">從雲端硬盤或設備上傳文件</string>
@@ -669,4 +668,6 @@
     <string name="settings_google_connected">已連接</string>
     <string name="settings_connect">連接</string>
     <string name="settings_disconnect">斷開連接</string>
+    <string name="free_limit_reached">你已達到今日嘅免費上限。升級或者聽日再嚟。</string>
+    <string name="settings_upgrade_subtitle_limits">AI 語音冇每日上限</string>
 </resources>
