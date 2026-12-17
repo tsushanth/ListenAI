@@ -18,8 +18,8 @@
 
 ## Consumer app pricing
 Pro is subscribed to in the Android app (Google Play); web checkout for Pro is not open yet.
-- Free plan: about an hour a day with the ReadAloud voice, then unlimited listening with the phone's built-in voice; no ads; 10 AI voices, standard quality audio
-- Pro Yearly: $27.99/year — no daily limit on the ReadAloud voice, HD audio, voice cloning, PDF import
+- Free plan: about an hour a day with the ReadAloud voice, then unlimited listening with the phone's built-in voice; no ads; 10 AI voices, playback speed control, import from URL, PDFs and documents
+- Pro Yearly: $27.99/year — no daily limit on the ReadAloud voice; everything else is the same as Free
 
 ## Developer API — realtime streaming text-to-speech
 Two engines, ReadAloud Live and ReadAloud Studio, stream natural-sounding speech over WebSocket as it's generated.
