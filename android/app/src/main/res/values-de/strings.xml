@@ -673,4 +673,6 @@
     <string name="settings_disconnect">Trennen</string>
     <string name="free_limit_reached">Du hast das heutige kostenlose Limit erreicht. Upgrade oder komm morgen wieder.</string>
     <string name="settings_upgrade_subtitle_limits">Kein Tageslimit für die KI-Stimme</string>
+    <string name="speech_free_limit_message">Die heutige kostenlose ReadAloud-Stimme ist aufgebraucht, und diese Sprache braucht die ReadAloud-Stimme. Upgrade oder komm morgen wieder.</string>
+    <string name="speech_cloud_busy_message">Die ReadAloud-Stimme ist ausgelastet. Versuch es in einer Minute noch einmal.</string>
 </resources>

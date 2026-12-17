@@ -698,4 +698,6 @@
     <string name="settings_disconnect">Disconnect</string>
     <string name="free_limit_reached">You\'ve reached today\'s free limit. Upgrade or come back tomorrow.</string>
     <string name="settings_upgrade_subtitle_limits">No daily limit on the AI voice</string>
+    <string name="speech_free_limit_message">Today\'s free ReadAloud voice is used up, and this language needs the ReadAloud voice. Upgrade or come back tomorrow.</string>
+    <string name="speech_cloud_busy_message">The ReadAloud voice is busy. Try again in a minute.</string>
 </resources>

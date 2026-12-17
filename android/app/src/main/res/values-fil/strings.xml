@@ -673,4 +673,6 @@
     <string name="settings_disconnect">I-disconnect</string>
     <string name="free_limit_reached">Naabot mo na ang libreng limit ngayong araw. Mag-upgrade o bumalik bukas.</string>
     <string name="settings_upgrade_subtitle_limits">Walang pang-araw-araw na limit sa AI voice</string>
+    <string name="speech_free_limit_message">Naubos na ang libreng ReadAloud voice ngayong araw, at kailangan ng wikang ito ang ReadAloud voice. Mag-upgrade o bumalik bukas.</string>
+    <string name="speech_cloud_busy_message">Abala ang ReadAloud voice. Subukang muli pagkalipas ng isang minuto.</string>
 </resources>

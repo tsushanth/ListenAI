@@ -13,6 +13,8 @@ object SpeechUnavailableText {
         TTSError.SpeechUnavailable.Kind.NO_ENGINE -> R.string.speech_no_engine_message
         TTSError.SpeechUnavailable.Kind.OFFLINE -> R.string.speech_offline_message
         TTSError.SpeechUnavailable.Kind.BUSY -> R.string.speech_busy_message
+        TTSError.SpeechUnavailable.Kind.FREE_LIMIT -> R.string.speech_free_limit_message
+        TTSError.SpeechUnavailable.Kind.CLOUD_BUSY -> R.string.speech_cloud_busy_message
         TTSError.SpeechUnavailable.Kind.OTHER -> null
     }
 

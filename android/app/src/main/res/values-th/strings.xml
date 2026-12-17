@@ -670,4 +670,6 @@
     <string name="settings_disconnect">ยกเลิกการเชื่อมต่อ</string>
     <string name="free_limit_reached">คุณใช้ครบโควตาฟรีของวันนี้แล้ว อัปเกรดหรือกลับมาใหม่พรุ่งนี้</string>
     <string name="settings_upgrade_subtitle_limits">ไม่จำกัดรายวันสำหรับเสียง AI</string>
+    <string name="speech_free_limit_message">เสียง ReadAloud ฟรีของวันนี้หมดแล้ว และภาษานี้ต้องใช้เสียง ReadAloud อัปเกรดหรือกลับมาใหม่พรุ่งนี้</string>
+    <string name="speech_cloud_busy_message">เสียง ReadAloud ไม่ว่างในขณะนี้ ลองอีกครั้งในอีกหนึ่งนาที</string>
 </resources>

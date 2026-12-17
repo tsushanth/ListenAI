@@ -20,6 +20,8 @@ import java.time.ZoneOffset
  */
 object FreeLimit {
     const val PRO_HEADER = "X-ReadAloud-Pro"
+    /** Sent on every authorize: this build understands FREE_LIMIT_REACHED. The server enforces the free limit only when it is present. */
+    const val CAPABILITY_HEADER = "X-ReadAloud-Free-Limit"
     const val ERROR = "FREE_LIMIT_REACHED"
 
     /** True only for the free-limit 402; other 402s (the server's cost caps) keep their old meaning and show no paywall. */
@@ -31,6 +33,9 @@ object FreeLimit {
             false
         }
     }
+
+    /** How long to leave the ReadAloud voice alone after a free-limit answer: Retry-After (up to a day), else null (the chain's default). */
+    fun retryAfterMs(header: String?): Long? = header?.trim()?.toLongOrNull()?.takeIf { it in 1..86_400 }?.times(1000)
 
     /** The UTC day ("2026-12-16") of [nowMs]; the server's limit resets at 00:00 UTC, so the paywall's once-a-day does too. */
     fun utcDay(nowMs: Long): String = Instant.ofEpochMilli(nowMs).atOffset(ZoneOffset.UTC).toLocalDate().toString()

@@ -39,6 +39,9 @@ class LanguageAnalyticsTest {
         assertEquals("no_engine", ChainSynthesizer.voiceFallbackReason(TTSError.SpeechUnavailable.Kind.NO_ENGINE))
         assertEquals("offline", ChainSynthesizer.voiceFallbackReason(TTSError.SpeechUnavailable.Kind.OFFLINE))
         assertEquals("engine_error", ChainSynthesizer.voiceFallbackReason(TTSError.SpeechUnavailable.Kind.BUSY))
+        assertEquals("free_limit", ChainSynthesizer.voiceFallbackReason(TTSError.SpeechUnavailable.Kind.FREE_LIMIT))
+        assertEquals("free_limit", LanguageAnalytics.voiceFallback("ja", "free_limit")["reason"])
+        assertEquals("engine_error", ChainSynthesizer.voiceFallbackReason(TTSError.SpeechUnavailable.Kind.CLOUD_BUSY))
     }
 
     @Test fun `voice_source says cloud Spanish, cloud English, phone, device or none`() {

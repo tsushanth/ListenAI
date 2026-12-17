@@ -288,7 +288,7 @@ class TtsSourceChain(
         val ms = when (f.reason) {
             FallbackReason.UNSUPPORTED_LANGUAGE -> if (refused && lang != "en") config.cooldownUnsupportedMs else 0L
             FallbackReason.OFFLINE -> config.cooldownOfflineMs
-            FallbackReason.QUOTA -> f.retryAfterMs ?: config.cooldownQuotaMs
+            FallbackReason.QUOTA, FallbackReason.FREE_LIMIT -> f.retryAfterMs ?: config.cooldownQuotaMs
             FallbackReason.RATE_LIMITED -> f.retryAfterMs ?: config.cooldownRateLimitMs
             FallbackReason.TIMEOUT, FallbackReason.SERVER_ERROR, FallbackReason.UNKNOWN -> config.cooldownTransientMs
             // Missing engine, language data or model: not time-dependent, and the user may fix them any moment, so
@@ -296,7 +296,8 @@ class TtsSourceChain(
             else -> 0L
         }
         if (ms > 0) {
-            val wholeSource = f.reason == FallbackReason.OFFLINE || f.reason == FallbackReason.QUOTA || f.reason == FallbackReason.RATE_LIMITED
+            val wholeSource = f.reason == FallbackReason.OFFLINE || f.reason == FallbackReason.QUOTA ||
+                f.reason == FallbackReason.FREE_LIMIT || f.reason == FallbackReason.RATE_LIMITED
             val k = id to (if (wholeSource) ANY_LANGUAGE else lang)
             cooldownUntil[k] = nowMs() + ms; cooldownReasons[k] = f.reason
         }
@@ -308,9 +309,12 @@ class TtsSourceChain(
         val all = failures.values
         val lang = request.language.substringBefore('-').lowercase()
         return when {
-            // The cloud voice could read it but was busy, and the phone has no voice for the language: "try again in a moment" is the
-            // true answer (and it is what fixes it), not "install a voice".
-            failures[SourceId.API] == FallbackReason.RATE_LIMITED -> UserAction.TryLater
+            // Today's free ReadAloud voice is used up and the phone could not read it either: say that (Upgrade or come back
+            // tomorrow), not "install a voice" or "something went wrong".
+            failures[SourceId.API] == FallbackReason.FREE_LIMIT -> UserAction.FreeLimitReached
+            // The cloud voice could read it but stayed busy after the one wait, and the phone has no voice for the language:
+            // "try again in a minute" is the true answer (and it is what fixes it), not "install a voice".
+            failures[SourceId.API] == FallbackReason.RATE_LIMITED -> UserAction.CloudBusy
             FallbackReason.LANGUAGE_MISSING in all -> UserAction.InstallVoiceData(lang)
             failures[SourceId.SYSTEM] == FallbackReason.ENGINE_MISSING -> UserAction.InstallEngine
             FallbackReason.OFFLINE in all -> UserAction.CheckConnection

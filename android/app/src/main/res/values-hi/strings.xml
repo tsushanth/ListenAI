@@ -673,4 +673,6 @@
     <string name="settings_disconnect">डिस्कनेक्ट करें</string>
     <string name="free_limit_reached">आपने आज की मुफ़्त सीमा पूरी कर ली है। अपग्रेड करें या कल फिर आएँ।</string>
     <string name="settings_upgrade_subtitle_limits">AI आवाज़ पर कोई दैनिक सीमा नहीं</string>
+    <string name="speech_free_limit_message">आज की मुफ़्त ReadAloud आवाज़ खत्म हो गई है, और इस भाषा के लिए ReadAloud आवाज़ चाहिए। अपग्रेड करें या कल फिर आएँ।</string>
+    <string name="speech_cloud_busy_message">ReadAloud आवाज़ व्यस्त है। एक मिनट बाद फिर कोशिश करें।</string>
 </resources>

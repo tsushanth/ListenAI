@@ -609,4 +609,6 @@
     <string name="settings_disconnect">Katkaise yhteys</string>
     <string name="free_limit_reached">Olet saavuttanut tämän päivän ilmaisrajan. Päivitä tai palaa huomenna.</string>
     <string name="settings_upgrade_subtitle_limits">Ei päivittäistä rajaa tekoälyäänelle</string>
+    <string name="speech_free_limit_message">Tämän päivän ilmainen ReadAloud-ääni on käytetty, ja tämä kieli tarvitsee ReadAloud-äänen. Päivitä tai palaa huomenna.</string>
+    <string name="speech_cloud_busy_message">ReadAloud-ääni on varattu. Yritä uudelleen minuutin kuluttua.</string>
 </resources>

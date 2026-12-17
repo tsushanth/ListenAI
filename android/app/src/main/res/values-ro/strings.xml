@@ -612,4 +612,6 @@
     <string name="settings_disconnect">Deconectează</string>
     <string name="free_limit_reached">Ai atins limita gratuită de azi. Fă upgrade sau revino mâine.</string>
     <string name="settings_upgrade_subtitle_limits">Fără limită zilnică pentru vocea AI</string>
+    <string name="speech_free_limit_message">Vocea ReadAloud gratuită de azi s-a epuizat, iar această limbă are nevoie de vocea ReadAloud. Fă upgrade sau revino mâine.</string>
+    <string name="speech_cloud_busy_message">Vocea ReadAloud este ocupată. Încearcă din nou peste un minut.</string>
 </resources>

@@ -673,4 +673,6 @@
     <string name="settings_disconnect">Disconnetti</string>
     <string name="free_limit_reached">Hai raggiunto il limite gratuito di oggi. Passa a un piano superiore o torna domani.</string>
     <string name="settings_upgrade_subtitle_limits">Nessun limite giornaliero per la voce IA</string>
+    <string name="speech_free_limit_message">La voce ReadAloud gratuita di oggi è esaurita e questa lingua ha bisogno della voce ReadAloud. Passa a un piano superiore o torna domani.</string>
+    <string name="speech_cloud_busy_message">La voce ReadAloud è occupata. Riprova tra un minuto.</string>
 </resources>

@@ -609,4 +609,6 @@
     <string name="settings_disconnect">Αποσύνδεση</string>
     <string name="free_limit_reached">Έφτασες το σημερινό δωρεάν όριο. Αναβάθμισε ή έλα ξανά αύριο.</string>
     <string name="settings_upgrade_subtitle_limits">Χωρίς ημερήσιο όριο στη φωνή AI</string>
+    <string name="speech_free_limit_message">Η σημερινή δωρεάν φωνή ReadAloud εξαντλήθηκε και αυτή η γλώσσα χρειάζεται τη φωνή ReadAloud. Αναβάθμισε ή έλα ξανά αύριο.</string>
+    <string name="speech_cloud_busy_message">Η φωνή ReadAloud είναι απασχολημένη. Δοκίμασε ξανά σε ένα λεπτό.</string>
 </resources>

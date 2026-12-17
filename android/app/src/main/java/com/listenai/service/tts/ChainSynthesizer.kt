@@ -181,7 +181,8 @@ object ChainSynthesizer {
         TTSError.SpeechUnavailable.Kind.NO_VOICE_DATA -> "no_voice"
         TTSError.SpeechUnavailable.Kind.NO_ENGINE -> "no_engine"
         TTSError.SpeechUnavailable.Kind.OFFLINE -> "offline"
-        TTSError.SpeechUnavailable.Kind.BUSY, TTSError.SpeechUnavailable.Kind.OTHER -> "engine_error"
+        TTSError.SpeechUnavailable.Kind.FREE_LIMIT -> "free_limit"
+        TTSError.SpeechUnavailable.Kind.BUSY, TTSError.SpeechUnavailable.Kind.CLOUD_BUSY, TTSError.SpeechUnavailable.Kind.OTHER -> "engine_error"
     }
 
     internal fun speechUnavailable(e: NoSourceAvailableException): TTSError.SpeechUnavailable = when (val a = e.action) {
@@ -197,5 +198,11 @@ object ChainSynthesizer {
         UserAction.TryLater -> TTSError.SpeechUnavailable(
             "The voice service is busy right now. Please try again in a moment.",
             kind = TTSError.SpeechUnavailable.Kind.BUSY)
+        UserAction.FreeLimitReached -> TTSError.SpeechUnavailable(
+            "Today's free ReadAloud voice is used up, and this language needs the ReadAloud voice. Upgrade or come back tomorrow.",
+            kind = TTSError.SpeechUnavailable.Kind.FREE_LIMIT)
+        UserAction.CloudBusy -> TTSError.SpeechUnavailable(
+            "The ReadAloud voice is busy. Try again in a minute.",
+            kind = TTSError.SpeechUnavailable.Kind.CLOUD_BUSY)
     }
 }

@@ -615,4 +615,6 @@
     <string name="settings_disconnect">Odpojit</string>
     <string name="free_limit_reached">Dosáhli jste dnešního bezplatného limitu. Přejděte na vyšší verzi nebo se vraťte zítra.</string>
     <string name="settings_upgrade_subtitle_limits">Žádný denní limit pro hlas AI</string>
+    <string name="speech_free_limit_message">Dnešní bezplatný hlas ReadAloud je vyčerpán a tento jazyk hlas ReadAloud potřebuje. Přejděte na vyšší verzi nebo se vraťte zítra.</string>
+    <string name="speech_cloud_busy_message">Hlas ReadAloud je zaneprázdněný. Zkuste to znovu za minutu.</string>
 </resources>

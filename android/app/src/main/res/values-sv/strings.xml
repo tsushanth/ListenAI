@@ -609,4 +609,6 @@
     <string name="settings_disconnect">Koppla från</string>
     <string name="free_limit_reached">Du har nått dagens gratisgräns. Uppgradera eller kom tillbaka i morgon.</string>
     <string name="settings_upgrade_subtitle_limits">Ingen daglig gräns för AI-rösten</string>
+    <string name="speech_free_limit_message">Dagens gratis ReadAloud-röst är slut, och det här språket behöver ReadAloud-rösten. Uppgradera eller kom tillbaka i morgon.</string>
+    <string name="speech_cloud_busy_message">ReadAloud-rösten är upptagen. Försök igen om en minut.</string>
 </resources>
