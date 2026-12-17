@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import express from 'express';
 import type { AddressInfo } from 'node:net';
 import { createRealtimeTtsRouter } from '../../routes/realtimeTts.js';
+import { FreeLimit } from '../freeLimit.js';
 import { TtsQuota } from '../ttsQuota.js';
 import { CostGuard } from './guard.js';
 import { MemoryCostStore } from './store.js';
@@ -25,7 +26,7 @@ async function boot(o: Opts = {}) {
   const quota = new TtsQuota({ env: { TTS_ANON_AUTHORIZE_PER_MIN: '1000', TTS_USER_AUTHORIZE_PER_MIN: '1000', ...(o.legacyEnv ?? {}) }, log: () => undefined });
   const app = express();
   app.use(express.json());
-  app.use('/api/realtime-tts', createRealtimeTtsRouter(quota, { guard }));
+  app.use('/api/realtime-tts', createRealtimeTtsRouter(quota, { guard, freeLimit: new FreeLimit({ FREE_DAILY_SESSIONS: '0' }) }));
   const server = app.listen(0);
   return { store, base: `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/realtime-tts`, close: () => server.close() };
 }
