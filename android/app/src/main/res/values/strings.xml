@@ -50,7 +50,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">Download and listen anytime, anywhere</string>
-    <string name="promo_button">Try for free</string>
     <string name="quick_actions_title">What do you want to listen today?</string>
     <string name="action_document">Document</string>
     <string name="action_document_subtitle">Upload files from Drive or device</string>
@@ -697,4 +696,6 @@
     <string name="settings_google_connected">Connected</string>
     <string name="settings_connect">Connect</string>
     <string name="settings_disconnect">Disconnect</string>
+    <string name="free_limit_reached">You\'ve reached today\'s free limit. Upgrade or come back tomorrow.</string>
+    <string name="settings_upgrade_subtitle_limits">No daily limit on the AI voice</string>
 </resources>

@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">Imaginea nu a putut fi încărcată: %1$s</string>
     <string name="player_generating_audio">Se generează audio…</string>
     <string name="promo_title">Descarcă și ascultă oricând, oriunde</string>
-    <string name="promo_button">Încearcă gratuit</string>
     <string name="quick_actions_title">Ce vrei să asculți astăzi?</string>
     <string name="action_document">Document</string>
     <string name="action_document_subtitle">Încarcă fișiere din Drive sau de pe dispozitiv</string>
@@ -611,4 +610,6 @@
     <string name="settings_google_connected">Conectat</string>
     <string name="settings_connect">Conectează</string>
     <string name="settings_disconnect">Deconectează</string>
+    <string name="free_limit_reached">Ai atins limita gratuită de azi. Fă upgrade sau revino mâine.</string>
+    <string name="settings_upgrade_subtitle_limits">Fără limită zilnică pentru vocea AI</string>
 </resources>

@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">다운로드하고 언제 어디서나 들으세요</string>
-    <string name="promo_button">무료 체험</string>
     <string name="quick_actions_title">오늘 무엇을 듣고 싶으세요?</string>
     <string name="action_document">문서</string>
     <string name="action_document_subtitle">드라이브 또는 기기에서 파일 업로드</string>
@@ -669,4 +668,6 @@
     <string name="settings_google_connected">연결됨</string>
     <string name="settings_connect">연결</string>
     <string name="settings_disconnect">연결 해제</string>
+    <string name="free_limit_reached">오늘의 무료 한도에 도달했습니다. 업그레이드하거나 내일 다시 오세요.</string>
+    <string name="settings_upgrade_subtitle_limits">AI 음성 일일 한도 없음</string>
 </resources>

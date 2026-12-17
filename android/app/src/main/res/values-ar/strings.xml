@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">حمّل واستمع في أي وقت وأي مكان</string>
-    <string name="promo_button">جرّب مجانًا</string>
     <string name="quick_actions_title">ماذا تريد أن تستمع اليوم؟</string>
     <string name="action_document">مستند</string>
     <string name="action_document_subtitle">ارفع ملفات من Drive أو الجهاز</string>
@@ -684,4 +683,6 @@
     <string name="settings_google_connected">متصل</string>
     <string name="settings_connect">اتصال</string>
     <string name="settings_disconnect">قطع الاتصال</string>
+    <string name="free_limit_reached">لقد وصلت إلى الحد المجاني لهذا اليوم. قم بالترقية أو عد غدًا.</string>
+    <string name="settings_upgrade_subtitle_limits">بلا حد يومي للصوت الذكي</string>
 </resources>

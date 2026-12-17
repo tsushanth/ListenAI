@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">Kuvan lataaminen epäonnistui: %1$s</string>
     <string name="player_generating_audio">Luodaan ääntä…</string>
     <string name="promo_title">Lataa ja kuuntele milloin ja missä tahansa</string>
-    <string name="promo_button">Kokeile ilmaiseksi</string>
     <string name="quick_actions_title">Mitä haluat kuunnella tänään?</string>
     <string name="action_document">Asiakirja</string>
     <string name="action_document_subtitle">Lataa tiedostoja Drivesta tai laitteelta</string>
@@ -608,4 +607,6 @@
     <string name="settings_google_connected">Yhdistetty</string>
     <string name="settings_connect">Yhdistä</string>
     <string name="settings_disconnect">Katkaise yhteys</string>
+    <string name="free_limit_reached">Olet saavuttanut tämän päivän ilmaisrajan. Päivitä tai palaa huomenna.</string>
+    <string name="settings_upgrade_subtitle_limits">Ei päivittäistä rajaa tekoälyäänelle</string>
 </resources>

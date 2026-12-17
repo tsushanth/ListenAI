@@ -30,7 +30,8 @@ class HomeScreenTest {
         }
 
         composeTestRule.onNodeWithText("Download and listen anytime, anywhere").assertExists()
-        composeTestRule.onNodeWithText("Try for free").assertExists()
+        // No upgrade button on Home: the paywall appears only at the free daily limit.
+        composeTestRule.onNodeWithText("Try for free").assertDoesNotExist()
     }
 
     @Test
@@ -72,26 +73,6 @@ class HomeScreenTest {
         assert(tapped == expected.map { it.second }) {
             "Expected quick actions to report ${expected.map { it.second }}, got $tapped"
         }
-    }
-
-    @Test
-    fun tappingTryForFree_invokesSubscriptionCallback_notImportCallback() {
-        var subscriptionTapped = false
-        var importTapped = false
-
-        composeTestRule.setContent {
-            ListenAITheme {
-                HomeScreen(
-                    onNavigateToImport = { importTapped = true },
-                    onNavigateToSubscription = { subscriptionTapped = true }
-                )
-            }
-        }
-
-        composeTestRule.onNodeWithText("Try for free").performClick()
-
-        assert(subscriptionTapped) { "Try for free pill did not reach onNavigateToSubscription" }
-        assert(!importTapped) { "Try for free pill incorrectly fired onNavigateToImport" }
     }
 
     private val halfListened = Article(

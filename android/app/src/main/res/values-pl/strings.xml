@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">Pobierz i słuchaj w dowolnym czasie i miejscu</string>
-    <string name="promo_button">Wypróbuj za darmo</string>
     <string name="quick_actions_title">Czego chcesz dziś posłuchać?</string>
     <string name="action_document">Dokument</string>
     <string name="action_document_subtitle">Prześlij pliki z Dysku lub urządzenia</string>
@@ -678,4 +677,6 @@
     <string name="settings_google_connected">Połączono</string>
     <string name="settings_connect">Połącz</string>
     <string name="settings_disconnect">Rozłącz</string>
+    <string name="free_limit_reached">Osiągnięto dzisiejszy darmowy limit. Przejdź na wyższy plan lub wróć jutro.</string>
+    <string name="settings_upgrade_subtitle_limits">Bez dziennego limitu głosu AI</string>
 </resources>

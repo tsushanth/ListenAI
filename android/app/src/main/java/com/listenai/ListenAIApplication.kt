@@ -67,8 +67,6 @@ class ListenAIApplication : Application() {
             AnalyticsConsent.init(this)
             // Install lifecycle heartbeat + feedback prompts: inert unless the flag, endpoint, key and analytics opt-in are all present.
             com.listenai.service.lifecycle.LifecycleReporter.init(this)
-            // Pick up any server-side paywall tuning for the next start; never blocks launch.
-            Thread { com.listenai.service.PaywallRemoteConfig.refresh(this) }.start()
         }
 
         // Remote switch for the default speech source (GET /api/config -> tts.apiEnabled); both flavors.

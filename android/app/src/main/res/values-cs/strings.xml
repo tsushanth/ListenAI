@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">Obrázek se nepodařilo načíst: %1$s</string>
     <string name="player_generating_audio">Generování zvuku…</string>
     <string name="promo_title">Stahujte a poslouchejte kdykoli a kdekoli</string>
-    <string name="promo_button">Vyzkoušet zdarma</string>
     <string name="quick_actions_title">Co chcete dnes poslouchat?</string>
     <string name="action_document">Dokument</string>
     <string name="action_document_subtitle">Nahrát soubory z Disku nebo zařízení</string>
@@ -614,4 +613,6 @@
     <string name="settings_google_connected">Připojeno</string>
     <string name="settings_connect">Připojit</string>
     <string name="settings_disconnect">Odpojit</string>
+    <string name="free_limit_reached">Dosáhli jste dnešního bezplatného limitu. Přejděte na vyšší verzi nebo se vraťte zítra.</string>
+    <string name="settings_upgrade_subtitle_limits">Žádný denní limit pro hlas AI</string>
 </resources>

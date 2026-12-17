@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">Herunterladen und jederzeit und \u00fcberall anh\u00f6ren</string>
-    <string name="promo_button">Kostenlos testen</string>
     <string name="quick_actions_title">Was m\u00f6chtest du heute h\u00f6ren?</string>
     <string name="action_document">Dokument</string>
     <string name="action_document_subtitle">Dateien von Drive oder dem Ger\u00e4t hochladen</string>
@@ -672,4 +671,6 @@
     <string name="settings_google_connected">Verbunden</string>
     <string name="settings_connect">Verbinden</string>
     <string name="settings_disconnect">Trennen</string>
+    <string name="free_limit_reached">Du hast das heutige kostenlose Limit erreicht. Upgrade oder komm morgen wieder.</string>
+    <string name="settings_upgrade_subtitle_limits">Kein Tageslimit für die KI-Stimme</string>
 </resources>

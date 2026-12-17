@@ -155,7 +155,8 @@ class RevenueCatManager private constructor() : UpdatedCustomerInfoListener {
 
             if (current != null) {
                 _currentOffering.value = current
-                _packages.value = current.availablePackages
+                // Never offer a weekly plan, whatever the offering holds (the paywall also filters; see PaywallPackages).
+                _packages.value = current.availablePackages.filter { it.packageType != PackageType.WEEKLY }
                 Log.d(TAG, "Loaded ${current.availablePackages.size} packages from '${current.identifier}' offering")
 
                 current.availablePackages.forEach { pkg ->
@@ -261,10 +262,6 @@ class RevenueCatManager private constructor() : UpdatedCustomerInfoListener {
 
     // MARK: - Helper Methods
 
-    /** Get the weekly package */
-    val weeklyPackage: Package?
-        get() = _packages.value.find { it.packageType == PackageType.WEEKLY }
-
     /** Get the annual package */
     val annualPackage: Package?
         get() = _packages.value.find { it.packageType == PackageType.ANNUAL }
@@ -367,7 +364,7 @@ val Package.displayDescription: String
     get() = when (packageType) {
         PackageType.WEEKLY -> "Billed weekly"
         PackageType.MONTHLY -> "Billed monthly"
-        PackageType.ANNUAL -> "Best value - Save 90%"
+        PackageType.ANNUAL -> "Billed yearly"
         else -> product.description
     }
 

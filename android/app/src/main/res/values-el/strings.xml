@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">Δεν ήταν δυνατή η φόρτωση της εικόνας: %1$s</string>
     <string name="player_generating_audio">Δημιουργία ήχου…</string>
     <string name="promo_title">Κατεβάστε και ακούστε οποτεδήποτε, οπουδήποτε</string>
-    <string name="promo_button">Δοκιμάστε δωρεάν</string>
     <string name="quick_actions_title">Τι θέλετε να ακούσετε σήμερα;</string>
     <string name="action_document">Έγγραφο</string>
     <string name="action_document_subtitle">Ανεβάστε αρχεία από το Drive ή τη συσκευή</string>
@@ -608,4 +607,6 @@
     <string name="settings_google_connected">Συνδεδεμένο</string>
     <string name="settings_connect">Σύνδεση</string>
     <string name="settings_disconnect">Αποσύνδεση</string>
+    <string name="free_limit_reached">Έφτασες το σημερινό δωρεάν όριο. Αναβάθμισε ή έλα ξανά αύριο.</string>
+    <string name="settings_upgrade_subtitle_limits">Χωρίς ημερήσιο όριο στη φωνή AI</string>
 </resources>

@@ -38,7 +38,8 @@ class PurchaseOutcomesTest {
     @Test fun `every paywall reports the store's answer`() {
         val src = File("src/main/java/com/listenai")
         val paywalls = src.walkTopDown().filter { it.extension == "kt" && Regex("\\bPaywallView\\(").containsMatchIn(it.readText()) }.toList()
-        assertEquals(4, paywalls.size)
+        // One shared paywall (ReadAloudPaywall in SubscriptionScreen.kt) serves Settings and the free-limit offer.
+        assertEquals(1, paywalls.size)
         paywalls.forEach {
             assertTrue(it.name, "purchaseFromPaywall(" in it.readText())
             assertFalse(it.name, Regex("revenueCatManager\\.purchase\\(").containsMatchIn(it.readText()))

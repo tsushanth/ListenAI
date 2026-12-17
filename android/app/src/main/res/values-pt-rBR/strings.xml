@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">Baixe e ouça a qualquer hora, em qualquer lugar</string>
-    <string name="promo_button">Experimente grátis</string>
     <string name="quick_actions_title">O que você quer ouvir hoje?</string>
     <string name="action_document">Documento</string>
     <string name="action_document_subtitle">Envie arquivos do Drive ou do dispositivo</string>
@@ -672,4 +671,6 @@
     <string name="settings_google_connected">Conectado</string>
     <string name="settings_connect">Conectar</string>
     <string name="settings_disconnect">Desconectar</string>
+    <string name="free_limit_reached">Você atingiu o limite gratuito de hoje. Faça upgrade ou volte amanhã.</string>
+    <string name="settings_upgrade_subtitle_limits">Sem limite diário na voz de IA</string>
 </resources>

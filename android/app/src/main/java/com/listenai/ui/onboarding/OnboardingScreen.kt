@@ -45,14 +45,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.res.stringResource
 import com.listenai.R
 import com.listenai.data.models.VoicePreset
-import com.kreativekoala.paywallkit.models.PaywallFeature
-import com.kreativekoala.paywallkit.models.PaywallProduct
-import com.kreativekoala.paywallkit.models.PaywallTheme
-import com.kreativekoala.paywallkit.view.PaywallView
 import com.listenai.service.FirebaseAnalyticsHelper
-import com.listenai.service.billing.RevenueCatManager
 import com.listenai.ui.theme.*
-import com.revenuecat.purchases.PackageType
 
 // Theme colors for onboarding - Light mode
 private val WarmBackgroundLight = Color(0xFFFFF8E7)
@@ -143,12 +137,11 @@ fun OnboardingScreen(
                     OnboardingPage.OFFLINE_DOWNLOAD -> OfflineDownloadPage(
                         onContinue = advance
                     )
-                    OnboardingPage.PAYWALL -> PaywallPage(
-                        onComplete = {
-                            onboardingManager.completeOnboarding()
-                            onComplete()
-                        }
-                    )
+                    // No paywall in onboarding (the page is never shown); if it is ever reached, just finish.
+                    OnboardingPage.PAYWALL -> LaunchedEffect(Unit) {
+                        onboardingManager.completeOnboarding()
+                        onComplete()
+                    }
                 }
             }
 
@@ -910,85 +903,3 @@ private fun parseHexColor(hex: String): Color {
     }
 }
 
-// MARK: - Paywall Page
-
-@Composable
-private fun PaywallPage(
-    onComplete: () -> Unit
-) {
-    val context = LocalContext.current
-    val activity = context as? android.app.Activity
-    val revenueCatManager = remember { RevenueCatManager.getInstance() }
-    val isPremium by revenueCatManager.isPremium.collectAsState()
-    val packages by revenueCatManager.packages.collectAsState()
-    val wasPremiumOnOpen = remember { isPremium }
-    val scope = rememberCoroutineScope()
-
-    LaunchedEffect(isPremium) {
-        if (isPremium && !wasPremiumOnOpen) {
-            onComplete()
-        }
-    }
-
-    if (packages.isEmpty()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFF0A0A0F)),
-            contentAlignment = Alignment.Center
-        ) {
-            CircularProgressIndicator(color = Color(0xFF6C63FF))
-        }
-    } else {
-        // Only show packages PaywallKit can properly represent (skip 3-month, 6-month, etc.)
-        val supportedPackages = packages.filter { pkg ->
-            pkg.packageType in listOf(PackageType.WEEKLY, PackageType.MONTHLY, PackageType.ANNUAL)
-        }
-        val paywallProducts = supportedPackages.map { pkg ->
-            PaywallProduct(
-                id = pkg.product.id,
-                localizedPrice = pkg.product.price.formatted,
-                price = pkg.product.price.amountMicros / 1_000_000.0,
-                currencyCode = pkg.product.price.currencyCode,
-                trialDays = 3,
-                period = when (pkg.packageType) {
-                    PackageType.WEEKLY -> PaywallProduct.Period.WEEKLY
-                    PackageType.MONTHLY -> PaywallProduct.Period.MONTHLY
-                    PackageType.ANNUAL -> PaywallProduct.Period.YEARLY
-                    else -> PaywallProduct.Period.MONTHLY
-                }
-            )
-        }
-
-        val features = listOf(
-            PaywallFeature("\uD83D\uDD0A", "Unlimited Listening", "Listen without limits"),
-            PaywallFeature("\uD83C\uDF99\uFE0F", "Premium Voices", "Natural AI voices"),
-            PaywallFeature("\uD83D\uDCC4", "Any Document", "PDF, ePub, web pages"),
-            PaywallFeature("\u26A1", "Speed Controls", "Adjust playback speed"),
-            PaywallFeature("\uD83D\uDCE5", "Offline Mode", "Download for offline")
-        )
-
-        PaywallView(
-            appId = "readaloudai",
-            appName = "ReadAloud AI",
-            features = features,
-            products = paywallProducts,
-            theme = PaywallTheme(
-                accent = Color(0xFF6C63FF),
-                accent2 = Color(0xFF9C27B0)
-            ),
-            showWinback = true,
-            isDismissible = true,
-            onPurchase = { productId ->
-                val pkg = supportedPackages.firstOrNull { it.product.id == productId }
-                revenueCatManager.purchaseFromPaywall(activity, pkg)
-            },
-            onRestore = {
-                scope.launch {
-                    revenueCatManager.restorePurchases()
-                }
-            },
-            onDismiss = { onComplete() }
-        )
-    }
-}

@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">Det gick inte att läsa in bilden: %1$s</string>
     <string name="player_generating_audio">Skapar ljud…</string>
     <string name="promo_title">Ladda ned och lyssna när som helst, var som helst</string>
-    <string name="promo_button">Prova gratis</string>
     <string name="quick_actions_title">Vad vill du lyssna på i dag?</string>
     <string name="action_document">Dokument</string>
     <string name="action_document_subtitle">Ladda upp filer från Drive eller enheten</string>
@@ -608,4 +607,6 @@
     <string name="settings_google_connected">Ansluten</string>
     <string name="settings_connect">Anslut</string>
     <string name="settings_disconnect">Koppla från</string>
+    <string name="free_limit_reached">Du har nått dagens gratisgräns. Uppgradera eller kom tillbaka i morgon.</string>
+    <string name="settings_upgrade_subtitle_limits">Ingen daglig gräns för AI-rösten</string>
 </resources>
