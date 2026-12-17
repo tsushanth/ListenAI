@@ -25,9 +25,12 @@ const plans = [
     highlighted: false,
   },
   {
-    name: 'Pro Yearly',
-    price: '$27.99',
+    name: 'Pro',
+    price: '$79.99',
     period: 'per year',
+    // Google Play base plan prices in the US, read with the Play Developer API on 2026-12-17.
+    otherPrices: ['$14.99 per month', '$34.99 for 3 months', '$54.99 for 6 months'],
+    priceNote: 'US prices. Prices in your local currency in Google Play.',
     description: 'For people who listen a lot',
     features: [
       'No daily limit on the ReadAloud voice',
@@ -93,6 +96,10 @@ export default function Pricing() {
                   <span className="text-4xl font-bold text-white">{plan.price}</span>
                 </div>
                 <span className="text-gray-400">/{plan.period}</span>
+                {'otherPrices' in plan && plan.otherPrices && (
+                  <p className="text-gray-300 text-sm mt-2">or {plan.otherPrices.join(' · ')}</p>
+                )}
+                {'priceNote' in plan && plan.priceNote && <p className="text-gray-500 text-xs mt-1">{plan.priceNote}</p>}
                 <p className="text-gray-400 text-sm mt-2">{plan.description}</p>
               </div>
 
