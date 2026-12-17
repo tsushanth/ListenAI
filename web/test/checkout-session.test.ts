@@ -42,8 +42,8 @@ function fakeStripe(opts: { existing?: Record<string, any>; retrieveThrows?: boo
 const NOW = 1_800_000_000
 const base = { plan: 'pro_weekly' as const, priceId: 'price_weekly', appUrl: 'https://readaloudai.org', visitorId: 'v1', nowSeconds: NOW }
 
-test('parsePlan accepts only the two plans', () => {
-  assert.equal(parsePlan('pro_weekly'), 'pro_weekly')
+test('parsePlan accepts only the yearly plan (no weekly plan is offered)', () => {
+  assert.equal(parsePlan('pro_weekly'), null)
   assert.equal(parsePlan('pro_yearly'), 'pro_yearly')
   assert.equal(parsePlan('pro_monthly'), null)
   assert.equal(parsePlan(null), null)
