@@ -354,7 +354,7 @@ sealed class TTSError : Exception() {
     ) : TTSError() {
         override val message = userMessage
 
-        enum class Kind { NO_VOICE_DATA, NO_ENGINE, OFFLINE, BUSY, OTHER }
+        enum class Kind { NO_VOICE_DATA, NO_ENGINE, OFFLINE, BUSY, FREE_LIMIT, CLOUD_BUSY, OTHER }
     }
 
     /**

@@ -185,12 +185,17 @@ class ReadAloudApiSource(
             .addHeader("Authorization", "Bearer ")
             .apply { installTokens?.ensure(http, backendBaseUrl)?.let { addHeader(InstallTokens.HEADER, it) } }
             .apply { if (runCatching(isPro).getOrDefault(false)) addHeader(FreeLimit.PRO_HEADER, "1") }
+            // This build understands the free-limit answer; the server enforces the free limit only for clients that say so.
+            .addHeader(FreeLimit.CAPABILITY_HEADER, "1")
             .build()
         try {
             http.newCall(req).execute().use { resp ->
                 val text = resp.body?.string().orEmpty()
                 if (!resp.isSuccessful) {
-                    if (FreeLimit.isFreeLimit(resp.code, text)) runCatching(onFreeLimit)
+                    if (FreeLimit.isFreeLimit(resp.code, text)) {
+                        runCatching(onFreeLimit)
+                        throw SourceFailure(FallbackReason.FREE_LIMIT, FreeLimit.retryAfterMs(resp.header("Retry-After")), "402 free limit")
+                    }
                     throw ApiFailureMapping.fromHttp(resp.code, resp.header("Retry-After"), isOnline())
                 }
                 val j = JSONObject(text)

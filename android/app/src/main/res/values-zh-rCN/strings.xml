@@ -670,4 +670,6 @@
     <string name="settings_disconnect">断开连接</string>
     <string name="free_limit_reached">你已达到今天的免费上限。升级或明天再来。</string>
     <string name="settings_upgrade_subtitle_limits">AI 语音没有每日上限</string>
+    <string name="speech_free_limit_message">今天的免费 ReadAloud 语音已用完，而这种语言需要 ReadAloud 语音。升级或明天再来。</string>
+    <string name="speech_cloud_busy_message">ReadAloud 语音繁忙。请一分钟后再试。</string>
 </resources>

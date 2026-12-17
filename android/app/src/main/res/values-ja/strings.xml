@@ -670,4 +670,6 @@
     <string name="settings_disconnect">切断</string>
     <string name="free_limit_reached">本日の無料上限に達しました。アップグレードするか、明日またお試しください。</string>
     <string name="settings_upgrade_subtitle_limits">AI音声の1日の上限なし</string>
+    <string name="speech_free_limit_message">本日の無料 ReadAloud 音声は使い切りました。この言語には ReadAloud 音声が必要です。アップグレードするか、明日またお試しください。</string>
+    <string name="speech_cloud_busy_message">ReadAloud 音声が混み合っています。1分後にもう一度お試しください。</string>
 </resources>

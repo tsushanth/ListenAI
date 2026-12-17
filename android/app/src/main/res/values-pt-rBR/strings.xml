@@ -673,4 +673,6 @@
     <string name="settings_disconnect">Desconectar</string>
     <string name="free_limit_reached">Você atingiu o limite gratuito de hoje. Faça upgrade ou volte amanhã.</string>
     <string name="settings_upgrade_subtitle_limits">Sem limite diário na voz de IA</string>
+    <string name="speech_free_limit_message">A voz gratuita do ReadAloud de hoje acabou, e este idioma precisa da voz do ReadAloud. Faça upgrade ou volte amanhã.</string>
+    <string name="speech_cloud_busy_message">A voz do ReadAloud está ocupada. Tente de novo em um minuto.</string>
 </resources>

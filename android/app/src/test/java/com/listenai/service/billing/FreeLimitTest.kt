@@ -21,6 +21,15 @@ class FreeLimitTest {
         assertFalse(FreeLimit.isFreeLimit(402, null))
     }
 
+    @Test fun `free-limit Retry-After is honoured up to a day`() {
+        assertEquals(600_000L, FreeLimit.retryAfterMs("600"))
+        assertEquals(86_400_000L, FreeLimit.retryAfterMs("86400"))
+        assertNull(FreeLimit.retryAfterMs("86401"))
+        assertNull(FreeLimit.retryAfterMs("0"))
+        assertNull(FreeLimit.retryAfterMs("soon"))
+        assertNull(FreeLimit.retryAfterMs(null))
+    }
+
     @Test fun `days are UTC days`() {
         assertEquals("1970-01-01", FreeLimit.utcDay(0))
         assertEquals("1970-01-01", FreeLimit.utcDay(86_400_000L - 1))

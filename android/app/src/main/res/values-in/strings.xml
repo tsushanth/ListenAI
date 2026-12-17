@@ -670,4 +670,6 @@
     <string name="settings_disconnect">Putuskan</string>
     <string name="free_limit_reached">Anda telah mencapai batas gratis hari ini. Upgrade atau kembali besok.</string>
     <string name="settings_upgrade_subtitle_limits">Tanpa batas harian untuk suara AI</string>
+    <string name="speech_free_limit_message">Suara ReadAloud gratis hari ini sudah habis, dan bahasa ini memerlukan suara ReadAloud. Upgrade atau kembali besok.</string>
+    <string name="speech_cloud_busy_message">Suara ReadAloud sedang sibuk. Coba lagi dalam satu menit.</string>
 </resources>

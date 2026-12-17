@@ -673,4 +673,6 @@
     <string name="settings_disconnect">Bağlantıyı Kes</string>
     <string name="free_limit_reached">Bugünkü ücretsiz sınıra ulaştın. Yükselt veya yarın tekrar gel.</string>
     <string name="settings_upgrade_subtitle_limits">Yapay zeka sesinde günlük sınır yok</string>
+    <string name="speech_free_limit_message">Bugünkü ücretsiz ReadAloud sesi tükendi ve bu dil ReadAloud sesine ihtiyaç duyuyor. Yükselt veya yarın tekrar gel.</string>
+    <string name="speech_cloud_busy_message">ReadAloud sesi meşgul. Bir dakika sonra tekrar dene.</string>
 </resources>

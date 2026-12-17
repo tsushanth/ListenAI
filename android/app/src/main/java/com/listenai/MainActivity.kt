@@ -81,7 +81,8 @@ class MainActivity : AppCompatActivity() {
 
         val revenueCatManager = RevenueCatManager.getInstance()
         // No paywall at launch or in onboarding. It appears only when the server says a free user has used today's free
-        // cloud-voice sessions, at most once per UTC day; reading carries on with the phone's voice either way.
+        // cloud-voice sessions, at most once per UTC day. Reading carries on with the phone's voice when it has one for the
+        // language; otherwise the player says the free voice is used up (Upgrade or Back).
         lifecycleScope.launch {
             FreeLimit.hits.collect {
                 val ctx = this@MainActivity
@@ -89,6 +90,13 @@ class MainActivity : AppCompatActivity() {
                     FreeLimit.markShown(ctx)
                     showPaywall = true
                 }
+            }
+        }
+
+        // Once the user has Pro, forget the free-limit pause on the ReadAloud voice so the next read can use it at once.
+        lifecycleScope.launch {
+            revenueCatManager.isPremium.collect { premium ->
+                if (premium) runCatching { com.listenai.service.tts.chain.TtsChainProvider.get(this@MainActivity).inApp.resetCooldowns() }
             }
         }
 

@@ -670,4 +670,6 @@
     <string name="settings_disconnect">Ngắt kết nối</string>
     <string name="free_limit_reached">Bạn đã dùng hết giới hạn miễn phí hôm nay. Nâng cấp hoặc quay lại vào ngày mai.</string>
     <string name="settings_upgrade_subtitle_limits">Không giới hạn hằng ngày cho giọng AI</string>
+    <string name="speech_free_limit_message">Giọng ReadAloud miễn phí hôm nay đã dùng hết, và ngôn ngữ này cần giọng ReadAloud. Nâng cấp hoặc quay lại vào ngày mai.</string>
+    <string name="speech_cloud_busy_message">Giọng ReadAloud đang bận. Hãy thử lại sau một phút.</string>
 </resources>

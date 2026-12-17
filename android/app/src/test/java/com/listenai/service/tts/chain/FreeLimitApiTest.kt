@@ -23,15 +23,18 @@ class FreeLimitApiTest {
     private fun run(src: ReadAloudApiSource): Throwable? =
         try { kotlinx.coroutines.runBlocking { src.synthesize("Hello there.", TtsRequest("bella", "en-US")) }; null } catch (e: Throwable) { e }
 
-    @Test fun `the free-limit 402 reports a hit and still falls back as a quota failure`() {
+    @Test fun `the free-limit 402 reports a hit and falls back as a free-limit failure`() {
         server.enqueue(MockResponse().setResponseCode(402).setHeader("Retry-After", "600")
             .setBody("""{"error":"FREE_LIMIT_REACHED","code":"free_limit_daily","limit":20,"retryAfterSeconds":600}"""))
         server.start()
         val hits = intArrayOf(0)
         val e = run(source(pro = false, hits = hits))
         assertEquals(1, hits[0])
-        assertTrue(e is SourceFailure && e.reason == FallbackReason.QUOTA)
-        assertNull(server.takeRequest().getHeader(FreeLimit.PRO_HEADER))
+        assertTrue(e is SourceFailure && e.reason == FallbackReason.FREE_LIMIT)
+        assertEquals(600_000L, (e as SourceFailure).retryAfterMs)
+        val req = server.takeRequest()
+        assertNull(req.getHeader(FreeLimit.PRO_HEADER))
+        assertEquals("1", req.getHeader(FreeLimit.CAPABILITY_HEADER))
     }
 
     @Test fun `a cost-cap 402 shows no paywall`() {
@@ -47,6 +50,8 @@ class FreeLimitApiTest {
         server.enqueue(MockResponse().setResponseCode(402).setBody("""{"error":"QUOTA_EXCEEDED"}"""))
         server.start()
         run(source(pro = true, hits = intArrayOf(0)))
-        assertEquals("1", server.takeRequest().getHeader(FreeLimit.PRO_HEADER))
+        val req = server.takeRequest()
+        assertEquals("1", req.getHeader(FreeLimit.PRO_HEADER))
+        assertEquals("1", req.getHeader(FreeLimit.CAPABILITY_HEADER))
     }
 }

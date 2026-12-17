@@ -615,4 +615,6 @@
     <string name="settings_disconnect">Відключити</string>
     <string name="free_limit_reached">Ви досягли сьогоднішнього безкоштовного ліміту. Оновіть план або поверніться завтра.</string>
     <string name="settings_upgrade_subtitle_limits">Без денного ліміту на ШІ-голос</string>
+    <string name="speech_free_limit_message">Сьогоднішній безкоштовний голос ReadAloud вичерпано, а для цієї мови потрібен голос ReadAloud. Оновіть план або поверніться завтра.</string>
+    <string name="speech_cloud_busy_message">Голос ReadAloud зайнятий. Спробуйте ще раз за хвилину.</string>
 </resources>

@@ -58,7 +58,7 @@ class ReliabilityChainTest {
     }
 
     @Test fun `rate limited with a Retry-After beyond the wait limit is not waited for`() = runTest {
-        val api = RSource(SourceId.API) { throw SourceFailure(FallbackReason.RATE_LIMITED, retryAfterMs = 60_000) }
+        val api = RSource(SourceId.API) { throw SourceFailure(FallbackReason.RATE_LIMITED, retryAfterMs = 61_000) }
         val system = RSource(SourceId.SYSTEM, unavailable = { FallbackReason.LANGUAGE_MISSING })
         try {
             chain(api, system).speak("Una frase corta.", ES).toList()
@@ -69,16 +69,61 @@ class ReliabilityChainTest {
         }
     }
 
-    @Test fun `still rate limited after the one wait - ends with try-later and not install-a-voice`() = runTest {
+    @Test fun `still rate limited after the one wait - ends with the busy message and not install-a-voice`() = runTest {
         val api = RSource(SourceId.API) { throw SourceFailure(FallbackReason.RATE_LIMITED) }
         val system = RSource(SourceId.SYSTEM, unavailable = { FallbackReason.LANGUAGE_MISSING })
         try {
             chain(api, system).speak("Una frase corta.", ES).toList()
             fail("expected NoSourceAvailableException")
         } catch (e: NoSourceAvailableException) {
-            assertEquals(UserAction.TryLater, e.action)
+            assertEquals(UserAction.CloudBusy, e.action)
             assertEquals(2, api.calls.get())
         }
+    }
+
+    @Test fun `rate limited with a Retry-After of 60 s and no phone voice - waits for it, then retries the cloud once`() = runTest {
+        val api = RSource(SourceId.API) { call -> if (call == 1) throw SourceFailure(FallbackReason.RATE_LIMITED, retryAfterMs = 60_000) else audio() }
+        val system = RSource(SourceId.SYSTEM, unavailable = { FallbackReason.LANGUAGE_MISSING })
+        val out = chain(api, system).speak("Una frase corta.", ES).toList()
+        assertTrue(out.isNotEmpty() && out.all { it.source == SourceId.API })
+        assertTrue("waited the 60 s Retry-After, virtual time was $currentTime", currentTime >= 60_000)
+        assertEquals(2, api.calls.get())
+    }
+
+    @Test fun `free limit and no phone voice - ends with the free-limit message, not install-a-voice, and does not wait`() = runTest {
+        val api = RSource(SourceId.API) { throw SourceFailure(FallbackReason.FREE_LIMIT, retryAfterMs = 3_600_000) }
+        val system = RSource(SourceId.SYSTEM, unavailable = { FallbackReason.LANGUAGE_MISSING })
+        val c = chain(api, system)
+        try {
+            c.speak("日本語の短い文です。", TtsRequest("bella", "ja")).toList()
+            fail("expected NoSourceAvailableException")
+        } catch (e: NoSourceAvailableException) {
+            assertEquals(UserAction.FreeLimitReached, e.action)
+            assertEquals(1, api.calls.get())
+            assertTrue("no wait, virtual time $currentTime", currentTime < 6_000)
+        }
+        // The next read within the hour finds the cloud paused for the free limit and says the same, without asking it again.
+        try {
+            c.speak("もう一つの文です。", TtsRequest("bella", "ja")).toList()
+            fail("expected NoSourceAvailableException")
+        } catch (e: NoSourceAvailableException) {
+            assertEquals(UserAction.FreeLimitReached, e.action)
+            assertEquals(1, api.calls.get())
+        }
+    }
+
+    @Test fun `free limit with a phone voice for the language - the phone reads it`() = runTest {
+        val api = RSource(SourceId.API) { throw SourceFailure(FallbackReason.FREE_LIMIT) }
+        val system = RSource(SourceId.SYSTEM)
+        val out = chain(api, system).speak("Una frase corta.", ES).toList()
+        assertTrue(out.isNotEmpty() && out.all { it.source == SourceId.SYSTEM })
+    }
+
+    @Test fun `free limit and no engine at all - still the free-limit message`() {
+        val c = TtsSourceChain(sources = emptyMap(), order = { emptyList() })
+        assertEquals(UserAction.FreeLimitReached, c.actionFor(mapOf(SourceId.API to FallbackReason.FREE_LIMIT, SourceId.SYSTEM to FallbackReason.ENGINE_MISSING), ES))
+        assertEquals(UserAction.CloudBusy, c.actionFor(mapOf(SourceId.API to FallbackReason.RATE_LIMITED, SourceId.SYSTEM to FallbackReason.LANGUAGE_MISSING), ES))
+        assertEquals(UserAction.InstallVoiceData("es"), c.actionFor(mapOf(SourceId.API to FallbackReason.QUOTA, SourceId.SYSTEM to FallbackReason.LANGUAGE_MISSING), ES))
     }
 
     @Test fun `cloud refuses the language and the phone has no voice - asks to install voice data`() = runTest {

@@ -679,4 +679,6 @@
     <string name="settings_disconnect">Rozłącz</string>
     <string name="free_limit_reached">Osiągnięto dzisiejszy darmowy limit. Przejdź na wyższy plan lub wróć jutro.</string>
     <string name="settings_upgrade_subtitle_limits">Bez dziennego limitu głosu AI</string>
+    <string name="speech_free_limit_message">Dzisiejszy darmowy głos ReadAloud został wykorzystany, a ten język wymaga głosu ReadAloud. Przejdź na wyższy plan lub wróć jutro.</string>
+    <string name="speech_cloud_busy_message">Głos ReadAloud jest zajęty. Spróbuj ponownie za minutę.</string>
 </resources>

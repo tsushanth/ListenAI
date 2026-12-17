@@ -685,4 +685,6 @@
     <string name="settings_disconnect">قطع الاتصال</string>
     <string name="free_limit_reached">لقد وصلت إلى الحد المجاني لهذا اليوم. قم بالترقية أو عد غدًا.</string>
     <string name="settings_upgrade_subtitle_limits">بلا حد يومي للصوت الذكي</string>
+    <string name="speech_free_limit_message">نفد صوت ReadAloud المجاني لهذا اليوم، وهذه اللغة تحتاج إلى صوت ReadAloud. قم بالترقية أو عد غدًا.</string>
+    <string name="speech_cloud_busy_message">صوت ReadAloud مشغول. حاول مرة أخرى بعد دقيقة.</string>
 </resources>

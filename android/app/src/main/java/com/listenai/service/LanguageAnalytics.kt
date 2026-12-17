@@ -50,9 +50,9 @@ object LanguageAnalytics {
         "content_language" to code(language),
     )
 
-    private val FALLBACK_REASONS = setOf("no_voice", "no_engine", "offline", "engine_error")
+    private val FALLBACK_REASONS = setOf("no_voice", "no_engine", "offline", "engine_error", "free_limit")
 
-    /** A read ended with no usable voice. [reason] is one of no_voice, no_engine, offline, engine_error. */
+    /** A read ended with no usable voice. [reason] is one of no_voice, no_engine, offline, engine_error, free_limit. */
     fun voiceFallback(language: String?, reason: String): Map<String, String> = mapOf(
         "content_language" to code(language),
         "reason" to (if (reason in FALLBACK_REASONS) reason else "engine_error"),

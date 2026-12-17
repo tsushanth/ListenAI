@@ -673,4 +673,6 @@
     <string name="settings_disconnect">Verbreken</string>
     <string name="free_limit_reached">Je hebt de gratis limiet van vandaag bereikt. Upgrade of kom morgen terug.</string>
     <string name="settings_upgrade_subtitle_limits">Geen daglimiet voor de AI-stem</string>
+    <string name="speech_free_limit_message">De gratis ReadAloud-stem van vandaag is op, en deze taal heeft de ReadAloud-stem nodig. Upgrade of kom morgen terug.</string>
+    <string name="speech_cloud_busy_message">De ReadAloud-stem is bezet. Probeer het over een minuut opnieuw.</string>
 </resources>
