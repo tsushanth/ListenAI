@@ -465,10 +465,10 @@ test('POST /authorize: a free caller past FREE_DAILY_SESSIONS gets 402 FREE_LIMI
     upstreamCalls++;
     return { ok: true, status: 200, json: async () => ({ token: 't', url: 'wss://x/tts' }), text: async () => '' } as Response;
   }) as typeof fetch);
-  const { base, close } = await boot({}, new FreeLimit({ FREE_DAILY_SESSIONS: '2' }));
+  const { base, close } = await boot({ env: { TTS_ANON_AUTHORIZE_PER_MIN: '50' } }, new FreeLimit({ FREE_DAILY_SESSIONS: '2' }));
   const call = (headers: Record<string, string> = {}) => REAL_FETCH(`${base}/authorize`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', ...headers },
+    headers: { 'content-type': 'application/json', 'x-readaloud-free-limit': '1', ...headers },
     body: JSON.stringify({ engine: 'piper' }),
   });
   try {
@@ -483,6 +483,9 @@ test('POST /authorize: a free caller past FREE_DAILY_SESSIONS gets 402 FREE_LIMI
     assert.ok(Number(refused.headers.get('retry-after')) > 0);
     assert.equal(upstreamCalls, 2, 'a refused session never reaches the gateway');
     assert.equal((await call({ 'x-readaloud-pro': '1' })).status, 200);
+    // A client without the capability header (installed versions <= 114) is never refused by the free limit.
+    const old = await REAL_FETCH(`${base}/authorize`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ engine: 'piper' }) });
+    assert.equal(old.status, 200);
   } finally {
     close();
     restoreFetch();
@@ -497,7 +500,7 @@ test('POST /authorize: a failed upstream call gives the free-limit session back'
     ? { ok: true, status: 200, json: async () => ({ token: 't', url: 'wss://x/tts' }), text: async () => '' }
     : { ok: false, status: 500, json: async () => ({}), text: async () => 'boom' }) as Response) as typeof fetch);
   const { base, close } = await boot({}, new FreeLimit({ FREE_DAILY_SESSIONS: '1' }));
-  const call = () => REAL_FETCH(`${base}/authorize`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ engine: 'piper' }) });
+  const call = () => REAL_FETCH(`${base}/authorize`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-readaloud-free-limit': '1' }, body: JSON.stringify({ engine: 'piper' }) });
   try {
     assert.equal((await call()).status, 502);
     ok = true;

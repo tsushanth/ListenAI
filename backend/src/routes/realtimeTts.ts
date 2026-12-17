@@ -11,7 +11,7 @@ import { isTtsTestBypass, logTestBypassUsed } from '../lib/ttsTestBypass.js';
 import { costGuard as defaultGuard, type CostGuard, type Allow as CostAllow } from '../lib/cost/guard.js';
 import { resolveWho, type TokenVerifier } from '../lib/cost/identity.js';
 import { clientIp, legacyIp } from '../lib/cost/clientIp.js';
-import { defaultFreeLimit, isProClaim, type FreeLimit } from '../lib/freeLimit.js';
+import { defaultFreeLimit, freeLimitCapable, isProClaim, type FreeLimit } from '../lib/freeLimit.js';
 
 // SECURITY NOTE: this router is mounted (see index.ts) behind requireAuth, but requireAuth defaults
 // any request with a missing/invalid/empty bearer token to a shared "pro user" instead of rejecting
@@ -110,8 +110,10 @@ const router = Router();
     }
     // 3. The ReadAloud free limit (lib/freeLimit.ts): after FREE_DAILY_SESSIONS sessions in a UTC day a free caller gets 402
     //    FREE_LIMIT_REACHED, on which the app shows the paywall and reads on with the phone voice. Pro (X-ReadAloud-Pro: 1) skips it.
+    //    Only clients that can show the paywall send `X-ReadAloud-Free-Limit: 1` (Android 115+). Installed versions (<= 114) never
+    //    get this 402: they would only fall back to the phone voice, which has no voice for many languages ("no voice installed").
     let freeBucket: string | null = null;
-    if (!bypass) {
+    if (!bypass && freeLimitCapable(req.get('x-readaloud-free-limit'))) {
       const bucket = admission?.bucket ?? costAllow?.bucket ?? `ip:${legacyIp(req)}`;
       const fl = freeLimit.admit(bucket, isProClaim(req.get('x-readaloud-pro')));
       if (!fl.ok) {
