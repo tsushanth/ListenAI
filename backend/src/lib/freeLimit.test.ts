@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FreeLimit, freeDailySessions, isProClaim } from './freeLimit.js';
+import { FreeLimit, freeDailySessions, freeLimitCapable, isProClaim } from './freeLimit.js';
 import { getPaywallTuning, parsePaywallMode } from './paywallConfig.js';
 
 const DAY = 86_400_000;
@@ -54,4 +54,10 @@ test('paywall mode: limits/off push installed-app tuning to the maximum it accep
   assert.deepEqual(getPaywallTuning('limits'), { minOpensAfterFirstListen: 20, openLimitWithoutListen: 50, cooldownHours: 720 });
   assert.deepEqual(getPaywallTuning('off'), { minOpensAfterFirstListen: 20, openLimitWithoutListen: 50, cooldownHours: 720 });
   assert.deepEqual(getPaywallTuning('soft'), { minOpensAfterFirstListen: 2, openLimitWithoutListen: 3, cooldownHours: 24 });
+});
+
+test('freeLimitCapable accepts only "1"', () => {
+  assert.equal(freeLimitCapable('1'), true);
+  assert.equal(freeLimitCapable(undefined), false);
+  assert.equal(freeLimitCapable('yes'), false);
 });
