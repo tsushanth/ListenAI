@@ -11,9 +11,11 @@ const plans = [
     name: 'Free',
     price: '$0',
     period: 'forever',
-    description: 'Perfect for trying out ReadAloud',
+    description: 'Free for everyday listening',
     features: [
-      '5 articles per month',
+      'About an hour a day with the ReadAloud voice',
+      "Then keep listening with your phone's built-in voice",
+      'No ads',
       '10 AI voices',
       'Standard quality audio',
       'Basic speed control',
@@ -31,7 +33,7 @@ const plans = [
     discount: '30% OFF',
     description: 'For daily listeners who want more',
     features: [
-      'Unlimited articles',
+      'No daily limit on the ReadAloud voice',
       'Premium HD audio quality',
       'Voice cloning',
       'Import PDFs & documents',
