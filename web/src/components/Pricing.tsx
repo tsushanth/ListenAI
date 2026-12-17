@@ -24,42 +24,24 @@ const plans = [
     highlighted: false,
   },
   {
-    name: 'Pro Weekly',
-    price: '$5.59',
-    originalPrice: '$7.99',
-    period: 'per week',
+    name: 'Pro Yearly',
+    price: '$27.99',
+    originalPrice: '$39.99',
+    period: 'per year',
     discount: '30% OFF',
     description: 'For daily listeners who want more',
     features: [
       'Unlimited articles',
       'Premium HD audio quality',
-      'Voice cloning (up to 10)',
+      'Voice cloning',
       'Import PDFs & documents',
       'Speed control up to 2x',
       'Priority processing',
       'No ads',
     ],
     href: '/app',
-    checkoutPlan: 'pro_weekly' as const,
-    highlighted: true,
-  },
-  {
-    name: 'Pro Yearly',
-    price: '$27.99',
-    originalPrice: '$39.99',
-    period: 'per year',
-    discount: '30% OFF',
-    description: 'Best value - save even more',
-    features: [
-      'Everything in Pro Weekly',
-      'Unlimited voice clones',
-      'Priority support',
-      'Early access to new features',
-      'Save 90% vs weekly',
-    ],
-    href: '/app',
     checkoutPlan: 'pro_yearly' as const,
-    highlighted: false,
+    highlighted: true,
   },
 ]
 
@@ -90,7 +72,7 @@ export default function Pricing() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
           {plans.map((plan, index) => (
             <motion.div
               key={plan.name}
