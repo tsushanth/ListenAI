@@ -57,6 +57,33 @@ class ReliabilityChainTest {
         assertTrue("waited the default 6 s once, virtual time was $currentTime", currentTime >= 6_000)
     }
 
+    @Test fun `cloud failed the last read and no phone voice - the next read asks the cloud again instead of failing unasked`() = runTest {
+        // A brief server error ends the first read (nothing else can speak); the cloud is fine again right after.
+        val api = RSource(SourceId.API) { call -> if (call <= 2) throw SourceFailure(FallbackReason.SERVER_ERROR) else audio() }
+        val system = RSource(SourceId.SYSTEM, unavailable = { FallbackReason.LANGUAGE_MISSING })
+        val c = chain(api, system)
+        try {
+            c.speak("Hello there.", TtsRequest("bella", "en")).toList()
+            fail("expected NoSourceAvailableException")
+        } catch (e: NoSourceAvailableException) {
+            assertEquals(FallbackReason.SERVER_ERROR, e.failures[SourceId.API])
+        }
+        // Within the cooldown: the cloud is the only voice, so it is asked again rather than skipped.
+        val out = c.speak("Hello again.", TtsRequest("bella", "en")).toList()
+        assertTrue(out.isNotEmpty() && out.all { it.source == SourceId.API })
+        assertEquals(3, api.calls.get())
+    }
+
+    @Test fun `cloud cooling down after a server error is still skipped when the phone can read`() = runTest {
+        val api = RSource(SourceId.API) { call -> if (call <= 2) throw SourceFailure(FallbackReason.SERVER_ERROR) else audio() }
+        val system = RSource(SourceId.SYSTEM)
+        val c = chain(api, system)
+        c.speak("Hello there.", TtsRequest("bella", "en")).toList()
+        val out = c.speak("Hello again.", TtsRequest("bella", "en")).toList()
+        assertTrue(out.all { it.source == SourceId.SYSTEM })
+        assertEquals(2, api.calls.get())
+    }
+
     @Test fun `rate limited with a Retry-After beyond the wait limit is not waited for`() = runTest {
         val api = RSource(SourceId.API) { throw SourceFailure(FallbackReason.RATE_LIMITED, retryAfterMs = 61_000) }
         val system = RSource(SourceId.SYSTEM, unavailable = { FallbackReason.LANGUAGE_MISSING })
