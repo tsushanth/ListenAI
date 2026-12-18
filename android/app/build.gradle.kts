@@ -18,6 +18,19 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(keystorePropertiesFile.inputStream())
 }
 
+// Install lifecycle endpoint and per-app ingest key (see defaultConfig). The key never goes in the repo.
+val lifecycleBaseUrl = (project.findProperty("lifecycleBaseUrl") as String?)
+    ?: "https://shufmkocfnjnlwshqrue.supabase.co/functions/v1/lifecycle"
+val lifecycleAppKey = ((project.findProperty("lifecycleAppKey") ?: project.findProperty("readaloudLifecycleKey")) as String?).orEmpty()
+if (lifecycleAppKey.isBlank() &&
+    gradle.startParameter.taskNames.any { it.contains("ReaderRelease", ignoreCase = true) || it.endsWith("Release") && !it.contains("Voice", ignoreCase = true) }
+) {
+    throw GradleException(
+        "Reader release builds ship the install lifecycle ON and need its ingest key: add readaloudLifecycleKey to " +
+            "~/.gradle/gradle.properties (Keychain item LIFECYCLE_KEY_READALOUD) or pass -PlifecycleAppKey."
+    )
+}
+
 android {
     namespace = "com.listenai"
     compileSdk = 36
@@ -37,8 +50,8 @@ android {
         applicationId = "com.listenai"
         minSdk = 26
         targetSdk = 36
-        versionCode = 116
-        versionName = "2.15.3"
+        versionCode = 117
+        versionName = "2.15.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -51,12 +64,14 @@ android {
         // engine to speak (including what screen readers read aloud) must not leave the phone until there is an
         // explicit in-app opt-in. See docs/tts-sources.md. `-PttsEngineApiDefault=true` is for local benchmarks only.
         buildConfigField("boolean", "TTS_ENGINE_API_DEFAULT", (project.findProperty("ttsEngineApiDefault") as String?) ?: "false")
-        // Install lifecycle (daily heartbeat) and feedback prompts. OFF unless ALL of these hold: this flag (or the remote
-        // `lifecycle.enabled` from GET /api/config), a non-empty base URL and key, and the user's analytics opt-in.
-        // `-PlifecycleDefault=true -PlifecycleBaseUrl=https://<ref>.supabase.co/functions/v1/lifecycle -PlifecycleAppKey=<key>` for a test build.
-        buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "false")
-        buildConfigField("String", "LIFECYCLE_BASE_URL", "\"${(project.findProperty("lifecycleBaseUrl") as String?) ?: ""}\"")
-        buildConfigField("String", "LIFECYCLE_APP_KEY", "\"${(project.findProperty("lifecycleAppKey") as String?) ?: ""}\"")
+        // Install lifecycle (daily heartbeat) and feedback prompts. Runs only when ALL of these hold: the switch (local
+        // override, else the remote `lifecycle.enabled` from GET /api/config, else LIFECYCLE_DEFAULT), a base URL and key,
+        // and the user's analytics opt-in. Owner 2026-12-18: ON in release builds (see buildTypes below); debug builds stay
+        // OFF unless built with `-PlifecycleDefault=true`, and then report their version as "<version>-debug".
+        // The endpoint is public. The per-app key is a write-only ingest key kept out of the repo:
+        // `readaloudLifecycleKey` in ~/.gradle/gradle.properties (or `-PlifecycleAppKey`). A release build without it fails.
+        buildConfigField("String", "LIFECYCLE_BASE_URL", "\"$lifecycleBaseUrl\"")
+        buildConfigField("String", "LIFECYCLE_APP_KEY", "\"$lifecycleAppKey\"")
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -127,9 +142,13 @@ android {
         release {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("release")
+            buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "true")
+            buildConfigField("String", "LIFECYCLE_VERSION", "\"${defaultConfig.versionName}\"")
         }
         debug {
             isMinifyEnabled = false
+            buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "false")
+            buildConfigField("String", "LIFECYCLE_VERSION", "\"${defaultConfig.versionName}-debug\"")
             // `-PsideBySide` installs the debug build next to the production app (com.listenai.debug / com.listenai.voice.debug)
             // instead of over it. Voice-flavor builds only: the reader flavor's google-services.json has no client for it.
             if (project.hasProperty("sideBySide")) applicationIdSuffix = ".debug"

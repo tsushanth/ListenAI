@@ -110,7 +110,7 @@ object FeedbackPrompts {
                 stores = AndroidSignalStores.create(c),
                 transport = Transports.create(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY),
                 installId = { LifecycleReporter.installId() ?: java.util.UUID.randomUUID().toString() },
-                device = DeviceInfo(appVersion = BuildConfig.VERSION_NAME, osSdk = Build.VERSION.SDK_INT, locale = java.util.Locale.getDefault().toLanguageTag()),
+                device = DeviceInfo(appVersion = BuildConfig.LIFECYCLE_VERSION, osSdk = Build.VERSION.SDK_INT, locale = java.util.Locale.getDefault().toLanguageTag()),
                 host = ReadAloudSignals.busyWhenPlaying { playing },
             ).also { signals = it }
         }
