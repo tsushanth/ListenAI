@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { APP_PRIVACY_TEXT, posthogEnabled } from '@/lib/analytics/appPosthog'
 
 export default function PrivacyPage() {
   return (
@@ -294,6 +295,14 @@ export default function PrivacyPage() {
               long it was), how long the first audio took, how much audio played, and whether it finished or failed. The text you type is sent to our voice
               server to make the audio, but it is not included in these analytics records.
             </p>
+            {posthogEnabled() && (
+              <>
+                <h3 className="text-xl font-semibold text-white mt-6 mb-2">{APP_PRIVACY_TEXT.heading}</h3>
+                {APP_PRIVACY_TEXT.paragraphs.map((t, i) => (
+                  <p key={i} className="text-gray-300 mt-4">{t}</p>
+                ))}
+              </>
+            )}
           </section>
 
           <section className="mb-8">

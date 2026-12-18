@@ -18,12 +18,19 @@ export interface PageviewReq {
   purpose?: string | null // Purpose / Sec-Purpose / next-router-prefetch style headers, joined
 }
 
+/** The signed-in app, the admin page and the OAuth sign-in/consent steps: never counted as public page views. */
+export function isPrivateSurface(pathname: string): boolean {
+  return /^\/(app|admin|oauth)(\/|$)/.test(pathname)
+}
+
 /** True only for a human-looking GET that loads an HTML page (not assets, API calls, prefetches, bots or health checks). */
 export function shouldTrack(r: PageviewReq): boolean {
   if (r.method !== 'GET') return false
   if (!r.accept || !r.accept.includes('text/html')) return false
   if (/^\/(api|_next|favicon|robots|sitemap|\.well-known)/.test(r.pathname) || /\.[a-z0-9]{2,5}$/i.test(r.pathname)) return false
   if (r.purpose && /prefetch|prerender/i.test(r.purpose)) return false
+  // Signed-in and account pages are not site traffic: the app (/app/*) is measured by PostHog, /admin and the OAuth steps are not measured at all.
+  if (isPrivateSurface(r.pathname)) return false
   return !isBotUserAgent(r.userAgent)
 }
 
