@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.os.SystemClock
 import com.kreativekoala.ratingkit.RatingKit
+import com.kreativekoala.ratingkit.RatingPolicy
 import com.listenai.service.FirebaseAnalyticsHelper
 import com.listenai.service.playback.AudioPlaybackState
 import com.listenai.service.playback.AudioPlaybackStatus
@@ -14,10 +15,18 @@ import java.util.concurrent.TimeUnit
 
 /**
  * When ReadAloud asks for a Play review: after a success the user has seen (a listen that finished or went on for a
- * while, a cloned voice, a purchase), from a screen that stays, never while audio plays. Thresholds are RatingKit's
- * defaults. Reader flavor only: until [init] runs, everything here does nothing.
+ * while, a cloned voice, a purchase), from a screen that stays, never while audio plays. Reader flavor only: until [init]
+ * runs, everything here does nothing.
  */
 object ReviewAsk {
+    /**
+     * The first counted listen is the moment: no second listen or waiting day needed (MeetingMind's config, the one app whose
+     * asks reached Play). With RatingKit's defaults (2 moments, 2 days) no moment ever became eligible: every GA moment from
+     * 20 Nov to 17 Dec was the user's only listen, on install day, and a waiting success expires after 48 h, when the day
+     * gate would have opened. Caps stay: 3 asks per install, 30 then 60 days apart, nothing within 2 h of an error.
+     */
+    val CONFIG = RatingPolicy.Config(minMoments = 1, minDaysSinceFirstOpen = 0, gapsDays = listOf(30, 60))
+
     /** How long the screen must have been at rest before the ask. */
     const val SETTLE_MILLIS = 1_500L
 
@@ -29,7 +38,7 @@ object ReviewAsk {
         // rating_ask = requested, rating_flow = finished, rating_request_failed = failed. Counters and reasons only,
         // and dropped unless the user allowed analytics.
         RatingKit.setEventListener { FirebaseAnalyticsHelper.logRating(it.analyticsName, it.analyticsParams) }
-        RatingKit.init(context, appId = "readaloud")
+        RatingKit.init(context, appId = "readaloud", config = CONFIG)
         appContext = context.applicationContext
     }
 
