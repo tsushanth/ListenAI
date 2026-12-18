@@ -212,7 +212,7 @@ object LifecycleReporter {
         val info = try { c.packageManager.getPackageInfo(c.packageName, 0) } catch (e: PackageManager.NameNotFoundException) { null }
         val locale = Locale.getDefault()
         return DeviceFacts(
-            appVersion = BuildConfig.VERSION_NAME, versionCode = BuildConfig.VERSION_CODE, osSdk = Build.VERSION.SDK_INT,
+            appVersion = BuildConfig.LIFECYCLE_VERSION, versionCode = BuildConfig.VERSION_CODE, osSdk = Build.VERSION.SDK_INT,
             model = Build.MODEL ?: "", country = locale.country.takeIf { it.length == 2 }, lang = locale.language.takeIf { it.length in 2..3 },
             installedDay = info?.firstInstallTime?.takeIf { it > 0 }?.let { epochDay(it) },
             basis = storedBasis() ?: ConsentBasis.ALLOW,
