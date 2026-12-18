@@ -1,8 +1,6 @@
 package com.listenai.ui.subscription
 
 import android.app.Activity
-import android.content.Intent
-import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,7 +25,7 @@ import com.kreativekoala.paywallkit.models.PaywallTheme
 import com.kreativekoala.paywallkit.view.PaywallView
 import com.listenai.service.billing.PaywallPackages
 import com.listenai.service.billing.RevenueCatManager
-import com.listenai.service.billing.hasFreeTrial
+import com.listenai.service.billing.freeTrialDays
 import kotlinx.coroutines.launch
 
 /** The paywall opened from Settings ("Upgrade"). */
@@ -73,7 +71,7 @@ fun ReadAloudPaywall(placement: String, message: String?, onDismiss: () -> Unit)
             localizedPrice = pkg.product.price.formatted,
             price = pkg.product.price.amountMicros / 1_000_000.0,
             currencyCode = pkg.product.price.currencyCode,
-            trialDays = if (pkg.hasFreeTrial) 3 else null,
+            trialDays = pkg.freeTrialDays,
             period = period
         )
     }
@@ -98,11 +96,6 @@ fun ReadAloudPaywall(placement: String, message: String?, onDismiss: () -> Unit)
             },
             onRestore = {
                 scope.launch { revenueCatManager.restorePurchases() }
-            },
-            onRedeemCode = {
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/redeem?code=promo-1month-free"))
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                try { activity?.startActivity(intent) } catch (_: Exception) {}
             },
             onDismiss = onDismiss
         )
