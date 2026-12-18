@@ -386,6 +386,16 @@
     <string name="player_more_options">Mai mult</string>
     <string name="player_skip_back_10">Salt înapoi cu 10 secunde</string>
     <string name="player_skip_forward_10">Salt înainte cu 10 secunde</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Salt înapoi cu %d secundă</item>
+        <item quantity="few">Salt înapoi cu %d secunde</item>
+        <item quantity="other">Salt înapoi cu %d de secunde</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Salt înainte cu %d secundă</item>
+        <item quantity="few">Salt înainte cu %d secunde</item>
+        <item quantity="other">Salt înainte cu %d de secunde</item>
+    </plurals>
     <string name="player_select_speed">Alege viteza</string>
     <string name="player_change_voice_button">Schimbă vocea</string>
     <string name="player_added_to_queue">Adăugat în coadă</string>

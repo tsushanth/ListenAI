@@ -448,6 +448,14 @@
     <string name="player_more_options">More</string>
     <string name="player_skip_back_10">Skip back 10 seconds</string>
     <string name="player_skip_forward_10">Skip forward 10 seconds</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Skip back %d second</item>
+        <item quantity="other">Skip back %d seconds</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Skip forward %d second</item>
+        <item quantity="other">Skip forward %d seconds</item>
+    </plurals>
     <string name="player_select_speed">Select speed</string>
     <string name="player_change_voice_button">Change voice</string>
     <string name="player_added_to_queue">Added to queue</string>

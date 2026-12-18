@@ -1,0 +1,29 @@
+{
+  "buildFiles": [
+    "/tmp/claude-501/s/731170133505/scratchpad/fix/ListenAI/android/app/src/voice/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/Users/sushanthtiruvaipati/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/private/tmp/claude-501/s/731170133505/scratchpad/fix/ListenAI/android/app/.cxx/Debug/496x3f6g/arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/Users/sushanthtiruvaipati/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/private/tmp/claude-501/s/731170133505/scratchpad/fix/ListenAI/android/app/.cxx/Debug/496x3f6g/arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "espeak_bridge::@6890427a1f51a3e7e1df": {
+      "artifactName": "espeak_bridge",
+      "abi": "arm64-v8a",
+      "output": "/tmp/claude-501/s/731170133505/scratchpad/fix/ListenAI/android/app/build/intermediates/cxx/Debug/496x3f6g/obj/arm64-v8a/libespeak_bridge.so",
+      "runtimeFiles": [
+        "/tmp/claude-501/s/731170133505/scratchpad/fix/ListenAI/android/app/src/voice/jniLibs/arm64-v8a/libespeak-ng.so"
+      ]
+    }
+  }
+}

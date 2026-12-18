@@ -386,6 +386,14 @@
     <string name="player_more_options">Lisää</string>
     <string name="player_skip_back_10">Ohita 10 sekuntia taaksepäin</string>
     <string name="player_skip_forward_10">Ohita 10 sekuntia eteenpäin</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Ohita %d sekunti taaksepäin</item>
+        <item quantity="other">Ohita %d sekuntia taaksepäin</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Ohita %d sekunti eteenpäin</item>
+        <item quantity="other">Ohita %d sekuntia eteenpäin</item>
+    </plurals>
     <string name="player_select_speed">Valitse nopeus</string>
     <string name="player_change_voice_button">Vaihda ääni</string>
     <string name="player_added_to_queue">Lisätty jonoon</string>

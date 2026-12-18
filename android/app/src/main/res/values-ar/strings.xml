@@ -403,6 +403,22 @@
     <string name="player_more_options">المزيد</string>
     <string name="player_skip_back_10">رجوع 10 ثوانٍ</string>
     <string name="player_skip_forward_10">تقديم 10 ثوانٍ</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="zero">رجوع %d ثانية</item>
+        <item quantity="one">رجوع %d ثانية</item>
+        <item quantity="two">رجوع %d ثانيتين</item>
+        <item quantity="few">رجوع %d ثوانٍ</item>
+        <item quantity="many">رجوع %d ثانية</item>
+        <item quantity="other">رجوع %d ثانية</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="zero">تقديم %d ثانية</item>
+        <item quantity="one">تقديم %d ثانية</item>
+        <item quantity="two">تقديم %d ثانيتين</item>
+        <item quantity="few">تقديم %d ثوانٍ</item>
+        <item quantity="many">تقديم %d ثانية</item>
+        <item quantity="other">تقديم %d ثانية</item>
+    </plurals>
     <string name="player_select_speed">اختيار السرعة</string>
     <string name="player_change_voice_button">تغيير الصوت</string>
     <string name="player_added_to_queue">تمت الإضافة إلى قائمة الانتظار</string>

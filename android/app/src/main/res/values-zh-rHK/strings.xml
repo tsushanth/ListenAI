@@ -398,6 +398,12 @@
     <string name="player_more_options">更多</string>
     <string name="player_skip_back_10">後退10秒</string>
     <string name="player_skip_forward_10">前進10秒</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="other">後退%d秒</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="other">前進%d秒</item>
+    </plurals>
     <string name="player_select_speed">選擇速度</string>
     <string name="player_change_voice_button">更改語音</string>
     <string name="player_added_to_queue">已添加到隊列</string>
