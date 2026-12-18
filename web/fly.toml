@@ -4,6 +4,10 @@ primary_region = "iad"
 [build]
   dockerfile = "Dockerfile"
 
+  [build.args]
+    # PostHog public project key (write-only, ships in the browser bundle anyway), signed-in pages only. Off: remove the next line.
+    NEXT_PUBLIC_POSTHOG_KEY = "phc_rusZvdY7jczUGJWzQh2dZneuHN3uEiueYTimkNvNQGLR" # gitleaks:allow
+
 [http_service]
   internal_port = 8080
   force_https = true
