@@ -9,6 +9,14 @@ One row per deployed component. Update it in the same change as every deploy. A 
 | Android app (`android/`, `com.listenai`, reader flavor) | Google Play production | 2.15.3 (116), completed 100% since 2026-12-18; see "Android 2.15.3 (116) 2026-12-18" below. Before: 2.15.2 (115) | AAB sha256 `53f72c03…5913` | clean worktree, tree equal to origin/main `63b45455` | tag `play/2.15.3-116` | 2026-12-18 |
 
 
+## Web v117 2026-12-18 17:58 UTC: PostHog on the signed-in /app pages switched on (#194)
+- What: PostHog only on `/app/*`, only with a `phc_` project key at build time; manual `$pageview`, identify by Supabase user id, no autocapture or recording; `before_send` drops the page title, replaces emails and strips tokens. Server-side Gaugemint no longer counts `/app`, `/admin`, `/oauth`.
+- `flyctl deploy -a readaloud-web --remote-only --build-arg NEXT_PUBLIC_POSTHOG_KEY=<public phc_ key, PostHog project 619676>` from a clean detached worktree of origin/main `21f65207` (`web/` tree `ad2ac6a3` identical). Image `registry.fly.io/readaloud-web:deployment-01MA54R04S68JB0MGHET7V2RG2`.
+- **The key is a build arg, not in fly.toml** (a test forbids `phc_` there and gitleaks flags it). A plain deploy from main ships PostHog OFF.
+- Verified live 17:59 UTC with a throwaway example.com account (session injected, headless Chrome): PostHog received `$identify` and 2 `$pageview` (`/app`, `/app/reader`), `app=readaloud`, no `title`. These carry `internal=false` (distinct id `d60b19a1-edba-448f-b45b-67ebd76d01ab`). Account deleted via `DELETE /api/account`. Web tests 374/374, `next build` ok.
+- claudevin deploy-notes listed #215/#216 (Android only); they do not ride this deploy, `agentctl deployed` not run.
+- Rollback: `flyctl deploy -a readaloud-web --image registry.fly.io/readaloud-web:deployment-01MA53MFGQRRPA1R4FDSCSPZTX` (v116).
+
 ## Backend v147 and web v116 2026-12-18 17:36 UTC: Fly HTTP health checks (#263)
 - What: `[[http_service.checks]]` GET, interval 30s, timeout 5s. Backend `/health` (grace 60s; the basic response in `src/index.ts`, dependency checks only with `?detailed=true`). Web `/` (grace 30s; no health route exists; the Gaugemint pageview middleware only counts requests that accept text/html from non-bot user agents, so the check is not counted).
 - `flyctl deploy --remote-only` for each from a clean detached worktree of origin/main `1d8580fe`. No code change under `backend/` or `web/` since v146 / v115 other than `fly.toml`. No secret change.
