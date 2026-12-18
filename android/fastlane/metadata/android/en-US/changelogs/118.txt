@@ -1,1 +1,1 @@
-Small fixes: more reliable reading with the ReadAloud voice when offline AI is switched on but not ready yet.
+Small behind-the-scenes improvements.
