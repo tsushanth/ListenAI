@@ -52,6 +52,8 @@ class SourceFailure(
     val retryAfterMs: Long? = null,
     message: String? = null,
     cause: Throwable? = null,
+    /** Short analytics code for why it was refused ([RefusalDetail]); null when there is none. */
+    val detail: String? = null,
 ) : Exception(message ?: reason.name, cause)
 
 class NoSourceAvailableException(
@@ -143,6 +145,8 @@ data class SessionReport(
     val audioMs: Long,
     val succeeded: Boolean,
     val language: String,
+    /** [SourceFailure.detail] of the first fallback (the server's refusal code), when the source gave one. */
+    val fallbackDetail: String? = null,
 )
 
 interface TtsTelemetry {

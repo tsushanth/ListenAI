@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import express from 'express';
 import type { AddressInfo } from 'node:net';
-import { ListenUsage, countListening, listenOutcome, pushListenTotals, type ListenDeps, type ListenRow } from './listenUsage.js';
+import { ListenUsage, countListening, listenOutcome, pushListenTotals, refusalReason, type ListenDeps, type ListenRow } from './listenUsage.js';
 
 const DAY = Date.UTC(2026, 10, 26, 12);
 const quiet = () => {};
@@ -81,5 +81,43 @@ test('the middleware counts what the authorize route and the limiters before it 
   }
   let got: ListenRow[] = [];
   await u.flush({ add: async (r) => { got = r; } });
-  assert.deepEqual(got.map((r) => [r.bucket, r.ok, r.refused]).sort(), [['-', 0, 1], ['id:zzzz', 1, 0]]);
+  assert.deepEqual(got.map((r) => [r.bucket, r.ok, r.refused]).sort(), [['id:zzzz', 1, 0], ['r:429', 0, 1]]);
+});
+
+test('refusal reason: status plus the cleaned error code, bounded for the bucket column', () => {
+  assert.equal(refusalReason(402, 'FREE_LIMIT_REACHED'), '402_free_limit_reached');
+  assert.equal(refusalReason(502, 'realtime-tts gateway unreachable'), '502_realtime_tts_gateway_unreachable');
+  assert.equal(refusalReason(429, undefined), '429');
+  assert.equal(refusalReason(400, { nested: true }), '400');
+  const long = refusalReason(503, 'X'.repeat(80));
+  assert.ok(long.length <= 36 && /^[a-z0-9_]+$/.test(long));
+  assert.ok(('r:' + long).length <= 40);
+});
+
+test('refused and failed requests are stored per reason; granted ones per install as before', async () => {
+  const u = new ListenUsage(() => DAY);
+  const app = express();
+  app.use('/api/realtime-tts', countListening(u), (req, res) => {
+    const s = String(req.query.s ?? '200');
+    if (s === '402') { res.status(402).json({ error: 'FREE_LIMIT_REACHED', message: 'x' }); return; }
+    if (s === '429') { res.status(429).send({ error: 'RATE_LIMITED', message: 'slow down' }); return; }
+    if (s === '502') { res.status(502).json({ error: 'realtime-tts authorize failed' }); return; }
+    res.locals.listenBucket = 'id:zzzz';
+    res.status(200).json({ token: 't', url: 'u' });
+  });
+  const server = app.listen(0);
+  try {
+    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/realtime-tts/authorize`;
+    for (const s of ['200', '402', '402', '429', '502']) await fetch(`${base}?s=${s}`, { method: 'POST' });
+  } finally {
+    server.close();
+  }
+  let got: ListenRow[] = [];
+  await u.flush({ add: async (r) => { got = r; } });
+  assert.deepEqual(got.map((r) => [r.bucket, r.ok, r.refused, r.failed]).sort(), [
+    ['id:zzzz', 1, 0, 0],
+    ['r:402_free_limit_reached', 0, 2, 0],
+    ['r:429_rate_limited', 0, 1, 0],
+    ['r:502_realtime_tts_authorize_failed', 0, 0, 1],
+  ]);
 });
