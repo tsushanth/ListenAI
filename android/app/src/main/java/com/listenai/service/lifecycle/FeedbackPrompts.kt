@@ -48,7 +48,28 @@ object FeedbackPrompts {
         val e = engine(context) ?: return
         e.onSessionStart()
         flushAsync()
-        if (daysAway != null && daysAway >= ReadAloudSignals.RETURN_AFTER_DAYS) request(ReadAloudSignals.TRIGGER_RETURN, FormFamily.RETURN, Origin.AUTOMATIC)
+        if (daysAway != null && daysAway >= ReadAloudSignals.RETURN_AFTER_DAYS) scheduleReturn(0)
+    }
+
+    // The kit refuses automatic prompts in the first 20 s of a session (and 10 s after a navigation, or while audio plays), so
+    // asking at cold start was always refused and the "welcome back" question could never appear. Wait for the quiet period,
+    // then retry every 10 s while the refusal is only about timing, for up to about 2.5 minutes of this session.
+    private val main by lazy { android.os.Handler(android.os.Looper.getMainLooper()) }
+    private const val RETURN_FIRST_DELAY_MS = 21_000L
+    private const val RETURN_RETRY_MS = 10_000L
+    private const val RETURN_MAX_ATTEMPTS = 14
+    private val RETRYABLE = setOf(
+        com.kreativekoala.usersignal.DenyReason.SESSION_QUIET, com.kreativekoala.usersignal.DenyReason.NAVIGATION_QUIET,
+        com.kreativekoala.usersignal.DenyReason.PERMISSION_QUIET, com.kreativekoala.usersignal.DenyReason.HOST_BUSY,
+        com.kreativekoala.usersignal.DenyReason.PROMPT_ACTIVE,
+    )
+
+    private fun scheduleReturn(attempt: Int) {
+        if (attempt >= RETURN_MAX_ATTEMPTS) return
+        main.postDelayed({
+            val r = if (uiVisible) request(ReadAloudSignals.TRIGGER_RETURN, FormFamily.RETURN, Origin.AUTOMATIC) else null
+            if (r == null || (r is PromptResult.Denied && r.reason in RETRYABLE)) scheduleReturn(attempt + 1)
+        }, if (attempt == 0) RETURN_FIRST_DELAY_MS else RETURN_RETRY_MS)
     }
 
     fun onNavigation() { signals?.onNavigation() }
@@ -72,28 +93,30 @@ object FeedbackPrompts {
     }
 
     /** The user tapped the Settings row. */
-    fun onSettingsRow() = request(ReadAloudSignals.TRIGGER_SETTINGS, FormFamily.EXIT, Origin.USER_REQUESTED)
+    fun onSettingsRow() { request(ReadAloudSignals.TRIGGER_SETTINGS, FormFamily.EXIT, Origin.USER_REQUESTED) }
 
     /** The account deletion finished and the user closed the confirmation. */
-    fun onAccountDeleted() = request(ReadAloudSignals.TRIGGER_DELETE, FormFamily.EXIT, Origin.USER_ACTION)
+    fun onAccountDeleted() { request(ReadAloudSignals.TRIGGER_DELETE, FormFamily.EXIT, Origin.USER_ACTION) }
 
     fun finished(handle: PromptHandle) {
         if (_pending.value === handle) _pending.value = null
         flushAsync()
     }
 
-    private fun request(trigger: String, family: FormFamily, origin: Origin) {
-        val e = signals ?: return
-        if (!LifecycleReporter.enabled) return
+    /** Returns the kit's answer, or null when nothing was asked (feature off, engine missing, or the kit threw). */
+    private fun request(trigger: String, family: FormFamily, origin: Origin): PromptResult? {
+        val e = signals ?: return null
+        if (!LifecycleReporter.enabled) return null
         val ctx = buildMap {
             LifecycleReporter.lastScreen()?.let { put("screen", it) }
             LifecycleReporter.lastError()?.let { put("error", it) }
         }
-        val r = try { e.requestPrompt(trigger, origin, family, PromptContext(ctx = ctx)) } catch (_: Throwable) { return }
+        val r = try { e.requestPrompt(trigger, origin, family, PromptContext(ctx = ctx)) } catch (_: Throwable) { return null }
         if (r is PromptResult.Granted) {
             _pending.value?.ignore()
             _pending.value = r.handle
         }
+        return r
     }
 
     private fun flushAsync() {
