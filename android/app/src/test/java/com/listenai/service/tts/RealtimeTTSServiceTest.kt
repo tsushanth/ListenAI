@@ -132,4 +132,13 @@ class RealtimeTTSServiceTest {
             )
         }
     }
+
+    @Test
+    fun `authorize sends the per-install id only when it is a valid one`() {
+        val id = "0b6f3a8e-1c2d-4e5f-8a9b-0c1d2e3f4a5b"
+        assertEquals(listOf("X-Install-Id" to id), RealtimeTTSService.installIdHeaders(id))
+        assertEquals(emptyList<Pair<String, String>>(), RealtimeTTSService.installIdHeaders(null))
+        assertEquals(emptyList<Pair<String, String>>(), RealtimeTTSService.installIdHeaders("not-an-id"))
+        assertEquals(emptyList<Pair<String, String>>(), RealtimeTTSService.installIdHeaders("00000000-0000-0000-0000-000000000000"))
+    }
 }
