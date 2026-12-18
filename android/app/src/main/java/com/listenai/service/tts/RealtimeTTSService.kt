@@ -59,11 +59,18 @@ class RealtimeTTSService(
     // MockWebServer instead of the real backend/gateway. Production call sites (TTSService.kt)
     // use the defaults, which reuse the real hosts below.
     private val backendBaseUrl: String = DEFAULT_BACKEND_BASE_URL,
-    private val gatewayBaseUrl: String = GATEWAY_BASE_URL
+    private val gatewayBaseUrl: String = GATEWAY_BASE_URL,
+    // The same random per-install id the speech source chain sends (chain/InstallId.kt, same file), so the backend's daily
+    // listening totals can tell installs apart on this older path too. Null = none (tests).
+    private val installId: () -> String? = { InstallIds.forContext(context) },
 ) : TTSService {
 
     companion object {
         private const val TAG = "RealtimeTTSService"
+
+        /** `X-Install-Id` when there is a valid id, else nothing (the call goes as before). */
+        internal fun installIdHeaders(id: String?): List<Pair<String, String>> =
+            if (id != null && com.listenai.service.tts.chain.InstallId.valid(id)) listOf(com.listenai.service.tts.chain.InstallId.HEADER to id) else emptyList()
 
         // Reuses ListenAIApplication.BACKEND_URL (same module, public companion const - already the
         // mechanism CloudTTSService/AuthService/etc. rely on) rather than duplicating the literal
@@ -232,6 +239,7 @@ class RealtimeTTSService(
             // Same auth CloudTTSService's requests to listenai-backend already send
             // (empty bearer token - backend defaults to pro user).
             .addHeader("Authorization", "Bearer ")
+            .apply { for ((name, value) in installIdHeaders(runCatching(installId).getOrNull())) addHeader(name, value) }
             .build()
 
         httpClient.newCall(request).execute().use { response ->
@@ -495,5 +503,16 @@ class RealtimeTTSService(
             estimatedCostUSD = 0.0,
             quotaImpact = null
         )
+    }
+}
+
+/** One [com.listenai.service.tts.chain.InstallId] per process for this path; the file is the one TtsChainProvider uses. */
+private object InstallIds {
+    @Volatile private var ids: com.listenai.service.tts.chain.InstallId? = null
+    fun forContext(context: Context): String? {
+        val current = ids ?: synchronized(this) {
+            ids ?: com.listenai.service.tts.chain.InstallId(File(context.applicationContext.noBackupFilesDir, "tts_install_id")).also { ids = it }
+        }
+        return current.get()
     }
 }
