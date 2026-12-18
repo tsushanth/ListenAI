@@ -111,10 +111,14 @@ test('the component is gated on the key, identifies by user id only and register
   assert.doesNotMatch(c, /startSessionRecording|capture_pageview: true|autocapture: true/)
 })
 
-test('the Dockerfile passes the key as an empty-by-default build argument, never a value', () => {
+test('the Dockerfile takes the key as an empty-by-default build argument; fly.toml passes only the public project key', () => {
   const d = read('Dockerfile')
   assert.match(d, /ARG NEXT_PUBLIC_POSTHOG_KEY=""/)
-  assert.doesNotMatch(d + read('fly.toml'), /phc_/)
+  assert.doesNotMatch(d, /phc_/)
+  // owner 2026-12-18: the public phc_ key lives in fly.toml [build.args], allowed for the secrets scan on that one line only
+  const keyLines = read('fly.toml').split('\n').filter((l) => /phc_/.test(l))
+  assert.equal(keyLines.length, 1)
+  assert.match(keyLines[0], /^\s*NEXT_PUBLIC_POSTHOG_KEY = "phc_[A-Za-z0-9]{20,80}" # gitleaks:allow$/)
 })
 
 test('privacy wording: shown only when PostHog is built in, names PostHog, plain statements', () => {
