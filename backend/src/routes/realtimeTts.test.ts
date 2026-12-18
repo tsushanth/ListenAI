@@ -512,3 +512,30 @@ test('POST /authorize: a failed upstream call gives the free-limit session back'
     delete process.env.REALTIME_TTS_API_KEY;
   }
 });
+
+test('POST /authorize: a verified bearer token sets the listening account id; no token or a bad one is never refused and sets none', async () => {
+  process.env.REALTIME_TTS_API_KEY = 'test-dedicated-key';
+  stubFetch((async () => ({ ok: true, status: 200, json: async () => ({ token: 't', url: 'wss://x/tts' }), text: async () => '' } as Response)) as typeof fetch);
+  const U = '3f2a9c1e-7b4d-4e8a-9c0f-1a2b3c4d5e6f';
+  const seen: Array<unknown> = [];
+  const app = express();
+  app.use(express.json());
+  app.use('/api/realtime-tts', (req, res, next) => { res.on('finish', () => seen.push([res.statusCode, res.locals.listenUserId])); next(); },
+    createRealtimeTtsRouter(new TtsQuota({ log: () => {} }), {
+      freeLimit: new FreeLimit({ FREE_DAILY_SESSIONS: '0' }),
+      verify: async (token) => { if (token === 'good') return { userId: U }; throw new Error('bad token'); },
+    }));
+  const server = app.listen(0);
+  try {
+    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/realtime-tts/authorize`;
+    for (const auth of ['Bearer good', 'Bearer expired', 'Bearer ', undefined]) {
+      const res = await REAL_FETCH(base, { method: 'POST', headers: { 'content-type': 'application/json', ...(auth !== undefined ? { authorization: auth } : {}) }, body: '{}' });
+      assert.equal(res.status, 200);
+    }
+  } finally {
+    server.close();
+    restoreFetch();
+    delete process.env.REALTIME_TTS_API_KEY;
+  }
+  assert.deepEqual(seen, [[200, U], [200, undefined], [200, undefined], [200, undefined]]);
+});

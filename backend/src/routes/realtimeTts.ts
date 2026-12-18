@@ -77,6 +77,9 @@ const router = Router();
       // 1. The cost guard (lib/cost): durable counters, identity the server verified (signed install token or a real access token),
       //    the real client address, daily dollar budgets and the kill switch. In report mode (default) it only counts and logs.
       const who = await resolveWho(req, { verify: deps.verify });
+      // Daily listening totals (lib/listenUsage.ts): a signed-in caller's account id, only when the server verified the token.
+      // No token or an invalid one: nothing is set and the row is install-only; the request is never refused for it.
+      if (who.kind === 'user') res.locals.listenUserId = who.id;
       const g = await guard.admit({ feature: 'authorize', who, ip: clientIp(req) });
       if (!g.ok) {
         res.set('Retry-After', String(g.retryAfterSeconds));

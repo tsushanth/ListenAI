@@ -76,6 +76,7 @@ test('deleteUserRows deletes only by the verified id: other users\' rows survive
     app_users: [{ id: A }, { id: B }],
     stt_key_settings: [{ subject: A }, { subject: 'key:abc' }],
     voice_reports: [{ reporter_user_id: A }, { reporter_user_id: B }],
+    listen_daily: [{ bucket: 'id:1', user_id: A }, { bucket: 'id:1', user_id: '' }, { bucket: 'id:2', user_id: B }],
   });
   const res = await createSupabaseAccountStore(k.db).deleteUserRows(A);
   assert.deepEqual(k.tables.tts_jobs, [{ id: 2, user_id: B }]);
@@ -83,6 +84,7 @@ test('deleteUserRows deletes only by the verified id: other users\' rows survive
   assert.deepEqual(k.tables.app_users, [{ id: B }]);
   assert.deepEqual(k.tables.stt_key_settings, [{ subject: 'key:abc' }]);
   assert.deepEqual(k.tables.voice_reports, [{ reporter_user_id: B }]);
+  assert.deepEqual(k.tables.listen_daily, [{ bucket: 'id:1', user_id: '' }, { bucket: 'id:2', user_id: B }]);
   assert.equal(k.deleteLog.length, USER_ROW_TARGETS.length);
   assert.ok(k.deleteLog.every((d) => d.value === A), 'no delete is keyed by anything but the user id');
   assert.equal(res.tablesTouched, USER_ROW_TARGETS.length);
