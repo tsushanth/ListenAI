@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">Не вдалося завантажити зображення: %1$s</string>
     <string name="player_generating_audio">Створення аудіо…</string>
     <string name="promo_title">Завантажуйте та слухайте будь-коли й будь-де</string>
-    <string name="promo_button">Спробувати безкоштовно</string>
     <string name="quick_actions_title">Що ви хочете послухати сьогодні?</string>
     <string name="action_document">Документ</string>
     <string name="action_document_subtitle">Завантажуйте файли з Диска або пристрою</string>
@@ -71,12 +70,6 @@
     <string name="settings_change_voice">Змінити голос</string>
     <string name="settings_app_language">Мова застосунку</string>
     <string name="settings_request_feature">Запропонувати функцію</string>
-    <string name="settings_linked_accounts">Пов’язані облікові записи</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Синхронізація статей між пристроями</string>
-    <string name="settings_google_connected">Підключено</string>
-    <string name="settings_connect">Підключити</string>
-    <string name="settings_disconnect">Відключити</string>
     <string name="settings_share">Поділитися</string>
     <string name="settings_share_app">Поділитися ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Розкажіть друзям про ReadAloud AI</string>
@@ -393,8 +386,18 @@
     <string name="player_more_options">Більше</string>
     <string name="player_skip_back_10">Назад на 10 секунд</string>
     <string name="player_skip_forward_10">Вперед на 10 секунд</string>
-    <string name="player_skip_back_seconds">Назад на %d секунд</string>
-    <string name="player_skip_forward_seconds">Вперед на %d секунд</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Назад на %d секунду</item>
+        <item quantity="few">Назад на %d секунди</item>
+        <item quantity="many">Назад на %d секунд</item>
+        <item quantity="other">Назад на %d секунди</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Вперед на %d секунду</item>
+        <item quantity="few">Вперед на %d секунди</item>
+        <item quantity="many">Вперед на %d секунд</item>
+        <item quantity="other">Вперед на %d секунди</item>
+    </plurals>
     <string name="player_select_speed">Вибрати швидкість</string>
     <string name="player_change_voice_button">Змінити голос</string>
     <string name="player_added_to_queue">Додано до черги</string>
@@ -616,4 +619,14 @@
     <string name="feedback_o_found_another_app">Я знайшов інший застосунок</string>
     <string name="feedback_o_not_needed">Він мені не потрібен</string>
     <string name="feedback_o_privacy">Конфіденційність</string>
+    <string name="settings_linked_accounts">Пов’язані облікові записи</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Імпортуйте листи й слухайте їх</string>
+    <string name="settings_google_connected">Підключено</string>
+    <string name="settings_connect">Підключити</string>
+    <string name="settings_disconnect">Відключити</string>
+    <string name="free_limit_reached">Ви досягли сьогоднішнього безкоштовного ліміту. Оновіть план або поверніться завтра.</string>
+    <string name="settings_upgrade_subtitle_limits">Без денного ліміту на ШІ-голос</string>
+    <string name="speech_free_limit_message">Сьогоднішній безкоштовний голос ReadAloud вичерпано, а для цієї мови потрібен голос ReadAloud. Оновіть план або поверніться завтра.</string>
+    <string name="speech_cloud_busy_message">Голос ReadAloud зайнятий. Спробуйте ще раз за хвилину.</string>
 </resources>

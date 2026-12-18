@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">Δεν ήταν δυνατή η φόρτωση της εικόνας: %1$s</string>
     <string name="player_generating_audio">Δημιουργία ήχου…</string>
     <string name="promo_title">Κατεβάστε και ακούστε οποτεδήποτε, οπουδήποτε</string>
-    <string name="promo_button">Δοκιμάστε δωρεάν</string>
     <string name="quick_actions_title">Τι θέλετε να ακούσετε σήμερα;</string>
     <string name="action_document">Έγγραφο</string>
     <string name="action_document_subtitle">Ανεβάστε αρχεία από το Drive ή τη συσκευή</string>
@@ -71,12 +70,6 @@
     <string name="settings_change_voice">Αλλαγή φωνής</string>
     <string name="settings_app_language">Γλώσσα εφαρμογής</string>
     <string name="settings_request_feature">Αίτημα λειτουργίας</string>
-    <string name="settings_linked_accounts">Συνδεδεμένοι λογαριασμοί</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Συγχρονισμός άρθρων μεταξύ συσκευών</string>
-    <string name="settings_google_connected">Συνδεδεμένο</string>
-    <string name="settings_connect">Σύνδεση</string>
-    <string name="settings_disconnect">Αποσύνδεση</string>
     <string name="settings_share">Κοινοποίηση</string>
     <string name="settings_share_app">Κοινοποίηση του ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Πείτε στους φίλους σας για το ReadAloud AI</string>
@@ -393,8 +386,14 @@
     <string name="player_more_options">Περισσότερα</string>
     <string name="player_skip_back_10">Παράλειψη 10 δευτερολέπτων πίσω</string>
     <string name="player_skip_forward_10">Παράλειψη 10 δευτερολέπτων μπροστά</string>
-    <string name="player_skip_back_seconds">Παράλειψη %d δευτερολέπτων πίσω</string>
-    <string name="player_skip_forward_seconds">Παράλειψη %d δευτερολέπτων μπροστά</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Παράλειψη %d δευτερολέπτου πίσω</item>
+        <item quantity="other">Παράλειψη %d δευτερολέπτων πίσω</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Παράλειψη %d δευτερολέπτου μπροστά</item>
+        <item quantity="other">Παράλειψη %d δευτερολέπτων μπροστά</item>
+    </plurals>
     <string name="player_select_speed">Επιλογή ταχύτητας</string>
     <string name="player_change_voice_button">Αλλαγή φωνής</string>
     <string name="player_added_to_queue">Προστέθηκε στην ουρά</string>
@@ -610,4 +609,14 @@
     <string name="feedback_o_found_another_app">Βρήκα άλλη εφαρμογή</string>
     <string name="feedback_o_not_needed">Δεν τη χρειάζομαι</string>
     <string name="feedback_o_privacy">Απόρρητο</string>
+    <string name="settings_linked_accounts">Συνδεδεμένοι λογαριασμοί</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Εισαγάγετε email και ακούστε τα</string>
+    <string name="settings_google_connected">Συνδεδεμένο</string>
+    <string name="settings_connect">Σύνδεση</string>
+    <string name="settings_disconnect">Αποσύνδεση</string>
+    <string name="free_limit_reached">Έφτασες το σημερινό δωρεάν όριο. Αναβάθμισε ή έλα ξανά αύριο.</string>
+    <string name="settings_upgrade_subtitle_limits">Χωρίς ημερήσιο όριο στη φωνή AI</string>
+    <string name="speech_free_limit_message">Η σημερινή δωρεάν φωνή ReadAloud εξαντλήθηκε και αυτή η γλώσσα χρειάζεται τη φωνή ReadAloud. Αναβάθμισε ή έλα ξανά αύριο.</string>
+    <string name="speech_cloud_busy_message">Η φωνή ReadAloud είναι απασχολημένη. Δοκίμασε ξανά σε ένα λεπτό.</string>
 </resources>

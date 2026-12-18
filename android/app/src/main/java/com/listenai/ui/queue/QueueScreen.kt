@@ -300,7 +300,7 @@ private fun QueueItemCard(
                     }
 
                     Text(
-                        text = stringResource(R.string.queue_item_duration, (item.article.estimatedDuration / 60000).toInt()),
+                        text = stringResource(R.string.queue_item_duration, item.article.estimatedMinutes),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

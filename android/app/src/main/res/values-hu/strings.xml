@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">A kép betöltése nem sikerült: %1$s</string>
     <string name="player_generating_audio">Hang létrehozása…</string>
     <string name="promo_title">Tölts le, és hallgasd bármikor, bárhol</string>
-    <string name="promo_button">Próbáld ki ingyen</string>
     <string name="quick_actions_title">Mit szeretnél ma hallgatni?</string>
     <string name="action_document">Dokumentum</string>
     <string name="action_document_subtitle">Fájlok feltöltése a Drive-ról vagy az eszközről</string>
@@ -71,12 +70,6 @@
     <string name="settings_change_voice">Hang módosítása</string>
     <string name="settings_app_language">Alkalmazás nyelve</string>
     <string name="settings_request_feature">Funkció kérése</string>
-    <string name="settings_linked_accounts">Összekapcsolt fiókok</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Cikkek szinkronizálása az eszközök között</string>
-    <string name="settings_google_connected">Összekapcsolva</string>
-    <string name="settings_connect">Kapcsolódás</string>
-    <string name="settings_disconnect">Leválasztás</string>
     <string name="settings_share">Megosztás</string>
     <string name="settings_share_app">ReadAloud AI megosztása</string>
     <string name="settings_share_app_subtitle">Meséld el a barátaidnak a ReadAloud AI-t</string>
@@ -393,8 +386,14 @@
     <string name="player_more_options">Több</string>
     <string name="player_skip_back_10">Ugrás 10 másodperccel vissza</string>
     <string name="player_skip_forward_10">Ugrás 10 másodperccel előre</string>
-    <string name="player_skip_back_seconds">Ugrás %d másodperccel vissza</string>
-    <string name="player_skip_forward_seconds">Ugrás %d másodperccel előre</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Ugrás %d másodperccel vissza</item>
+        <item quantity="other">Ugrás %d másodperccel vissza</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Ugrás %d másodperccel előre</item>
+        <item quantity="other">Ugrás %d másodperccel előre</item>
+    </plurals>
     <string name="player_select_speed">Sebesség kiválasztása</string>
     <string name="player_change_voice_button">Hang módosítása</string>
     <string name="player_added_to_queue">Hozzáadva a sorhoz</string>
@@ -610,4 +609,14 @@
     <string name="feedback_o_found_another_app">Találtam másik alkalmazást</string>
     <string name="feedback_o_not_needed">Nincs rá szükségem</string>
     <string name="feedback_o_privacy">Adatvédelem</string>
+    <string name="settings_linked_accounts">Összekapcsolt fiókok</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">E-mailek importálása és meghallgatása</string>
+    <string name="settings_google_connected">Összekapcsolva</string>
+    <string name="settings_connect">Kapcsolódás</string>
+    <string name="settings_disconnect">Leválasztás</string>
+    <string name="free_limit_reached">Elérted a mai ingyenes korlátot. Válts nagyobb csomagra, vagy gyere vissza holnap.</string>
+    <string name="settings_upgrade_subtitle_limits">Nincs napi korlát az MI-hangra</string>
+    <string name="speech_free_limit_message">A mai ingyenes ReadAloud-hang elfogyott, és ehhez a nyelvhez a ReadAloud-hang kell. Válts nagyobb csomagra, vagy gyere vissza holnap.</string>
+    <string name="speech_cloud_busy_message">A ReadAloud-hang foglalt. Próbáld újra egy perc múlva.</string>
 </resources>

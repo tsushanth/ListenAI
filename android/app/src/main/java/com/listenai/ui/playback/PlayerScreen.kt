@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import com.listenai.service.review.ReviewAsk
 import com.listenai.ui.common.AskForReviewWhenSettled
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -97,6 +98,10 @@ sealed class PlayerState {
         val article: Article? = null,
         val installVoiceLanguage: String? = null,
         val installEngine: Boolean = false,
+        /** Today's free ReadAloud voice is used up and the phone has no voice for the language: Upgrade and Back, no generic title. */
+        val freeLimit: Boolean = false,
+        /** The ReadAloud voice stayed busy and the phone has no voice for the language: no generic title. */
+        val busy: Boolean = false,
     ) : PlayerState()
     data class QuotaExceeded(val remaining: Int, val required: Int, val article: Article) : PlayerState()
     data class RateLimited(val retryAfterSeconds: Int, val article: Article) : PlayerState()
@@ -342,6 +347,8 @@ fun PlayerScreen(
     val latestArticle by rememberUpdatedState(currentArticle)
     var resumeAppliedFor by remember { mutableStateOf<String?>(null) }
     var startLoggedFor by remember { mutableStateOf<String?>(null) }
+    // Settings "Sleep timer default" is started once per player session, not again on auto-advanced chapters.
+    var sleepDefaultApplied by remember { mutableStateOf(false) }
 
     fun savePosition(reason: String = "") {
         val article = latestArticle
@@ -368,6 +375,14 @@ fun PlayerScreen(
             language = readingLanguage,
         )
         if (AppOpenTracker.markListened()) FirebaseAnalyticsHelper.logFirstListen()
+        val ps = latestPlayback
+        SleepTimerDefault.minutesToStart(
+            settingsManager.sleepTimerDefault.value, ps.sleepTimerRemaining, ps.stopAtEndOfArticle, sleepDefaultApplied
+        )?.let { minutes ->
+            playbackService.setSleepTimer(minutes)
+            Toast.makeText(context, context.getString(R.string.player_sleep_timer_set, minutes), Toast.LENGTH_SHORT).show()
+        }
+        sleepDefaultApplied = true
     }
 
     // Reopened a partly listened article: jump back to where the user left off.
@@ -472,7 +487,11 @@ fun PlayerScreen(
                 playerState = PlayerState.RateLimited(e.retryAfterSeconds.toInt(), article)
             }
             is TTSError.SpeechUnavailable -> {
-                playerState = PlayerState.Error(com.listenai.service.tts.SpeechUnavailableText.resolve(context, e), article, e.installVoiceLanguage, e.installEngine)
+                playerState = PlayerState.Error(
+                    com.listenai.service.tts.SpeechUnavailableText.resolve(context, e), article, e.installVoiceLanguage, e.installEngine,
+                    freeLimit = e.kind == TTSError.SpeechUnavailable.Kind.FREE_LIMIT,
+                    busy = e.kind == TTSError.SpeechUnavailable.Kind.CLOUD_BUSY,
+                )
             }
             else -> {
                 val errorMessage = when {
@@ -835,7 +854,11 @@ fun PlayerScreen(
                 val unavailable = e as? TTSError.SpeechUnavailable
                 val errorMessage = unavailable?.let { com.listenai.service.tts.SpeechUnavailableText.resolve(context, it) }
                     ?: com.listenai.service.tts.TTSErrorText.resolve(context, e) ?: context.getString(R.string.player_regeneration_failed)
-                playerState = PlayerState.Error(errorMessage, article, unavailable?.installVoiceLanguage, unavailable?.installEngine == true)
+                playerState = PlayerState.Error(
+                    errorMessage, article, unavailable?.installVoiceLanguage, unavailable?.installEngine == true,
+                    freeLimit = unavailable?.kind == TTSError.SpeechUnavailable.Kind.FREE_LIMIT,
+                    busy = unavailable?.kind == TTSError.SpeechUnavailable.Kind.CLOUD_BUSY,
+                )
                 ttsNotificationService.showArticleTTSFailed(
                     articleId = article.id,
                     articleTitle = article.title ?: context.getString(R.string.player_article_fallback),
@@ -1190,6 +1213,18 @@ fun PlayerScreen(
             }
 
             is PlayerState.Error -> {
+                if (state.freeLimit && state.article != null) {
+                    // Bought Pro (or restored it) while this message is up: read again with the ReadAloud voice.
+                    val revenueCatManager = remember { com.listenai.service.billing.RevenueCatManager.getInstance() }
+                    val isPremiumNow by revenueCatManager.isPremium.collectAsState()
+                    if (isPremiumNow) {
+                        LaunchedEffect(Unit) {
+                            com.listenai.service.tts.chain.TtsChainProvider.get(context).inApp.resetCooldowns()
+                            playerState = PlayerState.Synthesizing(state.article, 0f)
+                            startSynthesisAndPlay(state.article)
+                        }
+                    }
+                }
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -1207,11 +1242,14 @@ fun PlayerScreen(
                             tint = MaterialTheme.colorScheme.error
                         )
                         Spacer(modifier = Modifier.height(16.dp))
-                        Text(
-                            text = stringResource(R.string.player_something_went_wrong),
-                            style = MaterialTheme.typography.headlineSmall
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
+                        // The free limit and a busy ReadAloud voice are not "something went wrong": the message says what happened.
+                        if (!state.freeLimit && !state.busy) {
+                            Text(
+                                text = stringResource(R.string.player_something_went_wrong),
+                                style = MaterialTheme.typography.headlineSmall
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
                         Text(
                             text = state.message,
                             style = MaterialTheme.typography.bodyMedium,
@@ -1242,7 +1280,13 @@ fun PlayerScreen(
                             OutlinedButton(onClick = onNavigateBack) {
                                 Text(stringResource(R.string.player_go_back))
                             }
-                            Button(
+                            // Free limit: retrying cannot help today, so the second action is Upgrade (the paywall; no weekly plan).
+                            if (state.freeLimit) Button(
+                                onClick = onUpgrade,
+                                colors = ButtonDefaults.buttonColors(containerColor = Blue)
+                            ) {
+                                Text(stringResource(R.string.quota_upgrade_to_pro))
+                            } else Button(
                                 onClick = {
                                     // Retry - force regeneration with current voice
                                     if (state.article != null && selectedVoice != null) {
@@ -2087,7 +2131,7 @@ private fun PlayerBar(
                 ) {
                     Icon(
                         SkipIntervalIcons.back(skipIntervalSeconds),
-                        contentDescription = stringResource(R.string.player_skip_back_seconds, skipIntervalSeconds),
+                        contentDescription = pluralStringResource(R.plurals.player_skip_back_seconds, skipIntervalSeconds, skipIntervalSeconds),
                         modifier = Modifier.size(32.dp)
                     )
                 }
@@ -2122,7 +2166,7 @@ private fun PlayerBar(
                 ) {
                     Icon(
                         SkipIntervalIcons.forward(skipIntervalSeconds),
-                        contentDescription = stringResource(R.string.player_skip_forward_seconds, skipIntervalSeconds),
+                        contentDescription = pluralStringResource(R.plurals.player_skip_forward_seconds, skipIntervalSeconds, skipIntervalSeconds),
                         modifier = Modifier.size(32.dp)
                     )
                 }

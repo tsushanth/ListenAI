@@ -45,11 +45,13 @@ object PlatformLanguageSynth {
     /**
      * Joins the PCM payloads of several 16-bit WAV files into one WAV. Returns null if any input is
      * not a PCM WAV. Header sizes are read from each file, not assumed to be 44 bytes.
+     * [gapsAfterSeconds] optionally gives the silence to insert after each file; nothing is
+     * inserted after the last file.
      */
-    internal fun concatWavs(files: List<File>, out: File): Pair<Int, Int>? {
+    internal fun concatWavs(files: List<File>, out: File, gapsAfterSeconds: List<Double> = emptyList()): Pair<Int, Int>? {
         var rate = 0
         val pcm = ByteArrayOutputStream()
-        for (f in files) {
+        for ((i, f) in files.withIndex()) {
             val b = f.readBytes()
             val fmt = findChunk(b, "fmt ") ?: return null
             val data = findChunk(b, "data") ?: return null
@@ -57,6 +59,8 @@ object PlatformLanguageSynth {
             if (le16(b, fmt.first) != 1 || le16(b, fmt.first + 2) != 1 || le16(b, fmt.first + 14) != 16) return null
             if (rate == 0) rate = r else if (rate != r) return null
             pcm.write(b, data.first, data.second)
+            val gapSamples = Math.round((gapsAfterSeconds.getOrNull(i) ?: 0.0) * rate).toInt()
+            if (i < files.size - 1 && gapSamples > 0) pcm.write(ByteArray(gapSamples * 2))
         }
         if (rate == 0) return null
         val bytes = pcm.toByteArray()

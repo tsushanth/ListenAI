@@ -13,6 +13,7 @@ import { requireAuthOrApiKey } from './middleware/apiKeyAuth.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { errorCodeNet } from './middleware/errorCodeNet.js';
 import { reportFailure, reportCrash } from './lib/failureReporter.js';
+import { personalFailures } from './lib/personalFailures.js';
 import { serverErrorNet } from './lib/serverErrorNet.js';
 import { featureGate, allowPresetDelete } from './lib/offeredFeatures.js';
 import { runJobMonitor } from './lib/jobMonitor.js';
@@ -115,6 +116,8 @@ app.use(compression());
 
 // Reports any 5xx that a handler answered itself (the central errorHandler only sees next(err)).
 app.use(serverErrorNet());
+// And, per person, every refused or failed action with the success after it.
+app.use(personalFailures.express());
 
 // Adds a stable `code` to every 4xx/5xx JSON body so clients can show the error in the user's language.
 app.use(errorCodeNet());

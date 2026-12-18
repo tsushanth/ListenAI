@@ -13,6 +13,7 @@ import {
   X
 } from 'lucide-react'
 import { useState } from 'react'
+import AppAnalytics from '@/components/app/AppAnalytics'
 
 const navItems = [
   { href: '/app', icon: Home, label: 'Home' },
@@ -33,6 +34,7 @@ export default function AppLayout({
 
   return (
     <div className="min-h-screen bg-dark flex">
+      <AppAnalytics />
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
         <div

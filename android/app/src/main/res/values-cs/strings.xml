@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">Obrázek se nepodařilo načíst: %1$s</string>
     <string name="player_generating_audio">Generování zvuku…</string>
     <string name="promo_title">Stahujte a poslouchejte kdykoli a kdekoli</string>
-    <string name="promo_button">Vyzkoušet zdarma</string>
     <string name="quick_actions_title">Co chcete dnes poslouchat?</string>
     <string name="action_document">Dokument</string>
     <string name="action_document_subtitle">Nahrát soubory z Disku nebo zařízení</string>
@@ -71,12 +70,6 @@
     <string name="settings_change_voice">Změnit hlas</string>
     <string name="settings_app_language">Jazyk aplikace</string>
     <string name="settings_request_feature">Navrhnout funkci</string>
-    <string name="settings_linked_accounts">Propojené účty</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Synchronizace článků mezi zařízeními</string>
-    <string name="settings_google_connected">Připojeno</string>
-    <string name="settings_connect">Připojit</string>
-    <string name="settings_disconnect">Odpojit</string>
     <string name="settings_share">Sdílet</string>
     <string name="settings_share_app">Sdílet ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Řekněte přátelům o ReadAloud AI</string>
@@ -393,8 +386,18 @@
     <string name="player_more_options">Více</string>
     <string name="player_skip_back_10">Přeskočit o 10 sekund zpět</string>
     <string name="player_skip_forward_10">Přeskočit o 10 sekund vpřed</string>
-    <string name="player_skip_back_seconds">Přeskočit o %d sekund zpět</string>
-    <string name="player_skip_forward_seconds">Přeskočit o %d sekund vpřed</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Přeskočit o %d sekundu zpět</item>
+        <item quantity="few">Přeskočit o %d sekundy zpět</item>
+        <item quantity="many">Přeskočit o %d sekundy zpět</item>
+        <item quantity="other">Přeskočit o %d sekund zpět</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Přeskočit o %d sekundu vpřed</item>
+        <item quantity="few">Přeskočit o %d sekundy vpřed</item>
+        <item quantity="many">Přeskočit o %d sekundy vpřed</item>
+        <item quantity="other">Přeskočit o %d sekund vpřed</item>
+    </plurals>
     <string name="player_select_speed">Vybrat rychlost</string>
     <string name="player_change_voice_button">Změnit hlas</string>
     <string name="player_added_to_queue">Přidáno do fronty</string>
@@ -616,4 +619,14 @@
     <string name="feedback_o_found_another_app">Našel(la) jsem jinou aplikaci</string>
     <string name="feedback_o_not_needed">Nepotřebuji ji</string>
     <string name="feedback_o_privacy">Soukromí</string>
+    <string name="settings_linked_accounts">Propojené účty</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Importujte e-maily a poslouchejte je</string>
+    <string name="settings_google_connected">Připojeno</string>
+    <string name="settings_connect">Připojit</string>
+    <string name="settings_disconnect">Odpojit</string>
+    <string name="free_limit_reached">Dosáhli jste dnešního bezplatného limitu. Přejděte na vyšší verzi nebo se vraťte zítra.</string>
+    <string name="settings_upgrade_subtitle_limits">Žádný denní limit pro hlas AI</string>
+    <string name="speech_free_limit_message">Dnešní bezplatný hlas ReadAloud je vyčerpán a tento jazyk hlas ReadAloud potřebuje. Přejděte na vyšší verzi nebo se vraťte zítra.</string>
+    <string name="speech_cloud_busy_message">Hlas ReadAloud je zaneprázdněný. Zkuste to znovu za minutu.</string>
 </resources>

@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">T\u00e9l\u00e9chargez et \u00e9coutez \u00e0 tout moment, o\u00f9 que vous soyez</string>
-    <string name="promo_button">Essayer gratuitement</string>
     <string name="quick_actions_title">Qu\'est-ce que vous voulez \u00e9couter aujourd\'hui ?</string>
     <string name="action_document">Document</string>
     <string name="action_document_subtitle">T\u00e9l\u00e9versez des fichiers depuis Drive ou l\'appareil</string>
@@ -49,12 +48,6 @@
     <string name="settings_change_voice">Changer de voix</string>
     <string name="settings_app_language">Langue de l\'application</string>
     <string name="settings_request_feature">Demander une fonctionnalit\u00e9</string>
-    <string name="settings_linked_accounts">Comptes li\u00e9s</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Synchroniser les articles entre les appareils</string>
-    <string name="settings_google_connected">Connect\u00e9</string>
-    <string name="settings_connect">Connecter</string>
-    <string name="settings_disconnect">D\u00e9connecter</string>
     <string name="settings_share">Partager</string>
     <string name="settings_share_app">Partager ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Parlez de ReadAloud AI \u00e0 vos amis</string>
@@ -406,8 +399,14 @@
     <string name="player_more_options">Plus</string>
     <string name="player_skip_back_10">Reculer de 10 secondes</string>
     <string name="player_skip_forward_10">Avancer de 10 secondes</string>
-    <string name="player_skip_back_seconds">Reculer de %d secondes</string>
-    <string name="player_skip_forward_seconds">Avancer de %d secondes</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Reculer de %d seconde</item>
+        <item quantity="other">Reculer de %d secondes</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Avancer de %d seconde</item>
+        <item quantity="other">Avancer de %d secondes</item>
+    </plurals>
     <string name="player_select_speed">S\u00e9lectionner la vitesse</string>
     <string name="player_change_voice_button">Changer de voix</string>
     <string name="player_added_to_queue">Ajout\u00e9 \u00e0 la file</string>
@@ -674,4 +673,14 @@
     <string name="feedback_o_found_another_app">J\'ai trouvé une autre application</string>
     <string name="feedback_o_not_needed">Je n\'en ai pas besoin</string>
     <string name="feedback_o_privacy">La confidentialité</string>
+    <string name="settings_linked_accounts">Comptes li\u00e9s</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Importez vos e-mails et écoutez-les</string>
+    <string name="settings_google_connected">Connect\u00e9</string>
+    <string name="settings_connect">Connecter</string>
+    <string name="settings_disconnect">D\u00e9connecter</string>
+    <string name="free_limit_reached">Vous avez atteint la limite gratuite du jour. Passez à la version supérieure ou revenez demain.</string>
+    <string name="settings_upgrade_subtitle_limits">Pas de limite quotidienne pour la voix IA</string>
+    <string name="speech_free_limit_message">La voix ReadAloud gratuite du jour est épuisée, et cette langue a besoin de la voix ReadAloud. Passez à la version supérieure ou revenez demain.</string>
+    <string name="speech_cloud_busy_message">La voix ReadAloud est occupée. Réessayez dans une minute.</string>
 </resources>

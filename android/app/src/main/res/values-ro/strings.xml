@@ -35,7 +35,6 @@
     <string name="read_text_image_load_failed">Imaginea nu a putut fi încărcată: %1$s</string>
     <string name="player_generating_audio">Se generează audio…</string>
     <string name="promo_title">Descarcă și ascultă oricând, oriunde</string>
-    <string name="promo_button">Încearcă gratuit</string>
     <string name="quick_actions_title">Ce vrei să asculți astăzi?</string>
     <string name="action_document">Document</string>
     <string name="action_document_subtitle">Încarcă fișiere din Drive sau de pe dispozitiv</string>
@@ -71,12 +70,6 @@
     <string name="settings_change_voice">Schimbă vocea</string>
     <string name="settings_app_language">Limba aplicației</string>
     <string name="settings_request_feature">Solicită o funcție</string>
-    <string name="settings_linked_accounts">Conturi conectate</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Sincronizează articolele între dispozitive</string>
-    <string name="settings_google_connected">Conectat</string>
-    <string name="settings_connect">Conectează</string>
-    <string name="settings_disconnect">Deconectează</string>
     <string name="settings_share">Distribuie</string>
     <string name="settings_share_app">Distribuie ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Spune prietenilor despre ReadAloud AI</string>
@@ -393,8 +386,16 @@
     <string name="player_more_options">Mai mult</string>
     <string name="player_skip_back_10">Salt înapoi cu 10 secunde</string>
     <string name="player_skip_forward_10">Salt înainte cu 10 secunde</string>
-    <string name="player_skip_back_seconds">Salt înapoi cu %d secunde</string>
-    <string name="player_skip_forward_seconds">Salt înainte cu %d secunde</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Salt înapoi cu %d secundă</item>
+        <item quantity="few">Salt înapoi cu %d secunde</item>
+        <item quantity="other">Salt înapoi cu %d de secunde</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Salt înainte cu %d secundă</item>
+        <item quantity="few">Salt înainte cu %d secunde</item>
+        <item quantity="other">Salt înainte cu %d de secunde</item>
+    </plurals>
     <string name="player_select_speed">Alege viteza</string>
     <string name="player_change_voice_button">Schimbă vocea</string>
     <string name="player_added_to_queue">Adăugat în coadă</string>
@@ -613,4 +614,14 @@
     <string name="feedback_o_found_another_app">Am găsit altă aplicație</string>
     <string name="feedback_o_not_needed">Nu am nevoie de ea</string>
     <string name="feedback_o_privacy">Confidențialitate</string>
+    <string name="settings_linked_accounts">Conturi conectate</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Importă e-mailuri și ascultă-le</string>
+    <string name="settings_google_connected">Conectat</string>
+    <string name="settings_connect">Conectează</string>
+    <string name="settings_disconnect">Deconectează</string>
+    <string name="free_limit_reached">Ai atins limita gratuită de azi. Fă upgrade sau revino mâine.</string>
+    <string name="settings_upgrade_subtitle_limits">Fără limită zilnică pentru vocea AI</string>
+    <string name="speech_free_limit_message">Vocea ReadAloud gratuită de azi s-a epuizat, iar această limbă are nevoie de vocea ReadAloud. Fă upgrade sau revino mâine.</string>
+    <string name="speech_cloud_busy_message">Vocea ReadAloud este ocupată. Încearcă din nou peste un minut.</string>
 </resources>

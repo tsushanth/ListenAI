@@ -1,0 +1,1 @@
+New: tap a paragraph in the player to start listening from there.

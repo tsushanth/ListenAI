@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">İndirin ve her zaman, her yerde dinleyin</string>
-    <string name="promo_button">Ücretsiz deneyin</string>
     <string name="quick_actions_title">Bugün ne dinlemek istiyorsunuz?</string>
     <string name="action_document">Belge</string>
     <string name="action_document_subtitle">Drive veya cihazdan dosya yükleyin</string>
@@ -49,12 +48,6 @@
     <string name="settings_change_voice">Sesi Değiştir</string>
     <string name="settings_app_language">Uygulama Dili</string>
     <string name="settings_request_feature">Özellik Talep Et</string>
-    <string name="settings_linked_accounts">Bağlı Hesaplar</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Makaleleri cihazlar arasında senkronize edin</string>
-    <string name="settings_google_connected">Bağlı</string>
-    <string name="settings_connect">Bağlan</string>
-    <string name="settings_disconnect">Bağlantıyı Kes</string>
     <string name="settings_share">Paylaş</string>
     <string name="settings_share_app">ReadAloud AI\'ı Paylaş</string>
     <string name="settings_share_app_subtitle">Arkadaşlarınıza ReadAloud AI\'dan bahsedin</string>
@@ -406,8 +399,14 @@
     <string name="player_more_options">Diğer</string>
     <string name="player_skip_back_10">10 saniye geri sar</string>
     <string name="player_skip_forward_10">10 saniye ileri sar</string>
-    <string name="player_skip_back_seconds">%d saniye geri sar</string>
-    <string name="player_skip_forward_seconds">%d saniye ileri sar</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">%d saniye geri sar</item>
+        <item quantity="other">%d saniye geri sar</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">%d saniye ileri sar</item>
+        <item quantity="other">%d saniye ileri sar</item>
+    </plurals>
     <string name="player_select_speed">Hız seç</string>
     <string name="player_change_voice_button">Sesi değiştir</string>
     <string name="player_added_to_queue">Sıraya eklendi</string>
@@ -674,4 +673,14 @@
     <string name="feedback_o_found_another_app">Başka bir uygulama buldum</string>
     <string name="feedback_o_not_needed">Buna ihtiyacım yok</string>
     <string name="feedback_o_privacy">Gizlilik</string>
+    <string name="settings_linked_accounts">Bağlı Hesaplar</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">E-postaları içe aktarın ve dinleyin</string>
+    <string name="settings_google_connected">Bağlı</string>
+    <string name="settings_connect">Bağlan</string>
+    <string name="settings_disconnect">Bağlantıyı Kes</string>
+    <string name="free_limit_reached">Bugünkü ücretsiz sınıra ulaştın. Yükselt veya yarın tekrar gel.</string>
+    <string name="settings_upgrade_subtitle_limits">Yapay zeka sesinde günlük sınır yok</string>
+    <string name="speech_free_limit_message">Bugünkü ücretsiz ReadAloud sesi tükendi ve bu dil ReadAloud sesine ihtiyaç duyuyor. Yükselt veya yarın tekrar gel.</string>
+    <string name="speech_cloud_busy_message">ReadAloud sesi meşgul. Bir dakika sonra tekrar dene.</string>
 </resources>

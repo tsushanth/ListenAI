@@ -1,7 +1,9 @@
 package com.listenai.service.billing
 
 import android.app.Activity
+import com.kreativekoala.paywallkit.manager.PaywallManager
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
+import com.kreativekoala.paywallkit.manager.PurchaseOutcome
 import android.app.Application
 import android.util.Log
 import com.listenai.service.FirebaseAnalyticsHelper
@@ -153,7 +155,8 @@ class RevenueCatManager private constructor() : UpdatedCustomerInfoListener {
 
             if (current != null) {
                 _currentOffering.value = current
-                _packages.value = current.availablePackages
+                // Never offer a weekly plan, whatever the offering holds (the paywall also filters; see PaywallPackages).
+                _packages.value = current.availablePackages.filter { it.packageType != PackageType.WEEKLY }
                 Log.d(TAG, "Loaded ${current.availablePackages.size} packages from '${current.identifier}' offering")
 
                 current.availablePackages.forEach { pkg ->
@@ -171,6 +174,23 @@ class RevenueCatManager private constructor() : UpdatedCustomerInfoListener {
     }
 
     // MARK: - Purchases
+
+    /**
+     * Buys what was tapped on a paywall and records what the store answered (see [purchaseOutcome]). [pkg] is null when the tapped product is
+     * not loaded. Runs in this manager's scope: the paywall closes as soon as premium turns on, which would cancel the paywall's own scope
+     * before the answer is recorded.
+     */
+    fun purchaseFromPaywall(activity: Activity?, pkg: Package?) {
+        val tap = PaywallManager.lastPurchaseTap
+        scope.launch {
+            val outcome = if (activity == null || pkg == null) {
+                PurchaseOutcome.NotLoaded
+            } else {
+                purchase(activity, pkg).fold({ PurchaseOutcome.Success }, { (it as? PurchaseException)?.outcome ?: PurchaseOutcome.Error(0) })
+            }
+            if (tap != null) PaywallManager.reportPurchaseResult(tap, outcome)
+        }
+    }
 
     /**
      * Purchase a package
@@ -205,7 +225,7 @@ class RevenueCatManager private constructor() : UpdatedCustomerInfoListener {
                 Result.failure(PurchaseException.UserCancelled)
             } else {
                 _errorMessage.value = e.message
-                Result.failure(PurchaseException.PurchaseFailed(e.message ?: "Unknown error"))
+                Result.failure(PurchaseException.PurchaseFailed(e.message ?: "Unknown error", purchaseOutcome(e.error.code.code, e.error.underlyingErrorMessage)))
             }
         } finally {
             _isLoading.value = false
@@ -241,10 +261,6 @@ class RevenueCatManager private constructor() : UpdatedCustomerInfoListener {
     }
 
     // MARK: - Helper Methods
-
-    /** Get the weekly package */
-    val weeklyPackage: Package?
-        get() = _packages.value.find { it.packageType == PackageType.WEEKLY }
 
     /** Get the annual package */
     val annualPackage: Package?
@@ -324,11 +340,15 @@ class RevenueCatManager private constructor() : UpdatedCustomerInfoListener {
 // MARK: - Purchase Exceptions
 
 sealed class PurchaseException : Exception() {
+    /** For the paywall event; null for anything that is not an answer to a purchase. */
+    open val outcome: PurchaseOutcome? = null
+
     object UserCancelled : PurchaseException() {
         override val message = "Purchase was cancelled"
+        override val outcome = PurchaseOutcome.Cancelled
     }
 
-    data class PurchaseFailed(override val message: String) : PurchaseException()
+    data class PurchaseFailed(override val message: String, override val outcome: PurchaseOutcome) : PurchaseException()
 
     object NoPurchasesFound : PurchaseException() {
         override val message = "No active subscription found"
@@ -344,7 +364,7 @@ val Package.displayDescription: String
     get() = when (packageType) {
         PackageType.WEEKLY -> "Billed weekly"
         PackageType.MONTHLY -> "Billed monthly"
-        PackageType.ANNUAL -> "Best value - Save 90%"
+        PackageType.ANNUAL -> "Billed yearly"
         else -> product.description
     }
 

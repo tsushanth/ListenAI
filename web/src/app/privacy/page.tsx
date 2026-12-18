@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { APP_PRIVACY_TEXT, posthogEnabled } from '@/lib/analytics/appPosthog'
 
 export default function PrivacyPage() {
   return (
@@ -11,7 +12,7 @@ export default function PrivacyPage() {
         <h1 className="text-4xl font-bold text-white mb-8">Privacy Policy</h1>
 
         <div className="prose prose-invert max-w-none">
-          <p className="text-gray-400 mb-6">Last updated: November 15, 2026</p>
+          <p className="text-gray-400 mb-6">Last updated: December 15, 2026</p>
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-white mb-4">1. Information We Collect</h2>
@@ -229,7 +230,7 @@ export default function PrivacyPage() {
                 <strong>Crash and error reports (always on).</strong> If the app crashes, a feature fails, or one of our servers returns a server error, the app sends a
                 report to a reporting service we run on Cloudflare Workers (app-failure-reporter.t-sushanth.workers.dev). The report contains the error and its
                 stack trace, the app version, your device maker and model, your Android version and the name of the feature that failed (for a server error, the server name and request path, not the content). It is meant not to contain
-                the text you read or import. These reports are sent automatically and are not covered by the usage-statistics choice. They carry no account ID, but a
+                the text you read or import. These reports are sent automatically and are not covered by the usage-statistics choice. Error reports include a random account identifier, so that we can find and help you if something keeps failing. They never include your name or email. A
                 stack trace or error message could in rare cases include other details.
               </li>
               <li>
@@ -262,7 +263,7 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-6 text-gray-300 space-y-2">
               <li>Consent records for voice clones, kept for 12 months after the voice is deleted, and fingerprints of generated audio, kept for 90 days (Section 2).</li>
               <li>Purchase and subscription records held by Google Play and RevenueCat, and any records we are legally required to keep. Deleting your account does not cancel a Google Play subscription: cancel it in Google Play.</li>
-              <li>Crash and error reports, which are not linked to your account. Anonymous usage statistics already sent to Google Firebase are covered by Firebase&apos;s own terms.</li>
+              <li>Crash and error reports already sent. Error reports include a random account identifier, so that we can find and help you if something keeps failing. They never include your name or email. Anonymous usage statistics already sent to Google Firebase are covered by Firebase&apos;s own terms.</li>
               <li>Anything held by other providers under their own policies, and text processed on our speech servers, whose retention we have not verified (Section 3).</li>
             </ul>
             <p className="text-gray-300 mt-4">
@@ -294,6 +295,14 @@ export default function PrivacyPage() {
               long it was), how long the first audio took, how much audio played, and whether it finished or failed. The text you type is sent to our voice
               server to make the audio, but it is not included in these analytics records.
             </p>
+            {posthogEnabled() && (
+              <>
+                <h3 className="text-xl font-semibold text-white mt-6 mb-2">{APP_PRIVACY_TEXT.heading}</h3>
+                {APP_PRIVACY_TEXT.paragraphs.map((t, i) => (
+                  <p key={i} className="text-gray-300 mt-4">{t}</p>
+                ))}
+              </>
+            )}
           </section>
 
           <section className="mb-8">

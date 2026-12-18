@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">ダウンロードしていつでもどこでも聴こう</string>
-    <string name="promo_button">無料で試す</string>
     <string name="quick_actions_title">今日は何を聴きますか？</string>
     <string name="action_document">ドキュメント</string>
     <string name="action_document_subtitle">ドライブやデバイスからファイルをアップロード</string>
@@ -49,12 +48,6 @@
     <string name="settings_change_voice">音声を変更</string>
     <string name="settings_app_language">アプリの言語</string>
     <string name="settings_request_feature">機能をリクエスト</string>
-    <string name="settings_linked_accounts">連携アカウント</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">デバイス間で記事を同期</string>
-    <string name="settings_google_connected">接続済み</string>
-    <string name="settings_connect">接続</string>
-    <string name="settings_disconnect">切断</string>
     <string name="settings_share">共有</string>
     <string name="settings_share_app">ReadAloud AIを共有</string>
     <string name="settings_share_app_subtitle">友達にReadAloud AIを紹介する</string>
@@ -405,8 +398,12 @@
     <string name="player_more_options">その他</string>
     <string name="player_skip_back_10">10秒戻す</string>
     <string name="player_skip_forward_10">10秒進める</string>
-    <string name="player_skip_back_seconds">%d秒戻す</string>
-    <string name="player_skip_forward_seconds">%d秒進める</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="other">%d秒戻す</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="other">%d秒進める</item>
+    </plurals>
     <string name="player_select_speed">速度を選択</string>
     <string name="player_change_voice_button">音声を変更</string>
     <string name="player_added_to_queue">キューに追加しました</string>
@@ -671,4 +668,14 @@
     <string name="feedback_o_found_another_app">別のアプリを見つけた</string>
     <string name="feedback_o_not_needed">必要ない</string>
     <string name="feedback_o_privacy">プライバシー</string>
+    <string name="settings_linked_accounts">連携アカウント</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">メールを取り込んで聴く</string>
+    <string name="settings_google_connected">接続済み</string>
+    <string name="settings_connect">接続</string>
+    <string name="settings_disconnect">切断</string>
+    <string name="free_limit_reached">本日の無料上限に達しました。アップグレードするか、明日またお試しください。</string>
+    <string name="settings_upgrade_subtitle_limits">AI音声の1日の上限なし</string>
+    <string name="speech_free_limit_message">本日の無料 ReadAloud 音声は使い切りました。この言語には ReadAloud 音声が必要です。アップグレードするか、明日またお試しください。</string>
+    <string name="speech_cloud_busy_message">ReadAloud 音声が混み合っています。1分後にもう一度お試しください。</string>
 </resources>

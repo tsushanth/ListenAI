@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">Скачайте и слушайте в любое время и в любом месте</string>
-    <string name="promo_button">Попробовать бесплатно</string>
     <string name="quick_actions_title">Что вы хотите послушать сегодня?</string>
     <string name="action_document">Документ</string>
     <string name="action_document_subtitle">Загрузите файлы с Drive или устройства</string>
@@ -49,12 +48,6 @@
     <string name="settings_change_voice">Сменить голос</string>
     <string name="settings_app_language">Язык приложения</string>
     <string name="settings_request_feature">Запросить функцию</string>
-    <string name="settings_linked_accounts">Связанные аккаунты</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Синхронизация статей между устройствами</string>
-    <string name="settings_google_connected">Подключено</string>
-    <string name="settings_connect">Подключить</string>
-    <string name="settings_disconnect">Отключить</string>
     <string name="settings_share">Поделиться</string>
     <string name="settings_share_app">Поделиться ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Расскажите друзьям о ReadAloud AI</string>
@@ -408,8 +401,18 @@
     <string name="player_more_options">Ещё</string>
     <string name="player_skip_back_10">Перемотка на 10 секунд назад</string>
     <string name="player_skip_forward_10">Перемотка на 10 секунд вперёд</string>
-    <string name="player_skip_back_seconds">Перемотка на %d секунд назад</string>
-    <string name="player_skip_forward_seconds">Перемотка на %d секунд вперёд</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Перемотка на %d секунду назад</item>
+        <item quantity="few">Перемотка на %d секунды назад</item>
+        <item quantity="many">Перемотка на %d секунд назад</item>
+        <item quantity="other">Перемотка на %d секунды назад</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Перемотка на %d секунду вперёд</item>
+        <item quantity="few">Перемотка на %d секунды вперёд</item>
+        <item quantity="many">Перемотка на %d секунд вперёд</item>
+        <item quantity="other">Перемотка на %d секунды вперёд</item>
+    </plurals>
     <string name="player_select_speed">Выбрать скорость</string>
     <string name="player_change_voice_button">Сменить голос</string>
     <string name="player_added_to_queue">Добавлено в очередь</string>
@@ -680,4 +683,14 @@
     <string name="feedback_o_found_another_app">Я нашёл другое приложение</string>
     <string name="feedback_o_not_needed">Мне это не нужно</string>
     <string name="feedback_o_privacy">Конфиденциальность</string>
+    <string name="settings_linked_accounts">Связанные аккаунты</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Импортируйте письма и слушайте их</string>
+    <string name="settings_google_connected">Подключено</string>
+    <string name="settings_connect">Подключить</string>
+    <string name="settings_disconnect">Отключить</string>
+    <string name="free_limit_reached">Вы достигли сегодняшнего бесплатного лимита. Оформите подписку или возвращайтесь завтра.</string>
+    <string name="settings_upgrade_subtitle_limits">Без дневного лимита на ИИ-голос</string>
+    <string name="speech_free_limit_message">Сегодняшний бесплатный голос ReadAloud израсходован, а для этого языка нужен голос ReadAloud. Оформите подписку или возвращайтесь завтра.</string>
+    <string name="speech_cloud_busy_message">Голос ReadAloud занят. Повторите попытку через минуту.</string>
 </resources>

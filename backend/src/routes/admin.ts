@@ -18,7 +18,7 @@ import {
   removeFromBlocklist,
   isUserInJobApiRollout,
 } from '../lib/rollout.js';
-import { getPaywallMode, setPaywallMode, type PaywallMode } from '../lib/paywallConfig.js';
+import { getPaywallMode, setPaywallMode, PAYWALL_MODES, type PaywallMode } from '../lib/paywallConfig.js';
 import {
   getFailureStats,
   getInferenceLatencyStats,
@@ -102,14 +102,14 @@ adminRouter.get('/paywall-mode', (_req: Request, res: Response) => {
 });
 
 // ============================================================================
-// POST /admin/paywall-mode - Set paywall mode ("soft" | "aggressive")
+// POST /admin/paywall-mode - Set paywall mode ("soft" | "aggressive" | "limits" | "off"); lasts until the next restart
 // ============================================================================
 
 adminRouter.post('/paywall-mode', (req: Request, res: Response) => {
   const { mode } = req.body as { mode?: string };
 
-  if (mode !== 'soft' && mode !== 'aggressive') {
-    res.status(400).json({ error: 'mode must be "soft" or "aggressive"' });
+  if (typeof mode !== 'string' || !(PAYWALL_MODES as readonly string[]).includes(mode)) {
+    res.status(400).json({ error: `mode must be one of ${PAYWALL_MODES.join(', ')}` });
     return;
   }
 

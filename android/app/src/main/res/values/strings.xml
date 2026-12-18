@@ -50,7 +50,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">Download and listen anytime, anywhere</string>
-    <string name="promo_button">Try for free</string>
     <string name="quick_actions_title">What do you want to listen today?</string>
     <string name="action_document">Document</string>
     <string name="action_document_subtitle">Upload files from Drive or device</string>
@@ -90,12 +89,6 @@
     <string name="settings_change_voice">Change Voice</string>
     <string name="settings_app_language">App Language</string>
     <string name="settings_request_feature">Request Feature</string>
-    <string name="settings_linked_accounts">Linked Accounts</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Sync articles across devices</string>
-    <string name="settings_google_connected">Connected</string>
-    <string name="settings_connect">Connect</string>
-    <string name="settings_disconnect">Disconnect</string>
     <string name="settings_share">Share</string>
     <string name="settings_share_app">Share ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Tell friends about ReadAloud AI</string>
@@ -455,8 +448,14 @@
     <string name="player_more_options">More</string>
     <string name="player_skip_back_10">Skip back 10 seconds</string>
     <string name="player_skip_forward_10">Skip forward 10 seconds</string>
-    <string name="player_skip_back_seconds">Skip back %d seconds</string>
-    <string name="player_skip_forward_seconds">Skip forward %d seconds</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Skip back %d second</item>
+        <item quantity="other">Skip back %d seconds</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Skip forward %d second</item>
+        <item quantity="other">Skip forward %d seconds</item>
+    </plurals>
     <string name="player_select_speed">Select speed</string>
     <string name="player_change_voice_button">Change voice</string>
     <string name="player_added_to_queue">Added to queue</string>
@@ -699,4 +698,14 @@
     <string name="feedback_o_found_another_app">I found another app</string>
     <string name="feedback_o_not_needed">I do not need it</string>
     <string name="feedback_o_privacy">Privacy</string>
+    <string name="settings_linked_accounts">Linked Accounts</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Import emails and listen to them</string>
+    <string name="settings_google_connected">Connected</string>
+    <string name="settings_connect">Connect</string>
+    <string name="settings_disconnect">Disconnect</string>
+    <string name="free_limit_reached">You\'ve reached today\'s free limit. Upgrade or come back tomorrow.</string>
+    <string name="settings_upgrade_subtitle_limits">No daily limit on the AI voice</string>
+    <string name="speech_free_limit_message">Today\'s free ReadAloud voice is used up, and this language needs the ReadAloud voice. Upgrade or come back tomorrow.</string>
+    <string name="speech_cloud_busy_message">The ReadAloud voice is busy. Try again in a minute.</string>
 </resources>

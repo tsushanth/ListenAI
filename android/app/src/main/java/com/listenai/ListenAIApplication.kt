@@ -56,6 +56,8 @@ class ListenAIApplication : Application() {
         if (BuildConfig.FLAVOR != "voice") {
             AppOpenTracker.init(this)
             RevenueCatManager.getInstance().configure(this)
+            // purchaseFromPaywall reports the store's answer, so a tap is sent as a tap and "purchased" only when it is confirmed.
+            com.kreativekoala.paywallkit.manager.PaywallManager.hostReportsPurchaseResult = true
             com.kreativekoala.paywallkit.manager.ExperimentManager.init(this)
             com.kreativekoala.paywallkit.manager.PromoCodeManager.init(this)
             ReviewAsk.init(this)
@@ -65,8 +67,6 @@ class ListenAIApplication : Application() {
             AnalyticsConsent.init(this)
             // Install lifecycle heartbeat + feedback prompts: inert unless the flag, endpoint, key and analytics opt-in are all present.
             com.listenai.service.lifecycle.LifecycleReporter.init(this)
-            // Pick up any server-side paywall tuning for the next start; never blocks launch.
-            Thread { com.listenai.service.PaywallRemoteConfig.refresh(this) }.start()
         }
 
         // Remote switch for the default speech source (GET /api/config -> tts.apiEnabled); both flavors.

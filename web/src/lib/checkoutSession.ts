@@ -9,8 +9,9 @@
 
 export type CheckoutPlan = 'pro_weekly' | 'pro_yearly'
 
+/** The plans a visitor may start a checkout for. No weekly plan is offered (owner, 2026-12-16), so only yearly is accepted. */
 export function parsePlan(value: unknown): CheckoutPlan | null {
-  return value === 'pro_weekly' || value === 'pro_yearly' ? value : null
+  return value === 'pro_yearly' ? value : null
 }
 
 type HeaderBag = { get(name: string): string | null }

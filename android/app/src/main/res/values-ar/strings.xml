@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">حمّل واستمع في أي وقت وأي مكان</string>
-    <string name="promo_button">جرّب مجانًا</string>
     <string name="quick_actions_title">ماذا تريد أن تستمع اليوم؟</string>
     <string name="action_document">مستند</string>
     <string name="action_document_subtitle">ارفع ملفات من Drive أو الجهاز</string>
@@ -49,12 +48,6 @@
     <string name="settings_change_voice">تغيير الصوت</string>
     <string name="settings_app_language">لغة التطبيق</string>
     <string name="settings_request_feature">طلب ميزة</string>
-    <string name="settings_linked_accounts">الحسابات المرتبطة</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">مزامنة المقالات عبر الأجهزة</string>
-    <string name="settings_google_connected">متصل</string>
-    <string name="settings_connect">اتصال</string>
-    <string name="settings_disconnect">قطع الاتصال</string>
     <string name="settings_share">مشاركة</string>
     <string name="settings_share_app">شارك ReadAloud AI</string>
     <string name="settings_share_app_subtitle">أخبر أصدقاءك عن ReadAloud AI</string>
@@ -410,8 +403,22 @@
     <string name="player_more_options">المزيد</string>
     <string name="player_skip_back_10">رجوع 10 ثوانٍ</string>
     <string name="player_skip_forward_10">تقديم 10 ثوانٍ</string>
-    <string name="player_skip_back_seconds">رجوع %d ثانية</string>
-    <string name="player_skip_forward_seconds">تقديم %d ثانية</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="zero">رجوع %d ثانية</item>
+        <item quantity="one">رجوع %d ثانية</item>
+        <item quantity="two">رجوع %d ثانيتين</item>
+        <item quantity="few">رجوع %d ثوانٍ</item>
+        <item quantity="many">رجوع %d ثانية</item>
+        <item quantity="other">رجوع %d ثانية</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="zero">تقديم %d ثانية</item>
+        <item quantity="one">تقديم %d ثانية</item>
+        <item quantity="two">تقديم %d ثانيتين</item>
+        <item quantity="few">تقديم %d ثوانٍ</item>
+        <item quantity="many">تقديم %d ثانية</item>
+        <item quantity="other">تقديم %d ثانية</item>
+    </plurals>
     <string name="player_select_speed">اختيار السرعة</string>
     <string name="player_change_voice_button">تغيير الصوت</string>
     <string name="player_added_to_queue">تمت الإضافة إلى قائمة الانتظار</string>
@@ -686,4 +693,14 @@
     <string name="feedback_o_found_another_app">وجدت تطبيقًا آخر</string>
     <string name="feedback_o_not_needed">لا أحتاج إليه</string>
     <string name="feedback_o_privacy">الخصوصية</string>
+    <string name="settings_linked_accounts">الحسابات المرتبطة</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">استورد رسائل البريد واستمع إليها</string>
+    <string name="settings_google_connected">متصل</string>
+    <string name="settings_connect">اتصال</string>
+    <string name="settings_disconnect">قطع الاتصال</string>
+    <string name="free_limit_reached">لقد وصلت إلى الحد المجاني لهذا اليوم. قم بالترقية أو عد غدًا.</string>
+    <string name="settings_upgrade_subtitle_limits">بلا حد يومي للصوت الذكي</string>
+    <string name="speech_free_limit_message">نفد صوت ReadAloud المجاني لهذا اليوم، وهذه اللغة تحتاج إلى صوت ReadAloud. قم بالترقية أو عد غدًا.</string>
+    <string name="speech_cloud_busy_message">صوت ReadAloud مشغول. حاول مرة أخرى بعد دقيقة.</string>
 </resources>

@@ -43,7 +43,7 @@ test('a handler error answers 500 and logs webhook_failed', async () => {
   const wrapped = sb.from;
   sb.from = (t: string) => { if (t === 'users') throw new Error('boom'); return wrapped(t); };
   try {
-    const status = await post(kit, { id: 'evt_1', type: 'checkout.session.completed', data: { object: { id: 'cs_1', customer_details: { email: 'a@example.test' }, customer: 'cus_1', subscription: 'sub_1' } } });
+    const status = await post(kit, { id: 'evt_1', type: 'checkout.session.completed', data: { object: { id: 'cs_1', customer_details: { email: 'a@example.test' }, customer: 'cus_1', subscription: 'sub_1', metadata: { source: 'readaloud_web_pricing' } } } });
     await new Promise((r) => setImmediate(r));
     assert.equal(status, 500);
     const rows = (kit.tables.realtimetts_event_log ?? []).filter((r) => r.kind === 'webhook_failed');

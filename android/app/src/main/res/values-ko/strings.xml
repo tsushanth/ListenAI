@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">다운로드하고 언제 어디서나 들으세요</string>
-    <string name="promo_button">무료 체험</string>
     <string name="quick_actions_title">오늘 무엇을 듣고 싶으세요?</string>
     <string name="action_document">문서</string>
     <string name="action_document_subtitle">드라이브 또는 기기에서 파일 업로드</string>
@@ -49,12 +48,6 @@
     <string name="settings_change_voice">음성 변경</string>
     <string name="settings_app_language">앱 언어</string>
     <string name="settings_request_feature">기능 요청</string>
-    <string name="settings_linked_accounts">연결된 계정</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">기기 간 기사 동기화</string>
-    <string name="settings_google_connected">연결됨</string>
-    <string name="settings_connect">연결</string>
-    <string name="settings_disconnect">연결 해제</string>
     <string name="settings_share">공유</string>
     <string name="settings_share_app">ReadAloud AI 공유</string>
     <string name="settings_share_app_subtitle">친구에게 ReadAloud AI 알려주기</string>
@@ -405,8 +398,12 @@
     <string name="player_more_options">더보기</string>
     <string name="player_skip_back_10">10초 뒤로</string>
     <string name="player_skip_forward_10">10초 앞으로</string>
-    <string name="player_skip_back_seconds">%d초 뒤로</string>
-    <string name="player_skip_forward_seconds">%d초 앞으로</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="other">%d초 뒤로</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="other">%d초 앞으로</item>
+    </plurals>
     <string name="player_select_speed">속도 선택</string>
     <string name="player_change_voice_button">음성 변경</string>
     <string name="player_added_to_queue">대기열에 추가됨</string>
@@ -671,4 +668,14 @@
     <string name="feedback_o_found_another_app">다른 앱을 찾았다</string>
     <string name="feedback_o_not_needed">필요하지 않다</string>
     <string name="feedback_o_privacy">개인정보 보호</string>
+    <string name="settings_linked_accounts">연결된 계정</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">이메일을 가져와서 들어 보세요</string>
+    <string name="settings_google_connected">연결됨</string>
+    <string name="settings_connect">연결</string>
+    <string name="settings_disconnect">연결 해제</string>
+    <string name="free_limit_reached">오늘의 무료 한도에 도달했습니다. 업그레이드하거나 내일 다시 오세요.</string>
+    <string name="settings_upgrade_subtitle_limits">AI 음성 일일 한도 없음</string>
+    <string name="speech_free_limit_message">오늘의 무료 ReadAloud 음성을 모두 사용했으며, 이 언어에는 ReadAloud 음성이 필요합니다. 업그레이드하거나 내일 다시 오세요.</string>
+    <string name="speech_cloud_busy_message">ReadAloud 음성이 사용 중입니다. 1분 후에 다시 시도하세요.</string>
 </resources>

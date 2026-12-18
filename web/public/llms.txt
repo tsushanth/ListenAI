@@ -18,9 +18,8 @@
 
 ## Consumer app pricing
 Pro is subscribed to in the Android app (Google Play); web checkout for Pro is not open yet.
-- Free plan: 5 articles/month, 10 AI voices, standard quality audio
-- Pro Weekly: $5.59/week — unlimited articles, HD audio, voice cloning, PDF import
-- Pro Yearly: $27.99/year — everything in Pro Weekly plus unlimited voice clones
+- Free plan: about an hour a day with the ReadAloud voice, then unlimited listening with the phone's built-in voice; no ads; 10 AI voices, playback speed control, import from URL, PDFs and documents
+- Pro: $79.99/year, or $14.99/month, $34.99 for 3 months, $54.99 for 6 months (Google Play US prices; local currency in Google Play) — no daily limit on the ReadAloud voice; everything else is the same as Free
 
 ## Developer API — realtime streaming text-to-speech
 Two engines, ReadAloud Live and ReadAloud Studio, stream natural-sounding speech over WebSocket as it's generated.

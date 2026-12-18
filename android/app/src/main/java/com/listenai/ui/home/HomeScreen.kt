@@ -35,7 +35,6 @@ import kotlinx.coroutines.flow.emptyFlow
 fun HomeScreen(
     /** Called with the tapped quick action's key: text, document, scan, url or mail. */
     onNavigateToImport: (String) -> Unit = {},
-    onNavigateToSubscription: () -> Unit = {},
     onOpenArticle: (String) -> Unit = {},
     // Supplied by NavGraph. No Koin default here, so HomeScreen() still works in tests/previews without Koin.
     inProgressArticles: Flow<List<Article>> = emptyFlow()
@@ -53,7 +52,7 @@ fun HomeScreen(
             .background(BackgroundLight)
             .verticalScroll(scrollState)
     ) {
-        HeroBanner(onNavigateToSubscription = onNavigateToSubscription)
+        HeroBanner()
 
         Column(
             modifier = Modifier
@@ -114,7 +113,7 @@ private fun ContinueListeningCard(article: Article, onClick: () -> Unit) {
  * everything below stays quiet white so this is what people remember.
  */
 @Composable
-private fun HeroBanner(onNavigateToSubscription: () -> Unit) {
+private fun HeroBanner() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -141,35 +140,14 @@ private fun HeroBanner(onNavigateToSubscription: () -> Unit) {
 
             Spacer(Modifier.height(20.dp))
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+            // No upgrade button here: ReadAloud is free, and the paywall appears only at the free daily limit.
+            Text(
+                text = stringResource(R.string.promo_title),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = ListenInk,
                 modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = stringResource(R.string.promo_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = ListenInk,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(end = 12.dp)
-                )
-
-                Surface(
-                    shape = CircleShape,
-                    color = Color.White,
-                    onClick = onNavigateToSubscription
-                ) {
-                    Text(
-                        text = stringResource(R.string.promo_button),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = ListenInk,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
-                    )
-                }
-            }
+            )
         }
     }
 }

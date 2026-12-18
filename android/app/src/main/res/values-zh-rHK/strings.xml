@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">下載後隨時隨地收聽</string>
-    <string name="promo_button">免費試用</string>
     <string name="quick_actions_title">今天想聽什麼？</string>
     <string name="action_document">文檔</string>
     <string name="action_document_subtitle">從雲端硬盤或設備上傳文件</string>
@@ -49,12 +48,6 @@
     <string name="settings_change_voice">更改語音</string>
     <string name="settings_app_language">應用語言</string>
     <string name="settings_request_feature">功能請求</string>
-    <string name="settings_linked_accounts">關聯賬戶</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">跨設備同步文章</string>
-    <string name="settings_google_connected">已連接</string>
-    <string name="settings_connect">連接</string>
-    <string name="settings_disconnect">斷開連接</string>
     <string name="settings_share">分享</string>
     <string name="settings_share_app">分享ReadAloud AI</string>
     <string name="settings_share_app_subtitle">向朋友推薦ReadAloud AI</string>
@@ -405,8 +398,12 @@
     <string name="player_more_options">更多</string>
     <string name="player_skip_back_10">後退10秒</string>
     <string name="player_skip_forward_10">前進10秒</string>
-    <string name="player_skip_back_seconds">後退%d秒</string>
-    <string name="player_skip_forward_seconds">前進%d秒</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="other">後退%d秒</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="other">前進%d秒</item>
+    </plurals>
     <string name="player_select_speed">選擇速度</string>
     <string name="player_change_voice_button">更改語音</string>
     <string name="player_added_to_queue">已添加到隊列</string>
@@ -671,4 +668,14 @@
     <string name="feedback_o_found_another_app">我搵到另一個應用程式</string>
     <string name="feedback_o_not_needed">我唔需要</string>
     <string name="feedback_o_privacy">私隱</string>
+    <string name="settings_linked_accounts">關聯賬戶</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">匯入電郵並收聽</string>
+    <string name="settings_google_connected">已連接</string>
+    <string name="settings_connect">連接</string>
+    <string name="settings_disconnect">斷開連接</string>
+    <string name="free_limit_reached">你已達到今日嘅免費上限。升級或者聽日再嚟。</string>
+    <string name="settings_upgrade_subtitle_limits">AI 語音冇每日上限</string>
+    <string name="speech_free_limit_message">今日嘅免費 ReadAloud 語音已經用晒，而呢種語言需要 ReadAloud 語音。升級或者聽日再嚟。</string>
+    <string name="speech_cloud_busy_message">ReadAloud 語音繁忙。請一分鐘後再試。</string>
 </resources>

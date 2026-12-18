@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">डाउनलोड करें और कभी भी, कहीं भी सुनें</string>
-    <string name="promo_button">मुफ़्त में आज़माएँ</string>
     <string name="quick_actions_title">आज आप क्या सुनना चाहते हैं?</string>
     <string name="action_document">दस्तावेज़</string>
     <string name="action_document_subtitle">Drive या डिवाइस से फ़ाइलें अपलोड करें</string>
@@ -49,12 +48,6 @@
     <string name="settings_change_voice">आवाज़ बदलें</string>
     <string name="settings_app_language">ऐप की भाषा</string>
     <string name="settings_request_feature">सुविधा का अनुरोध करें</string>
-    <string name="settings_linked_accounts">लिंक किए गए खाते</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">सभी डिवाइसों पर लेख सिंक करें</string>
-    <string name="settings_google_connected">कनेक्टेड</string>
-    <string name="settings_connect">कनेक्ट करें</string>
-    <string name="settings_disconnect">डिस्कनेक्ट करें</string>
     <string name="settings_share">शेयर करें</string>
     <string name="settings_share_app">ReadAloud AI शेयर करें</string>
     <string name="settings_share_app_subtitle">दोस्तों को ReadAloud AI के बारे में बताएँ</string>
@@ -406,8 +399,14 @@
     <string name="player_more_options">और</string>
     <string name="player_skip_back_10">10 सेकंड पीछे जाएँ</string>
     <string name="player_skip_forward_10">10 सेकंड आगे जाएँ</string>
-    <string name="player_skip_back_seconds">%d सेकंड पीछे जाएँ</string>
-    <string name="player_skip_forward_seconds">%d सेकंड आगे जाएँ</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">%d सेकंड पीछे जाएँ</item>
+        <item quantity="other">%d सेकंड पीछे जाएँ</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">%d सेकंड आगे जाएँ</item>
+        <item quantity="other">%d सेकंड आगे जाएँ</item>
+    </plurals>
     <string name="player_select_speed">गति चुनें</string>
     <string name="player_change_voice_button">आवाज़ बदलें</string>
     <string name="player_added_to_queue">कतार में जोड़ा गया</string>
@@ -674,4 +673,14 @@
     <string name="feedback_o_found_another_app">मुझे दूसरा ऐप मिल गया</string>
     <string name="feedback_o_not_needed">मुझे इसकी ज़रूरत नहीं है</string>
     <string name="feedback_o_privacy">गोपनीयता</string>
+    <string name="settings_linked_accounts">लिंक किए गए खाते</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">ईमेल इंपोर्ट करें और उन्हें सुनें</string>
+    <string name="settings_google_connected">कनेक्टेड</string>
+    <string name="settings_connect">कनेक्ट करें</string>
+    <string name="settings_disconnect">डिस्कनेक्ट करें</string>
+    <string name="free_limit_reached">आपने आज की मुफ़्त सीमा पूरी कर ली है। अपग्रेड करें या कल फिर आएँ।</string>
+    <string name="settings_upgrade_subtitle_limits">AI आवाज़ पर कोई दैनिक सीमा नहीं</string>
+    <string name="speech_free_limit_message">आज की मुफ़्त ReadAloud आवाज़ खत्म हो गई है, और इस भाषा के लिए ReadAloud आवाज़ चाहिए। अपग्रेड करें या कल फिर आएँ।</string>
+    <string name="speech_cloud_busy_message">ReadAloud आवाज़ व्यस्त है। एक मिनट बाद फिर कोशिश करें।</string>
 </resources>

@@ -9,7 +9,6 @@
 
     <!-- Home Screen -->
     <string name="promo_title">Unduh dan dengarkan kapan saja, di mana saja</string>
-    <string name="promo_button">Coba gratis</string>
     <string name="quick_actions_title">Apa yang ingin Anda dengarkan hari ini?</string>
     <string name="action_document">Dokumen</string>
     <string name="action_document_subtitle">Unggah file dari Drive atau perangkat</string>
@@ -49,12 +48,6 @@
     <string name="settings_change_voice">Ubah Suara</string>
     <string name="settings_app_language">Bahasa Aplikasi</string>
     <string name="settings_request_feature">Minta Fitur</string>
-    <string name="settings_linked_accounts">Akun Terhubung</string>
-    <string name="settings_google">Google</string>
-    <string name="settings_google_subtitle">Sinkronkan artikel antar perangkat</string>
-    <string name="settings_google_connected">Terhubung</string>
-    <string name="settings_connect">Hubungkan</string>
-    <string name="settings_disconnect">Putuskan</string>
     <string name="settings_share">Bagikan</string>
     <string name="settings_share_app">Bagikan ReadAloud AI</string>
     <string name="settings_share_app_subtitle">Beritahu teman tentang ReadAloud AI</string>
@@ -405,8 +398,12 @@
     <string name="player_more_options">Lainnya</string>
     <string name="player_skip_back_10">Mundur 10 detik</string>
     <string name="player_skip_forward_10">Maju 10 detik</string>
-    <string name="player_skip_back_seconds">Mundur %d detik</string>
-    <string name="player_skip_forward_seconds">Maju %d detik</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="other">Mundur %d detik</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="other">Maju %d detik</item>
+    </plurals>
     <string name="player_select_speed">Pilih kecepatan</string>
     <string name="player_change_voice_button">Ubah suara</string>
     <string name="player_added_to_queue">Ditambahkan ke antrean</string>
@@ -671,4 +668,14 @@
     <string name="feedback_o_found_another_app">Saya menemukan aplikasi lain</string>
     <string name="feedback_o_not_needed">Saya tidak membutuhkannya</string>
     <string name="feedback_o_privacy">Privasi</string>
+    <string name="settings_linked_accounts">Akun Terhubung</string>
+    <string name="settings_google">Gmail</string>
+    <string name="settings_google_subtitle">Impor email dan dengarkan</string>
+    <string name="settings_google_connected">Terhubung</string>
+    <string name="settings_connect">Hubungkan</string>
+    <string name="settings_disconnect">Putuskan</string>
+    <string name="free_limit_reached">Anda telah mencapai batas gratis hari ini. Upgrade atau kembali besok.</string>
+    <string name="settings_upgrade_subtitle_limits">Tanpa batas harian untuk suara AI</string>
+    <string name="speech_free_limit_message">Suara ReadAloud gratis hari ini sudah habis, dan bahasa ini memerlukan suara ReadAloud. Upgrade atau kembali besok.</string>
+    <string name="speech_cloud_busy_message">Suara ReadAloud sedang sibuk. Coba lagi dalam satu menit.</string>
 </resources>

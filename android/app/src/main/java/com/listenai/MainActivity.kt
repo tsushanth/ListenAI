@@ -1,8 +1,6 @@
 package com.listenai
 
-import android.app.Activity
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
 import android.util.Log
@@ -10,10 +8,8 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
@@ -21,15 +17,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.lifecycleScope
 import com.listenai.service.AppOpenTracker
 import com.listenai.service.FirebaseAnalyticsHelper
-import com.listenai.service.PaywallPolicy
-import com.listenai.service.PaywallRemoteConfig
 import com.listenai.service.auth.GoogleAuthService
+import com.listenai.service.billing.FreeLimit
 import com.listenai.service.billing.RevenueCatManager
 import com.listenai.service.import_content.IncomingContentHolder
 import com.listenai.service.import_content.IncomingContentParser
@@ -39,15 +33,10 @@ import com.listenai.ui.MainScreen
 import com.listenai.ui.onboarding.OnboardingManager
 import com.listenai.ui.onboarding.OnboardingScreen
 import com.listenai.ui.privacy.AnalyticsConsentDialog
-import com.listenai.ui.subscription.PaywallWaiting
+import com.listenai.ui.subscription.ReadAloudPaywall
 import com.listenai.ui.theme.ListenAITheme
-import com.kreativekoala.paywallkit.models.PaywallFeature
-import com.kreativekoala.paywallkit.models.PaywallProduct
-import com.kreativekoala.paywallkit.models.PaywallTheme
-import com.kreativekoala.paywallkit.view.PaywallView
 import com.kreativekoala.ratingkit.RatingKit
 import com.listenai.service.review.ReviewAsk
-import com.revenuecat.purchases.PackageType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
@@ -57,11 +46,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var onboardingManager: OnboardingManager
     private val authService: GoogleAuthService by inject()
 
-    /** Tracks whether the soft paywall should be shown */
+    /** True while the free-limit paywall is up (the server reported today's free limit used; see FreeLimit). */
     private var showPaywall by mutableStateOf(false)
-
-    /** Tracks whether the user dismissed the paywall this session */
-    private var paywallDismissed by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -91,25 +77,27 @@ class MainActivity : AppCompatActivity() {
 
         // Increment app open count (once per session/cold start)
         val openCount = AppOpenTracker.incrementOpenCount()
-        Log.d("MainActivity", "App open count: $openCount / ${AppOpenTracker.FREE_OPEN_LIMIT}")
+        Log.d("MainActivity", "App open count: $openCount")
 
-        // Check if we need to show the paywall
         val revenueCatManager = RevenueCatManager.getInstance()
-        // The paywall shows only after the user has had a chance to get value (or has opened the
-        // app many times without listening), and at most once per cooldown. See PaywallPolicy.
-        if (PaywallPolicy.shouldShow(
-                openCount = openCount,
-                hasListened = AppOpenTracker.hasListened(),
-                lastShownAtMs = AppOpenTracker.lastPaywallShownAt(),
-                nowMs = System.currentTimeMillis(),
-                isPremium = revenueCatManager.isPremium.value,
-                config = PaywallRemoteConfig.current(this)
-            )
-        ) {
-            showPaywall = true
-            // Starts the cooldown now, not once the products have loaded: with no network they never do, and the paywall
-            // would come back on every launch.
-            AppOpenTracker.markPaywallShown()
+        // No paywall at launch or in onboarding. It appears only when the server says a free user has used today's free
+        // cloud-voice sessions, at most once per UTC day. Reading carries on with the phone's voice when it has one for the
+        // language; otherwise the player says the free voice is used up (Upgrade or Back).
+        lifecycleScope.launch {
+            FreeLimit.hits.collect {
+                val ctx = this@MainActivity
+                if (!showPaywall && FreeLimit.shouldShow(revenueCatManager.isPremium.value, FreeLimit.lastShownDay(ctx), System.currentTimeMillis())) {
+                    FreeLimit.markShown(ctx)
+                    showPaywall = true
+                }
+            }
+        }
+
+        // Once the user has Pro, forget the free-limit pause on the ReadAloud voice so the next read can use it at once.
+        lifecycleScope.launch {
+            revenueCatManager.isPremium.collect { premium ->
+                if (premium) runCatching { com.listenai.service.tts.chain.TtsChainProvider.get(this@MainActivity).inApp.resetCooldowns() }
+            }
         }
 
         // Handle OAuth redirect if launched from browser
@@ -126,111 +114,43 @@ class MainActivity : AppCompatActivity() {
                 com.listenai.ui.feedback.FeedbackPromptHost()
                 val hasCompletedOnboarding by onboardingManager.hasCompletedOnboarding.collectAsState()
                 val isPremium by revenueCatManager.isPremium.collectAsState()
-                val packages by revenueCatManager.packages.collectAsState()
 
                 // Dismiss paywall if user becomes premium
                 if (isPremium && showPaywall) {
                     showPaywall = false
                 }
 
-                // Back closes the paywall (and only it), whatever it is showing: products, spinner or the error.
-                BackHandler(enabled = showPaywall && !paywallDismissed) { paywallDismissed = true }
-
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    when {
-                        // Soft paywall after free limit exceeded
-                        showPaywall && !paywallDismissed -> {
-                            // Wait for products to load; if they do not (no network, no products in the store), say so with Retry and Close.
-                            if (packages.isEmpty()) {
-                                PaywallWaiting(
-                                    onRetry = { lifecycleScope.launch { revenueCatManager.loadOfferings() } },
-                                    onClose = { paywallDismissed = true },
-                                )
-                            } else {
-                                // Map RevenueCat packages to PaywallKit products
-                                val paywallProducts = packages.map { pkg ->
-                                    PaywallProduct(
-                                        id = pkg.product.id,
-                                        localizedPrice = pkg.product.price.formatted,
-                                        price = pkg.product.price.amountMicros / 1_000_000.0,
-                                        currencyCode = pkg.product.price.currencyCode,
-                                        trialDays = 3,
-                                        period = when (pkg.packageType) {
-                                            PackageType.WEEKLY -> PaywallProduct.Period.WEEKLY
-                                            PackageType.MONTHLY -> PaywallProduct.Period.MONTHLY
-                                            PackageType.ANNUAL -> PaywallProduct.Period.YEARLY
-                                            else -> PaywallProduct.Period.MONTHLY
-                                        }
-                                    )
-                                }
-
-                                val features = listOf(
-                                    PaywallFeature("\uD83D\uDD0A", "Unlimited Listening", "Listen without limits"),
-                                    PaywallFeature("\uD83C\uDF99\uFE0F", "Premium Voices", "Natural AI voices"),
-                                    PaywallFeature("\uD83D\uDCC4", "Any Document", "PDF, ePub, web pages"),
-                                    PaywallFeature("\u26A1", "Speed Controls", "Adjust playback speed"),
-                                    PaywallFeature("\uD83D\uDCE5", "Offline Mode", "Download for offline")
-                                )
-
-                                val activity = this@MainActivity as Activity
-
-                                LaunchedEffect(Unit) {
-                                    AppOpenTracker.markPaywallShown()
-                                    FirebaseAnalyticsHelper.logPaywallViewed("open_policy")
-                                    revenueCatManager.recordPaywallView("open_policy")
-                                }
-
-                                PaywallView(
-                                    appId = "readaloudai",
-                                    placement = if (com.kreativekoala.paywallkit.manager.PromoCodeManager.activeCode != null) "promo_code_onboarding" else "onboarding",
-                                    appName = "ReadAloud AI",
-                                    features = features,
-                                    products = paywallProducts,
-                                    theme = PaywallTheme(
-                                        accent = Color(0xFF6C63FF),
-                                        accent2 = Color(0xFF9C27B0)
-                                    ),
-                                    // One dismissal, not the multi-screen win-back chain, for returning users.
-                                    showWinback = false,
-                                    isDismissible = true,
-                                    onPurchase = { productId ->
-                                        val pkg = packages.firstOrNull { it.product.id == productId }
-                                        if (pkg != null) {
-                                            lifecycleScope.launch {
-                                                revenueCatManager.purchase(activity, pkg)
-                                                // The review ask follows newPurchases (above), whichever screen sold it.
-                                            }
-                                        }
-                                    },
-                                    onRestore = {
-                                        lifecycleScope.launch {
-                                            revenueCatManager.restorePurchases()
-                                        }
-                                    },
-                                    onRedeemCode = {
-                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/redeem?code=promo-1month-free"))
-                                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                        try { startActivity(intent) } catch (_: Exception) {}
-                                    },
-                                    onDismiss = {
-                                        paywallDismissed = true
-                                    }
-                                )
-                            }
-                        }
-                        hasCompletedOnboarding -> {
+                    Box(Modifier.fillMaxSize()) {
+                        // The app stays composed under the paywall, so closing it returns to exactly where the user was
+                        // (usually the player, still reading with the phone's voice).
+                        if (hasCompletedOnboarding) {
                             MainScreen()
-                        }
-                        else -> {
+                        } else {
                             OnboardingScreen(
                                 onboardingManager = onboardingManager,
                                 onComplete = {
                                     // State is already updated by OnboardingManager
                                 }
                             )
+                        }
+                        if (showPaywall) {
+                            // Registered after the app's own handlers, so Back closes the paywall (and only it).
+                            BackHandler { showPaywall = false }
+                            LaunchedEffect(Unit) {
+                                FirebaseAnalyticsHelper.logPaywallViewed("free_limit")
+                                revenueCatManager.recordPaywallView("free_limit")
+                            }
+                            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                                ReadAloudPaywall(
+                                    placement = "free_limit",
+                                    message = stringResource(R.string.free_limit_reached),
+                                    onDismiss = { showPaywall = false }
+                                )
+                            }
                         }
                     }
                 }
