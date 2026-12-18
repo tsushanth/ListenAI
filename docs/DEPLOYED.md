@@ -2,6 +2,21 @@
 
 One row per deployed component. Update it in the same change as every deploy. A deploy is only done once the deployed tree equals the tree on main for the deployed paths (compare trees, not commit ids, when a squash merge was used).
 
+## Android 2.15.5 (118) 2026-12-18: production completed 100% (win-back D9, #274, #277)
+- What: `RealtimeTTSService.authorize()` (the older cloud path, reached when offline voice was chosen but is not ready) now sends the same random `X-Install-Id` as the speech source chain (same file `noBackupFilesDir/tts_install_id`). No new identifier, no account id. en-US changelog 118: "Small behind-the-scenes improvements."
+- Checked first: Play production was 117 completed and the public listing already showed 2.15.4 (not in review); origin/main unchanged since `70fc5aca`.
+- Built on this Mac from a clean detached worktree of origin/main `70fc5aca` (only local additions: `local.properties`, `keystore.properties`). Siblings PaywallKit-Android `7cc9b87`, RatingKit-Android `c7509a0`, CrossPromoKit-Android `2c0c9e2`, UserSignalKit-Android `da8cc36` (as 115-117); lifecycle key from `~/.gradle/gradle.properties`. `clean :app:testReaderDebugUnitTest :app:bundleReaderRelease`: 609 tests, 0 failures (the first bundle attempt failed at signing because the worktree had no `keystore.properties`). AAB 147,189,540 bytes, sha256 `dfea69f2a2a7c25b2090d8908bb57b5f126550c19b7bc31e4c9f49732eb46fa6`, upload certificate ED:D1:37:83:...:52:F7.
+- Uploaded with `fastlane deploy` (production, completed). Play read-back: production `[('completed', ['118'])]`.
+- Not verified: the app on a device.
+
+## Backend v149 2026-12-18 21:37 UTC: listen_daily rows carry the install (win-back D9, #273)
+- Root cause of "ids missing": (1) client: no Android build sent `X-Install-Id` before 116 (#264, production 116/117 today), so granted sessions were `anon`; (2) server: refused and failed rows kept the reason in the bucket (`r:<reason>`) and no install, and the free-limit 402 cleared the bucket on purpose, so "hit the free limit on 2+ days" could not be counted per install.
+- Migration `041_listen_daily_reason` applied first (Supabase MCP, project ListenAI): column `reason` (default `''`), primary key `(day, bucket, reason)`, `listen_daily_add` reads an optional `reason` (old and new row shapes both checked inside a rolled-back block). `listen_daily_totals` and the posted metrics are unchanged. Rollback: `backend/supabase/rollbacks/041_rollback.sql` after redeploying v148.
+- `flyctl deploy --remote-only` from a clean detached worktree of origin/main `4267f58c`. Also rides: migrations-only commits 039/040 (#265 and b12788cf, already applied). claudevin deploy-notes: nothing waiting. No secret change.
+- No account id is stored: the privacy policy (section 3) says the session request does not contain the account and "we do not attach your account to these requests". Attaching the signed-in user id needs that text changed first (owner decision). Play Data safety already declares Device or other IDs and User IDs for Analytics.
+- No backfill: rows before v149 have no install and are left as they are.
+- Verified live: one refused request (`engine: studio`, unknown voice) with a fresh `X-Install-Id` produced row `id:13f3275d2da90877` / `400_unknown_voice`, the hash computed locally; that test row was deleted. `/health` 200.
+
 ## 2026-12-18 Play custom store listing for lapsed and churned users: saved, NOT sent for review
 
 | Field | Value |
@@ -35,9 +50,9 @@ One row per deployed component. Update it in the same change as every deploy. A 
 
 | Component | Fly app | Release | Image | Built from | Main commit with the same tree | Date |
 |---|---|---|---|---|---|---|
-| Backend (`backend/`) | `listenai-backend` | v148 (refused and failed `/api/realtime-tts/authorize` answers stored in `listen_daily` per reason, bucket `r:<status>_<error code>`, no migration; #264; see "Android 2.15.3 (116) 2026-12-18" below). Before: v147 (Fly HTTP health check GET `/health`, #263; otherwise the v146 code; image `deployment-01MA53MFJP2TC9CB6MQHT4YT4M`, rollback target) | `deployment-01MA542CT12JQ5T3MQ7HRGA534` | clean detached worktree of origin/main `63b45455` | `63b45455` (`backend/` tree `61b02834` identical) | 2026-12-18 17:44 UTC |
+| Backend (`backend/`) | `listenai-backend` | v149 (every `listen_daily` row names its install: bucket `id:<hash>` or `anon` for granted, refused and failed alike, reason in the new `reason` column; migration 041; #273; see "Backend v149 2026-12-18" below). Before: v148 (image `deployment-01MA542CT12JQ5T3MQ7HRGA534`, rollback target) | `deployment-01MA5HCVYNR507XMF3HJDXS3SN` | clean detached worktree of origin/main `4267f58c` | `4267f58c` (`backend/` tree `dd51420b` identical; main `70fc5aca` has the same `backend/` tree) | 2026-12-18 21:37 UTC |
 | Web (`web/`) | `readaloud-web` | v116 (Fly HTTP health check GET `/`, #263; otherwise the v115 code) | `deployment-01MA53MFGQRRPA1R4FDSCSPZTX` | clean worktree of origin/main `1d8580fe` | `1d8580fe` (`web/` tree `dd712888` identical) | 2026-12-18 |
-| Android app (`android/`, `com.listenai`, reader flavor) | Google Play production | 2.15.4 (117), completed 100% since 2026-12-18 (lifecycle and feedback questions ON); see "Android 2.15.4 (117) 2026-12-18" below. Before: 2.15.3 (116) | AAB sha256 `2570ce28…0b04` | Mac mini, clean clone of origin/main `de2be8fd` | tag `play/2.15.4-117` | 2026-12-18 |
+| Android app (`android/`, `com.listenai`, reader flavor) | Google Play production | 2.15.5 (118), completed 100% since 2026-12-18 (X-Install-Id also on the older speech authorize path, #274); see "Android 2.15.5 (118) 2026-12-18" below. Before: 2.15.4 (117) | AAB sha256 `dfea69f2…6fa6` | this Mac, clean worktree of origin/main `70fc5aca` | tag `play/2.15.5-118` | 2026-12-18 |
 
 
 ## 2026-12-18 Play store listing: en-US full description (committed)
