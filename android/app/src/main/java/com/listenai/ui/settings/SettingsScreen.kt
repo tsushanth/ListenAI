@@ -29,6 +29,7 @@ import androidx.core.os.LocaleListCompat
 import com.listenai.BuildConfig
 import com.listenai.R
 import com.listenai.service.AnalyticsConsent
+import com.listenai.service.FirebaseAnalyticsHelper
 import com.listenai.service.ConsentState
 import com.listenai.service.account.AccountDeletionFailure
 import com.listenai.service.billing.RevenueCatManager
@@ -37,11 +38,11 @@ import com.listenai.service.settings.SettingsManager
 import com.listenai.service.tts.KokoroModelDownloader
 import com.listenai.service.tts.KokoroOnDeviceService
 import com.listenai.ui.theme.*
+import com.kreativekoala.crosspromokit.analytics.CrossPromoEvent
 import com.kreativekoala.crosspromokit.models.AppId
 import com.kreativekoala.crosspromokit.view.CrossPromoSection
-import com.kreativekoala.paywallkit.models.PaywallFeature
-import com.kreativekoala.paywallkit.models.PaywallTheme
-import com.kreativekoala.paywallkit.view.PaywallPreview
+import kotlinx.coroutines.launch
+import com.listenai.service.auth.GoogleAuthService
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
@@ -65,8 +66,6 @@ fun SettingsScreen(
     var showSkipIntervalDialog by remember { mutableStateOf(false) }
     var showSleepTimerDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
-    var tapCount by remember { mutableIntStateOf(0) }
-    var showPaywallPreview by remember { mutableStateOf(false) }
 
     // Settings state from SettingsManager (persisted)
     val playbackSpeed by settingsManager.playbackSpeed.collectAsState()
@@ -134,23 +133,6 @@ fun SettingsScreen(
     val shareChooserTitle = stringResource(R.string.share_chooser_title)
     val feedbackEmailSubject = stringResource(R.string.feedback_email_subject)
 
-    if (showPaywallPreview) {
-        PaywallPreview(
-            appId = "readaloudai",
-            appName = "ReadAloud AI",
-            features = listOf(
-                PaywallFeature("\uD83D\uDD0A", "Unlimited Listening"),
-                PaywallFeature("\uD83C\uDFA4", "Premium Voices"),
-                PaywallFeature("\uD83D\uDCC4", "Any Document"),
-                PaywallFeature("⚡", "Speed Controls"),
-                PaywallFeature("\uD83D\uDCE5", "Offline Mode")
-            ),
-            theme = PaywallTheme(accent = Color(0xFF6C63FF), accent2 = Color(0xFF9C27B0)),
-            onDone = { showPaywallPreview = false }
-        )
-        return
-    }
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -161,7 +143,8 @@ fun SettingsScreen(
                     )
                 },
                 actions = {
-                    ProBadge()
+                    // Only for subscribers: ReadAloud is free, so a PRO badge for everyone would say nothing true.
+                    if (isPremium) ProBadge()
                 }
             )
         }
@@ -174,29 +157,6 @@ fun SettingsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            // Subscription Section
-            if (!isPremium) {
-                SettingsSection(title = stringResource(R.string.settings_subscription)) {
-                    SettingsRow(
-                        icon = Icons.Default.WorkspacePremium,
-                        iconColor = Purple,
-                        title = stringResource(R.string.settings_upgrade_to_pro),
-                        subtitle = stringResource(R.string.settings_upgrade_to_pro_subtitle),
-                        onClick = onNavigateToSubscription
-                    )
-                }
-            } else {
-                SettingsSection(title = stringResource(R.string.settings_subscription)) {
-                    SettingsRow(
-                        icon = Icons.Default.WorkspacePremium,
-                        iconColor = Green,
-                        title = stringResource(R.string.settings_readaloud_pro),
-                        subtitle = stringResource(R.string.settings_pro_member_subtitle),
-                        onClick = onNavigateToSubscription
-                    )
-                }
-            }
-
             // Preferences Section
             SettingsSection(title = stringResource(R.string.settings_preferences)) {
                 SettingsRow(
@@ -281,9 +241,9 @@ fun SettingsScreen(
                 )
             }
 
-            // Linked Accounts Section
+            // Linked Accounts: Gmail for the Mail import (real state from GoogleAuthService)
             SettingsSection(title = stringResource(R.string.settings_linked_accounts)) {
-                GoogleConnectRow()
+                GmailConnectRow()
             }
 
             // Account Section: in-app account deletion (Google Play requirement)
@@ -295,6 +255,19 @@ fun SettingsScreen(
                         title = stringResource(R.string.settings_delete_account),
                         subtitle = stringResource(R.string.settings_delete_account_subtitle),
                         onClick = { deleteAccountViewModel.request() }
+                    )
+                }
+            }
+
+            // Feedback row: only while the install-lifecycle feature is on (default OFF).
+            if (com.listenai.service.lifecycle.FeedbackPrompts.isAvailable()) {
+                SettingsSection(title = stringResource(R.string.lifecycle_row_title)) {
+                    SettingsRow(
+                        icon = Icons.Default.Info,
+                        iconColor = Blue,
+                        title = stringResource(R.string.lifecycle_row_title),
+                        subtitle = stringResource(R.string.lifecycle_row_subtitle),
+                        onClick = { com.listenai.service.lifecycle.FeedbackPrompts.onSettingsRow() }
                     )
                 }
             }
@@ -393,6 +366,18 @@ fun SettingsScreen(
                 )
             }
 
+            // Subscription: a plain row near the bottom, not a promo at the top. ReadAloud is free; Pro only removes the daily
+            // limit on the AI voice.
+            SettingsSection(title = stringResource(R.string.settings_subscription)) {
+                SettingsRow(
+                    icon = Icons.Default.WorkspacePremium,
+                    iconColor = if (isPremium) Green else Color.Gray,
+                    title = stringResource(if (isPremium) R.string.settings_readaloud_pro else R.string.settings_upgrade_to_pro),
+                    subtitle = stringResource(if (isPremium) R.string.settings_pro_member_subtitle else R.string.settings_upgrade_subtitle_limits),
+                    onClick = onNavigateToSubscription
+                )
+            }
+
             // About Section
             SettingsSection(title = stringResource(R.string.settings_about)) {
                 SettingsRow(
@@ -400,23 +385,13 @@ fun SettingsScreen(
                     iconColor = Blue,
                     title = stringResource(R.string.settings_version),
                     subtitle = "1.0.0",
-                    onClick = { tapCount++ }
+                    onClick = {}
                 )
-
-                if (tapCount >= 5) {
-                    Button(
-                        onClick = { showPaywallPreview = true },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp)
-                    ) {
-                        Text("Preview Paywalls")
-                    }
-                }
 
                 HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
 
                 AnalyticsConsentRow()
+                LifecycleDeleteRow()
 
                 SettingsRow(
                     icon = Icons.Default.Policy,
@@ -457,7 +432,12 @@ fun SettingsScreen(
                 )
             }
 
-            CrossPromoSection(currentApp = AppId.READALOUD)
+            CrossPromoSection(
+                currentApp = AppId.READALOUD,
+                onPromoTapped = { app ->
+                    FirebaseAnalyticsHelper.logCrossPromoTap(CrossPromoEvent.params(AppId.READALOUD, app, placement = "settings"))
+                },
+            )
 
             Spacer(modifier = Modifier.height(32.dp))
         }
@@ -467,7 +447,12 @@ fun SettingsScreen(
             onConfirm = deleteAccountViewModel::confirm,
             onConfirmWithSubscription = deleteAccountViewModel::confirmWithActiveSubscription,
             onRetry = deleteAccountViewModel::retry,
-            onDismiss = deleteAccountViewModel::dismiss,
+            onDismiss = {
+                val wasDeleted = deleteState is DeleteAccountState.Deleted
+                deleteAccountViewModel.dismiss()
+                // After a finished deletion, one optional "why are you leaving" question (no-op while the feature is off).
+                if (wasDeleted) com.listenai.service.lifecycle.FeedbackPrompts.onAccountDeleted()
+            },
             onOpenPlay = {
                 runCatching {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions")))
@@ -1024,7 +1009,7 @@ private fun AnalyticsConsentRow() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { manager.setGranted(!granted) }
+            .clickable { manager.setGranted(!granted); if (!granted) com.listenai.service.lifecycle.LifecycleReporter.acknowledgeWording() }
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -1053,84 +1038,147 @@ private fun AnalyticsConsentRow() {
                 fontWeight = FontWeight.Medium
             )
             Text(
-                text = stringResource(R.string.settings_analytics_subtitle),
+                text = stringResource(if (com.listenai.service.lifecycle.LifecycleReporter.featureOn) R.string.settings_analytics_subtitle_lifecycle else R.string.settings_analytics_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        Switch(checked = granted, onCheckedChange = { manager.setGranted(it) })
+        Switch(checked = granted, onCheckedChange = { manager.setGranted(it); if (it) com.listenai.service.lifecycle.LifecycleReporter.acknowledgeWording() })
     }
 
     HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
 }
 
+/**
+ * "Delete my usage data": shown only while the install lifecycle record is actually being collected (feature on, analytics allowed),
+ * so it is hidden while the flag is off. Shows the install id (selectable, to copy or email us), asks to confirm, then asks the
+ * server to delete everything for that id and turns capture off on this phone. A failure changes nothing.
+ */
 @Composable
-private fun GoogleConnectRow() {
-    var isConnected by remember { mutableStateOf(false) }
+private fun LifecycleDeleteRow() {
+    val manager = AnalyticsConsent.get() ?: return
+    val consent by manager.state.collectAsState()
+    var confirm by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val installId = remember(consent) {
+        if (com.listenai.service.lifecycle.LifecycleReporter.featureOn && com.listenai.service.lifecycle.LifecycleReporter.enabled)
+            com.listenai.service.lifecycle.LifecycleReporter.installId() else null
+    } ?: return
+
+    SettingsRow(
+        icon = Icons.Default.DeleteSweep,
+        iconColor = Red,
+        title = stringResource(R.string.lifecycle_delete_title),
+        subtitle = stringResource(R.string.lifecycle_delete_subtitle),
+        onClick = { confirm = true }
+    )
+    androidx.compose.foundation.text.selection.SelectionContainer {
+        Text(
+            text = stringResource(R.string.lifecycle_delete_id, installId),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 64.dp, end = 16.dp, bottom = 8.dp)
+        )
+    }
+    HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
+
+    if (confirm) {
+        AlertDialog(
+            onDismissRequest = { if (!busy) confirm = false },
+            title = { Text(stringResource(R.string.lifecycle_delete_confirm_title)) },
+            text = {
+                androidx.compose.foundation.text.selection.SelectionContainer {
+                    Text(stringResource(R.string.lifecycle_delete_confirm_body, installId))
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = !busy,
+                    onClick = {
+                        busy = true
+                        // The toast is posted from this coroutine, not from composition: on success the row leaves the screen (capture is off).
+                        scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                            val out = com.listenai.service.lifecycle.LifecycleReporter.deleteMyData()
+                            val msg = if (out == com.listenai.service.lifecycle.DeleteOutcome.DELETED) R.string.lifecycle_delete_done else R.string.lifecycle_delete_failed
+                            val app = context.applicationContext
+                            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                                android.widget.Toast.makeText(app, app.getString(msg), android.widget.Toast.LENGTH_LONG).show()
+                            }
+                            busy = false
+                            confirm = false
+                        }
+                    }
+                ) { Text(stringResource(R.string.lifecycle_delete_confirm_ok)) }
+            },
+            dismissButton = { TextButton(enabled = !busy, onClick = { confirm = false }) { Text(stringResource(R.string.lifecycle_delete_cancel)) } }
+        )
+    }
+}
+
+
+/** Gmail for the Mail import. Shows the real connection state; Connect starts the same sign-in as the Mail screen. */
+@Composable
+private fun GmailConnectRow(authService: GoogleAuthService = koinInject()) {
+    val isConnected by authService.gmailConnected.collectAsState()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var isConnecting by remember { mutableStateOf(false) }
+    val connect: () -> Unit = {
+        val activity = context as? android.app.Activity
+        if (activity != null && !isConnecting) {
+            isConnecting = true
+            scope.launch {
+                val result = authService.startGmailOAuthFlow(activity)
+                isConnecting = false
+                if (result.isFailure) {
+                    android.widget.Toast.makeText(context, context.getString(R.string.mail_err_start_signin), android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+    val onClick: () -> Unit = { if (isConnected) authService.disconnectGmail() else connect() }
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { isConnected = !isConnected }
+            .clickable(enabled = !isConnecting, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Google Icon
         Box(
             modifier = Modifier
                 .size(36.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(
-                    if (isConnected) Red.copy(alpha = 0.15f)
-                    else Blue.copy(alpha = 0.15f)
-                ),
+                .background(if (isConnected) Red.copy(alpha = 0.15f) else Blue.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Default.Email, // Using email as Google substitute
+                imageVector = Icons.Default.Email,
                 contentDescription = null,
                 tint = if (isConnected) Red else Blue,
                 modifier = Modifier.size(20.dp)
             )
         }
-
-        // Text
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(text = stringResource(R.string.settings_google), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
             Text(
-                text = stringResource(R.string.settings_google),
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium
-            )
-            Text(
-                text = if (isConnected) {
-                    stringResource(R.string.settings_google_connected)
-                } else {
-                    stringResource(R.string.settings_google_subtitle)
-                },
+                text = stringResource(if (isConnected) R.string.settings_google_connected else R.string.settings_google_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-
-        // Connect/Disconnect Button
         Button(
-            onClick = { isConnected = !isConnected },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = if (isConnected) Red else Blue
-            ),
+            onClick = onClick,
+            enabled = !isConnecting,
+            colors = ButtonDefaults.buttonColors(containerColor = if (isConnected) Red else Blue),
             shape = RoundedCornerShape(8.dp),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
         ) {
             Text(
-                text = if (isConnected) {
-                    stringResource(R.string.settings_disconnect)
-                } else {
-                    stringResource(R.string.settings_connect)
-                },
+                text = stringResource(if (isConnected) R.string.settings_disconnect else R.string.settings_connect),
                 style = MaterialTheme.typography.labelMedium
             )
         }

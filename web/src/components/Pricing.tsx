@@ -11,55 +11,34 @@ const plans = [
     name: 'Free',
     price: '$0',
     period: 'forever',
-    description: 'Perfect for trying out ReadAloud',
+    description: 'Free for everyday listening',
     features: [
-      '5 articles per month',
+      'About an hour a day with the ReadAloud voice',
+      "Then keep listening with your phone's built-in voice",
+      'No ads',
       '10 AI voices',
-      'Standard quality audio',
-      'Basic speed control',
-      'Import from URL',
+      'Playback speed control',
+      'Import from URL, PDFs & documents',
     ],
     cta: 'Get Started',
     href: '/app',
     highlighted: false,
   },
   {
-    name: 'Pro Weekly',
-    price: '$5.59',
-    originalPrice: '$7.99',
-    period: 'per week',
-    discount: '30% OFF',
-    description: 'For daily listeners who want more',
-    features: [
-      'Unlimited articles',
-      'Premium HD audio quality',
-      'Voice cloning (up to 10)',
-      'Import PDFs & documents',
-      'Speed control up to 2x',
-      'Priority processing',
-      'No ads',
-    ],
-    href: '/app',
-    checkoutPlan: 'pro_weekly' as const,
-    highlighted: true,
-  },
-  {
-    name: 'Pro Yearly',
-    price: '$27.99',
-    originalPrice: '$39.99',
+    name: 'Pro',
+    price: '$79.99',
     period: 'per year',
-    discount: '30% OFF',
-    description: 'Best value - save even more',
+    // Google Play base plan prices in the US, read with the Play Developer API on 2026-12-17.
+    otherPrices: ['$14.99 per month', '$34.99 for 3 months', '$54.99 for 6 months'],
+    priceNote: 'US prices. Prices in your local currency in Google Play.',
+    description: 'For people who listen a lot',
     features: [
-      'Everything in Pro Weekly',
-      'Unlimited voice clones',
-      'Priority support',
-      'Early access to new features',
-      'Save 90% vs weekly',
+      'No daily limit on the ReadAloud voice',
+      'Everything in Free',
     ],
     href: '/app',
     checkoutPlan: 'pro_yearly' as const,
-    highlighted: false,
+    highlighted: true,
   },
 ]
 
@@ -90,7 +69,7 @@ export default function Pricing() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
           {plans.map((plan, index) => (
             <motion.div
               key={plan.name}
@@ -113,18 +92,14 @@ export default function Pricing() {
 
               <div className="text-center mb-6">
                 <h3 className="text-xl font-semibold text-white mb-2">{plan.name}</h3>
-                {plan.discount && (
-                  <span className="inline-block bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full mb-2">
-                    {plan.discount}
-                  </span>
-                )}
                 <div className="flex items-baseline justify-center space-x-2">
-                  {plan.originalPrice && (
-                    <span className="text-xl text-gray-500 line-through">{plan.originalPrice}</span>
-                  )}
                   <span className="text-4xl font-bold text-white">{plan.price}</span>
                 </div>
                 <span className="text-gray-400">/{plan.period}</span>
+                {'otherPrices' in plan && plan.otherPrices && (
+                  <p className="text-gray-300 text-sm mt-2">or {plan.otherPrices.join(' · ')}</p>
+                )}
+                {'priceNote' in plan && plan.priceNote && <p className="text-gray-500 text-xs mt-1">{plan.priceNote}</p>}
                 <p className="text-gray-400 text-sm mt-2">{plan.description}</p>
               </div>
 

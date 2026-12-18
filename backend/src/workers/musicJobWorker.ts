@@ -1,6 +1,7 @@
 import { claimNextMusicJob, updateMusicJobStatus, uploadMusicAudio, DBMusicJob, supabase } from '../lib/supabaseClient.js';
 import { generateMusicAudioPath } from '../lib/cacheKey.js';
 import { logger } from '../lib/logger.js';
+import { personalFailures } from '../lib/personalFailures.js';
 import { signalMediaJobFailed, signalStuckJobsReaped, signalProviderFailureFromStatus } from '../lib/failureSignals.js';
 import { reportMusicGenerationUsage } from '../lib/realtimeTtsBilling.js';
 
@@ -58,6 +59,7 @@ export async function processOneJob(deps: MusicWorkerDeps = defaultDeps): Promis
     const audioPath = generateMusicAudioPath(job.id);
     await deps.uploadAudio(audioPath, audioBuffer);
     await deps.updateStatus(job.id, 'ready', { audioPath });
+    personalFailures.jobDone(job.user_id, 'music');
     workerLogger.info({ jobId: job.id, audioPath }, 'Music job ready');
     await reportMusicGenerationUsage(job.user_id).catch((err) => {
       workerLogger.error({ err, jobId: job.id }, 'Failed to report usage after successful job');
@@ -68,6 +70,7 @@ export async function processOneJob(deps: MusicWorkerDeps = defaultDeps): Promis
     await deps.updateStatus(job.id, 'failed', { errorCode: 'GENERATION_FAILED', errorMessage: message });
     // Owner signal: stable class only (the raw message can echo the prompt). A 401/402/5xx from the Modal worker is provider-wide.
     signalMediaJobFailed('music');
+    personalFailures.jobFailed(job.user_id, 'music', 'GENERATION_FAILED');
     const upstream = /returned (\d{3})/.exec(message);
     signalProviderFailureFromStatus('modal_music_worker', upstream ? Number(upstream[1]) : undefined, /ETIMEDOUT|ECONNREFUSED|ECONNRESET|ENOTFOUND/.exec(message)?.[0]);
   }

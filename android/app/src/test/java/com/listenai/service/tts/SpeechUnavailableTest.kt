@@ -33,6 +33,10 @@ class SpeechUnavailableTest {
         assertEquals(TTSError.SpeechUnavailable.Kind.OFFLINE, failure(UserAction.CheckConnection).kind)
         assertEquals(TTSError.SpeechUnavailable.Kind.BUSY, failure(UserAction.TryLater).kind)
         assertNull(failure(UserAction.TryLater).installVoiceLanguage)
+        assertEquals(TTSError.SpeechUnavailable.Kind.FREE_LIMIT, failure(UserAction.FreeLimitReached).kind)
+        assertNull(failure(UserAction.FreeLimitReached).installVoiceLanguage)
+        assertFalse(failure(UserAction.FreeLimitReached).installEngine)
+        assertEquals(TTSError.SpeechUnavailable.Kind.CLOUD_BUSY, failure(UserAction.CloudBusy).kind)
     }
 
     @Test fun `every kind except OTHER has a translated message resource`() {
@@ -40,6 +44,8 @@ class SpeechUnavailableTest {
         assertEquals(R.string.speech_no_engine_message, SpeechUnavailableText.messageRes(TTSError.SpeechUnavailable.Kind.NO_ENGINE))
         assertEquals(R.string.speech_offline_message, SpeechUnavailableText.messageRes(TTSError.SpeechUnavailable.Kind.OFFLINE))
         assertEquals(R.string.speech_busy_message, SpeechUnavailableText.messageRes(TTSError.SpeechUnavailable.Kind.BUSY))
+        assertEquals(R.string.speech_free_limit_message, SpeechUnavailableText.messageRes(TTSError.SpeechUnavailable.Kind.FREE_LIMIT))
+        assertEquals(R.string.speech_cloud_busy_message, SpeechUnavailableText.messageRes(TTSError.SpeechUnavailable.Kind.CLOUD_BUSY))
         assertNull(SpeechUnavailableText.messageRes(TTSError.SpeechUnavailable.Kind.OTHER))
     }
 

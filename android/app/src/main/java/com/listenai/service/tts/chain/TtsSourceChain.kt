@@ -53,13 +53,19 @@ class TtsSourceChain(
         @Volatile var minIndex = 0
         val reasons = java.util.Collections.synchronizedList(ArrayList<Pair<SourceId, FallbackReason>>())
         val lastReason = ConcurrentHashMap<SourceId, FallbackReason>()
+        /** For a source that answered "rate limited": how long it asked us to wait (or our default). Set by the chunk that met it. */
+        val rateLimitWait = ConcurrentHashMap<SourceId, Long>()
         val bySource = ConcurrentHashMap<SourceId, Int>()
         @Volatile var cacheHits = 0
         // Availability of a source does not change within a session; ask once.
         val checked = ConcurrentHashMap<SourceId, CompletableDeferred<FallbackReason?>>()
         // Per source, the request as fixed once for this read (see TtsSource.pin).
         val pins = ConcurrentHashMap<SourceId, CompletableDeferred<TtsRequest>>()
-        fun note(id: SourceId, r: FallbackReason) { reasons += id to r; lastReason[id] = r }
+        @Volatile var firstDetail: String? = null
+        fun note(id: SourceId, r: FallbackReason, detail: String? = null) {
+            synchronized(reasons) { if (reasons.isEmpty()) firstDetail = detail; reasons += id to r }
+            lastReason[id] = r
+        }
         fun demote(id: SourceId) {
             val i = order.indexOf(id)
             if (i >= minIndex) minIndex = i + 1
@@ -150,6 +156,7 @@ class TtsSourceChain(
                         audioMs = audioMs,
                         succeeded = finished,
                         language = request.language.substringBefore('-').lowercase(),
+                        fallbackDetail = session.firstDetail,
                     )
                 )
             }
@@ -166,6 +173,9 @@ class TtsSourceChain(
             }
         }
         val failures = LinkedHashMap<SourceId, FallbackReason>()
+        var round = 0
+        while (true) {
+        failures.clear()
         var i = s.minIndex
         while (i < s.order.size) {
             val id = s.order[i]
@@ -174,6 +184,7 @@ class TtsSourceChain(
             val coolingReason = activeCooldown(id, s.lang)
             if (coolingReason != null) {
                 val why = coolingReason
+                if (why == FallbackReason.RATE_LIMITED && s.rateLimitWait[id] == null) s.rateLimitWait[id] = config.rateLimitRetryWaitMs
                 failures[id] = why
                 if (s.lastReason[id] == null) s.note(id, why)
                 s.demote(id)
@@ -214,7 +225,8 @@ class TtsSourceChain(
                     failures[id] = e.reason
                     val transient = e.reason == FallbackReason.TIMEOUT || e.reason == FallbackReason.SERVER_ERROR
                     if (transient && attempt < attempts) { delay(config.retryBackoffMs); continue }
-                    s.note(id, e.reason); coolDown(id, s.lang, e, refused = true)
+                    if (e.reason == FallbackReason.RATE_LIMITED) s.rateLimitWait[id] = e.retryAfterMs ?: config.rateLimitRetryWaitMs
+                    s.note(id, e.reason, e.detail); coolDown(id, s.lang, e, refused = true)
                 } catch (e: Exception) {
                     failures[id] = FallbackReason.UNKNOWN
                     s.note(id, FallbackReason.UNKNOWN); coolDown(id, s.lang, SourceFailure(FallbackReason.UNKNOWN))
@@ -224,7 +236,20 @@ class TtsSourceChain(
             s.demote(id)
             i++
         }
-        throw NoSourceAvailableException(failures, actionFor(failures, s.request))
+        // A source an earlier chunk of this read already gave up on was not asked again, but it is part of why nothing could speak.
+        for ((id, reason) in s.lastReason) failures.putIfAbsent(id, reason)
+        // Every source failed. A source that said "rate limited" usually recovers within seconds, so wait for it once (a read
+        // that lost its voice to a busy moment is better delayed than ended), then try the sources again from that one.
+        val waitMs = if (round == 0) failures.keys.filter { failures[it] == FallbackReason.RATE_LIMITED }
+            .mapNotNull { s.rateLimitWait[it] }.minOrNull()?.takeIf { it <= config.rateLimitMaxWaitMs } else null
+        if (waitMs == null) throw NoSourceAvailableException(failures, actionFor(failures, s.request))
+        round++
+        delay(waitMs)
+        for (id in failures.keys.filter { failures[it] == FallbackReason.RATE_LIMITED }) {
+            cooldownUntil.remove(id to ANY_LANGUAGE)
+            s.minIndex = minOf(s.minIndex, s.order.indexOf(id).coerceAtLeast(0))
+        }
+        }
     }
 
     private fun activeCooldown(id: SourceId, lang: String): FallbackReason? {
@@ -268,7 +293,7 @@ class TtsSourceChain(
         val ms = when (f.reason) {
             FallbackReason.UNSUPPORTED_LANGUAGE -> if (refused && lang != "en") config.cooldownUnsupportedMs else 0L
             FallbackReason.OFFLINE -> config.cooldownOfflineMs
-            FallbackReason.QUOTA -> f.retryAfterMs ?: config.cooldownQuotaMs
+            FallbackReason.QUOTA, FallbackReason.FREE_LIMIT -> f.retryAfterMs ?: config.cooldownQuotaMs
             FallbackReason.RATE_LIMITED -> f.retryAfterMs ?: config.cooldownRateLimitMs
             FallbackReason.TIMEOUT, FallbackReason.SERVER_ERROR, FallbackReason.UNKNOWN -> config.cooldownTransientMs
             // Missing engine, language data or model: not time-dependent, and the user may fix them any moment, so
@@ -276,7 +301,8 @@ class TtsSourceChain(
             else -> 0L
         }
         if (ms > 0) {
-            val wholeSource = f.reason == FallbackReason.OFFLINE || f.reason == FallbackReason.QUOTA || f.reason == FallbackReason.RATE_LIMITED
+            val wholeSource = f.reason == FallbackReason.OFFLINE || f.reason == FallbackReason.QUOTA ||
+                f.reason == FallbackReason.FREE_LIMIT || f.reason == FallbackReason.RATE_LIMITED
             val k = id to (if (wholeSource) ANY_LANGUAGE else lang)
             cooldownUntil[k] = nowMs() + ms; cooldownReasons[k] = f.reason
         }
@@ -288,6 +314,12 @@ class TtsSourceChain(
         val all = failures.values
         val lang = request.language.substringBefore('-').lowercase()
         return when {
+            // Today's free ReadAloud voice is used up and the phone could not read it either: say that (Upgrade or come back
+            // tomorrow), not "install a voice" or "something went wrong".
+            failures[SourceId.API] == FallbackReason.FREE_LIMIT -> UserAction.FreeLimitReached
+            // The cloud voice could read it but stayed busy after the one wait, and the phone has no voice for the language:
+            // "try again in a minute" is the true answer (and it is what fixes it), not "install a voice".
+            failures[SourceId.API] == FallbackReason.RATE_LIMITED -> UserAction.CloudBusy
             FallbackReason.LANGUAGE_MISSING in all -> UserAction.InstallVoiceData(lang)
             failures[SourceId.SYSTEM] == FallbackReason.ENGINE_MISSING -> UserAction.InstallEngine
             FallbackReason.OFFLINE in all -> UserAction.CheckConnection

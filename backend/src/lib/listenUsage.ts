@@ -2,6 +2,10 @@
 // with POST /api/realtime-tts/authorize. Counted: sessions granted, distinct installs, requests refused (quota, rate limit,
 // unknown voice) and failed (upstream or server error).
 //
+// Refused and failed requests are stored per reason (bucket 'r:<status>_<error code>', e.g. 'r:402_free_limit_reached',
+// 'r:429_rate_limited', 'r:502_realtime_tts_gateway_unreachable'), so the totals show WHY the cloud voice was refused.
+// The reason is the error code of the answer (fixed server strings, never user text), cleaned to [a-z0-9_].
+//
 // Counters are collected in memory and ADDED to the database every few minutes (and on shutdown), so a restart or a second
 // machine does not lose or overwrite the day. The reporter then gets the database totals (idempotent per app/day/metric).
 // Stored per row: a day, a hashed install id from the quota (never the id itself or an address), and counts. Requests
@@ -31,10 +35,13 @@ export class ListenUsage {
 
   constructor(private now: () => number = Date.now) {}
 
-  /** `bucket` is the quota's hashed install bucket ('id:…') for a granted session, else null. */
-  record(outcome: ListenOutcome, bucket: string | null): void {
+  /**
+   * `bucket` is the quota's hashed install bucket ('id:…') for a granted session, else null. `reason` (refused/failed only) is
+   * a cleaned code from [refusalReason]; without one the row is the old shared '-' row.
+   */
+  record(outcome: ListenOutcome, bucket: string | null, reason?: string | null): void {
     const day = new Date(this.now()).toISOString().slice(0, 10);
-    const key = outcome !== 'ok' ? OTHER : bucket && bucket.startsWith('id:') ? bucket : ANON;
+    const key = outcome !== 'ok' ? (reason ? `r:${reason}` : OTHER) : bucket && bucket.startsWith('id:') ? bucket : ANON;
     this.merge({ day, bucket: key, ok: outcome === 'ok' ? 1 : 0, refused: outcome === 'refused' ? 1 : 0, failed: outcome === 'failed' ? 1 : 0 });
   }
 
@@ -77,13 +84,31 @@ export function listenOutcome(status: number): ListenOutcome | null {
   return null;
 }
 
+/**
+ * '<status>_<code>' from an answer's `error` field, lowercased and cleaned to [a-z0-9_], at most 36 characters (the bucket column
+ * holds 40 with the 'r:' prefix). No usable code: just the status. Only the server's own fixed error strings reach this.
+ */
+export function refusalReason(status: number, error: unknown): string {
+  const code = typeof error === 'string' ? error.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') : '';
+  return (code ? `${status}_${code}` : String(status)).slice(0, 36).replace(/_+$/, '');
+}
+
 /** Mounted before the rate limiters, so their refusals are counted too. The route sets res.locals.listenBucket. */
 export function countListening(usage: ListenUsage = listenUsage) {
   return (req: Request, res: Response, next: NextFunction): void => {
     if (req.method === 'POST' && req.path === '/authorize' && !isTtsTestBypass(req)) {
+      // Keep the `error` code of the JSON answer (the route's and the limiters' refusals both go through res.json).
+      let errorCode: unknown;
+      const json = res.json.bind(res);
+      res.json = ((body?: unknown) => {
+        if (body && typeof body === 'object' && 'error' in body) errorCode = (body as { error?: unknown }).error;
+        return json(body);
+      }) as typeof res.json;
       res.on('finish', () => {
         const outcome = listenOutcome(res.statusCode);
-        if (outcome) usage.record(outcome, typeof res.locals.listenBucket === 'string' ? res.locals.listenBucket : null);
+        if (!outcome) return;
+        const bucket = typeof res.locals.listenBucket === 'string' ? res.locals.listenBucket : null;
+        usage.record(outcome, bucket, outcome === 'ok' ? null : refusalReason(res.statusCode, errorCode));
       });
     }
     next();

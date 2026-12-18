@@ -1,0 +1,1 @@
+New: tap a paragraph in the player to start listening from there. ReadAloud no longer shows a paywall when you open it, and there is no weekly plan. A daily free limit applies only to the ReadAloud voice; after it, the phone's own voice keeps reading, or the app says clearly when a language needs the ReadAloud voice. Settings now has a Gmail row to connect your mail.

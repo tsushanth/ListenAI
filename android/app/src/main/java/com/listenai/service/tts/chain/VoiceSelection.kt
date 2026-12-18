@@ -115,6 +115,9 @@ enum class LanguageVoiceState {
     NO_ENGINE;
 
     companion object {
+        /** The best of several engines' answers: a language is as speakable as the engine that gets closest to it. Nothing asked means no engine. */
+        fun best(states: Collection<LanguageVoiceState>): LanguageVoiceState = states.minByOrNull { it.ordinal } ?: NO_ENGINE
+
         /**
          * [languageAvailable] is `isLanguageAvailable(locale) >= LANG_AVAILABLE`; [status] is [VoiceSelection.status]
          * over the engine's voices. A language the engine calls available with no voices listed is trusted (USABLE).

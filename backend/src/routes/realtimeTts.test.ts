@@ -7,6 +7,7 @@ import express from 'express';
 import type { AddressInfo } from 'node:net';
 import { createRealtimeTtsRouter } from './realtimeTts.js';
 import { TtsQuota, type QuotaOptions } from '../lib/ttsQuota.js';
+import { FreeLimit } from '../lib/freeLimit.js';
 
 const REAL_FETCH = global.fetch;
 
@@ -19,10 +20,11 @@ function restoreFetch() {
 }
 
 // Each boot gets a fresh quota so tests do not share counters.
-async function boot(opts: QuotaOptions = {}) {
+// The free limit is off unless a test passes one, so the quota tests below keep measuring the quota alone.
+async function boot(opts: QuotaOptions = {}, freeLimit: FreeLimit = new FreeLimit({ FREE_DAILY_SESSIONS: '0' })) {
   const app = express();
   app.use(express.json());
-  app.use('/api/realtime-tts', createRealtimeTtsRouter(new TtsQuota({ log: () => {}, ...opts })));
+  app.use('/api/realtime-tts', createRealtimeTtsRouter(new TtsQuota({ log: () => {}, ...opts }), { freeLimit }));
   const server = app.listen(0);
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/realtime-tts`;
   return { base, close: () => server.close() };
@@ -454,4 +456,59 @@ test('studio route is OFF by default: {engine: studio, voice} is 400 UNKNOWN_VOI
     assert.equal((await post(base, { engine: 'piper' })).status, 200);
     assert.equal((await post(base, { engine: 'studio' })).status, 200);
   } finally { close(); restoreFetch(); delete process.env.REALTIME_TTS_API_KEY; if (prev === undefined) delete process.env.STUDIO_ROUTE; else process.env.STUDIO_ROUTE = prev; }
+});
+
+test('POST /authorize: a free caller past FREE_DAILY_SESSIONS gets 402 FREE_LIMIT_REACHED; X-ReadAloud-Pro: 1 skips the limit', async () => {
+  process.env.REALTIME_TTS_API_KEY = 'test-dedicated-key';
+  let upstreamCalls = 0;
+  stubFetch((async () => {
+    upstreamCalls++;
+    return { ok: true, status: 200, json: async () => ({ token: 't', url: 'wss://x/tts' }), text: async () => '' } as Response;
+  }) as typeof fetch);
+  const { base, close } = await boot({ env: { TTS_ANON_AUTHORIZE_PER_MIN: '50' } }, new FreeLimit({ FREE_DAILY_SESSIONS: '2' }));
+  const call = (headers: Record<string, string> = {}) => REAL_FETCH(`${base}/authorize`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-readaloud-free-limit': '1', ...headers },
+    body: JSON.stringify({ engine: 'piper' }),
+  });
+  try {
+    assert.equal((await call()).status, 200);
+    assert.equal((await call()).status, 200);
+    const refused = await call();
+    assert.equal(refused.status, 402);
+    const body = await refused.json();
+    assert.equal(body.error, 'FREE_LIMIT_REACHED');
+    assert.equal(body.code, 'free_limit_daily');
+    assert.equal(body.limit, 2);
+    assert.ok(Number(refused.headers.get('retry-after')) > 0);
+    assert.equal(upstreamCalls, 2, 'a refused session never reaches the gateway');
+    assert.equal((await call({ 'x-readaloud-pro': '1' })).status, 200);
+    // A client without the capability header (installed versions <= 114) is never refused by the free limit.
+    const old = await REAL_FETCH(`${base}/authorize`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ engine: 'piper' }) });
+    assert.equal(old.status, 200);
+  } finally {
+    close();
+    restoreFetch();
+    delete process.env.REALTIME_TTS_API_KEY;
+  }
+});
+
+test('POST /authorize: a failed upstream call gives the free-limit session back', async () => {
+  process.env.REALTIME_TTS_API_KEY = 'test-dedicated-key';
+  let ok = false;
+  stubFetch((async () => (ok
+    ? { ok: true, status: 200, json: async () => ({ token: 't', url: 'wss://x/tts' }), text: async () => '' }
+    : { ok: false, status: 500, json: async () => ({}), text: async () => 'boom' }) as Response) as typeof fetch);
+  const { base, close } = await boot({}, new FreeLimit({ FREE_DAILY_SESSIONS: '1' }));
+  const call = () => REAL_FETCH(`${base}/authorize`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-readaloud-free-limit': '1' }, body: JSON.stringify({ engine: 'piper' }) });
+  try {
+    assert.equal((await call()).status, 502);
+    ok = true;
+    assert.equal((await call()).status, 200);
+    assert.equal((await call()).status, 402);
+  } finally {
+    close();
+    restoreFetch();
+    delete process.env.REALTIME_TTS_API_KEY;
+  }
 });

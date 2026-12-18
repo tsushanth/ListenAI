@@ -11,6 +11,7 @@ import { isTtsTestBypass, logTestBypassUsed } from '../lib/ttsTestBypass.js';
 import { costGuard as defaultGuard, type CostGuard, type Allow as CostAllow } from '../lib/cost/guard.js';
 import { resolveWho, type TokenVerifier } from '../lib/cost/identity.js';
 import { clientIp, legacyIp } from '../lib/cost/clientIp.js';
+import { defaultFreeLimit, freeLimitCapable, isProClaim, type FreeLimit } from '../lib/freeLimit.js';
 
 // SECURITY NOTE: this router is mounted (see index.ts) behind requireAuth, but requireAuth defaults
 // any request with a missing/invalid/empty bearer token to a shared "pro user" instead of rejecting
@@ -50,8 +51,9 @@ function studioAppVoices(): Set<string> {
 const studioRouteEnabled = () => /^(1|on|true|yes)$/i.test((process.env.STUDIO_ROUTE ?? '').trim());
 const TIER_TO_GATEWAY_ENGINE: Record<string, string> = { live: 'piper', studio: 'kokoro' };
 
-export function createRealtimeTtsRouter(quota: TtsQuota = defaultQuota, deps: { guard?: CostGuard; verify?: TokenVerifier } = {}): Router {
+export function createRealtimeTtsRouter(quota: TtsQuota = defaultQuota, deps: { guard?: CostGuard; verify?: TokenVerifier; freeLimit?: FreeLimit } = {}): Router {
   const guard = deps.guard ?? defaultGuard;
+  const freeLimit = deps.freeLimit ?? defaultFreeLimit;
 const router = Router();
 
   router.post('/authorize', async (req, res) => {
@@ -106,9 +108,28 @@ const router = Router();
         res.locals.listenBucket = decision.bucket;
       }
     }
+    // 3. The ReadAloud free limit (lib/freeLimit.ts): after FREE_DAILY_SESSIONS sessions in a UTC day a free caller gets 402
+    //    FREE_LIMIT_REACHED, on which the app shows the paywall and reads on with the phone voice. Pro (X-ReadAloud-Pro: 1) skips it.
+    //    Only clients that can show the paywall send `X-ReadAloud-Free-Limit: 1` (Android 115+). Installed versions (<= 114) never
+    //    get this 402: they would only fall back to the phone voice, which has no voice for many languages ("no voice installed").
+    let freeBucket: string | null = null;
+    if (!bypass && freeLimitCapable(req.get('x-readaloud-free-limit'))) {
+      const bucket = admission?.bucket ?? costAllow?.bucket ?? `ip:${legacyIp(req)}`;
+      const fl = freeLimit.admit(bucket, isProClaim(req.get('x-readaloud-pro')));
+      if (!fl.ok) {
+        if (admission) quota.refund(admission);
+        if (costAllow) await guard.release(costAllow);
+        res.locals.listenBucket = undefined;
+        res.set('Retry-After', String(fl.retryAfterSeconds));
+        res.status(402).json(fl.body);
+        return;
+      }
+      if (fl.counted) freeBucket = bucket;
+    }
     const refund = () => {
       if (admission) quota.refund(admission);
       if (costAllow) void guard.release(costAllow);
+      if (freeBucket) freeLimit.refund(freeBucket);
     };
 
     // Clients may name the tier (`live` / `studio`, the only public engine names) or send the legacy engine id (still accepted

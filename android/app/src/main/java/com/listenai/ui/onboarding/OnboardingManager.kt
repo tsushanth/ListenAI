@@ -103,7 +103,8 @@ class OnboardingManager(private val context: Context) {
     private fun shouldShow(page: OnboardingPage): Boolean {
         return when (page) {
             // Short first run: welcome, then pick a voice. The explainer slides and the
-            // end-of-onboarding paywall are skipped; the paywall is shown later by PaywallPolicy.
+            // end-of-onboarding paywall are skipped. There is no up-front paywall: it appears only when the
+            // server reports a free-limit hit (see FreeLimit).
             OnboardingPage.DOCUMENT_TO_AUDIO,
             OnboardingPage.TAKE_NOTES,
             OnboardingPage.PRODUCTIVITY,

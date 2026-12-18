@@ -13,8 +13,10 @@ enum class FallbackReason {
     /** The remote/BuildConfig switch says use the on-device path. */
     FLAG_OFF,
     OFFLINE,
-    /** 402: the account's characters are used up. */
+    /** 402: the account's characters are used up (the server's cost caps). */
     QUOTA,
+    /** 402 FREE_LIMIT_REACHED: today's free ReadAloud-voice sessions are used up (Pro removes the limit). */
+    FREE_LIMIT,
     /** 429 or "at capacity". */
     RATE_LIMITED,
     TIMEOUT,
@@ -38,6 +40,10 @@ sealed class UserAction {
     object InstallEngine : UserAction()
     object CheckConnection : UserAction()
     object TryLater : UserAction()
+    /** Today's free ReadAloud voice is used up and the phone has no voice for the language: offer Upgrade or come back tomorrow. */
+    object FreeLimitReached : UserAction()
+    /** The ReadAloud voice stayed busy (429) after the one wait, and the phone has no voice for the language. */
+    object CloudBusy : UserAction()
 }
 
 class SourceFailure(
@@ -46,6 +52,8 @@ class SourceFailure(
     val retryAfterMs: Long? = null,
     message: String? = null,
     cause: Throwable? = null,
+    /** Short analytics code for why it was refused ([RefusalDetail]); null when there is none. */
+    val detail: String? = null,
 ) : Exception(message ?: reason.name, cause)
 
 class NoSourceAvailableException(
@@ -137,6 +145,8 @@ data class SessionReport(
     val audioMs: Long,
     val succeeded: Boolean,
     val language: String,
+    /** [SourceFailure.detail] of the first fallback (the server's refusal code), when the source gave one. */
+    val fallbackDetail: String? = null,
 )
 
 interface TtsTelemetry {
@@ -168,6 +178,9 @@ data class ChainConfig(
     val cooldownTransientMs: Long = 30_000,
     val cooldownRateLimitMs: Long = 60_000,
     val cooldownQuotaMs: Long = 10 * 60_000,
+    /** A chunk that every source failed on because the cloud said "rate limited" waits this long (or its Retry-After, up to [rateLimitMaxWaitMs]) and tries again once. */
+    val rateLimitRetryWaitMs: Long = 6_000,
+    val rateLimitMaxWaitMs: Long = 60_000,
     /**
      * The cloud voices for languages other than English do not stream inside a sentence: the first audio is the whole chunk, and
      * a long sentence takes seconds. So those reads use shorter chunks, and the first chunk gets a longer deadline (a speech

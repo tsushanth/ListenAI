@@ -197,7 +197,7 @@ class ImportViewModel(
 
                 val article = Article(
                     id = UUID.randomUUID().toString(),
-                    title = extractedContent.title.ifBlank { fileName.removeSuffix(".pdf") },
+                    title = extractedContent.title.ifBlank { com.listenai.service.import_content.FileTitles.fromDisplayName(fileName) },
                     author = extractedContent.author,
                     siteName = try { java.net.URL(url).host } catch (e: Exception) { null },
                     publishDate = null,
@@ -290,7 +290,7 @@ class ImportViewModel(
 
                 val article = Article(
                     id = UUID.randomUUID().toString(),
-                    title = extractedContent.title.ifBlank { fileName.removeSuffix(".pdf") },
+                    title = extractedContent.title.ifBlank { com.listenai.service.import_content.FileTitles.fromDisplayName(fileName) },
                     author = extractedContent.author,
                     siteName = null,
                     publishDate = null,
@@ -335,7 +335,7 @@ class ImportViewModel(
                 }
 
                 val fileName = getFileName(context, uri) ?: "book.epub"
-                val bookTitle = extractedContent.bookTitle.ifBlank { fileName.removeSuffix(".epub") }
+                val bookTitle = extractedContent.bookTitle.ifBlank { com.listenai.service.import_content.FileTitles.fromDisplayName(fileName) }
                 val chapters = extractedContent.chapters
 
                 // Split oversized chapters into parts

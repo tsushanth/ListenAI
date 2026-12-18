@@ -90,7 +90,6 @@ fun NavGraph(
                         else -> navController.navigate(Screen.Import.createRoute(ImportMode.URL))
                     }
                 },
-                onNavigateToSubscription = { navController.navigate(Screen.Subscription.route) },
                 onOpenArticle = { articleId ->
                     navController.navigate(Screen.Player.createRoute(articleId))
                 },

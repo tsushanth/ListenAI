@@ -48,7 +48,12 @@ test('terms do not promise a trial or money-back guarantee that checkout does no
   assert.doesNotMatch(terms, /money-back guarantee\)|7-day trial/i)
 })
 
+test('error reports: the account identifier is named, and nothing says the opposite', () => {
+  assert.match(privacy, /Error reports include a random account identifier, so that we can find and help you if something keeps failing\. They never include your name or email\./)
+  assert.doesNotMatch(privacy, /no account ID|reports, which are not linked to your account/i)
+})
+
 test('last-updated dates are current', () => {
-  assert.match(privacy, /Last updated: November 15, 2026/)
+  assert.match(privacy, /Last updated: December 15, 2026/)
   assert.match(terms, /Last updated: November 10, 2026/)
 })
