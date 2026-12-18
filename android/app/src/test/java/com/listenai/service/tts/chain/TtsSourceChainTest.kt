@@ -112,7 +112,7 @@ class TtsSourceChainTest {
     }
 
     @Test fun `quota exhausted (402) skips the API for ten minutes`() = runTest {
-        val api = FakeSource(SourceId.API) { _, _ -> throw SourceFailure(FallbackReason.QUOTA) }
+        val api = FakeSource(SourceId.API) { _, _ -> throw SourceFailure(FallbackReason.QUOTA, detail = "402_quota_exceeded") }
         val system = FakeSource(SourceId.SYSTEM)
         val rec = Recorder()
         val c = chain(api, system, telemetry = rec)
@@ -121,6 +121,7 @@ class TtsSourceChainTest {
         c.speak("Hello there.", REQ).toList()
         assertEquals(1, api.calls.get())
         assertEquals(FallbackReason.QUOTA, rec.reports.last().fallbackReasons.first().second)
+        assertEquals("402_quota_exceeded", rec.reports.first().fallbackDetail)
         delay(2 * 60_000L)
         c.speak("Hello there.", REQ).toList()
         assertEquals(2, api.calls.get())

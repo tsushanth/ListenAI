@@ -196,6 +196,8 @@ object FirebaseAnalyticsHelper {
             logEvent("tts_fallback", Bundle().apply {
                 putString("from_source", firstFallback.first.name)
                 putString("reason", firstFallback.second.name)
+                // Why the server refused or failed (e.g. 402_free_limit_reached, 429_rate_limited); never text or a URL.
+                r.fallbackDetail?.let { putString("detail", it) }
                 putString("first_source", r.firstSource?.name ?: "none")
                 putString("content_language", r.language)
             })

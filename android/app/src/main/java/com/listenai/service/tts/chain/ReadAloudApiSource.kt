@@ -52,6 +52,8 @@ class ReadAloudApiSource(
     private val isPro: () -> Boolean = { false },
     /** Called when the server answers the free-limit 402 (the paywall offer); reading still falls back to the phone's voice. */
     private val onFreeLimit: () -> Unit = {},
+    /** Random per-install id sent as [InstallId.HEADER] (the backend's per-install quota and listening totals); null = none. */
+    private val installId: () -> String? = { null },
 ) : TtsSource {
 
     override val id = SourceId.API
@@ -184,6 +186,7 @@ class ReadAloudApiSource(
             // Same anonymous bearer the app has always sent here; the backend holds the platform key.
             .addHeader("Authorization", "Bearer ")
             .apply { installTokens?.ensure(http, backendBaseUrl)?.let { addHeader(InstallTokens.HEADER, it) } }
+            .apply { runCatching(installId).getOrNull()?.let { addHeader(InstallId.HEADER, it) } }
             .apply { if (runCatching(isPro).getOrDefault(false)) addHeader(FreeLimit.PRO_HEADER, "1") }
             // This build understands the free-limit answer; the server enforces the free limit only for clients that say so.
             .addHeader(FreeLimit.CAPABILITY_HEADER, "1")
@@ -192,11 +195,12 @@ class ReadAloudApiSource(
             http.newCall(req).execute().use { resp ->
                 val text = resp.body?.string().orEmpty()
                 if (!resp.isSuccessful) {
+                    val detail = RefusalDetail.fromHttp(resp.code, text)
                     if (FreeLimit.isFreeLimit(resp.code, text)) {
                         runCatching(onFreeLimit)
-                        throw SourceFailure(FallbackReason.FREE_LIMIT, FreeLimit.retryAfterMs(resp.header("Retry-After")), "402 free limit")
+                        throw SourceFailure(FallbackReason.FREE_LIMIT, FreeLimit.retryAfterMs(resp.header("Retry-After")), "402 free limit", detail = detail)
                     }
-                    throw ApiFailureMapping.fromHttp(resp.code, resp.header("Retry-After"), isOnline())
+                    throw ApiFailureMapping.fromHttp(resp.code, resp.header("Retry-After"), isOnline()).withDetail(detail)
                 }
                 val j = JSONObject(text)
                 return Auth(j.getString("token"), j.getString("url"), alignment && j.optBoolean("alignment", false))
@@ -204,9 +208,9 @@ class ReadAloudApiSource(
         } catch (e: SourceFailure) {
             throw e
         } catch (e: IOException) {
-            throw ApiFailureMapping.fromThrowable(e, isOnline())
+            throw ApiFailureMapping.fromThrowable(e, isOnline()).withDetail(RefusalDetail.fromThrowable(e))
         } catch (e: Exception) {
-            throw SourceFailure(FallbackReason.SERVER_ERROR, null, e.message, e)
+            throw SourceFailure(FallbackReason.SERVER_ERROR, null, e.message, e, detail = RefusalDetail.fromThrowable(e))
         }
     }
 
@@ -226,15 +230,15 @@ class ReadAloudApiSource(
                 override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
                     conn.closed = true
                     val failure = if (response != null && response.code != 101)
-                        ApiFailureMapping.fromHttp(response.code, response.header("Retry-After"), isOnline())
-                    else ApiFailureMapping.fromThrowable(t, isOnline())
+                        ApiFailureMapping.fromHttp(response.code, response.header("Retry-After"), isOnline()).withDetail(RefusalDetail.fromWs("ws_http", response.code))
+                    else ApiFailureMapping.fromThrowable(t, isOnline()).withDetail(RefusalDetail.fromThrowable(t))
                     if (!conn.opened.get() && cont.isActive) cont.resumeWithException(failure)
                     conn.pending?.finish(Result.failure(failure))
                 }
                 override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
                     conn.closed = true
-                    val f = if (code == 1013) SourceFailure(FallbackReason.SERVER_ERROR, null, "at capacity")
-                    else SourceFailure(FallbackReason.SERVER_ERROR, null, "closed $code $reason")
+                    val f = if (code == 1013) SourceFailure(FallbackReason.SERVER_ERROR, null, "at capacity", detail = RefusalDetail.fromWs("ws_at_capacity"))
+                    else SourceFailure(FallbackReason.SERVER_ERROR, null, "closed $code $reason", detail = RefusalDetail.fromWs("ws_closed", code))
                     conn.pending?.finish(Result.failure(f))
                 }
             }
@@ -308,7 +312,7 @@ class ReadAloudApiSource(
                     collectWords(j, p)
                 }
                 "done" -> p.finish(Result.success(PcmChunk(p.pcm.toByteArray(), p.sampleRate, p.words.takeIf { it.isNotEmpty() })))
-                "error" -> p.finish(Result.failure(ApiFailureMapping.fromWsError(j.optString("message", "synthesis error"))))
+                "error" -> p.finish(Result.failure(ApiFailureMapping.fromWsError(j.optString("message", "synthesis error")).let { it.withDetail(RefusalDetail.fromWs("ws_error_${it.reason.name}")) }))
             }
         } catch (e: Exception) {
             p.finish(Result.failure(SourceFailure(FallbackReason.SERVER_ERROR, null, "bad frame: ${e.message}", e)))

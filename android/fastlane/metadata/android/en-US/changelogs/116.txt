@@ -1,0 +1,1 @@
+Your default sleep timer from Settings now starts when you play a whole article. Behind the scenes: clearer reasons when the ReadAloud voice is unavailable, so we can fix problems faster.

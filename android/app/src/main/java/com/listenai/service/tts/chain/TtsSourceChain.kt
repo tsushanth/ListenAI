@@ -61,7 +61,11 @@ class TtsSourceChain(
         val checked = ConcurrentHashMap<SourceId, CompletableDeferred<FallbackReason?>>()
         // Per source, the request as fixed once for this read (see TtsSource.pin).
         val pins = ConcurrentHashMap<SourceId, CompletableDeferred<TtsRequest>>()
-        fun note(id: SourceId, r: FallbackReason) { reasons += id to r; lastReason[id] = r }
+        @Volatile var firstDetail: String? = null
+        fun note(id: SourceId, r: FallbackReason, detail: String? = null) {
+            synchronized(reasons) { if (reasons.isEmpty()) firstDetail = detail; reasons += id to r }
+            lastReason[id] = r
+        }
         fun demote(id: SourceId) {
             val i = order.indexOf(id)
             if (i >= minIndex) minIndex = i + 1
@@ -152,6 +156,7 @@ class TtsSourceChain(
                         audioMs = audioMs,
                         succeeded = finished,
                         language = request.language.substringBefore('-').lowercase(),
+                        fallbackDetail = session.firstDetail,
                     )
                 )
             }
@@ -221,7 +226,7 @@ class TtsSourceChain(
                     val transient = e.reason == FallbackReason.TIMEOUT || e.reason == FallbackReason.SERVER_ERROR
                     if (transient && attempt < attempts) { delay(config.retryBackoffMs); continue }
                     if (e.reason == FallbackReason.RATE_LIMITED) s.rateLimitWait[id] = e.retryAfterMs ?: config.rateLimitRetryWaitMs
-                    s.note(id, e.reason); coolDown(id, s.lang, e, refused = true)
+                    s.note(id, e.reason, e.detail); coolDown(id, s.lang, e, refused = true)
                 } catch (e: Exception) {
                     failures[id] = FallbackReason.UNKNOWN
                     s.note(id, FallbackReason.UNKNOWN); coolDown(id, s.lang, SourceFailure(FallbackReason.UNKNOWN))
