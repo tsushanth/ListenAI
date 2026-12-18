@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         <h1 className="text-4xl font-bold text-white mb-8">Privacy Policy</h1>
 
         <div className="prose prose-invert max-w-none">
-          <p className="text-gray-400 mb-6">Last updated: December 15, 2026</p>
+          <p className="text-gray-400 mb-6">Last updated: December 18, 2026</p>
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-white mb-4">1. Information We Collect</h2>
@@ -63,9 +63,9 @@ export default function PrivacyPage() {
               When the Android app reads text with one of its ReadAloud voices (English, and the other languages described below), it works like this:
             </p>
             <ul className="list-disc pl-6 text-gray-300 space-y-2">
-              <li>The app first asks our backend (listenai-backend.fly.dev) for a short-lived session token. That request does not contain your text, your account or your name.</li>
+              <li>The app first asks our backend (listenai-backend.fly.dev) for a short-lived session token. That request never contains your text. It carries a random ID that the app makes on your phone when it is installed (an install ID, not linked to your device or advertising IDs), and, if you are signed in, your account ID. We use them to apply the daily free limit and to count how much the app is used (for example, on how many days an install or account listened); we keep these counts with a hashed install ID and your account ID, not your name or email.</li>
               <li>The app then sends the text, in sentence-sized pieces, together with the voice and speed you picked, directly to the ReadAloud speech service (api.readaloudai.org) over an encrypted connection, and plays the audio that comes back. The speech service runs an open-source speech model that we operate on cloud servers (Fly.io and Modal).</li>
-              <li>Like any internet connection, this shows your IP address to those servers. We do not attach your account to these requests.</li>
+              <li>Like any internet connection, this shows your IP address to those servers. The text requests to the speech service do not carry your account.</li>
               <li>This covers everything the app reads aloud: text you paste, documents and web pages you import, and, if you connect Gmail, the emails you open.</li>
               <li>Audio that comes back is also kept on your phone (up to about 150 MB, oldest removed first) so that re-reading the same text does not need the network.</li>
             </ul>

@@ -54,6 +54,13 @@ test('error reports: the account identifier is named, and nothing says the oppos
 })
 
 test('last-updated dates are current', () => {
-  assert.match(privacy, /Last updated: December 15, 2026/)
+  assert.match(privacy, /Last updated: December 18, 2026/)
   assert.match(terms, /Last updated: November 10, 2026/)
+})
+
+test('speech session request: says it carries the install id and, when signed in, the account id, and never the text', () => {
+  assert.match(privacy, /That request never contains your text\./)
+  assert.match(privacy, /a random ID that the app makes on your phone when it is installed/)
+  assert.match(privacy, /if you are signed in, your account ID\. We use them to apply the daily free limit and to count how much the app is used/)
+  assert.doesNotMatch(privacy, /does not contain your text, your account or your name|We do not attach your account to these requests/)
 })
