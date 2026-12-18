@@ -118,6 +118,7 @@ class OnDeviceTTSService(private val context: Context) : TTSService {
             val sectionAudioFiles = mutableListOf<File>()
             val sectionTimestamps = mutableListOf<SectionTimestamp>()
             val allWordTimestamps = mutableListOf<WordTimestamp>()
+            val sectionPauses = mutableListOf<Double>()
             var currentTime = 0.0
             var charactersProcessed = 0
 
@@ -156,9 +157,15 @@ class OnDeviceTTSService(private val context: Context) : TTSService {
                     endTime = currentTime + duration
                 ))
 
-                currentTime += duration + section.type.pauseAfterSeconds
+                // mergeAudioFiles writes this pause as silence between sections, so the
+                // timeline and the audio stay in step.
+                val pause = section.type.pauseAfterSeconds
+                sectionPauses.add(pause)
+                currentTime += duration + pause
                 charactersProcessed += section.text.length
             }
+            // No silence is written after the last section.
+            currentTime -= sectionPauses.lastOrNull() ?: 0.0
 
             // Merge all section audio files
             onProgress(SynthesisProgress(
@@ -171,7 +178,7 @@ class OnDeviceTTSService(private val context: Context) : TTSService {
                 totalCharacters = totalText.length
             ))
 
-            val mergedFile = mergeAudioFiles(sectionAudioFiles)
+            val mergedFile = mergeAudioFiles(sectionAudioFiles, sectionPauses)
 
             // Clean up section files
             sectionAudioFiles.forEach { if (it != mergedFile) it.delete() }
@@ -302,7 +309,7 @@ class OnDeviceTTSService(private val context: Context) : TTSService {
         }
     }
 
-    private fun mergeAudioFiles(files: List<File>): File {
+    private fun mergeAudioFiles(files: List<File>, pausesAfterSeconds: List<Double>): File {
         if (files.isEmpty()) {
             throw TTSError.AudioEncodingFailed("No audio files to merge")
         }
@@ -312,10 +319,15 @@ class OnDeviceTTSService(private val context: Context) : TTSService {
             return files[0]
         }
 
-        // For multiple files, concatenate them
-        // Note: A full implementation would use MediaMuxer or similar
-        // For simplicity, we'll just return the first file for now
-        // TODO: Implement proper audio concatenation using MediaMuxer
+        // synthesizeToFile writes 16-bit PCM WAV, so join the PCM payloads directly (no MediaMuxer needed),
+        // with each section's pause written as silence between sections.
+        // If an engine produced something else (non-PCM, mismatched rates), keep the old behaviour of
+        // returning the first section rather than failing the whole synthesis.
+        val merged = File(context.cacheDir, "merged_${UUID.randomUUID()}.wav")
+        if (PlatformLanguageSynth.concatWavs(files, merged, pausesAfterSeconds) != null) {
+            return merged
+        }
+        merged.delete()
         return files[0]
     }
 

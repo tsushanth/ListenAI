@@ -34,6 +34,19 @@ class PlatformLanguageSynthTest {
         assertEquals(44 + 300, out.length().toInt())
     }
 
+    @Test fun concatInsertsSilenceBetweenFilesButNotAfterLast() {
+        val out = File.createTempFile("out", ".wav").also { it.deleteOnExit() }
+        val r = PlatformLanguageSynth.concatWavs(
+            listOf(wav(22050, 100), wav(22050, 50)), out, gapsAfterSeconds = listOf(0.5, 1.0)
+        )
+        val gap = 11025 // 0.5 s at 22050 Hz
+        assertEquals(22050 to 150 + gap, r)
+        val pcm = out.readBytes().copyOfRange(44, out.length().toInt())
+        assertEquals(true, pcm.copyOfRange(0, 200).all { it == 1.toByte() })
+        assertEquals(true, pcm.copyOfRange(200, 200 + gap * 2).all { it == 0.toByte() })
+        assertEquals(true, pcm.copyOfRange(200 + gap * 2, pcm.size).all { it == 1.toByte() })
+    }
+
     @Test fun concatRejectsMixedRatesAndStereo() {
         val out = File.createTempFile("out", ".wav").also { it.deleteOnExit() }
         assertNull(PlatformLanguageSynth.concatWavs(listOf(wav(22050, 10), wav(16000, 10)), out))
