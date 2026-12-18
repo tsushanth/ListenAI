@@ -368,14 +368,25 @@ val Package.displayDescription: String
         else -> product.description
     }
 
-/** Whether this package has a free trial */
+/**
+ * Whether buying this package starts a free trial. Reads the product's default option, which is what a package
+ * purchase buys: RevenueCat skips offers tagged rc-ignore-offer (promo-1month-free) there, but not in
+ * subscriptionOptions.freeTrial.
+ */
 val Package.hasFreeTrial: Boolean
-    get() = product.subscriptionOptions?.freeTrial != null
+    get() = product.defaultOption?.freePhase != null
 
-/** Free trial duration string */
-val Package.freeTrialDuration: String?
-    get() {
-        val trial = product.subscriptionOptions?.freeTrial ?: return null
-        val period = trial.freePhase?.billingPeriod ?: return null
-        return "${period.value} ${period.unit.name.lowercase()}"
+/** Days of free trial a package purchase starts, or null (see [PaywallTrial]). */
+val Package.freeTrialDays: Int?
+    get() = product.defaultOption?.freePhase?.billingPeriod?.let { PaywallTrial.days(it.unit.name, it.value) }
+
+/** The trial length the paywall states, from the offer's free phase, never a constant. */
+object PaywallTrial {
+    /** Days for a free-phase period; months and years give null because "N-day" text could not state them exactly. */
+    fun days(unit: String, value: Int): Int? = when {
+        value <= 0 -> null
+        unit == "DAY" -> value
+        unit == "WEEK" -> value * 7
+        else -> null
     }
+}
