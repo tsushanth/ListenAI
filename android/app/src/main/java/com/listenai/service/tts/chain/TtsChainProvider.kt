@@ -57,6 +57,7 @@ object TtsChainProvider {
             isPro = { com.listenai.service.billing.RevenueCatManager.getInstance().isPremium.value },
             onFreeLimit = { com.listenai.service.billing.FreeLimit.report() },
             installId = InstallId(File(app.noBackupFilesDir, "tts_install_id"))::get,
+            accountToken = AccountToken::current,
         )
         val system = SystemTtsSource(app, online)
         val onDevice = OnDeviceModelSource(app)

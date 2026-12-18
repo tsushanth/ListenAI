@@ -54,6 +54,9 @@ class ReadAloudApiSource(
     private val onFreeLimit: () -> Unit = {},
     /** Random per-install id sent as [InstallId.HEADER] (the backend's per-install quota and listening totals); null = none. */
     private val installId: () -> String? = { null },
+    /** The signed-in account's Supabase access token, or null when signed out ([AccountToken]); the backend verifies it and
+     *  counts the session for that account. Null or blank: the anonymous `Bearer ` as before. Blocking: called on an IO thread. */
+    private val accountToken: () -> String? = { null },
 ) : TtsSource {
 
     override val id = SourceId.API
@@ -183,8 +186,8 @@ class ReadAloudApiSource(
         val req = Request.Builder()
             .url("$backendBaseUrl/api/realtime-tts/authorize")
             .post(body.toString().toRequestBody("application/json".toMediaType()))
-            // Same anonymous bearer the app has always sent here; the backend holds the platform key.
-            .addHeader("Authorization", "Bearer ")
+            // The account's token when signed in, else the same anonymous bearer the app has always sent; the backend holds the platform key.
+            .addHeader("Authorization", AccountToken.bearer(runCatching(accountToken).getOrNull()))
             .apply { installTokens?.ensure(http, backendBaseUrl)?.let { addHeader(InstallTokens.HEADER, it) } }
             .apply { runCatching(installId).getOrNull()?.let { addHeader(InstallId.HEADER, it) } }
             .apply { if (runCatching(isPro).getOrDefault(false)) addHeader(FreeLimit.PRO_HEADER, "1") }
