@@ -11,9 +11,11 @@
 //
 // Counters are collected in memory and ADDED to the database every few minutes (and on shutdown), so a restart or a second
 // machine does not lose or overwrite the day. The reporter then gets the database totals (idempotent per app/day/metric).
-// Stored per row: a day, a hashed install id (never the id itself or an address), a reason, and counts. Requests without an
-// install id share one 'anon' row per reason. No account id is stored (the privacy policy says the speech session request is not
-// tied to your account). Tester-bypass requests are not counted.
+// Stored per row: a day, a hashed install id (never the id itself or an address), a reason, the account id when the caller
+// was signed in (`user_id`, the Supabase user id the server verified from the Authorization bearer token, plain like every other
+// user_id column in this database; '' otherwise; owner decision 2026-12-18, privacy policy section 3), and counts. Requests
+// without an install id share one 'anon' row per reason and account. Account deletion removes the account's rows
+// (accountDeletionStore). Tester-bypass requests are not counted.
 //
 // Never throws: it sits next to the authorize route and must not disturb it.
 import type { NextFunction, Request, Response } from 'express';
@@ -21,7 +23,7 @@ import { isTtsTestBypass } from './ttsTestBypass.js';
 import { installBucket } from './ttsQuota.js';
 
 export type ListenOutcome = 'ok' | 'refused' | 'failed';
-export interface ListenRow { day: string; bucket: string; reason: string; ok: number; refused: number; failed: number }
+export interface ListenRow { day: string; bucket: string; reason: string; user_id: string; ok: number; refused: number; failed: number }
 export interface ListenTotals { ok: number; installs: number; no_install_id: number; refused: number; failed: number }
 export interface ListenDeps {
   add(rows: ListenRow[]): Promise<void>;
@@ -34,6 +36,13 @@ export interface ListenDeps {
 const MAX_PENDING_ROWS = 20_000;
 const ANON = 'anon';
 const OTHER = '-';
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/** A verified account id as stored: a lowercase UUID, else '' (not signed in, or anything unexpected). */
+export function listenUserId(v: unknown): string {
+  const s = typeof v === 'string' ? v.trim().toLowerCase() : '';
+  return UUID_RE.test(s) ? s : '';
+}
 
 export class ListenUsage {
   private pending = new Map<string, ListenRow>();
@@ -42,21 +51,23 @@ export class ListenUsage {
 
   /**
    * `bucket` is the hashed install bucket ('id:…') of the request, whatever its outcome, else null (stored as 'anon'). `reason`
-   * (refused/failed only) is a cleaned code from [refusalReason]; without one it is '-'. Granted rows have reason ''.
+   * (refused/failed only) is a cleaned code from [refusalReason]; without one it is '-'. Granted rows have reason ''. `userId` is
+   * the verified account id of a signed-in caller, else null/''.
    */
-  record(outcome: ListenOutcome, bucket: string | null, reason?: string | null): void {
+  record(outcome: ListenOutcome, bucket: string | null, reason?: string | null, userId?: string | null): void {
     const day = new Date(this.now()).toISOString().slice(0, 10);
     const key = bucket && bucket.startsWith('id:') ? bucket : ANON;
     const why = outcome === 'ok' ? '' : reason || OTHER;
-    this.merge({ day, bucket: key, reason: why, ok: outcome === 'ok' ? 1 : 0, refused: outcome === 'refused' ? 1 : 0, failed: outcome === 'failed' ? 1 : 0 });
+    this.merge({ day, bucket: key, reason: why, user_id: listenUserId(userId), ok: outcome === 'ok' ? 1 : 0, refused: outcome === 'refused' ? 1 : 0, failed: outcome === 'failed' ? 1 : 0 });
   }
 
   private merge(row: ListenRow): void {
     let bucket = row.bucket;
-    if (!this.pending.has(`${row.day} ${bucket} ${row.reason}`) && this.pending.size >= MAX_PENDING_ROWS) bucket = 'overflow';
-    const key = `${row.day} ${bucket} ${row.reason}`;
+    let userId = row.user_id;
+    if (!this.pending.has(`${row.day} ${bucket} ${row.reason} ${userId}`) && this.pending.size >= MAX_PENDING_ROWS) { bucket = 'overflow'; userId = ''; }
+    const key = `${row.day} ${bucket} ${row.reason} ${userId}`;
     const cur = this.pending.get(key);
-    if (!cur) this.pending.set(key, { ...row, bucket });
+    if (!cur) this.pending.set(key, { ...row, bucket, user_id: userId });
     else { cur.ok += row.ok; cur.refused += row.refused; cur.failed += row.failed; }
   }
 
@@ -103,6 +114,8 @@ export function refusalReason(status: number, error: unknown): string {
  * Mounted before the rate limiters, so their refusals are counted too. The install is read from the request's own X-Install-Id
  * header (hashed), so a request refused before the route ran (rate limit) or by it (free limit, quota) still names its install.
  * Without a valid header, a bucket the route set (res.locals.listenBucket, e.g. from a signed install token) is used, else 'anon'.
+ * The account id comes only from res.locals.listenUserId, which the route sets after verifying the bearer token; requests
+ * refused before the route ran (rate limiters) are install-only.
  */
 export function countListening(usage: ListenUsage = listenUsage) {
   return (req: Request, res: Response, next: NextFunction): void => {
@@ -118,7 +131,7 @@ export function countListening(usage: ListenUsage = listenUsage) {
         const outcome = listenOutcome(res.statusCode);
         if (!outcome) return;
         const bucket = installBucket(req.get('x-install-id')) ?? (typeof res.locals.listenBucket === 'string' ? res.locals.listenBucket : null);
-        usage.record(outcome, bucket, outcome === 'ok' ? null : refusalReason(res.statusCode, errorCode));
+        usage.record(outcome, bucket, outcome === 'ok' ? null : refusalReason(res.statusCode, errorCode), listenUserId(res.locals.listenUserId));
       });
     }
     next();

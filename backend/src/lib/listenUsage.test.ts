@@ -4,10 +4,11 @@ import assert from 'node:assert/strict';
 import express from 'express';
 import type { AddressInfo } from 'node:net';
 import { TtsQuota, installBucket } from './ttsQuota.js';
-import { ListenUsage, countListening, listenOutcome, pushListenTotals, refusalReason, type ListenDeps, type ListenRow } from './listenUsage.js';
+import { ListenUsage, countListening, listenUserId, listenOutcome, pushListenTotals, refusalReason, type ListenDeps, type ListenRow } from './listenUsage.js';
 
 const DAY = Date.UTC(2026, 10, 26, 12);
 const quiet = () => {};
+const settle = () => new Promise((r) => setTimeout(r, 50));
 
 test('outcomes: granted, refused (quota, rate limit, breaker), failed', () => {
   assert.equal(listenOutcome(200), 'ok');
@@ -33,9 +34,10 @@ test('a failed write keeps the counts and adds them to the next one', async () =
   u.record('ok', 'id:aaaa');
   assert.equal(await u.flush({ add: async () => { throw new Error('down'); } }, quiet), false);
   u.record('ok', 'id:aaaa');
+  await settle(); // 'finish' can fire just after the client has its answer
   let got: ListenRow[] = [];
   await u.flush({ add: async (r) => { got = r; } });
-  assert.deepEqual(got, [{ day: '2026-11-26', bucket: 'id:aaaa', reason: '', ok: 2, refused: 0, failed: 0 }]);
+  assert.deepEqual(got, [{ day: '2026-11-26', bucket: 'id:aaaa', reason: '', user_id: '', ok: 2, refused: 0, failed: 0 }]);
 });
 
 test('push stores first, then posts yesterday and today, zeros included; one bad day does not stop the other', async () => {
@@ -80,6 +82,7 @@ test('the middleware counts what the authorize route and the limiters before it 
   } finally {
     server.close();
   }
+  await settle(); // 'finish' can fire just after the client has its answer
   let got: ListenRow[] = [];
   await u.flush({ add: async (r) => { got = r; } });
   assert.deepEqual(got.map((r) => [r.bucket, r.reason, r.ok, r.refused]).sort(), [['anon', '429', 0, 1], ['id:zzzz', '', 1, 0]]);
@@ -113,6 +116,7 @@ test('refused and failed requests are stored per reason; without an install id t
   } finally {
     server.close();
   }
+  await settle(); // 'finish' can fire just after the client has its answer
   let got: ListenRow[] = [];
   await u.flush({ add: async (r) => { got = r; } });
   assert.deepEqual(got.map((r) => [r.bucket, r.reason, r.ok, r.refused, r.failed]).sort(), [
@@ -146,6 +150,7 @@ test('every row names the install from X-Install-Id, granted, refused (free limi
   } finally {
     server.close();
   }
+  await settle(); // 'finish' can fire just after the client has its answer
   let got: ListenRow[] = [];
   await u.flush({ add: async (r) => { got = r; } });
   const a = installBucket(A)!;
@@ -172,4 +177,41 @@ test('the listening bucket is the quota bucket for the same install', () => {
   assert.equal(installBucket(id, {}), d.bucket);
   assert.equal(installBucket(undefined), null);
   assert.equal(installBucket('00000000-0000-0000-0000-000000000000'), null);
+});
+
+test('a signed-in caller: rows carry the verified account id the route set; not signed in or malformed: ""', async () => {
+  const U = '3f2a9c1e-7b4d-4e8a-9c0f-1a2b3c4d5e6f';
+  const u = new ListenUsage(() => DAY);
+  const app = express();
+  app.use('/api/realtime-tts', countListening(u), (req, res) => {
+    const who = String(req.query.who ?? '');
+    if (who === 'user') res.locals.listenUserId = U.toUpperCase();
+    if (who === 'junk') res.locals.listenUserId = 'not-a-uuid';
+    if (req.query.s === '402') { res.status(402).json({ error: 'FREE_LIMIT_REACHED' }); return; }
+    res.status(200).json({ token: 't', url: 'u' });
+  });
+  const server = app.listen(0);
+  const A = '0b6f3a8e-1c2d-4e5f-8a9b-0c1d2e3f4a5b';
+  try {
+    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/realtime-tts/authorize`;
+    for (const q of ['who=user', 'who=user', 'who=user&s=402', '', 'who=junk']) {
+      await fetch(`${base}?${q}`, { method: 'POST', headers: { 'X-Install-Id': A } });
+    }
+  } finally {
+    server.close();
+  }
+  await settle(); // 'finish' can fire just after the client has its answer
+  let got: ListenRow[] = [];
+  await u.flush({ add: async (r) => { got = r; } });
+  const a = installBucket(A)!;
+  assert.deepEqual(got.map((r) => [r.bucket, r.reason, r.user_id, r.ok, r.refused]).sort(), [
+    [a, '', '', 2, 0],
+    [a, '', U, 2, 0],
+    [a, '402_free_limit_reached', U, 0, 1],
+  ].sort());
+});
+
+test('listenUserId keeps only a lowercase UUID', () => {
+  assert.equal(listenUserId('3F2A9C1E-7B4D-4E8A-9C0F-1A2B3C4D5E6F'), '3f2a9c1e-7b4d-4e8a-9c0f-1a2b3c4d5e6f');
+  for (const v of [undefined, null, '', 'abc', 42, {}, '3f2a9c1e-7b4d-4e8a-9c0f-1a2b3c4d5e6fX']) assert.equal(listenUserId(v), '');
 });

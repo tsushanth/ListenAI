@@ -49,6 +49,7 @@ export const USER_ROW_TARGETS: ReadonlyArray<readonly [string, string]> = [
   ['monthly_quota', 'user_id'],
   ['latency_metrics', 'user_id'],
   ['realtimetts_usage_daily', 'user_id'],
+  ['listen_daily', 'user_id'], // daily listening counts of a signed-in account ('' = not signed in, never matched)
   ['realtimetts_free_credit_events', 'user_id'],
   ['realtimetts_free_credits', 'user_id'],
   ['realtimetts_api_keys', 'user_id'],
