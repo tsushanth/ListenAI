@@ -20,7 +20,12 @@ export function isAppSurfacePath(pathname: string | null | undefined): boolean {
 
 /** PostHog starts only when a key is set and the page is a signed-in app page. */
 export function shouldInitPosthog(a: { key: string | undefined | null; pathname: string | null | undefined }): boolean {
-  return !!(a.key && a.key.trim()) && isAppSurfacePath(a.pathname)
+  return isProjectKey(a.key) && isAppSurfacePath(a.pathname)
+}
+
+/** Only a PostHog PROJECT key (public, write-only, "phc_...") may ship in the browser bundle; a personal "phx_" key or any other value keeps PostHog off. */
+export function isProjectKey(key: string | undefined | null): boolean {
+  return typeof key === 'string' && /^phc_[A-Za-z0-9]{20,80}$/.test(key.trim())
 }
 
 /** Super properties registered once at init and carried by every event. */
@@ -44,16 +49,18 @@ export function applyInternalParam(search: string, store: Pick<Storage, 'setItem
 }
 
 // Sign-in returns a code in the query (?code=) or tokens in the fragment (#access_token=...); a checkout return carries a session id.
-const SECRET_PARAM = /([?#&])(access_token|refresh_token|provider_token|provider_refresh_token|id_token|token|code|state|session_id|error_description)=[^&#\s"']*/gi
+const SECRET_PARAM = /([?#&])(access_token|refresh_token|provider_token|provider_refresh_token|id_token|token|code|state|session_id|error_description|email)=[^&#\s"']*/gi
+// An email address anywhere in a string (an exception message, say) is replaced too.
+const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g
 
 /** "https://readaloudai.org/app#access_token=abc&x=1" -> "https://readaloudai.org/app#access_token=<private>&x=1". */
 export function scrubSecrets(s: string): string {
-  return s.replace(SECRET_PARAM, '$1$2=<private>')
+  return s.replace(SECRET_PARAM, '$1$2=<private>').replace(EMAIL, '<email>')
 }
 
 function scrubValue(v: unknown, depth: number): unknown {
   if (typeof v === 'string') return scrubSecrets(v)
-  if (depth > 3 || v === null || typeof v !== 'object') return v
+  if (depth > 8 || v === null || typeof v !== 'object') return v
   if (Array.isArray(v)) return v.map((x) => scrubValue(x, depth + 1))
   const o: Record<string, unknown> = {}
   for (const [k, x] of Object.entries(v as Record<string, unknown>)) o[k] = scrubValue(x, depth + 1)
@@ -70,6 +77,8 @@ interface BeforeSendEvent { properties?: Record<string, unknown>; $set?: Record<
 /** posthog-js before_send hook: scrub the event in place, return it. */
 export function beforeSend<E extends BeforeSendEvent | null>(event: E): E {
   if (!event) return event
+  // posthog-js puts document.title on $pageview; never send it.
+  if (event.properties && 'title' in event.properties) delete event.properties.title
   event.properties = scrubProps(event.properties)
   event.$set = scrubProps(event.$set)
   event.$set_once = scrubProps(event.$set_once)
@@ -103,7 +112,7 @@ export function pageviewProps(href: string): { $current_url: string } {
 
 /** True when this build includes PostHog (a key was set at build time). The privacy page shows APP_PRIVACY_TEXT only then. */
 export function posthogEnabled(key: string | undefined | null = process.env.NEXT_PUBLIC_POSTHOG_KEY): boolean {
-  return !!(key && key.trim())
+  return isProjectKey(key)
 }
 
 /** Privacy page wording for the signed-in app pages. Shown only when posthogEnabled(); needs owner approval before the key is set. */

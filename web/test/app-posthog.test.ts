@@ -19,12 +19,12 @@ function walk(dir: string): string[] {
 test('PostHog starts only with a key AND on a signed-in app page', () => {
   assert.equal(ph.shouldInitPosthog({ key: undefined, pathname: '/app' }), false)
   assert.equal(ph.shouldInitPosthog({ key: '   ', pathname: '/app/reader' }), false)
-  assert.equal(ph.shouldInitPosthog({ key: 'phc_x', pathname: '/app' }), true)
-  assert.equal(ph.shouldInitPosthog({ key: 'phc_x', pathname: '/app/my-voices' }), true)
+  assert.equal(ph.shouldInitPosthog({ key: 'phc_testProjectKey0123456789abcdef', pathname: '/app' }), true)
+  assert.equal(ph.shouldInitPosthog({ key: 'phc_testProjectKey0123456789abcdef', pathname: '/app/my-voices' }), true)
   for (const p of ['/', '/developers', '/pricing', '/privacy', '/application', '/apple', '/admin', '/oauth/consent', '/success', '/reader', '']) {
-    assert.equal(ph.shouldInitPosthog({ key: 'phc_x', pathname: p }), false, p)
+    assert.equal(ph.shouldInitPosthog({ key: 'phc_testProjectKey0123456789abcdef', pathname: p }), false, p)
   }
-  assert.equal(ph.shouldInitPosthog({ key: 'phc_x', pathname: null }), false)
+  assert.equal(ph.shouldInitPosthog({ key: 'phc_testProjectKey0123456789abcdef', pathname: null }), false)
 })
 
 test('config: no autocapture, no automatic page views, no recording, identified-only profiles, no cookie, exceptions on', () => {
@@ -124,8 +124,22 @@ test('privacy wording: shown only when PostHog is built in, names PostHog, plain
   assert.doesNotMatch(text, /[–—]/) // no en or em dashes
   assert.equal(ph.posthogEnabled(undefined), false)
   assert.equal(ph.posthogEnabled(''), false)
-  assert.equal(ph.posthogEnabled('phc_x'), true)
+  assert.equal(ph.posthogEnabled('phc_testProjectKey0123456789abcdef'), true)
   const page = read('src/app/privacy/page.tsx')
   assert.match(page, /posthogEnabled\(\) && \(/)
   assert.match(page, /APP_PRIVACY_TEXT/)
+})
+
+test('only a public project key (phc_) turns PostHog on', () => {
+  for (const bad of ['k', 'phc_short', 'phx_personalKey0123456789abcdef']) {
+    assert.equal(ph.posthogEnabled(bad), false, bad)
+    assert.equal(ph.shouldInitPosthog({ key: bad, pathname: '/app' }), false, bad)
+  }
+})
+
+test('the page title is dropped and emails are replaced anywhere in an event, exception stacks included', () => {
+  const ev = ph.beforeSend({ properties: { title: 'My book', $exception_list: [{ value: 'no user a.b@example.com', stacktrace: { frames: [{ filename: 'https://readaloudai.org/app?code=1' }] } }] } }) as any
+  assert.equal('title' in ev.properties, false)
+  assert.equal(ev.properties.$exception_list[0].value, 'no user <email>')
+  assert.equal(ev.properties.$exception_list[0].stacktrace.frames[0].filename, 'https://readaloudai.org/app?code=<private>')
 })
