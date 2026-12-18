@@ -16,8 +16,8 @@ class AuthorizeInstallIdTest {
     private fun base() = server.url("/").toString().trimEnd('/')
     private val id = "0f8fad5b-d9cb-469f-a165-70867728950e"
 
-    private fun source(installId: () -> String?) = ReadAloudApiSource(
-        OkHttpClient(), base(), { true }, { "custom:en-us-kristin" }, CloudVoiceCatalog.Empty, installId = installId,
+    private fun source(accountToken: () -> String? = { null }, installId: () -> String?) = ReadAloudApiSource(
+        OkHttpClient(), base(), { true }, { "custom:en-us-kristin" }, CloudVoiceCatalog.Empty, installId = installId, accountToken = accountToken,
     )
 
     private fun run(src: ReadAloudApiSource): Throwable? =
@@ -46,5 +46,23 @@ class AuthorizeInstallIdTest {
         val e = run(source { null }) as SourceFailure
         assertNull(server.takeRequest().getHeader(InstallId.HEADER))
         assertEquals("429_rate_limited", e.detail)
+    }
+
+    @Test fun `signed in, the authorize call carries the account token, signed out or failing the anonymous bearer`() {
+        repeat(3) { server.enqueue(MockResponse().setResponseCode(429).setBody("{\"error\":\"RATE_LIMITED\"}")) }
+        server.start()
+        run(source(accountToken = { "eyJhbGciOi.abc.def" }) { id })
+        assertEquals("Bearer eyJhbGciOi.abc.def", server.takeRequest().getHeader("Authorization"))
+        run(source(accountToken = { null }) { id })
+        assertEquals("Bearer", server.takeRequest().getHeader("Authorization")?.trim()) // the anonymous bearer, as before
+        run(source(accountToken = { throw IllegalStateException("refresh failed") }) { id })
+        assertEquals("Bearer", server.takeRequest().getHeader("Authorization")?.trim()) // the anonymous bearer, as before
+    }
+
+    @Test fun `bearer keeps only a usable token`() {
+        assertEquals("Bearer a.b.c", AccountToken.bearer("a.b.c"))
+        assertEquals("Bearer ", AccountToken.bearer(null))
+        assertEquals("Bearer ", AccountToken.bearer("  "))
+        assertEquals("Bearer ", AccountToken.bearer("a b"))
     }
 }

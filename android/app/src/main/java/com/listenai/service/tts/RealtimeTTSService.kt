@@ -63,6 +63,8 @@ class RealtimeTTSService(
     // The same random per-install id the speech source chain sends (chain/InstallId.kt, same file), so the backend's daily
     // listening totals can tell installs apart on this older path too. Null = none (tests).
     private val installId: () -> String? = { InstallIds.forContext(context) },
+    // The signed-in account's token (chain/AccountToken.kt), or null: the anonymous bearer as before.
+    private val accountToken: () -> String? = { com.listenai.service.tts.chain.AccountToken.current() },
 ) : TTSService {
 
     companion object {
@@ -238,7 +240,7 @@ class RealtimeTTSService(
             .addHeader("Content-Type", "application/json")
             // Same auth CloudTTSService's requests to listenai-backend already send
             // (empty bearer token - backend defaults to pro user).
-            .addHeader("Authorization", "Bearer ")
+            .addHeader("Authorization", com.listenai.service.tts.chain.AccountToken.bearer(runCatching(accountToken).getOrNull()))
             .apply { for ((name, value) in installIdHeaders(runCatching(installId).getOrNull())) addHeader(name, value) }
             .build()
 
