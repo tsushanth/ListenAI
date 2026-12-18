@@ -112,11 +112,14 @@ data class Article(
         get() = author ?: siteName ?: "Unknown"
 
     val estimatedDuration: Long
-        get() = if (totalDuration > 0) totalDuration else (wordCount / 150 * 60 * 1000L)
+        get() = if (totalDuration > 0) totalDuration else (wordCount * 60_000L / 150)
 
-    /** Estimated listening time in whole minutes; format it with the duration_* string resources. */
+    /**
+     * Estimated listening time in minutes, rounded up so short clips show 1 min rather than 0.
+     * Format it with the duration_* string resources.
+     */
     val estimatedMinutes: Int
-        get() = (estimatedDuration / 60000).toInt()
+        get() = ((estimatedDuration + 59_999) / 60_000).toInt()
 
     val progress: Float
         get() = if (totalDuration > 0) listenedDuration.toFloat() / totalDuration else 0f
