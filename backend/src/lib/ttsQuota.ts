@@ -80,6 +80,23 @@ export function parseInstallId(header: string | string[] | undefined): string | 
   return v;
 }
 
+/** The quota's hash: sha256 of `<salt>|<kind>|<value>`, first 16 hex characters. Never reversible to the raw value. */
+export function quotaHash(kind: string, value: string, env: NodeJS.ProcessEnv = process.env): string {
+  return createHash('sha256')
+    .update(`${env.TTS_QUOTA_HASH_SALT ?? ''}|${kind}|${value}`)
+    .digest('hex')
+    .slice(0, 16);
+}
+
+/**
+ * The hashed install bucket ('id:<16 hex>') for an `X-Install-Id` header, or null when it is missing or malformed. The same key the
+ * quota uses for that install, so listening totals and the quota agree.
+ */
+export function installBucket(header: string | string[] | undefined, env: NodeJS.ProcessEnv = process.env): string | null {
+  const id = parseInstallId(header);
+  return id ? `id:${quotaHash('id', id, env)}` : null;
+}
+
 export interface Rejection {
   ok: false;
   status: 402 | 429 | 503;
@@ -162,10 +179,7 @@ export class TtsQuota {
   }
 
   private hash(kind: string, value: string): string {
-    return createHash('sha256')
-      .update(`${this.env.TTS_QUOTA_HASH_SALT ?? ''}|${kind}|${value}`)
-      .digest('hex')
-      .slice(0, 16);
+    return quotaHash(kind, value, this.env);
   }
 
   /** Emits summaries for any finished hour/day and starts fresh counters. Cheap; called on every request and by the timer. */

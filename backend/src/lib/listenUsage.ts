@@ -2,21 +2,26 @@
 // with POST /api/realtime-tts/authorize. Counted: sessions granted, distinct installs, requests refused (quota, rate limit,
 // unknown voice) and failed (upstream or server error).
 //
-// Refused and failed requests are stored per reason (bucket 'r:<status>_<error code>', e.g. 'r:402_free_limit_reached',
-// 'r:429_rate_limited', 'r:502_realtime_tts_gateway_unreachable'), so the totals show WHY the cloud voice was refused.
-// The reason is the error code of the answer (fixed server strings, never user text), cleaned to [a-z0-9_].
+// Every row, granted, refused or failed, carries the install it came from: bucket 'id:<hash>' from the app's X-Install-Id header
+// (the quota's own hash, lib/ttsQuota.ts installBucket), or 'anon' when the request had no valid id. Refused and failed requests
+// also carry their reason in the `reason` column ('<status>_<error code>', e.g. '402_free_limit_reached', '429_rate_limited',
+// '502_realtime_tts_gateway_unreachable'), so the totals show WHY the cloud voice was refused and for which install.
+// The reason is the error code of the answer (fixed server strings, never user text), cleaned to [a-z0-9_]. Granted rows: reason ''.
+// Rows written before migration 041 kept the reason in the bucket ('r:<reason>' or '-') and no install; they are left as they are.
 //
 // Counters are collected in memory and ADDED to the database every few minutes (and on shutdown), so a restart or a second
 // machine does not lose or overwrite the day. The reporter then gets the database totals (idempotent per app/day/metric).
-// Stored per row: a day, a hashed install id from the quota (never the id itself or an address), and counts. Requests
-// without an install id share one 'anon' row. Tester-bypass requests are not counted.
+// Stored per row: a day, a hashed install id (never the id itself or an address), a reason, and counts. Requests without an
+// install id share one 'anon' row per reason. No account id is stored (the privacy policy says the speech session request is not
+// tied to your account). Tester-bypass requests are not counted.
 //
 // Never throws: it sits next to the authorize route and must not disturb it.
 import type { NextFunction, Request, Response } from 'express';
 import { isTtsTestBypass } from './ttsTestBypass.js';
+import { installBucket } from './ttsQuota.js';
 
 export type ListenOutcome = 'ok' | 'refused' | 'failed';
-export interface ListenRow { day: string; bucket: string; ok: number; refused: number; failed: number }
+export interface ListenRow { day: string; bucket: string; reason: string; ok: number; refused: number; failed: number }
 export interface ListenTotals { ok: number; installs: number; no_install_id: number; refused: number; failed: number }
 export interface ListenDeps {
   add(rows: ListenRow[]): Promise<void>;
@@ -36,19 +41,20 @@ export class ListenUsage {
   constructor(private now: () => number = Date.now) {}
 
   /**
-   * `bucket` is the quota's hashed install bucket ('id:…') for a granted session, else null. `reason` (refused/failed only) is
-   * a cleaned code from [refusalReason]; without one the row is the old shared '-' row.
+   * `bucket` is the hashed install bucket ('id:…') of the request, whatever its outcome, else null (stored as 'anon'). `reason`
+   * (refused/failed only) is a cleaned code from [refusalReason]; without one it is '-'. Granted rows have reason ''.
    */
   record(outcome: ListenOutcome, bucket: string | null, reason?: string | null): void {
     const day = new Date(this.now()).toISOString().slice(0, 10);
-    const key = outcome !== 'ok' ? (reason ? `r:${reason}` : OTHER) : bucket && bucket.startsWith('id:') ? bucket : ANON;
-    this.merge({ day, bucket: key, ok: outcome === 'ok' ? 1 : 0, refused: outcome === 'refused' ? 1 : 0, failed: outcome === 'failed' ? 1 : 0 });
+    const key = bucket && bucket.startsWith('id:') ? bucket : ANON;
+    const why = outcome === 'ok' ? '' : reason || OTHER;
+    this.merge({ day, bucket: key, reason: why, ok: outcome === 'ok' ? 1 : 0, refused: outcome === 'refused' ? 1 : 0, failed: outcome === 'failed' ? 1 : 0 });
   }
 
   private merge(row: ListenRow): void {
     let bucket = row.bucket;
-    if (!this.pending.has(`${row.day} ${bucket}`) && this.pending.size >= MAX_PENDING_ROWS) bucket = 'overflow';
-    const key = `${row.day} ${bucket}`;
+    if (!this.pending.has(`${row.day} ${bucket} ${row.reason}`) && this.pending.size >= MAX_PENDING_ROWS) bucket = 'overflow';
+    const key = `${row.day} ${bucket} ${row.reason}`;
     const cur = this.pending.get(key);
     if (!cur) this.pending.set(key, { ...row, bucket });
     else { cur.ok += row.ok; cur.refused += row.refused; cur.failed += row.failed; }
@@ -93,7 +99,11 @@ export function refusalReason(status: number, error: unknown): string {
   return (code ? `${status}_${code}` : String(status)).slice(0, 36).replace(/_+$/, '');
 }
 
-/** Mounted before the rate limiters, so their refusals are counted too. The route sets res.locals.listenBucket. */
+/**
+ * Mounted before the rate limiters, so their refusals are counted too. The install is read from the request's own X-Install-Id
+ * header (hashed), so a request refused before the route ran (rate limit) or by it (free limit, quota) still names its install.
+ * Without a valid header, a bucket the route set (res.locals.listenBucket, e.g. from a signed install token) is used, else 'anon'.
+ */
 export function countListening(usage: ListenUsage = listenUsage) {
   return (req: Request, res: Response, next: NextFunction): void => {
     if (req.method === 'POST' && req.path === '/authorize' && !isTtsTestBypass(req)) {
@@ -107,7 +117,7 @@ export function countListening(usage: ListenUsage = listenUsage) {
       res.on('finish', () => {
         const outcome = listenOutcome(res.statusCode);
         if (!outcome) return;
-        const bucket = typeof res.locals.listenBucket === 'string' ? res.locals.listenBucket : null;
+        const bucket = installBucket(req.get('x-install-id')) ?? (typeof res.locals.listenBucket === 'string' ? res.locals.listenBucket : null);
         usage.record(outcome, bucket, outcome === 'ok' ? null : refusalReason(res.statusCode, errorCode));
       });
     }
