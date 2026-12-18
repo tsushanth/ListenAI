@@ -2,6 +2,37 @@
 
 One row per deployed component. Update it in the same change as every deploy. A deploy is only done once the deployed tree equals the tree on main for the deployed paths (compare trees, not commit ids, when a squash merge was used).
 
+## 2026-12-18 Play custom store listing for lapsed and churned users: saved, NOT sent for review
+
+| Field | Value |
+|---|---|
+| Listing (reference name, cannot be changed) | `Lapsed and churned users 2026-12` |
+| Package | `com.listenai` |
+| Audience | User state: Lapsed and churned users (uninstalled, or not opened in the last 28 days), all countries |
+| Rollout | 100% of that audience, no end date (owner rule: straight to 100%) |
+| Made from | Duplicate of the Default store listing: same app name, full description, icon, feature graphic, screenshots and translations |
+| Only change | en-US short description: "Free to use. Now reads with the screen off, up to 3x, from any paragraph" (72 chars) |
+| Evidence for the claims | ListenAI #238 #239 (no paywall on open, no weekly plan; daily limit only on the ReadAloud voice), #203, #186, #200 (screen off, up to 3x, tap a paragraph) |
+| Status | Saved in Play Console; shows "Ready to send for review" |
+
+- Not sent because the app had a Default store listing full-description change in review (sent by another session minutes earlier). Play's help says a change submitted while other changes are in review may push the app to the back of the review queue. Send it from Publishing overview ("Submit N changes for review", all items named "Custom store listing: Lapsed and churned users 2026-12") once that review finishes.
+- Other languages keep the default listing's translated short description (no new claim there). Main listing untouched by this change. AI asset declaration: "Don't label assets" (same assets as the default listing).
+- Made in Play Console on the Pixel 9 Pro's Chrome over CDP (no API exists for custom store listings).
+
+## 2026-12-18 Google Play retention offers (cancel flow): live
+
+| Package | Subscription | Base plan | Offer id | Discount | Regions | State (read back) |
+|---|---|---|---|---|---|---|
+| `com.listenai` | `readaloud_pro_monthly` | `readaloudaipro-monthly-base` | `retention-monthly-30x2` | 30% off for 2 months | 174 + other regions | ACTIVE |
+| `com.listenai` | `readaloud_pro_yearly` | `readaloudaiproyearlybase` | `retention-yearly-25x1` | 25% off for 1 year | 174 + other regions | ACTIVE |
+
+- How: Play Developer API `monetization.subscriptions.basePlans.offers.create` (regionsVersion `2026/01`) then `:activate`, on the owner's approval of 2026-12-18 ("turn on the retention offers"; win-back design Phase 0, decision D3: 30% off 2 months on monthly, 25% off the next year on yearly).
+- Eligibility: "Existing subscribers trying to cancel", cohort-level `retentionRule`: scope this subscription, `minDuration` P0D (any tenure), `allowMultipleClaims` false (once per subscriber). One pricing phase with a relative discount in every region the base plan sells in, and in new regions. Offer tag `retention`.
+- Where it shows: only in Play's own cancel flow (Play Store subscription centre and the web). The Billing Library never returns retention offers, so no app change or release is involved. The API activated each offer at once (ACTIVE on read-back) with nothing sent for review.
+- Unchanged: every base plan read back identical to the snapshot taken before (prices included), and every existing offer kept its state.
+- Stop: offers cannot be deleted and ids cannot be reused; deactivate with `.../offers/{offerId}:deactivate`. Kill rule from the design: deactivate if accepted retention offers lower net revenue two months running, or if nobody is offered one in 90 days.
+- Not given an offer: `readaloud_pro_quarterly` (P3M), `readaloud_pro_semiannual` (P6M), the weekly base plan, and the inactive `readaloudaiproweeklybase` (P1M, INACTIVE). The approval covered monthly and yearly only.
+
 | Component | Fly app | Release | Image | Built from | Main commit with the same tree | Date |
 |---|---|---|---|---|---|---|
 | Backend (`backend/`) | `listenai-backend` | v148 (refused and failed `/api/realtime-tts/authorize` answers stored in `listen_daily` per reason, bucket `r:<status>_<error code>`, no migration; #264; see "Android 2.15.3 (116) 2026-12-18" below). Before: v147 (Fly HTTP health check GET `/health`, #263; otherwise the v146 code; image `deployment-01MA53MFJP2TC9CB6MQHT4YT4M`, rollback target) | `deployment-01MA542CT12JQ5T3MQ7HRGA534` | clean detached worktree of origin/main `63b45455` | `63b45455` (`backend/` tree `61b02834` identical) | 2026-12-18 17:44 UTC |
