@@ -64,10 +64,17 @@ object FeedbackPrompts {
         com.kreativekoala.usersignal.DenyReason.PROMPT_ACTIVE,
     )
 
+    /** True once the "What kept you away?" check-in was granted in this process ("Enjoying ReadAloud AI?" then stays away). */
+    @Volatile var returnPromptThisProcess = false
+        private set
+
     private fun scheduleReturn(attempt: Int) {
         if (attempt >= RETURN_MAX_ATTEMPTS) return
         main.postDelayed({
+            // One automatic question per session: not after "Enjoying ReadAloud AI?" (or the WhatsNew card) showed.
+            if (com.kreativekoala.ratingkit.RatingKit.otherPromptShownThisSession()) return@postDelayed
             val r = if (uiVisible) request(ReadAloudSignals.TRIGGER_RETURN, FormFamily.RETURN, Origin.AUTOMATIC) else null
+            if (r is PromptResult.Granted) returnPromptThisProcess = true
             if (r == null || (r is PromptResult.Denied && r.reason in RETRYABLE)) scheduleReturn(attempt + 1)
         }, if (attempt == 0) RETURN_FIRST_DELAY_MS else RETURN_RETRY_MS)
     }

@@ -187,7 +187,7 @@ fun VoiceCloningFlowScreen(
             ReviewAsk.recordSuccess()
         }
     }
-    AskForReviewWhenSettled(atRest = state.step == CloneStep.SUCCESS)
+    AskForReviewWhenSettled(atRest = state.step == CloneStep.SUCCESS, placement = ReviewAsk.PLACEMENT_VOICE_CLONED)
     DisposableEffect(Unit) {
         onDispose {
             recorder.release()

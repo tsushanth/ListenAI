@@ -309,6 +309,7 @@ dependencies {
     // RatingKit
     implementation(project(":ratingkit"))
     implementation(project(":whatsnew")) // changelog card + update prompt (RatingKit-Android repo)
+    implementation(project(":enjoy")) // "Enjoying ReadAloud AI?" feedback question (RatingKit-Android repo)
 
     // UserSignalKit (feedback prompts at risk moments; reader flavor only in practice, see ListenAIApplication)
     implementation(project(":usersignal"))
