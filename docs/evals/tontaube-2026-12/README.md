@@ -47,8 +47,10 @@ today for chapter-length narration. No engine was added.** Under its licence, pr
 - **Pace:** Tontaube reads at 151 to 165 wpm, a typical audiobook pace. Kokoro reads at 184 to 191 wpm.
 - **Artefacts:** no seams were measured at Tontaube's segment joins. Pride on Tontaube has one silence over 1.2 s.
   Kokoro Pride has sample jumps over 0.5 at 41.8, 45.5, 53.3, 76.8, 131.8, 233.8, 246.0, 279.1 and 286.4 s, with
-  no clipping (peak about 0.6 FS). These may be clicks at Kokoro's unsmoothed concatenation. Worth a listen
-  either way.
+  no clipping (peak about 0.6 FS). A follow-up check ruled out the concatenation: every Kokoro chunk starts and
+  ends with at least 270 ms of silence, there is no level step at any join, and the nearest jump is 728 ms from a
+  chunk boundary. The jumps are sibilants (over 99% of their energy is above 5 kHz) and repeat on the same words, so
+  they come from the af_heart voice, not from stitching. No fix needed.
 - **Speed and cost:**
   - Tontaube's end-to-end RTF on an L4 is 0.26 to 0.28. The server-side generation figure is 0.15; the rest is
     probably the default 48 kHz MossFormer2 output stage, which production does not need at 24 kHz MP3. That
