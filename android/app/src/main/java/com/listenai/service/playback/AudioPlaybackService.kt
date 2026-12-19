@@ -14,6 +14,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.listenai.R
 import com.listenai.data.models.Article
 import com.listenai.service.review.ReviewAsk
+import com.listenai.service.settings.SettingsManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -21,6 +22,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.File
@@ -89,6 +91,25 @@ internal object SleepFade {
         if (steps <= 0) 0f else (1f - step.toFloat() / steps).coerceIn(0f, 1f)
 }
 
+/** Playback speed limits shared by the player and the Settings default. */
+internal object PlaybackSpeedRange {
+    const val MIN = 0.5f
+    const val MAX = 3.0f
+
+    fun clamp(speed: Float): Float = speed.coerceIn(MIN, MAX)
+
+    /** Initial state for a new session, starting at the Settings default speed. */
+    fun initialState(defaultSpeed: Float): AudioPlaybackState =
+        AudioPlaybackState(speed = clamp(defaultSpeed))
+
+    /**
+     * Speed to use when playback starts. A Settings default changed mid-listen ([pendingDefault])
+     * only takes over when a different article starts; otherwise the session speed is kept.
+     */
+    fun speedOnPlay(current: Float, pendingDefault: Float?, isNewArticle: Boolean): Float =
+        if (isNewArticle && pendingDefault != null) clamp(pendingDefault) else current
+}
+
 /**
  * Audio playback service using ExoPlayer (Media3).
  * Handles audio playback, progress tracking, and playback controls.
@@ -96,8 +117,13 @@ internal object SleepFade {
 @OptIn(UnstableApi::class)
 class AudioPlaybackService(private val context: Context) {
 
+    // Default speed chosen in Settings (SharedPreferences are already loaded, no blocking I/O)
+    private val settingsManager = SettingsManager.getInstance(context)
+
     // Playback state
-    private val _playbackState = MutableStateFlow(AudioPlaybackState())
+    private val _playbackState = MutableStateFlow(
+        PlaybackSpeedRange.initialState(settingsManager.playbackSpeed.value)
+    )
     val playbackState: StateFlow<AudioPlaybackState> = _playbackState.asStateFlow()
 
     // Current article
@@ -111,8 +137,11 @@ class AudioPlaybackService(private val context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var progressJob: kotlinx.coroutines.Job? = null
 
-    // Playback speed
-    private var currentSpeed: Float = 1.0f
+    // Playback speed: starts at the Settings default; in-player changes are session-only
+    private var currentSpeed: Float = _playbackState.value.speed
+
+    // Settings default changed while an article was loaded; applied when the next article starts
+    private var pendingDefaultSpeed: Float? = null
 
     // Sleep timer
     private var sleepTimerJob: kotlinx.coroutines.Job? = null
@@ -171,6 +200,18 @@ class AudioPlaybackService(private val context: Context) {
         // Listens that finish or run long are remembered for the next review-worthy screen.
         ReviewAsk.watch(playbackState, scope)
         com.listenai.service.lifecycle.FeedbackPrompts.watchPlayback(playbackState, scope)
+        // A new default picked in Settings (skip the current value already applied) never changes
+        // audio that is already loaded: it applies now if idle, otherwise when the next article starts.
+        scope.launch {
+            settingsManager.playbackSpeed.drop(1).collect { speed ->
+                if (_currentArticle.value == null) {
+                    pendingDefaultSpeed = null
+                    setSpeed(speed)
+                } else {
+                    pendingDefaultSpeed = speed
+                }
+            }
+        }
     }
 
     private fun initializePlayer() {
@@ -192,7 +233,16 @@ class AudioPlaybackService(private val context: Context) {
             .build()
             .apply {
                 addListener(playerListener)
+                setPlaybackSpeed(currentSpeed)
             }
+    }
+
+    /** Before a play() call: switch to a pending Settings default if a different article is starting. */
+    private fun applySpeedForNewPlay(article: Article) {
+        val isNewArticle = _playbackState.value.articleId != article.id
+        currentSpeed = PlaybackSpeedRange.speedOnPlay(currentSpeed, pendingDefaultSpeed, isNewArticle)
+        if (isNewArticle) pendingDefaultSpeed = null
+        _playbackState.value = _playbackState.value.copy(speed = currentSpeed)
     }
 
     /**
@@ -302,6 +352,7 @@ class AudioPlaybackService(private val context: Context) {
      * Play an article's audio file
      */
     fun play(article: Article, audioFile: File) {
+        applySpeedForNewPlay(article)
         _currentArticle.value = article
         _playbackState.value = _playbackState.value.copy(
             status = AudioPlaybackStatus.LOADING,
@@ -330,6 +381,7 @@ class AudioPlaybackService(private val context: Context) {
      * @param previewDuration Duration of preview audio (for seek restrictions)
      */
     fun play(article: Article, audioUrl: String, mode: PlayerMode, previewDuration: Double?) {
+        applySpeedForNewPlay(article)
         _currentArticle.value = article
         _playbackState.value = _playbackState.value.copy(
             status = AudioPlaybackStatus.LOADING,
@@ -385,6 +437,9 @@ class AudioPlaybackService(private val context: Context) {
         player?.clearMediaItems()
         _currentArticle.value = null
         _playbackState.value = AudioPlaybackState()
+        // Nothing is loaded now, so a pending Settings default can apply; otherwise keep the speed
+        setSpeed(pendingDefaultSpeed ?: currentSpeed)
+        pendingDefaultSpeed = null
         cancelSleepTimer()
         stopMediaService()
     }
@@ -512,7 +567,7 @@ class AudioPlaybackService(private val context: Context) {
      * this only changes the player's playback rate.
      */
     fun setSpeed(speed: Float) {
-        currentSpeed = speed.coerceIn(0.5f, 3.0f)
+        currentSpeed = PlaybackSpeedRange.clamp(speed)
         player?.setPlaybackSpeed(currentSpeed)
         _playbackState.value = _playbackState.value.copy(speed = currentSpeed)
     }
