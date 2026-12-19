@@ -173,9 +173,12 @@ class TtsSourceChain(
             }
         }
         val failures = LinkedHashMap<SourceId, FallbackReason>()
+        // Sources skipped only because an EARLIER read left them cooling down after a passing failure (timeout, server error).
+        val skippedForEarlierRead = LinkedHashSet<SourceId>()
         var round = 0
         while (true) {
         failures.clear()
+        skippedForEarlierRead.clear()
         var i = s.minIndex
         while (i < s.order.size) {
             val id = s.order[i]
@@ -186,6 +189,7 @@ class TtsSourceChain(
                 val why = coolingReason
                 if (why == FallbackReason.RATE_LIMITED && s.rateLimitWait[id] == null) s.rateLimitWait[id] = config.rateLimitRetryWaitMs
                 failures[id] = why
+                if (s.lastReason[id] == null && why in TRANSIENT) skippedForEarlierRead += id
                 if (s.lastReason[id] == null) s.note(id, why)
                 s.demote(id)
                 i++; continue
@@ -242,6 +246,18 @@ class TtsSourceChain(
         // that lost its voice to a busy moment is better delayed than ended), then try the sources again from that one.
         val waitMs = if (round == 0) failures.keys.filter { failures[it] == FallbackReason.RATE_LIMITED }
             .mapNotNull { s.rateLimitWait[it] }.minOrNull()?.takeIf { it <= config.rateLimitMaxWaitMs } else null
+        // Nothing else can speak, and a source was skipped only because a previous read had a passing failure with it: ask it
+        // once now instead of ending this read without trying (a phone with no voice of its own would otherwise get "no audio"
+        // for every read in the cooldown after one server blip).
+        if (waitMs == null && round == 0 && skippedForEarlierRead.isNotEmpty()) {
+            round++
+            for (id in skippedForEarlierRead) {
+                cooldownUntil.remove(id to s.lang); cooldownUntil.remove(id to ANY_LANGUAGE)
+                s.lastReason.remove(id)
+                s.minIndex = minOf(s.minIndex, s.order.indexOf(id).coerceAtLeast(0))
+            }
+            continue
+        }
         if (waitMs == null) throw NoSourceAvailableException(failures, actionFor(failures, s.request))
         round++
         delay(waitMs)
@@ -308,7 +324,10 @@ class TtsSourceChain(
         }
     }
 
-    private companion object { const val ANY_LANGUAGE = "*" }
+    private companion object {
+        const val ANY_LANGUAGE = "*"
+        val TRANSIENT = setOf(FallbackReason.TIMEOUT, FallbackReason.SERVER_ERROR, FallbackReason.UNKNOWN)
+    }
 
     internal fun actionFor(failures: Map<SourceId, FallbackReason>, request: TtsRequest): UserAction {
         val all = failures.values
