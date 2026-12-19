@@ -140,7 +140,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8: shrink, optimize and obfuscate (Play flags unobfuscated DEX). mapping.txt rides in the AAB.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("release")
             buildConfigField("boolean", "LIFECYCLE_DEFAULT", (project.findProperty("lifecycleDefault") as String?) ?: "true")
             buildConfigField("String", "LIFECYCLE_VERSION", "\"${defaultConfig.versionName}\"")
@@ -253,6 +256,10 @@ dependencies {
     // EPUB parsing
     implementation("com.positiondev.epublib:epublib-core:3.1") {
         exclude(group = "xmlpull")
+        // kxml2 bundles its own org.xmlpull.v1 classes, which clash with the framework's
+        // (R8: "Library class XmlResourceParser implements program class XmlPullParser").
+        // epublib only needs the org.xmlpull API, which Android provides.
+        exclude(group = "net.sf.kxml")
         exclude(group = "org.slf4j")
     }
     implementation("org.slf4j:slf4j-android:1.7.25")
