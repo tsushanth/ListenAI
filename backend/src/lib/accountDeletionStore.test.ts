@@ -175,3 +175,14 @@ test('deleteAuthUser: deleted, already gone is success, other errors throw', asy
   const bad = makeDb({}, { authError: { status: 500, message: 'db down' } });
   await assert.rejects(createSupabaseAccountStore(bad.db).deleteAuthUser(A), /db down/);
 });
+
+test('RevenueCat paid record: an active linked row counts as a Play subscription; account deletion removes linked rows', async () => {
+  const future = new Date(Date.now() + 86400_000).toISOString();
+  const { createSupabaseAccountStore, USER_ROW_TARGETS } = await modP;
+  const k = makeDb({ revenuecat_entitlements: [{ app_user_id: A, user_id: A, status: 'active', expires_at: future, environment: 'PRODUCTION' }] });
+  const store = createSupabaseAccountStore(k.db);
+  assert.deepEqual(await store.subscriptionFlags(A), { stripe: false, play: true });
+  const sandbox = makeDb({ revenuecat_entitlements: [{ app_user_id: A, user_id: A, status: 'active', expires_at: future, environment: 'SANDBOX' }] });
+  assert.deepEqual(await createSupabaseAccountStore(sandbox.db).subscriptionFlags(A), { stripe: false, play: false });
+  assert.ok(USER_ROW_TARGETS.some(([t, c]) => t === 'revenuecat_entitlements' && c === 'user_id'));
+});

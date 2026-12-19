@@ -55,6 +55,8 @@ export const USER_ROW_TARGETS: ReadonlyArray<readonly [string, string]> = [
   ['realtimetts_api_keys', 'user_id'],
   ['realtimetts_billing', 'user_id'],
   ['entitlement_sources', 'user_id'],
+  ['revenuecat_entitlements', 'user_id'], // RevenueCat paid record rows linked to the account (anonymous rows have no user_id)
+  ['revenuecat_webhook_events', 'user_id'],
   ['subscriptions', 'user_id'],
   ['user_devices', 'user_id'],
   ['app_users', 'id'],
@@ -139,6 +141,11 @@ export function createSupabaseAccountStore(db: SupabaseLike = supabase): Account
           if (row.source === 'revenuecat') flags.play = true;
         }
       }
+      // RevenueCat paid record (migration 043): an active Play / App Store subscription linked to this account.
+      const rc = await from('revenuecat_entitlements').select('status, expires_at, environment').eq('user_id', userId);
+      if (rc.error) { if (!isMissingTable(rc.error)) fail('read revenuecat_entitlements', rc.error); }
+      else if (((rc.data ?? []) as Array<{ status: string; expires_at: string | null; environment: string | null }>).some((r) =>
+        r.status === 'active' && r.environment !== 'SANDBOX' && (r.expires_at === null || Date.parse(r.expires_at) > Date.now()))) flags.play = true;
       // The developer-API plan is a Stripe subscription too (never a comped row: that has no Stripe objects).
       const billing = await from('realtimetts_billing').select('active, comped, stripe_subscription_id').eq('user_id', userId).maybeSingle();
       if (billing.error) { if (!isMissingTable(billing.error)) fail('read realtimetts_billing', billing.error); }

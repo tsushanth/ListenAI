@@ -46,6 +46,7 @@ const deps = (over: Partial<EntitlementDeps> = {}): EntitlementDeps => ({
   listSources: async () => [stripeRow()],
   webProEnabled: () => true,
   nowMs: () => NOW,
+  paidStore: { findPaidRows: async () => [] },
   ...over,
 });
 
@@ -112,4 +113,29 @@ test('end to end with the real auth and getUserTier: a real HS256 token reads su
     kit.tables.subscriptions = [];
     assert.equal((await get(router, `Bearer ${token}`)).body.tier, 'free');
   } finally { kit.restore(); }
+});
+
+async function getWinback(router: express.Router, headers: Record<string, string>): Promise<{ status: number; body: any }> {
+  const app = express();
+  app.use('/api/entitlement', router);
+  const server = http.createServer(app).listen(0);
+  try {
+    const { port } = server.address() as AddressInfo;
+    const r = await fetch(`http://127.0.0.1:${port}/api/entitlement/winback`, { headers });
+    return { status: r.status, body: await r.json() };
+  } finally { server.close(); }
+}
+
+test('winback: needs an identity, rejects a bad token, excludes anyone with a RevenueCat paid record', async () => {
+  const seen: unknown[] = [];
+  const paidRow = { app_user_id: '$RCAnonymousID:abc', user_id: null, status: 'expired' as const, expires_at: null, ever_paid: true, environment: 'PRODUCTION' };
+  const r = await createEntitlementRouter(deps({ paidStore: { findPaidRows: async (q) => { seen.push(q); return q.appUserIds?.includes('$RCAnonymousID:abc') ? [paidRow] : []; } } }));
+  assert.equal((await getWinback(r, {})).status, 400);
+  assert.equal((await getWinback(r, { authorization: 'Bearer nope' })).status, 401);
+  assert.equal((await getWinback(r, { 'x-revenuecat-app-user-id': 'bad,id)' })).status, 400);
+  assert.deepEqual((await getWinback(r, { authorization: 'Bearer good' })).body, { eligible: true, reason: 'no_paid_record' });
+  assert.deepEqual((await getWinback(r, { 'x-revenuecat-app-user-id': '$RCAnonymousID:abc' })).body, { eligible: false, reason: 'paid' });
+  assert.deepEqual(seen[0], { userId: U1, appUserIds: [] });
+  const broken = await createEntitlementRouter(deps({ paidStore: { findPaidRows: async () => { throw new Error('down'); } } }));
+  assert.deepEqual((await getWinback(broken, { authorization: 'Bearer good' })).body, { eligible: false, reason: 'lookup_failed' });
 });
