@@ -173,9 +173,12 @@ class TtsSourceChain(
             }
         }
         val failures = LinkedHashMap<SourceId, FallbackReason>()
+        // Sources skipped only because an EARLIER read left them cooling down after a passing failure (timeout, server error).
+        val skippedForEarlierRead = LinkedHashSet<SourceId>()
         var round = 0
         while (true) {
         failures.clear()
+        skippedForEarlierRead.clear()
         var i = s.minIndex
         while (i < s.order.size) {
             val id = s.order[i]
@@ -186,6 +189,7 @@ class TtsSourceChain(
                 val why = coolingReason
                 if (why == FallbackReason.RATE_LIMITED && s.rateLimitWait[id] == null) s.rateLimitWait[id] = config.rateLimitRetryWaitMs
                 failures[id] = why
+                if (s.lastReason[id] == null && why in TRANSIENT) skippedForEarlierRead += id
                 if (s.lastReason[id] == null) s.note(id, why)
                 s.demote(id)
                 i++; continue
@@ -205,10 +209,7 @@ class TtsSourceChain(
                 attempt++
                 val t0 = nowMs()
                 try {
-                    // The first chunk of a non-English cloud read gets a longer deadline (see ChainConfig.nonEnglishFirstChunkBaseTimeoutMs).
-                    val firstBase = if (id == SourceId.API && s.lang != "en") config.nonEnglishFirstChunkBaseTimeoutMs else config.firstChunkBaseTimeoutMs
-                    val deadline = (if (index == 0) firstBase else config.chunkBaseTimeoutMs) +
-                        config.perCharTimeoutMs * text.length
+                    val deadline = chunkDeadlineMs(id, s.lang, index, text.length)
                     val pcm = withTimeout(deadline) { src.synthesize(text, pinned) }
                     if (pcm.pcm.isEmpty()) throw SourceFailure(FallbackReason.SERVER_ERROR, message = "empty audio")
                     src.onChunkMeasured(nowMs() - t0, pcm.durationMs)
@@ -242,6 +243,18 @@ class TtsSourceChain(
         // that lost its voice to a busy moment is better delayed than ended), then try the sources again from that one.
         val waitMs = if (round == 0) failures.keys.filter { failures[it] == FallbackReason.RATE_LIMITED }
             .mapNotNull { s.rateLimitWait[it] }.minOrNull()?.takeIf { it <= config.rateLimitMaxWaitMs } else null
+        // Nothing else can speak, and a source was skipped only because a previous read had a passing failure with it: ask it
+        // once now instead of ending this read without trying (a phone with no voice of its own would otherwise get "no audio"
+        // for every read in the cooldown after one server blip).
+        if (waitMs == null && round == 0 && skippedForEarlierRead.isNotEmpty()) {
+            round++
+            for (id in skippedForEarlierRead) {
+                cooldownUntil.remove(id to s.lang); cooldownUntil.remove(id to ANY_LANGUAGE)
+                s.lastReason.remove(id)
+                s.minIndex = minOf(s.minIndex, s.order.indexOf(id).coerceAtLeast(0))
+            }
+            continue
+        }
         if (waitMs == null) throw NoSourceAvailableException(failures, actionFor(failures, s.request))
         round++
         delay(waitMs)
@@ -250,6 +263,22 @@ class TtsSourceChain(
             s.minIndex = minOf(s.minIndex, s.order.indexOf(id).coerceAtLeast(0))
         }
         }
+    }
+
+    /**
+     * How long [id] gets for one chunk. The first chunk of a non-English cloud read gets a longer base (see
+     * ChainConfig.nonEnglishFirstChunkBaseTimeoutMs); so does the first chunk on the phone's own engines, which may first have
+     * to load the language's voice (issue #260: Chinese and Ukrainian reads timed out on the phone voice after 5 s with nothing
+     * else able to speak). Chinese, Japanese and Korean characters each carry about a syllable, so they get more time per character.
+     */
+    internal fun chunkDeadlineMs(id: SourceId, lang: String, index: Int, chars: Int): Long {
+        val base = when {
+            index != 0 -> config.chunkBaseTimeoutMs
+            id == SourceId.API -> if (lang != "en") config.nonEnglishFirstChunkBaseTimeoutMs else config.firstChunkBaseTimeoutMs
+            else -> maxOf(config.firstChunkBaseTimeoutMs, config.deviceFirstChunkBaseTimeoutMs)
+        }
+        val perChar = if (lang in config.nonEnglishChunkSizes) maxOf(config.perCharTimeoutMs, config.denseScriptPerCharTimeoutMs) else config.perCharTimeoutMs
+        return base + perChar * chars
     }
 
     private fun activeCooldown(id: SourceId, lang: String): FallbackReason? {
@@ -308,7 +337,10 @@ class TtsSourceChain(
         }
     }
 
-    private companion object { const val ANY_LANGUAGE = "*" }
+    private companion object {
+        const val ANY_LANGUAGE = "*"
+        val TRANSIENT = setOf(FallbackReason.TIMEOUT, FallbackReason.SERVER_ERROR, FallbackReason.UNKNOWN)
+    }
 
     internal fun actionFor(failures: Map<SourceId, FallbackReason>, request: TtsRequest): UserAction {
         val all = failures.values
