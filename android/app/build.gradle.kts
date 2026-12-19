@@ -308,6 +308,7 @@ dependencies {
 
     // RatingKit
     implementation(project(":ratingkit"))
+    implementation(project(":whatsnew")) // changelog card + update prompt (RatingKit-Android repo)
 
     // UserSignalKit (feedback prompts at risk moments; reader flavor only in practice, see ListenAIApplication)
     implementation(project(":usersignal"))

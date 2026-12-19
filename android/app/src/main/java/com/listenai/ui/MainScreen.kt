@@ -12,6 +12,7 @@ import com.listenai.service.playback.AudioPlaybackService
 import com.listenai.service.playback.AudioPlaybackStatus
 import com.listenai.service.import_content.IncomingContentHolder
 import com.listenai.ui.common.AskForReviewWhenSettled
+import com.listenai.ui.common.ShowWhatsNewWhenSettled
 import com.listenai.ui.import_content.IncomingContentSheet
 import com.listenai.ui.navigation.BottomNavBar
 import com.listenai.ui.navigation.NavGraph
@@ -107,12 +108,12 @@ fun MainScreen() {
     val incoming by IncomingContentHolder.pending.collectAsState()
 
     // Play review: a remembered success (a long or finished listen) is asked about when the user is back browsing.
-    AskForReviewWhenSettled(
-        atRest = (currentRoute == Screen.Home.route || currentRoute == Screen.Library.route) &&
-            playbackState.status != AudioPlaybackStatus.PLAYING && playbackState.status != AudioPlaybackStatus.LOADING &&
-            incoming == null,
-        key = currentRoute,
-    )
+    val browsingAtRest = (currentRoute == Screen.Home.route || currentRoute == Screen.Library.route) &&
+        playbackState.status != AudioPlaybackStatus.PLAYING && playbackState.status != AudioPlaybackStatus.LOADING &&
+        incoming == null
+    AskForReviewWhenSettled(atRest = browsingAtRest, key = currentRoute)
+    // Changelog card (update available / what's new); never in the same launch as the review ask.
+    ShowWhatsNewWhenSettled(atRest = browsingAtRest)
     incoming?.let { content ->
         IncomingContentSheet(
             content = content,

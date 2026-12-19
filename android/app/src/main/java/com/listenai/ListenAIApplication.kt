@@ -61,6 +61,10 @@ class ListenAIApplication : Application() {
             com.kreativekoala.paywallkit.manager.ExperimentManager.init(this)
             com.kreativekoala.paywallkit.manager.PromoCodeManager.init(this)
             ReviewAsk.init(this)
+            // Changelog card + update prompt (https://kreativekoala.llc/changelog/com.listenai.json): one background fetch at
+            // most every 12 h, never blocks startup. Shown/tapped counts go to the same consent-gated analytics as ratings.
+            com.kreativekoala.whatsnew.WhatsNew.init(this)
+            com.kreativekoala.whatsnew.WhatsNew.setEventListener { name, params -> FirebaseAnalyticsHelper.logRating(name, params) }
             FirebaseAnalyticsHelper.initialize(this)
             // Applies the stored choice (off if never asked or declined) and, when allowed,
             // logs app_open and the device_language property.
