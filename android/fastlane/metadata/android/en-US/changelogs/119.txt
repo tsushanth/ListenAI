@@ -1,0 +1,1 @@
+Fixed: reading in Chinese, Ukrainian and other languages with your phone's own voice could stop with no sound. Also: a "What's new" card after updates, a clearer trial length on the upgrade screen, and a smaller, faster app.
