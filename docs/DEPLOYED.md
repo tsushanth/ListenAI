@@ -1,5 +1,12 @@
 # What is deployed
 
+## 2026-12-19 Android 2.15.6 (119) submitted to Play production
+
+- Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 119. Google review and storefront availability are separate.
+- Phone speech timeout and retry fix from #295, commit `e6f7b689f8`, tag `play/2.15.6-119`.
+- Bundle SHA-256 `03e34237b046d1ea904d01bbc714baca71e44afd1386c0a06ed64bac1653c50b`.
+- Play edit 04417347490417420657, verified in review. Reader unit tests passed (632). The S22 upgraded from 34 without a data reset. Fresh arm64 emulator installation launched, imported English text and showed playback progress. No live Chinese or Ukrainian voice test.
+
 One row per deployed component. Update it in the same change as every deploy. A deploy is only done once the deployed tree equals the tree on main for the deployed paths (compare trees, not commit ids, when a squash merge was used).
 
 ## ReadAloud Voice (com.listenai.voice) 2.15.5-voice (118) 2026-12-18: internal testing, completed (owner decision: first release on internal, owner the only tester)
