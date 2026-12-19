@@ -2,6 +2,12 @@
 
 One row per deployed component. Update it in the same change as every deploy. A deploy is only done once the deployed tree equals the tree on main for the deployed paths (compare trees, not commit ids, when a squash merge was used).
 
+## ReadAloud Voice (com.listenai.voice) 2.15.5-voice (118) 2026-12-18: internal testing, completed (owner decision: first release on internal, owner the only tester)
+- Built on this Mac from a clean worktree of origin/main `d908c29e` (includes R8 minify #290; only local additions `local.properties` and a link to `keystore.properties`). `:ratingkit:clean :app:bundleVoiceRelease`. No version bump: Voice is its own Play app and its last upload was 97, so main's 118 was free. AAB sha256 `4e09a604fc8a01fbaf1be12f90496752a5ac2685575ff43c7b91602c24c085f0`, upload certificate ED:D1:37:83:...:52:F7.
+- Smoke test: the same AAB (bundletool, upload key) installed over 2.14.34-voice (78) on the S22; it served as the system TTS engine for ReadAloud Describe and spoke with no crash under R8.
+- Uploaded with the Play Developer API to `internal`, status `completed`, en-US note "Speech engine updates and fixes." Play read-back: internal `2.15.5-voice` `[118]` completed (replaced 2.14.53-voice (97)). Two earlier attempts failed before commit (socket timeout, 503, expired edit); nothing else was committed.
+- Not done: internal tester lists still BAUTesters + scribeaitesters (the S22 battery died while switching them to an owner-only list); the saved foreground-service declaration is still unsent.
+
 ## Backend v151 2026-12-18: RevenueCat paid record + win-back eligibility (#287, owner approval "yes add the webhook secret")
 - What: `POST /api/webhooks/revenuecat` writes `revenuecat_entitlements` (keyed by RevenueCat app_user_id, linked to the account where possible); `GET /api/entitlement/winback` answers not-eligible for anyone with a paid record or a current subscription/trial (and when the lookup fails). Nothing calls the win-back endpoint yet.
 - Migration `043_revenuecat_paid_record` applied first (Supabase MCP, project ListenAI). It replaced the EMPTY `revenuecat_entitlements` / old `apply_revenuecat_event` left by the never-merged #141 (closed as superseded). Checked inside a rolled-back block: TEST logged, duplicate, stale-but-paid-sticks, link from aliases, newest state wins. Rollback: `backend/supabase/rollbacks/043_rollback.sql` after redeploying v150.
