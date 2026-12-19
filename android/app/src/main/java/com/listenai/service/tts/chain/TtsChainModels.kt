@@ -173,6 +173,10 @@ data class ChainConfig(
     val firstChunkBaseTimeoutMs: Long = 4_500,
     val chunkBaseTimeoutMs: Long = 6_000,
     val perCharTimeoutMs: Long = 25,
+    /** First-chunk base for the phone's own engines, which may need seconds to load a language's voice on first use (#260). */
+    val deviceFirstChunkBaseTimeoutMs: Long = 12_000,
+    /** Per-character deadline for the languages in [nonEnglishChunkSizes] (about a syllable per character). */
+    val denseScriptPerCharTimeoutMs: Long = 100,
     /** How long a source is skipped after each kind of failure. */
     val cooldownOfflineMs: Long = 15_000,
     val cooldownTransientMs: Long = 30_000,
