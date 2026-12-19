@@ -1493,9 +1493,6 @@ private struct VoiceCloningSuccessView: View {
     let voiceId: String?
     let onDone: () -> Void
 
-    @State private var showFeedbackPrompt = false
-    @StateObject private var reviewService = AppReviewService.shared
-
     var body: some View {
         let _ = logger.debug("VoiceCloningSuccessView body, voiceId=\(voiceId ?? "nil")")
         VStack(spacing: 24) {
@@ -1535,7 +1532,7 @@ private struct VoiceCloningSuccessView: View {
 
             Button(action: {
                 logger.info("VoiceCloningSuccessView: Done button tapped")
-                handleDoneTapped()
+                onDone()
             }) {
                 Text("Done")
                     .font(.headline)
@@ -1550,32 +1547,8 @@ private struct VoiceCloningSuccessView: View {
         }
         .background(Color(.systemBackground))
         .onAppear {
-            // Record voice clone success for review prompt logic
-            reviewService.recordVoiceCloneSuccess()
-        }
-        .sheet(isPresented: $showFeedbackPrompt) {
-            FeedbackPromptView(
-                onYes: {
-                    reviewService.requestAppStoreReview()
-                    onDone()
-                },
-                onNo: {
-                    reviewService.userNotEnjoying()
-                    onDone()
-                }
-            )
-            .presentationDetents([.height(280)])
-            .presentationDragIndicator(.visible)
-        }
-    }
-
-    private func handleDoneTapped() {
-        // Check if we should show feedback prompt
-        if reviewService.shouldShowFeedbackPrompt() {
-            reviewService.recordFeedbackPromptShown()
-            showFeedbackPrompt = true
-        } else {
-            onDone()
+            // Asked with Apple's own prompt, once this result has been on screen for a moment
+            AppReviewService.shared.recordSuccess()
         }
     }
 }
