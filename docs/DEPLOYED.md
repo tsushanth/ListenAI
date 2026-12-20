@@ -1,5 +1,12 @@
 # What is deployed
 
+## 2026-12-19 Android 2.15.7 (120) submitted to Play production
+
+- Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 120. Google review and storefront availability are separate.
+- In-app feedback question from #294, commit `e113b206e0`, tag `play/2.15.7-120`.
+- Bundle SHA-256 `3e32df3643e30d0264e3095cb8d13d075e0c5d2824be69a969eb2de1f2a5cef3`.
+- 635 reader tests passed. S22 signed upgrade from 119 and launch passed. After submission, an isolated QA build verified home feedback for 120, deleted the marked row by ID and confirmed zero remaining.
+
 ## 2026-12-19 Android 2.15.6 (119) submitted to Play production
 
 - Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 119. Google review and storefront availability are separate.
