@@ -333,6 +333,7 @@ fun PlayerScreen(
             playbackState.articleId == currentArticle?.id &&
             (playerState is PlayerState.Playing || playerState is PlayerState.Ready) && pendingAutoStartId == null &&
             !showVoicePicker && !showMoreOptions && !showSleepTimerPicker && !showBookmarks,
+        placement = ReviewAsk.PLACEMENT_LISTEN_DONE,
         key = currentArticleId,
     )
     val readFailed = playerState is PlayerState.Error || playerState is PlayerState.QuotaExceeded ||

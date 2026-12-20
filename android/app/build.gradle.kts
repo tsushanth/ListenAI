@@ -50,8 +50,8 @@ android {
         applicationId = "com.listenai"
         minSdk = 26
         targetSdk = 36
-        versionCode = 119
-        versionName = "2.15.6"
+        versionCode = 120
+        versionName = "2.15.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -309,6 +309,7 @@ dependencies {
     // RatingKit
     implementation(project(":ratingkit"))
     implementation(project(":whatsnew")) // changelog card + update prompt (RatingKit-Android repo)
+    implementation(project(":enjoy")) // "Enjoying ReadAloud AI?" feedback question (RatingKit-Android repo)
 
     // UserSignalKit (feedback prompts at risk moments; reader flavor only in practice, see ListenAIApplication)
     implementation(project(":usersignal"))

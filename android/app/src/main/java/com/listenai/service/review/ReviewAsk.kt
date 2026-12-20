@@ -3,9 +3,11 @@ package com.listenai.service.review
 import android.app.Activity
 import android.content.Context
 import android.os.SystemClock
+import com.kreativekoala.enjoy.Enjoy
 import com.kreativekoala.ratingkit.RatingKit
 import com.kreativekoala.ratingkit.RatingPolicy
 import com.listenai.service.FirebaseAnalyticsHelper
+import com.listenai.service.lifecycle.FeedbackPrompts
 import com.listenai.service.playback.AudioPlaybackState
 import com.listenai.service.playback.AudioPlaybackStatus
 import kotlinx.coroutines.CoroutineScope
@@ -49,6 +51,7 @@ object ReviewAsk {
             val day = TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis())
             if (CountedListens(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)).firstTime(articleId, day)) {
                 RatingKit.recordSuccess(context)
+                Enjoy.recordSuccess(context)
             }
         }
         scope.launch {
@@ -64,12 +67,27 @@ object ReviewAsk {
 
     /** A success other than listening. */
     fun recordSuccess() {
-        appContext?.let { RatingKit.recordSuccess(it) }
+        appContext?.let {
+            RatingKit.recordSuccess(it)
+            Enjoy.recordSuccess(it)
+        }
     }
 
-    /** From a screen at rest: asks only if a remembered success is waiting and the policy agrees. */
-    fun askIfPending(activity: Activity?) {
-        if (appContext != null) RatingKit.askIfPending(activity)
+    /** Where "Enjoying ReadAloud AI?" was offered (sent with every answer and event). */
+    const val PLACEMENT_HOME = "home"
+    const val PLACEMENT_LISTEN_DONE = "listen_finished"
+    const val PLACEMENT_VOICE_CLONED = "voice_cloned"
+
+    /**
+     * From a screen at rest: asks only if a remembered success is waiting and the policy agrees. Then, at the same moment,
+     * "Enjoying ReadAloud AI?" (RatingKit-Android :enjoy) at [placement]: once per install after 3 counted listens on 3 days
+     * or 5 in total, never in a session where the review flow was requested, the WhatsNew card or the "What kept you away?"
+     * check-in showed. Feedback only: the answer never decides whether Play's review card shows.
+     */
+    fun askIfPending(activity: Activity?, placement: String) {
+        if (appContext == null) return
+        RatingKit.askIfPending(activity)
+        if (activity != null && !FeedbackPrompts.returnPromptThisProcess) Enjoy.maybeShow(activity, placement)
     }
 
     fun onPurchase(activity: Activity) {

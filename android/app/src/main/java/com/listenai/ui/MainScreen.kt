@@ -111,7 +111,7 @@ fun MainScreen() {
     val browsingAtRest = (currentRoute == Screen.Home.route || currentRoute == Screen.Library.route) &&
         playbackState.status != AudioPlaybackStatus.PLAYING && playbackState.status != AudioPlaybackStatus.LOADING &&
         incoming == null
-    AskForReviewWhenSettled(atRest = browsingAtRest, key = currentRoute)
+    AskForReviewWhenSettled(atRest = browsingAtRest, placement = com.listenai.service.review.ReviewAsk.PLACEMENT_HOME, key = currentRoute)
     // Changelog card (update available / what's new); never in the same launch as the review ask.
     ShowWhatsNewWhenSettled(atRest = browsingAtRest)
     incoming?.let { content ->

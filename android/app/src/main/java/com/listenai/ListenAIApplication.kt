@@ -65,6 +65,10 @@ class ListenAIApplication : Application() {
             // most every 12 h, never blocks startup. Shown/tapped counts go to the same consent-gated analytics as ratings.
             com.kreativekoala.whatsnew.WhatsNew.init(this)
             com.kreativekoala.whatsnew.WhatsNew.setEventListener { name, params -> FirebaseAnalyticsHelper.logRating(name, params) }
+            // "Enjoying ReadAloud AI?" (RatingKit-Android :enjoy): answers to kreativekoala.llc/api/feedback, never decides
+            // whether Play's review card shows. enjoy_* events (never the typed text) go to the same consent-gated analytics.
+            com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name)))
+            com.kreativekoala.enjoy.Enjoy.setEventListener { name, params -> FirebaseAnalyticsHelper.logRating(name, params) }
             FirebaseAnalyticsHelper.initialize(this)
             // Applies the stored choice (off if never asked or declined) and, when allowed,
             // logs app_open and the device_language property.

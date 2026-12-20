@@ -15,14 +15,14 @@ import kotlinx.coroutines.delay
  * be asked about. Anything that ends [atRest], or leaving the screen, cancels the wait.
  */
 @Composable
-fun AskForReviewWhenSettled(atRest: Boolean, key: Any? = Unit) {
+fun AskForReviewWhenSettled(atRest: Boolean, placement: String, key: Any? = Unit) {
     val activity = LocalContext.current as? Activity
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(atRest, key, lifecycleOwner) {
         if (!atRest) return@LaunchedEffect
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             delay(ReviewAsk.SETTLE_MILLIS)
-            ReviewAsk.askIfPending(activity)
+            ReviewAsk.askIfPending(activity, placement)
         }
     }
 }
