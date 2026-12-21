@@ -1,1 +1,1 @@
-ReadAloud AI
+ReadAloud: 텍스트 음성 변환

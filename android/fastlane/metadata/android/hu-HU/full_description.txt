@@ -1,0 +1,48 @@
+ReadAloud AI - szövegfelolvasó diszlexiához, ADHD-hoz és mindenkinek, aki inkább hallgat, mint olvas
+
+Az olvasás nehéz, ha az agyad vagy a szemed nem működik együtt. A ReadAloud AI természetes hangzású hanggá alakítja a cikkeket, PDF-eket, EPUB-könyveket, dokumentumokat, e-maileket és a beillesztett szöveget, így hallgathatsz olvasás helyett. Működik a TalkBackkel, és 0,5x-től 2x-es sebességgel játszik le.
+
+Kinek készült:
+• Diszlexiás olvasóknak, akik hallgatva jobban megjegyzik az információt
+• ADHD-val élőknek, akik hallás útján jobban tudnak figyelni
+• Vak és gyengénlátó felhasználóknak, akik képernyőolvasót használnak
+• Mindenkinek, aki ingázás, edzés vagy házimunka közben szívesebben hallgat
+• Nyelvtanulóknak, akik a hallás utáni értést gyakorolják
+
+Adj hozzá bármit, amit hallani szeretnél
+• Illessz be egy weboldal-hivatkozást, és hallgasd meg a cikket
+• Nyiss meg PDF-, EPUB-, DOCX- és TXT-fájlokat a telefonodról
+• Importálj e-maileket a Gmailből (Google-fiókkal jelentkezel be)
+• Illessz be vagy írj be szöveget, vagy importáld azt, amit az imént másoltál
+• Jelölj ki szöveget egy másik alkalmazásban, és válaszd a Felolvasás lehetőséget, vagy oszd meg a hivatkozást vagy fájlt a ReadAloudban
+
+Hallgass 20 nyelven
+• A ReadAloud felismeri a dokumentum nyelvét, és megmutatja a lejátszóban, ahol módosíthatod
+• Az angolt, valamint a németet, spanyolt, franciát, olaszt, portugált, csehet, görögöt, finnt, hindit, magyart, indonézt, japánt, hollandot, lengyelt, románt, oroszt, svédet, törököt és ukránt ReadAloud-hang olvassa fel, ha online vagy
+• Bármely más nyelven, vagy kapcsolat nélkül: a ReadAloud a telefonra telepített hangot használja, és szól, ha nincs ilyen
+• A lejátszóban nyelvenként választhatsz hangot
+
+Hangok
+• Tíz angol hang
+• Opcionális offline hang angolhoz (egyszeri letöltés; Android 8 vagy újabb és 3 GB RAM szükséges)
+• Követés: a szöveg együtt gördül a hanggal olvasás közben
+
+Hangklónozás
+Hozz létre mesterséges intelligenciás hangot a saját hangodból, vagy olyanból, amelynek klónozására engedélyed van, felvétellel vagy hangminta feltöltésével.
+
+Okos lejátszás
+• Háttérben történő lejátszás, vezérlők a zárképernyőn és az értesítésekben
+• Elalvásidőzítő, könyvjelzők, előre és hátra ugrás
+• Automatikus továbblépés a könyvek fejezetei között, folytatás ott, ahol abbahagytad
+• Kezdőképernyő-widget az utolsó cikk folytatásához vagy a kimásolt szöveg felolvasásához
+
+Így működik:
+1. Adj hozzá tartalmat hivatkozással, fájllal, e-maillel, beillesztett szöveggel vagy a megosztás menüvel
+2. Ellenőrizd a nyelvet, és válassz hangot
+3. Koppints a lejátszásra, és hallgass bárhol
+
+Akár diszlexiával, akár ADHD-val, akár látáskorlátozással élsz, a ReadAloud AI az olvasnivalólistádat hallgatnivalólistává alakítja.
+
+Töltsd le a ReadAloud AI-t még ma.
+
+Az alkalmazás kezelőfelülete angolul és 26 további nyelven érhető el.

@@ -1,0 +1,48 @@
+ReadAloud AI - Text în voce pentru dislexie, ADHD și oricine preferă să asculte
+
+Citirea e dificilă atunci când creierul sau ochii nu cooperează. ReadAloud AI transformă articole, PDF-uri, cărți EPUB, documente, e-mailuri și text lipit în audio cu sunet natural, ca să poți asculta în loc să citești. Funcționează cu TalkBack și redă cu viteze de la 0,5x la 2x.
+
+Pentru cine este creat:
+• Cititori cu dislexie, care rețin mai bine informațiile ascultându-le
+• Persoane cu ADHD, care se concentrează mai bine cu informații audio
+• Utilizatori nevăzători sau cu vedere slabă, care folosesc un cititor de ecran
+• Oricine preferă să asculte în drum spre serviciu, la antrenament sau la treburile casnice
+• Cei care învață limbi străine și își exersează înțelegerea după auz
+
+Adaugă orice vrei să auzi
+• Lipește un link web și ascultă articolul
+• Deschide fișiere PDF, EPUB, DOCX și TXT din telefon
+• Importă e-mailuri din Gmail (te autentifici cu Google)
+• Lipește sau scrie text ori importă ce ai copiat de curând
+• Selectează text în altă aplicație și alege Citește cu voce tare sau distribuie un link ori un fișier către ReadAloud
+
+Ascultă în 20 de limbi
+• ReadAloud detectează limba documentului și o afișează în player, unde o poți schimba
+• Engleza, plus germana, spaniola, franceza, italiana, portugheza, ceha, greaca, finlandeza, hindi, maghiara, indoneziana, japoneza, olandeza, poloneza, româna, rusa, suedeza, turca și ucraineana, citite cu o voce ReadAloud când ești online
+• Orice altă limbă sau fără conexiune: ReadAloud folosește o voce instalată pe telefon și te anunță dacă lipsește
+• Alege o voce pentru fiecare limbă în player
+
+Voci
+• Zece voci în engleză
+• Voce offline opțională pentru engleză (descărcare unică; necesită Android 8 sau mai nou și 3 GB de RAM)
+• Urmărește textul: textul derulează odată cu vocea în timpul citirii
+
+Clonarea vocii
+Creează o voce AI din propria voce sau dintr-una pe care ai permisiunea s-o clonezi, înregistrând sau încărcând un clip.
+
+Redare inteligentă
+• Audio în fundal și comenzi pe ecranul de blocare și în notificări
+• Temporizator de somn, marcaje și salt înainte sau înapoi
+• Trecere automată între capitolele cărților și reluare de unde ai rămas
+• Widget pe ecranul principal pentru a continua ultimul articol sau a citi ce ai copiat
+
+Cum funcționează:
+1. Adaugă conținut prin link, fișier, e-mail, text lipit sau meniul de distribuire
+2. Verifică limba și alege o voce
+3. Atinge redare și ascultă oriunde
+
+Indiferent dacă ai de-a face cu dislexia, cu ADHD sau cu limitări de vedere, ReadAloud AI transformă lista ta de lectură într-o listă de ascultat.
+
+Descarcă ReadAloud AI astăzi.
+
+Interfața aplicației este disponibilă în engleză și în alte 26 de limbi.

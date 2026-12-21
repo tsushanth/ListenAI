@@ -1,0 +1,48 @@
+ReadAloud AI - Texto para voz para dislexia, PHDA e para quem prefere ouvir
+
+Ler é difícil quando o cérebro ou a visão não ajudam. O ReadAloud AI transforma artigos, PDF, livros EPUB, documentos, e-mails e texto colado em áudio com som natural, para que possa ouvir em vez de ler. Funciona com o TalkBack e reproduz a uma velocidade de 0,5x a 2x.
+
+Pensado para:
+• Pessoas com dislexia que absorvem melhor a informação ao ouvir
+• Pessoas com PHDA que se concentram melhor com estímulos auditivos
+• Utilizadores cegos ou com baixa visão que usam leitores de ecrã
+• Quem prefere ouvir durante as deslocações, o treino ou as tarefas domésticas
+• Quem aprende línguas e treina a compreensão oral
+
+Adicione o que quer ouvir
+• Cole uma ligação da web e ouça o artigo
+• Abra ficheiros PDF, EPUB, DOCX e TXT do seu telemóvel
+• Importe e-mails do Gmail (inicia sessão com a Google)
+• Cole ou escreva texto, ou importe o que acabou de copiar
+• Selecione texto noutra aplicação e escolha Ler em voz alta, ou partilhe uma ligação ou um ficheiro com o ReadAloud
+
+Ouça em 20 idiomas
+• O ReadAloud deteta o idioma do documento e mostra-o no leitor, onde o pode alterar
+• Inglês, além de alemão, espanhol, francês, italiano, português, checo, grego, finlandês, hindi, húngaro, indonésio, japonês, neerlandês, polaco, romeno, russo, sueco, turco e ucraniano, lidos com uma voz do ReadAloud quando está online
+• Qualquer outro idioma, ou sem ligação: o ReadAloud usa uma voz instalada no telemóvel e avisa se faltar alguma
+• Escolha uma voz para cada idioma no leitor
+
+Vozes
+• Dez vozes em inglês
+• Voz offline opcional para inglês (transferência única; requer Android 8 ou superior e 3 GB de RAM)
+• Acompanhe o texto: o texto desloca-se com a voz durante a leitura
+
+Clonagem de voz
+Crie uma voz de IA a partir da sua própria voz, ou de uma que tenha autorização para clonar, gravando ou carregando um excerto.
+
+Reprodução inteligente
+• Áudio em segundo plano e controlos no ecrã de bloqueio e na notificação
+• Temporizador de sono, marcadores e avançar ou recuar
+• Avanço automático entre capítulos dos livros e retoma do ponto onde ficou
+• Widget no ecrã inicial para continuar o último artigo ou ler o que copiou
+
+Como funciona:
+1. Adicione conteúdo por ligação, ficheiro, e-mail, texto colado ou menu de partilha
+2. Verifique o idioma e escolha uma voz
+3. Toque em reproduzir e ouça onde quiser
+
+Quer esteja a contornar a dislexia, a lidar com a PHDA ou a ultrapassar limitações de visão, o ReadAloud AI transforma a sua lista de leitura numa lista de audição.
+
+Transfira o ReadAloud AI hoje.
+
+A interface da aplicação está disponível em inglês e noutros 26 idiomas (o português é o do Brasil).

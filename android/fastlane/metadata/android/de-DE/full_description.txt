@@ -1,4 +1,4 @@
-ReadAloud AI - Text-zu-Sprache für Legasthenie, ADHS und alle, die lieber zuhören
+ReadAloud AI - Text vorlesen lassen mit Text zu Sprache, für Legasthenie, ADHS und alle, die lieber zuhören
 
 Lesen ist schwer, wenn Gehirn oder Augen nicht mitspielen. ReadAloud AI wandelt Artikel, PDFs, EPUB-Bücher, Dokumente, E-Mails und eingefügten Text in natürlich klingendes Audio um, damit du zuhören statt lesen kannst. Die App funktioniert mit TalkBack und spielt mit 0,5x bis 2x Geschwindigkeit ab.
 

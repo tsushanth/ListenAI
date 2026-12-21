@@ -1,1 +1,1 @@
-ReadAloud AI
+ReadAloud: تحويل النص إلى كلام

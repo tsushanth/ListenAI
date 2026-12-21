@@ -1,0 +1,48 @@
+ReadAloud AI - převod textu na řeč pro dyslexii, ADHD a každého, kdo raději poslouchá, než čte
+
+Číst je těžké, když vám mozek nebo oči nespolupracují. ReadAloud AI promění články, PDF, e-knihy EPUB, dokumenty, e-maily i vložený text ve přirozeně znějící zvuk, takže můžete poslouchat místo čtení. Funguje s TalkBack a přehrává rychlostí od 0,5x do 2x.
+
+Pro koho je určena:
+• Čtenáři s dyslexií, kteří si informace lépe zapamatují poslechem
+• Lidé s ADHD, kteří se lépe soustředí na sluch
+• Nevidomí a slabozrací uživatelé, kteří pracují se čtečkou obrazovky
+• Každý, kdo chce poslouchat při dojíždění, cvičení nebo domácích pracích
+• Studenti jazyků, kteří trénují porozumění poslechu
+
+Přidejte cokoli, co chcete slyšet
+• Vložte odkaz na web a poslouchejte článek
+• Otevřete soubory PDF, EPUB, DOCX a TXT z telefonu
+• Importujte e-maily z Gmailu (přihlásíte se přes Google)
+• Vložte nebo napište text, případně importujte to, co jste právě zkopírovali
+• Označte text v jiné aplikaci a vyberte Přečíst nahlas, nebo sdílejte odkaz či soubor do ReadAloud
+
+Poslech ve 20 jazycích
+• ReadAloud rozpozná jazyk dokumentu a zobrazí ho v přehrávači, kde ho můžete změnit
+• Angličtina a také němčina, španělština, francouzština, italština, portugalština, čeština, řečtina, finština, hindština, maďarština, indonéština, japonština, nizozemština, polština, rumunština, ruština, švédština, turečtina a ukrajinština se čtou hlasem ReadAloud, když jste online
+• Jakýkoli jiný jazyk, nebo bez připojení: ReadAloud použije hlas nainstalovaný v telefonu a upozorní vás, pokud žádný chybí
+• V přehrávači si můžete vybrat hlas pro každý jazyk
+
+Hlasy
+• Deset anglických hlasů
+• Volitelný offline hlas pro angličtinu (jednorázové stažení; vyžaduje Android 8 nebo novější a 3 GB RAM)
+• Sledujte text: text se posouvá spolu s hlasem, jak čte
+
+Klonování hlasu
+Vytvořte si hlas s umělou inteligencí z vlastního hlasu nebo z hlasu, který máte svolení klonovat, nahráním nebo nahráním souboru s ukázkou.
+
+Chytré přehrávání
+• Přehrávání na pozadí, ovládání na zamčené obrazovce a v oznámeních
+• Časovač usnutí, záložky a přeskakování vpřed či vzad
+• Automatický přechod mezi kapitolami knih a pokračování tam, kde jste skončili
+• Widget na domovské obrazovce pro pokračování v posledním článku nebo čtení zkopírovaného textu
+
+Jak to funguje:
+1. Přidejte obsah odkazem, souborem, e-mailem, vloženým textem nebo přes nabídku sdílení
+2. Zkontrolujte jazyk a vyberte hlas
+3. Klepněte na přehrát a poslouchejte kdekoli
+
+Ať už s dyslexií, s ADHD nebo se zrakovým omezením pracujete, ReadAloud AI promění váš seznam ke čtení v seznam k poslechu.
+
+Stáhněte si ReadAloud AI ještě dnes.
+
+Rozhraní aplikace je dostupné v angličtině a 26 dalších jazycích.
