@@ -1,6 +1,6 @@
-ReadAloud AI - Text to Speech for Dyslexia, ADHD, and Anyone Who Listens to Read
+ReadAloud AI - Text to Speech that reads text aloud, for Dyslexia, ADHD, and Anyone Who Listens to Read
 
-Reading is hard when your brain or your eyes don't cooperate. ReadAloud AI turns articles, PDFs, EPUB books, documents, emails and pasted text into natural-sounding audio, so you can listen instead of read. It works with TalkBack and plays at 0.5x to 2x speed.
+Reading is hard when your brain or your eyes don't cooperate. ReadAloud AI turns articles, PDFs, EPUB books, documents, emails and pasted text into natural-sounding audio, so you can listen instead of read. It works with TalkBack and plays at 0.5x to 3x speed. ReadAloud is free to use: a daily limit applies only to the ReadAloud voice, and your phone's voice keeps reading after it.
 
 Designed For:
 • Readers with dyslexia who absorb information better by listening
@@ -32,7 +32,9 @@ Create an AI voice from your own voice, or one you have permission to clone, by 
 
 Smart Playback
 • Background audio, lock screen and notification controls
-• Sleep timer, bookmarks and skip forward or back
+• Sleep timer with an End of chapter option and a gentle fade-out, bookmarks and skip forward or back
+• Tap any paragraph to start listening from there
+• A Continue listening card on Home
 • Auto-advance between chapters in books and resume where you left off
 • Home screen widget to continue your latest article or read what you copied
 

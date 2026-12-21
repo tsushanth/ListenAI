@@ -1,0 +1,48 @@
+ReadAloud AI - text till tal för dyslexi, ADHD och alla som hellre lyssnar än läser
+
+Det är svårt att läsa när hjärnan eller ögonen inte vill samarbeta. ReadAloud AI gör om artiklar, PDF:er, EPUB-böcker, dokument, e-post och inklistrad text till naturligt klingande ljud, så att du kan lyssna i stället för att läsa. Appen fungerar med TalkBack och spelar upp i hastigheter från 0,5x till 2x.
+
+Gjord för:
+• Läsare med dyslexi som tar in information bättre genom att lyssna
+• Personer med ADHD som koncentrerar sig bättre på ljud
+• Blinda och synsvaga som använder skärmläsare
+• Alla som hellre lyssnar under pendlingen, träningen eller hushållsarbetet
+• Språkstuderande som övar hörförståelse
+
+Lägg till allt du vill lyssna på
+• Klistra in en webblänk och lyssna på artikeln
+• Öppna PDF-, EPUB-, DOCX- och TXT-filer från telefonen
+• Importera e-post från Gmail (du loggar in med Google)
+• Klistra in eller skriv text, eller importera det du nyss kopierade
+• Markera text i en annan app och välj Läs upp, eller dela en länk eller fil till ReadAloud
+
+Lyssna på 20 språk
+• ReadAloud identifierar dokumentets språk och visar det i spelaren, där du kan ändra det
+• Engelska, plus tyska, spanska, franska, italienska, portugisiska, tjeckiska, grekiska, finska, hindi, ungerska, indonesiska, japanska, nederländska, polska, rumänska, ryska, svenska, turkiska och ukrainska, som läses upp med en ReadAloud-röst när du är online
+• Alla andra språk, eller utan uppkoppling: ReadAloud använder en röst som är installerad på telefonen och talar om om det saknas någon
+• Välj en röst för varje språk i spelaren
+
+Röster
+• Tio engelska röster
+• Valfri offlineröst för engelska (engångsnedladdning; kräver Android 8 eller nyare och 3 GB RAM)
+• Följ med: texten rullar med rösten medan den läser
+
+Rösten klonas
+Skapa en AI-röst av din egen röst, eller en röst du har tillstånd att klona, genom att spela in eller ladda upp ett klipp.
+
+Smart uppspelning
+• Ljud i bakgrunden samt kontroller på låsskärmen och i aviseringar
+• Insomningstimer, bokmärken och hopp framåt eller bakåt
+• Automatiskt byte mellan kapitel i böcker och fortsätt där du slutade
+• Widget på startskärmen för att fortsätta med senaste artikeln eller läsa upp det du kopierade
+
+Så fungerar det:
+1. Lägg till innehåll via länk, fil, e-post, inklistrad text eller delningsmenyn
+2. Kontrollera språket och välj en röst
+3. Tryck på spela och lyssna var du vill
+
+Oavsett om du hanterar dyslexi, ADHD eller nedsatt syn gör ReadAloud AI din läslista till en lyssnarlista.
+
+Ladda ner ReadAloud AI i dag.
+
+Appens gränssnitt finns på engelska och 26 andra språk.

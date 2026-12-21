@@ -1,1 +1,1 @@
-ReadAloud AI
+ReadAloud: Текст в речь

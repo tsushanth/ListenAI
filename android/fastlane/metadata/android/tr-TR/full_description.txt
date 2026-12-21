@@ -1,0 +1,48 @@
+ReadAloud AI - Disleksi, DEHB ve Okumak Yerine Dinlemeyi Tercih Eden Herkes İçin Metin Okuma
+
+Beyniniz ya da gözleriniz uyum sağlamadığında okumak zordur. ReadAloud AI; makaleleri, PDF'leri, EPUB kitaplarını, belgeleri, e-postaları ve yapıştırdığınız metni doğal sesli bir sese dönüştürür, böylece okumak yerine dinleyebilirsiniz. TalkBack ile çalışır ve 0,5x ile 2x arasında hızlarda oynatır.
+
+Kimler için tasarlandı:
+• Bilgiyi dinleyerek daha iyi kavrayan disleksili okurlar
+• Sesli bilgiyle daha iyi odaklanan DEHB'li kişiler
+• Ekran okuyucu kullanan görme engelli ve az gören kullanıcılar
+• İşe gidip gelirken, spor yaparken veya ev işleri sırasında dinlemeyi tercih eden herkes
+• Dinleme anlama becerisini geliştiren dil öğrenenler
+
+Dinlemek İstediğiniz Her Şeyi Ekleyin
+• Bir web bağlantısı yapıştırın ve makaleyi dinleyin
+• Telefonunuzdan PDF, EPUB, DOCX ve TXT dosyalarını açın
+• Gmail'den e-postaları içe aktarın (Google ile oturum açarsınız)
+• Metin yapıştırın veya yazın ya da az önce kopyaladığınızı içe aktarın
+• Başka bir uygulamada metni seçip Sesli oku'yu seçin ya da bir bağlantıyı veya dosyayı ReadAloud'a paylaşın
+
+20 Dilde Dinleyin
+• ReadAloud belgenizin dilini algılar ve oynatıcıda gösterir; oradan değiştirebilirsiniz
+• İngilizce, ayrıca Almanca, İspanyolca, Fransızca, İtalyanca, Portekizce, Çekçe, Yunanca, Fince, Hintçe, Macarca, Endonezce, Japonca, Felemenkçe, Lehçe, Romence, Rusça, İsveççe, Türkçe ve Ukraynaca, çevrimiçiyken bir ReadAloud sesiyle okunur
+• Diğer tüm diller veya bağlantı yokken: ReadAloud telefonunuza yüklü bir ses kullanır ve yoksa sizi uyarır
+• Oynatıcıda her dil için bir ses seçin
+
+Sesler
+• On İngilizce ses
+• İngilizce için isteğe bağlı çevrimdışı ses (tek seferlik indirme; Android 8 veya üzeri ve 3 GB RAM gerekir)
+• Metni takip edin: ses okurken metin de onunla birlikte kayar
+
+Ses Klonlama
+Kendi sesinizden ya da klonlama izniniz olan bir sesten, kayıt yaparak veya bir klip yükleyerek yapay zeka sesi oluşturun.
+
+Akıllı Oynatma
+• Arka planda ses, kilit ekranı ve bildirim kontrolleri
+• Uyku zamanlayıcısı, yer imleri ve ileri veya geri sarma
+• Kitaplarda bölümler arasında otomatik geçiş ve kaldığınız yerden devam
+• En son makaleye devam etmek veya kopyaladığınızı okumak için ana ekran widget'ı
+
+Nasıl Çalışır:
+1. Bağlantı, dosya, e-posta, yapıştırılan metin veya paylaş menüsüyle içerik ekleyin
+2. Dili kontrol edin ve bir ses seçin
+3. Oynat'a dokunun ve her yerde dinleyin
+
+Disleksi, DEHB ya da görme sınırlılıklarıyla uğraşıyor olun, ReadAloud AI okuma listenizi dinleme listesine dönüştürür.
+
+ReadAloud AI'ı bugün indirin.
+
+Uygulama arayüzü İngilizce ve 26 başka dilde kullanılabilir.

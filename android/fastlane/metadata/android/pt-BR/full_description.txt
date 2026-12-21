@@ -1,4 +1,4 @@
-ReadAloud AI - Texto em voz para dislexia, TDAH e quem prefere ouvir
+ReadAloud AI - Ler texto em voz alta (texto para fala) para dislexia, TDAH e quem prefere ouvir
 
 Ler é difícil quando o cérebro ou a visão não ajudam. O ReadAloud AI transforma artigos, PDFs, livros EPUB, documentos, e-mails e texto colado em áudio de som natural, para você ouvir em vez de ler. Funciona com o TalkBack e reproduz de 0,5x a 2x de velocidade.
 

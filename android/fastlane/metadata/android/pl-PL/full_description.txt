@@ -1,0 +1,48 @@
+ReadAloud AI - zamiana tekstu na mowę dla osób z dysleksją, ADHD i wszystkich, którzy wolą słuchać niż czytać
+
+Czytanie bywa trudne, gdy mózg lub wzrok nie współpracują. ReadAloud AI zamienia artykuły, pliki PDF, książki EPUB, dokumenty, e-maile i wklejony tekst w naturalnie brzmiące nagranie, dzięki czemu możesz słuchać zamiast czytać. Działa z TalkBack i odtwarza z prędkością od 0,5x do 2x.
+
+Dla kogo:
+• Czytelnicy z dysleksją, którzy lepiej przyswajają informacje ze słuchu
+• Osoby z ADHD, którym łatwiej się skupić na dźwięku
+• Osoby niewidome i słabowidzące korzystające z czytnika ekranu
+• Każdy, kto woli słuchać w drodze do pracy, podczas treningu lub sprzątania
+• Uczący się języków, którzy ćwiczą rozumienie ze słuchu
+
+Dodaj wszystko, czego chcesz posłuchać
+• Wklej link do strony i słuchaj artykułu
+• Otwieraj pliki PDF, EPUB, DOCX i TXT z telefonu
+• Importuj e-maile z Gmaila (logujesz się przez Google)
+• Wklej lub wpisz tekst albo zaimportuj to, co przed chwilą skopiowałeś
+• Zaznacz tekst w innej aplikacji i wybierz Czytaj na głos albo udostępnij link lub plik do ReadAloud
+
+Słuchaj w 20 językach
+• ReadAloud rozpoznaje język dokumentu i pokazuje go w odtwarzaczu, gdzie możesz go zmienić
+• Angielski oraz niemiecki, hiszpański, francuski, włoski, portugalski, czeski, grecki, fiński, hindi, węgierski, indonezyjski, japoński, niderlandzki, polski, rumuński, rosyjski, szwedzki, turecki i ukraiński są czytane głosem ReadAloud, gdy jesteś online
+• Każdy inny język lub brak połączenia: ReadAloud używa głosu zainstalowanego w telefonie i informuje, jeśli go brakuje
+• W odtwarzaczu możesz wybrać głos dla każdego języka
+
+Głosy
+• Dziesięć głosów angielskich
+• Opcjonalny głos offline dla angielskiego (jednorazowe pobranie; wymaga Androida 8 lub nowszego i 3 GB RAM)
+• Śledź tekst: tekst przewija się razem z głosem podczas czytania
+
+Klonowanie głosu
+Stwórz głos AI z własnego głosu lub z głosu, który wolno ci sklonować, nagrywając lub przesyłając próbkę.
+
+Inteligentne odtwarzanie
+• Odtwarzanie w tle oraz sterowanie na ekranie blokady i w powiadomieniach
+• Wyłącznik czasowy, zakładki i przewijanie do przodu lub do tyłu
+• Automatyczne przechodzenie między rozdziałami książek i wznawianie od miejsca, w którym skończyłeś
+• Widżet na ekranie głównym do kontynuowania ostatniego artykułu lub czytania skopiowanego tekstu
+
+Jak to działa:
+1. Dodaj treść przez link, plik, e-mail, wklejony tekst lub menu udostępniania
+2. Sprawdź język i wybierz głos
+3. Dotknij odtwarzania i słuchaj gdziekolwiek
+
+Niezależnie od tego, czy zmagasz się z dysleksją, ADHD, czy ograniczeniami wzroku, ReadAloud AI zamienia twoją listę do czytania w listę do słuchania.
+
+Pobierz ReadAloud AI już dziś.
+
+Interfejs aplikacji jest dostępny po angielsku i w 26 innych językach.
