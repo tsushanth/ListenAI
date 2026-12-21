@@ -1,3 +1,0 @@
-/tmp/claude-501/s/731170133505/scratchpad/fix/ListenAI/android/app/.cxx/Debug/496x3f6g/arm64-v8a/CMakeFiles/espeak_bridge.dir
-/tmp/claude-501/s/731170133505/scratchpad/fix/ListenAI/android/app/.cxx/Debug/496x3f6g/arm64-v8a/CMakeFiles/edit_cache.dir
-/tmp/claude-501/s/731170133505/scratchpad/fix/ListenAI/android/app/.cxx/Debug/496x3f6g/arm64-v8a/CMakeFiles/rebuild_cache.dir

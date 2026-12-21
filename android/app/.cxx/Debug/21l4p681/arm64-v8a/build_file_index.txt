@@ -1,1 +1,0 @@
-/tmp/claude-501/s/731170133505/scratchpad/fix/ListenAI/android/app/src/voice/cpp/CMakeLists.txt
