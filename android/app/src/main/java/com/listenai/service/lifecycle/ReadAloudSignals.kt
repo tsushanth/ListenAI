@@ -30,6 +30,7 @@ object ReadAloudSignals {
     const val TRIGGER_RETURN = "return_after_inactivity"
     const val TRIGGER_SETTINGS = "settings_feedback"
     const val TRIGGER_DELETE = "delete_account"
+    const val TRIGGER_CANCEL = "cancel_subscription"
 
     /** Days away before the "welcome back" question may appear on the next open. */
     const val RETURN_AFTER_DAYS = 14L
@@ -83,6 +84,18 @@ object ReadAloudSignals {
                         "not_working" to "It did not work", "voices" to "The voices", "price" to "The price",
                         "other_app" to "I found another app", "not_needed" to "I do not need it", "privacy" to "Privacy",
                         "other" to "Something else",
+                    )
+                ),
+                maxShows = 1, note = FieldMode.OPTIONAL,
+            ),
+            FormConfig(
+                id = "exit_cancel", family = FormFamily.EXIT, triggers = setOf(TRIGGER_CANCEL),
+                questions = listOf(
+                    chips(
+                        "why_cancel", "Why are you cancelling?",
+                        "not_working" to "It did not work well", "voices" to "The voices", "price" to "The price",
+                        "free_enough" to "The free version is enough", "other_app" to "I found another app",
+                        "not_needed" to "I do not need it", "other" to "Something else",
                     )
                 ),
                 maxShows = 1, note = FieldMode.OPTIONAL,

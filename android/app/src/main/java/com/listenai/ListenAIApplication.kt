@@ -68,13 +68,18 @@ class ListenAIApplication : Application() {
             // "Enjoying ReadAloud AI?" (RatingKit-Android :enjoy): answers to kreativekoala.llc/api/feedback, never decides
             // whether Play's review card shows. enjoy_* events (never the typed text) go to the same consent-gated analytics.
             com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), replyEmail = "support@kreativekoala.llc"))
-            com.kreativekoala.enjoy.Enjoy.setEventListener { name, params -> FirebaseAnalyticsHelper.logRating(name, params) }
+            com.kreativekoala.enjoy.Enjoy.setEventListener { name, params ->
+                FirebaseAnalyticsHelper.logRating(name, params)
+                com.listenai.service.lifecycle.RatingCounters.onEnjoy(name)
+            }
             FirebaseAnalyticsHelper.initialize(this)
             // Applies the stored choice (off if never asked or declined) and, when allowed,
             // logs app_open and the device_language property.
             AnalyticsConsent.init(this)
             // Install lifecycle heartbeat + feedback prompts: inert unless the flag, endpoint, key and analytics opt-in are all present.
             com.listenai.service.lifecycle.LifecycleReporter.init(this)
+            // Review card and "Enjoying?" events as id-free daily counts (no consent prompt needed; off after a "No").
+            com.listenai.service.lifecycle.RatingCounters.init(this)
         }
 
         // Remote switch for the default speech source (GET /api/config -> tts.apiEnabled); both flavors.
