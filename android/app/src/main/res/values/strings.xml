@@ -673,6 +673,7 @@
     <string name="feedback_q_return">Welcome back. What kept you away?</string>
     <string name="feedback_q_settings">What is not working for you?</string>
     <string name="feedback_q_exit">Why are you leaving?</string>
+    <string name="feedback_q_cancel">Why are you cancelling?</string>
     <string name="feedback_o_no_sound_came_out">No sound came out</string>
     <string name="feedback_o_too_slow">It was too slow</string>
     <string name="feedback_o_wrong_voice">Wrong voice or language</string>

@@ -645,6 +645,7 @@
     <string name="feedback_q_return">おかえりなさい。しばらく使わなかった理由は何ですか？</string>
     <string name="feedback_q_settings">うまくいかないことは何ですか？</string>
     <string name="feedback_q_exit">なぜやめるのですか？</string>
+    <string name="feedback_q_cancel">なぜ解約するのですか？</string>
     <string name="feedback_o_no_sound_came_out">音が出なかった</string>
     <string name="feedback_o_too_slow">遅すぎた</string>
     <string name="feedback_o_wrong_voice">声や言語が違う</string>

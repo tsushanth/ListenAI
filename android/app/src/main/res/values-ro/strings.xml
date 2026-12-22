@@ -587,6 +587,7 @@
     <string name="feedback_q_return">Bine ai revenit. Ce te-a ținut departe?</string>
     <string name="feedback_q_settings">Ce nu funcționează pentru tine?</string>
     <string name="feedback_q_exit">De ce pleci?</string>
+    <string name="feedback_q_cancel">De ce anulezi abonamentul?</string>
     <string name="feedback_o_no_sound_came_out">Nu s-a auzit niciun sunet</string>
     <string name="feedback_o_too_slow">A fost prea lent</string>
     <string name="feedback_o_wrong_voice">Voce sau limbă greșită</string>

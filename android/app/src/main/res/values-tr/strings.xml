@@ -648,6 +648,7 @@
     <string name="feedback_q_return">Tekrar hoş geldiniz. Sizi ne uzak tuttu?</string>
     <string name="feedback_q_settings">Sizin için ne çalışmıyor?</string>
     <string name="feedback_q_exit">Neden ayrılıyorsunuz?</string>
+    <string name="feedback_q_cancel">Neden aboneliği iptal ediyorsunuz?</string>
     <string name="feedback_o_no_sound_came_out">Hiç ses çıkmadı</string>
     <string name="feedback_o_too_slow">Çok yavaştı</string>
     <string name="feedback_o_wrong_voice">Yanlış ses veya dil</string>

@@ -645,6 +645,7 @@
     <string name="feedback_q_return">ยินดีต้อนรับกลับ อะไรทำให้คุณห่างหายไป</string>
     <string name="feedback_q_settings">อะไรใช้งานไม่ได้สำหรับคุณ</string>
     <string name="feedback_q_exit">ทำไมคุณถึงเลิกใช้</string>
+    <string name="feedback_q_cancel">ทำไมคุณถึงยกเลิกการสมัครสมาชิก</string>
     <string name="feedback_o_no_sound_came_out">ไม่มีเสียงออกมา</string>
     <string name="feedback_o_too_slow">ช้าเกินไป</string>
     <string name="feedback_o_wrong_voice">เสียงหรือภาษาไม่ถูกต้อง</string>

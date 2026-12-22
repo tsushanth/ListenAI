@@ -648,6 +648,7 @@
     <string name="feedback_q_return">Welcome back. Ano ang nagpalayo sa iyo?</string>
     <string name="feedback_q_settings">Ano ang hindi gumagana para sa iyo?</string>
     <string name="feedback_q_exit">Bakit ka aalis?</string>
+    <string name="feedback_q_cancel">Bakit mo kinakansela ang subscription?</string>
     <string name="feedback_o_no_sound_came_out">Walang lumabas na tunog</string>
     <string name="feedback_o_too_slow">Masyadong mabagal</string>
     <string name="feedback_o_wrong_voice">Maling boses o wika</string>

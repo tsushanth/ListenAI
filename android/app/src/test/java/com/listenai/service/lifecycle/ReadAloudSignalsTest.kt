@@ -43,6 +43,17 @@ class ReadAloudSignalsTest {
         assertEquals(FormFamily.RETURN, c.formForTrigger(ReadAloudSignals.TRIGGER_RETURN)?.family)
         assertEquals(FormFamily.EXIT, c.formForTrigger(ReadAloudSignals.TRIGGER_SETTINGS)?.family)
         assertEquals(FormFamily.EXIT, c.formForTrigger(ReadAloudSignals.TRIGGER_DELETE)?.family)
+        assertEquals(FormFamily.EXIT, c.formForTrigger(ReadAloudSignals.TRIGGER_CANCEL)?.family)
+        assertEquals("cancel_subscription", ReadAloudSignals.TRIGGER_CANCEL)
+    }
+
+    @Test fun `back from the Play subscription page, the cancel question is granted and its answer sent`() {
+        val e = engine()
+        val r = e.requestPrompt(ReadAloudSignals.TRIGGER_CANCEL, Origin.USER_ACTION, FormFamily.EXIT) as PromptResult.Granted
+        r.handle.answer(Answer(chips = listOf("price"), note = null)) as AnswerResult.Ok
+        e.flush()
+        val body = sent.single { it["type"] == "answer" }
+        assertEquals("exit", body["form"]); assertEquals("cancel_subscription", body["trigger"])
     }
 
     @Test fun `friction prompt after a failed read is granted, answered, and sent with the install id`() {

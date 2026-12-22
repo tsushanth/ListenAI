@@ -374,7 +374,11 @@ fun SettingsScreen(
                     iconColor = if (isPremium) Green else Color.Gray,
                     title = stringResource(if (isPremium) R.string.settings_readaloud_pro else R.string.settings_upgrade_to_pro),
                     subtitle = stringResource(if (isPremium) R.string.settings_pro_member_subtitle else R.string.settings_upgrade_subtitle_limits),
-                    onClick = onNavigateToSubscription
+                    // A subscriber's row opens Google Play's subscription page (manage or cancel). The paywall screen would only
+                    // close itself for them. On return the app may ask one optional "Why are you cancelling?" question.
+                    onClick = if (isPremium) {
+                        { openPlaySubscriptions(context) }
+                    } else onNavigateToSubscription
                 )
             }
 
@@ -1183,4 +1187,13 @@ private fun GmailConnectRow(authService: GoogleAuthService = koinInject()) {
             )
         }
     }
+}
+
+/** Google Play's subscription page for this app; marks the "Why are you cancelling?" question for the return to the app. */
+internal fun openPlaySubscriptions(context: android.content.Context) {
+    runCatching {
+        context.startActivity(
+            Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions?package=${context.packageName}"))
+        )
+    }.onSuccess { com.listenai.service.lifecycle.FeedbackPrompts.onSubscriptionPageOpened(context) }
 }

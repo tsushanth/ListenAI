@@ -648,6 +648,7 @@
     <string name="feedback_q_return">Bem-vindo de volta. O que o manteve longe?</string>
     <string name="feedback_q_settings">O que não está funcionando para você?</string>
     <string name="feedback_q_exit">Por que você está saindo?</string>
+    <string name="feedback_q_cancel">Por que você está cancelando?</string>
     <string name="feedback_o_no_sound_came_out">Não saiu nenhum som</string>
     <string name="feedback_o_too_slow">Estava muito lento</string>
     <string name="feedback_o_wrong_voice">Voz ou idioma errado</string>

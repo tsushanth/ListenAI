@@ -1,0 +1,81 @@
+package com.listenai.service.lifecycle
+
+import android.content.Context
+import android.os.Build
+import android.provider.Settings
+import com.kreativekoala.ratingkit.RatingEvent
+import com.kreativekoala.usersignal.CounterEvent
+import com.kreativekoala.usersignal.FormFamily
+import com.kreativekoala.usersignal.LifecycleEvent
+import com.kreativekoala.usersignal.Payload
+import com.kreativekoala.usersignal.Transports
+import com.listenai.BuildConfig
+import com.listenai.service.AnalyticsConsent
+import com.listenai.service.ConsentState
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+import java.util.concurrent.Executors
+
+/**
+ * Play review card and "Enjoying ReadAloud AI?" events as id-free daily counters (Supabase app_lifecycle.prompt_counters,
+ * app "readaloud"), so the card is measurable even for people who never answered the usage-statistics question. Each event
+ * adds 1 to a (day, family "pulse", trigger, event) row: no install id, no version, no text.
+ *
+ * Sent only from release builds of the reader flavor while the lifecycle switch is on (build default / remote
+ * `lifecycle.enabled`), never after the user declined or turned off usage statistics, never from Test Lab robots.
+ * Fire and forget: a counter that cannot be sent (offline) is lost, so the counts are a floor.
+ */
+object RatingCounters {
+    /** (trigger, event) for a RatingKit event, or null when it is not counted. */
+    fun forRating(event: RatingEvent): Pair<String, LifecycleEvent>? = when (event) {
+        is RatingEvent.AskAttempted -> "rating_ask" to LifecycleEvent.SHOWN
+        is RatingEvent.FlowResult -> "rating_card" to if (event.likelyShown) LifecycleEvent.SHOWN else LifecycleEvent.IGNORED
+        is RatingEvent.FlowRequestFailed -> "rating_request_failed" to LifecycleEvent.SHOWN
+        is RatingEvent.MomentRecorded, is RatingEvent.Eligible, is RatingEvent.Blocked -> null
+    }
+
+    /** (trigger, event) for a RatingKit-Android :enjoy event name, or null when it is not counted. */
+    fun forEnjoy(name: String): Pair<String, LifecycleEvent>? = when (name) {
+        "enjoy_prompt_shown" -> "enjoy" to LifecycleEvent.SHOWN
+        "enjoy_yes" -> "enjoy_yes" to LifecycleEvent.ANSWERED
+        "enjoy_no" -> "enjoy_no" to LifecycleEvent.ANSWERED
+        "enjoy_dismissed" -> "enjoy" to LifecycleEvent.DISMISSED
+        else -> null
+    }
+
+    /** The send gate, pure so the JVM tests can pin it. */
+    fun allowed(debug: Boolean, voiceFlavor: Boolean, featureOn: Boolean, consent: ConsentState?, testLab: Boolean): Boolean =
+        !debug && !voiceFlavor && featureOn && consent != ConsentState.DECLINED && !testLab
+
+    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "rating-counters").apply { isDaemon = true } }
+    @Volatile private var testLab = false
+
+    /** Call once from Application.onCreate, after LifecycleReporter.init. */
+    fun init(context: Context) {
+        testLab = try {
+            Settings.System.getString(context.contentResolver, "firebase.testlab") == "true"
+        } catch (_: Throwable) { false }
+    }
+
+    fun onRating(event: RatingEvent) { forRating(event)?.let { send(it) } }
+
+    fun onEnjoy(name: String) { forEnjoy(name)?.let { send(it) } }
+
+    private fun send(counter: Pair<String, LifecycleEvent>) {
+        val ok = allowed(
+            debug = BuildConfig.DEBUG, voiceFlavor = BuildConfig.FLAVOR == "voice", featureOn = LifecycleReporter.featureOn,
+            consent = AnalyticsConsent.get()?.state?.value, testLab = testLab,
+        )
+        if (!ok || Build.VERSION.SDK_INT < 26) return
+        val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())
+        val payload = Payload.CounterPayload(CounterEvent(HeartbeatPayload.APP, day, FormFamily.PULSE, counter.first, counter.second))
+        try {
+            io.execute {
+                try { Transports.create(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY).send(payload) } catch (_: Throwable) {}
+            }
+        } catch (_: Throwable) {
+        }
+    }
+}

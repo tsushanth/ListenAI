@@ -584,6 +584,7 @@
     <string name="feedback_q_return">Tervetuloa takaisin. Mikä piti sinut poissa?</string>
     <string name="feedback_q_settings">Mikä ei toimi sinulle?</string>
     <string name="feedback_q_exit">Miksi lähdet?</string>
+    <string name="feedback_q_cancel">Miksi peruutat tilauksen?</string>
     <string name="feedback_o_no_sound_came_out">Ääntä ei kuulunut</string>
     <string name="feedback_o_too_slow">Se oli liian hidas</string>
     <string name="feedback_o_wrong_voice">Väärä ääni tai kieli</string>

@@ -645,6 +645,7 @@
     <string name="feedback_q_return">다시 오신 것을 환영합니다. 무엇 때문에 한동안 쓰지 않으셨나요?</string>
     <string name="feedback_q_settings">어떤 점이 작동하지 않나요?</string>
     <string name="feedback_q_exit">왜 떠나시나요?</string>
+    <string name="feedback_q_cancel">왜 구독을 취소하시나요?</string>
     <string name="feedback_o_no_sound_came_out">소리가 나지 않았다</string>
     <string name="feedback_o_too_slow">너무 느렸다</string>
     <string name="feedback_o_wrong_voice">목소리나 언어가 맞지 않았다</string>

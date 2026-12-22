@@ -12,6 +12,7 @@ object FeedbackText {
         "return_after_gap" to R.string.feedback_q_return,
         "exit_settings" to R.string.feedback_q_settings,
         "exit_delete" to R.string.feedback_q_exit,
+        "exit_cancel" to R.string.feedback_q_cancel,
     )
 
     private val options = mapOf(
@@ -36,6 +37,12 @@ object FeedbackText {
         ("exit_delete" to "not_needed") to R.string.feedback_o_not_needed,
         ("exit_delete" to "privacy") to R.string.feedback_o_privacy,
         ("exit_delete" to "other") to R.string.feedback_o_something_else,
+        ("exit_cancel" to "not_working") to R.string.feedback_o_did_not_work,
+        ("exit_cancel" to "voices") to R.string.feedback_o_voices,
+        ("exit_cancel" to "price") to R.string.feedback_o_price,
+        ("exit_cancel" to "other_app") to R.string.feedback_o_found_another_app,
+        ("exit_cancel" to "not_needed") to R.string.feedback_o_not_needed,
+        ("exit_cancel" to "other") to R.string.feedback_o_something_else,
     )
 
     fun prompt(formId: String): Int? = prompts[formId]

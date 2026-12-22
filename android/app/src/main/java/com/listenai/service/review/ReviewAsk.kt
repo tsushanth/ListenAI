@@ -8,6 +8,7 @@ import com.kreativekoala.ratingkit.RatingKit
 import com.kreativekoala.ratingkit.RatingPolicy
 import com.listenai.service.FirebaseAnalyticsHelper
 import com.listenai.service.lifecycle.FeedbackPrompts
+import com.listenai.service.lifecycle.RatingCounters
 import com.listenai.service.playback.AudioPlaybackState
 import com.listenai.service.playback.AudioPlaybackStatus
 import kotlinx.coroutines.CoroutineScope
@@ -37,9 +38,12 @@ object ReviewAsk {
     @Volatile private var appContext: Context? = null
 
     fun init(context: Context) {
-        // rating_ask = requested, rating_flow = finished, rating_request_failed = failed. Counters and reasons only,
-        // and dropped unless the user allowed analytics.
-        RatingKit.setEventListener { FirebaseAnalyticsHelper.logRating(it.analyticsName, it.analyticsParams) }
+        // rating_ask = requested, rating_flow = finished, rating_request_failed = failed. Counters and reasons only: to
+        // Firebase (dropped unless the user allowed analytics) and as id-free daily counts ([RatingCounters]).
+        RatingKit.setEventListener {
+            FirebaseAnalyticsHelper.logRating(it.analyticsName, it.analyticsParams)
+            RatingCounters.onRating(it)
+        }
         RatingKit.init(context, appId = "readaloud", config = CONFIG)
         appContext = context.applicationContext
     }

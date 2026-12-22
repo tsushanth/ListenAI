@@ -654,6 +654,7 @@
     <string name="feedback_q_return">С возвращением. Что удерживало вас?</string>
     <string name="feedback_q_settings">Что у вас не работает?</string>
     <string name="feedback_q_exit">Почему вы уходите?</string>
+    <string name="feedback_q_cancel">Почему вы отменяете подписку?</string>
     <string name="feedback_o_no_sound_came_out">Звука не было</string>
     <string name="feedback_o_too_slow">Слишком медленно</string>
     <string name="feedback_o_wrong_voice">Не тот голос или язык</string>

@@ -43,8 +43,13 @@ object FeedbackPrompts {
         scope.launch { states.collect { playing = it.status == AudioPlaybackStatus.PLAYING } }
     }
 
+    @Volatile private var appCtx: Context? = null
+    private const val PREFS = "ra_feedback_prompts"
+    private const val KEY_PENDING_TRIGGER = "pending_trigger"
+
     /** Call from MainActivity.onCreate on a fresh launch (not a rotation). */
     fun onColdStart(context: Context, daysAway: Long?) {
+        appCtx = context.applicationContext
         val e = engine(context) ?: return
         e.onSessionStart()
         flushAsync()
@@ -87,6 +92,9 @@ object FeedbackPrompts {
         if (!visible) {
             _pending.value?.let { it.ignore() }
             _pending.value = null
+        } else if (takePendingTrigger() == ReadAloudSignals.TRIGGER_CANCEL) {
+            // Back from Google Play's subscription page: one optional "Why are you cancelling?" (as VoxKey does it).
+            request(ReadAloudSignals.TRIGGER_CANCEL, FormFamily.EXIT, Origin.USER_ACTION)
         } else if (deferredNoAudio) {
             deferredNoAudio = false
             request(ReadAloudSignals.TRIGGER_TTS_NO_AUDIO, FormFamily.FRICTION, Origin.AUTOMATIC)
@@ -101,6 +109,24 @@ object FeedbackPrompts {
 
     /** The user tapped the Settings row. */
     fun onSettingsRow() { request(ReadAloudSignals.TRIGGER_SETTINGS, FormFamily.EXIT, Origin.USER_REQUESTED) }
+
+    /**
+     * The user is about to open Google Play's subscription page (manage / cancel). The question waits until they come back to
+     * the app ([onUiVisible]); stored on disk so it survives the process being killed while Play is in front.
+     */
+    fun onSubscriptionPageOpened(context: Context) {
+        val c = context.applicationContext
+        appCtx = c
+        engine(c)
+        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_PENDING_TRIGGER, ReadAloudSignals.TRIGGER_CANCEL).apply()
+    }
+
+    private fun takePendingTrigger(): String? {
+        val prefs = appCtx?.getSharedPreferences(PREFS, Context.MODE_PRIVATE) ?: return null
+        val t = prefs.getString(KEY_PENDING_TRIGGER, null) ?: return null
+        prefs.edit().remove(KEY_PENDING_TRIGGER).apply()
+        return t
+    }
 
     /** The account deletion finished and the user closed the confirmation. */
     fun onAccountDeleted() { request(ReadAloudSignals.TRIGGER_DELETE, FormFamily.EXIT, Origin.USER_ACTION) }

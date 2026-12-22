@@ -645,6 +645,7 @@
     <string name="feedback_q_return">Selamat kembali. Apa yang menyebabkan anda menjauh?</string>
     <string name="feedback_q_settings">Apakah yang tidak berfungsi untuk anda?</string>
     <string name="feedback_q_exit">Mengapa anda pergi?</string>
+    <string name="feedback_q_cancel">Mengapa anda membatalkan langganan?</string>
     <string name="feedback_o_no_sound_came_out">Tiada bunyi keluar</string>
     <string name="feedback_o_too_slow">Terlalu perlahan</string>
     <string name="feedback_o_wrong_voice">Suara atau bahasa salah</string>
