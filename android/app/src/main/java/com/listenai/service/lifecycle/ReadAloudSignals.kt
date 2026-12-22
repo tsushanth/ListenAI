@@ -93,9 +93,8 @@ object ReadAloudSignals {
                 questions = listOf(
                     chips(
                         "why_cancel", "Why are you cancelling?",
-                        "not_working" to "It did not work well", "voices" to "The voices", "price" to "The price",
-                        "free_enough" to "The free version is enough", "other_app" to "I found another app",
-                        "not_needed" to "I do not need it", "other" to "Something else",
+                        "not_working" to "It did not work", "voices" to "The voices", "price" to "The price",
+                        "other_app" to "I found another app", "not_needed" to "I do not need it", "other" to "Something else",
                     )
                 ),
                 maxShows = 1, note = FieldMode.OPTIONAL,

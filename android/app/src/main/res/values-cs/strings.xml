@@ -590,6 +590,7 @@
     <string name="feedback_q_return">Vítejte zpět. Co vás drželo stranou?</string>
     <string name="feedback_q_settings">Co vám nefunguje?</string>
     <string name="feedback_q_exit">Proč odcházíte?</string>
+    <string name="feedback_q_cancel">Proč rušíš předplatné?</string>
     <string name="feedback_o_no_sound_came_out">Nebyl slyšet žádný zvuk</string>
     <string name="feedback_o_too_slow">Bylo to příliš pomalé</string>
     <string name="feedback_o_wrong_voice">Špatný hlas nebo jazyk</string>

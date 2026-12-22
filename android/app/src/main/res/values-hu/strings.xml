@@ -584,6 +584,7 @@
     <string name="feedback_q_return">Üdv újra. Mi tartotta távol?</string>
     <string name="feedback_q_settings">Mi nem működik Önnek?</string>
     <string name="feedback_q_exit">Miért távozik?</string>
+    <string name="feedback_q_cancel">Miért mondod le az előfizetést?</string>
     <string name="feedback_o_no_sound_came_out">Nem szólt semmi hang</string>
     <string name="feedback_o_too_slow">Túl lassú volt</string>
     <string name="feedback_o_wrong_voice">Rossz hang vagy nyelv</string>

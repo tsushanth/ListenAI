@@ -645,6 +645,7 @@
     <string name="feedback_q_return">Chào mừng bạn quay lại. Điều gì khiến bạn rời xa?</string>
     <string name="feedback_q_settings">Điều gì không hoạt động với bạn?</string>
     <string name="feedback_q_exit">Vì sao bạn rời đi?</string>
+    <string name="feedback_q_cancel">Vì sao bạn hủy gói đăng ký?</string>
     <string name="feedback_o_no_sound_came_out">Không có âm thanh</string>
     <string name="feedback_o_too_slow">Quá chậm</string>
     <string name="feedback_o_wrong_voice">Sai giọng hoặc ngôn ngữ</string>

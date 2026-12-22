@@ -584,6 +584,7 @@
     <string name="feedback_q_return">Καλώς ήρθατε ξανά. Τι σας κράτησε μακριά;</string>
     <string name="feedback_q_settings">Τι δεν λειτουργεί για εσάς;</string>
     <string name="feedback_q_exit">Γιατί φεύγετε;</string>
+    <string name="feedback_q_cancel">Γιατί ακυρώνεις τη συνδρομή;</string>
     <string name="feedback_o_no_sound_came_out">Δεν ακούστηκε ήχος</string>
     <string name="feedback_o_too_slow">Ήταν πολύ αργό</string>
     <string name="feedback_o_wrong_voice">Λάθος φωνή ή γλώσσα</string>

@@ -645,6 +645,7 @@
     <string name="feedback_q_return">歡迎回來。是什麼讓你離開了一段時間？</string>
     <string name="feedback_q_settings">哪裡對你來說不好用？</string>
     <string name="feedback_q_exit">你為什麼要離開？</string>
+    <string name="feedback_q_cancel">你為什麼要取消訂閱？</string>
     <string name="feedback_o_no_sound_came_out">沒有聲音</string>
     <string name="feedback_o_too_slow">太慢了</string>
     <string name="feedback_o_wrong_voice">聲音或語言不對</string>

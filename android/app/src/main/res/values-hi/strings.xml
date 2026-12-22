@@ -648,6 +648,7 @@
     <string name="feedback_q_return">फिर से स्वागत है। आपको किस बात ने दूर रखा?</string>
     <string name="feedback_q_settings">आपके लिए क्या काम नहीं कर रहा?</string>
     <string name="feedback_q_exit">आप क्यों जा रहे हैं?</string>
+    <string name="feedback_q_cancel">आप सदस्यता क्यों रद्द कर रहे हैं?</string>
     <string name="feedback_o_no_sound_came_out">कोई आवाज़ नहीं आई</string>
     <string name="feedback_o_too_slow">यह बहुत धीमा था</string>
     <string name="feedback_o_wrong_voice">गलत आवाज़ या भाषा</string>

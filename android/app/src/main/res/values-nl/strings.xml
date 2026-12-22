@@ -648,6 +648,7 @@
     <string name="feedback_q_return">Welkom terug. Wat hield je weg?</string>
     <string name="feedback_q_settings">Wat werkt er niet voor je?</string>
     <string name="feedback_q_exit">Waarom ga je weg?</string>
+    <string name="feedback_q_cancel">Waarom zeg je je abonnement op?</string>
     <string name="feedback_o_no_sound_came_out">Er kwam geen geluid uit</string>
     <string name="feedback_o_too_slow">Het was te langzaam</string>
     <string name="feedback_o_wrong_voice">Verkeerde stem of taal</string>

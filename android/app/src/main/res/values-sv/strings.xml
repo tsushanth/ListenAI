@@ -584,6 +584,7 @@
     <string name="feedback_q_return">Välkommen tillbaka. Vad höll dig borta?</string>
     <string name="feedback_q_settings">Vad fungerar inte för dig?</string>
     <string name="feedback_q_exit">Varför lämnar du oss?</string>
+    <string name="feedback_q_cancel">Varför säger du upp prenumerationen?</string>
     <string name="feedback_o_no_sound_came_out">Inget ljud kom</string>
     <string name="feedback_o_too_slow">Det var för långsamt</string>
     <string name="feedback_o_wrong_voice">Fel röst eller språk</string>

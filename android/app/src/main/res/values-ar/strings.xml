@@ -660,6 +660,7 @@
     <string name="feedback_q_return">مرحبًا بعودتك. ما الذي أبعدك؟</string>
     <string name="feedback_q_settings">ما الذي لا يعمل معك؟</string>
     <string name="feedback_q_exit">لماذا تغادر؟</string>
+    <string name="feedback_q_cancel">لماذا تلغي الاشتراك؟</string>
     <string name="feedback_o_no_sound_came_out">لم يصدر أي صوت</string>
     <string name="feedback_o_too_slow">كان بطيئًا جدًا</string>
     <string name="feedback_o_wrong_voice">صوت أو لغة غير صحيحة</string>

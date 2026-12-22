@@ -590,6 +590,7 @@
     <string name="feedback_q_return">З поверненням. Що тримало вас осторонь?</string>
     <string name="feedback_q_settings">Що в вас не працює?</string>
     <string name="feedback_q_exit">Чому ви йдете?</string>
+    <string name="feedback_q_cancel">Чому ви скасовуєте підписку?</string>
     <string name="feedback_o_no_sound_came_out">Звуку не було</string>
     <string name="feedback_o_too_slow">Було надто повільно</string>
     <string name="feedback_o_wrong_voice">Не той голос або мова</string>

@@ -654,6 +654,7 @@
     <string name="feedback_q_return">Witaj ponownie. Co sprawiło, że Cię nie było?</string>
     <string name="feedback_q_settings">Co u Ciebie nie działa?</string>
     <string name="feedback_q_exit">Dlaczego odchodzisz?</string>
+    <string name="feedback_q_cancel">Dlaczego anulujesz subskrypcję?</string>
     <string name="feedback_o_no_sound_came_out">Nie było dźwięku</string>
     <string name="feedback_o_too_slow">Było za wolno</string>
     <string name="feedback_o_wrong_voice">Zły głos lub język</string>
