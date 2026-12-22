@@ -54,7 +54,7 @@ test('error reports: the account identifier is named, and nothing says the oppos
 })
 
 test('last-updated dates are current', () => {
-  assert.match(privacy, /Last updated: December 18, 2026/)
+  assert.match(privacy, /Last updated: December 22, 2026/)
   assert.match(terms, /Last updated: November 10, 2026/)
 })
 
@@ -63,4 +63,9 @@ test('speech session request: says it carries the install id and, when signed in
   assert.match(privacy, /a random ID that the app makes on your phone when it is installed/)
   assert.match(privacy, /if you are signed in, your account ID\. We use them to apply the daily free limit and to count how much the app is used/)
   assert.doesNotMatch(privacy, /does not contain your text, your account or your name|We do not attach your account to these requests/)
+})
+
+test('policy describes the id-free review counts and their off switch (Android 2.15.9)', () => {
+  assert.match(privacy, /no install ID, account, version, device details or text/)
+  assert.match(privacy, /These counts stop if you decline usage statistics or turn them off in Settings\./)
 })

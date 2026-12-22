@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         <h1 className="text-4xl font-bold text-white mb-8">Privacy Policy</h1>
 
         <div className="prose prose-invert max-w-none">
-          <p className="text-gray-400 mb-6">Last updated: December 18, 2026</p>
+          <p className="text-gray-400 mb-6">Last updated: December 22, 2026</p>
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-white mb-4">1. Information We Collect</h2>
@@ -225,6 +225,15 @@ export default function PrivacyPage() {
                 approximate location, as described in <a href="https://firebase.google.com/support/privacy" className="text-primary hover:text-primary-dark">Firebase&apos;s privacy information</a>.
                 If you decline, nothing is sent and locally stored analytics data is reset. The app does not read your advertising ID, has no advertising SDKs,
                 and does not use this data for advertising.
+              </li>
+              <li>
+                <strong>Review and &ldquo;Enjoying ReadAloud AI?&rdquo; counts (Android 2.15.9 and later).</strong> When the app asks Google Play to show
+                its rating card, and when the &ldquo;Enjoying ReadAloud AI?&rdquo; question is shown, answered or closed, the app adds 1 to a daily total for
+                ReadAloud AI in a database we run on Supabase. Nothing else is sent with it: no install ID, account, version, device details or text; the
+                server sees your IP address and does not store it. These counts stop if you decline usage statistics or turn them off in Settings. With
+                usage statistics on, the app also sends a short daily record and may ask optional feedback questions (for example after reading aloud
+                fails, or when you come back from Google Play&apos;s subscription page); both are described in section 30 of{' '}
+                <a href="https://kreativekoala.llc/privacy" className="text-primary hover:text-primary-dark">kreativekoala.llc/privacy</a>.
               </li>
               <li>
                 <strong>Crash and error reports (always on).</strong> If the app crashes, a feature fails, or one of our servers returns a server error, the app sends a
