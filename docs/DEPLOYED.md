@@ -1,5 +1,11 @@
 # What is deployed
 
+## 2026-12-22 Web v119 (privacy) and Android 2.15.9 (122) bundle built, not submitted (#301)
+
+- Web: `readaloud-web` v119, image `registry.fly.io/readaloud-web:deployment-01MAG0NX04X6ZDBC5XP562PK2Z`, `flyctl deploy -a readaloud-web --remote-only` from a clean detached worktree of origin/main `f3a40cfc` (`web/` tree `2580a62a6994318fdea2c1f9f0acf199f46cf56c`). Only the privacy page (review/Enjoy counts paragraph, date) and its test changed since v118. Live text checked with curl; `/` 200. kreativekoala.llc/privacy section 30 updated first (kreative-koala-legal #194, live).
+- Android: tag `play/2.15.9-122` (= `f3a40cfc`), bundle `~/builds/readaloud/readaloud-2.15.9-122.aab` on the Mac mini, SHA-256 `303aa0491ce4d12d996d9ba349a47304b6e9252c048939d884b3a872093e223a`, upload key ED:D1:37:83, lifecycle key present (release default ON), R8 unchanged. 642 reader unit tests pass. Feed entry kreative-koala-legal #221 (pending). Submission to Play is left to the main session.
+- Rollback (web): `flyctl deploy -a readaloud-web --image registry.fly.io/readaloud-web:deployment-01MA5KARKYT9S91BQ30VYJEC3T` (v118).
+
 ## 2026-12-19 Android 2.15.7 (120) submitted to Play production
 
 - Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 120. Google review and storefront availability are separate.
