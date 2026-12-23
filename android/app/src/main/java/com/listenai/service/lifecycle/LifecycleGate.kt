@@ -80,6 +80,22 @@ object ConsentRegion {
     }
 }
 
+/**
+ * What the one-time notice does (notice-only regions). Owner decision 2026-12-23, version 2.15.11 (124): showing the notice
+ * changes nothing and sends nothing. Until the person taps OK or "Turn off", the choice stays pending: no heartbeat, no
+ * Firebase event, no counter. Before 2.15.11 the notice switched capture on the moment it appeared.
+ */
+object NoticeChoice {
+    /** OK: capture starts now, the same as a notice shown before 2.15.11 that was left on. */
+    fun accept(manager: com.listenai.service.AnalyticsConsentManager, acknowledgeNotice: () -> Unit) {
+        if (!manager.isGranted) manager.setGranted(true)
+        acknowledgeNotice()
+    }
+
+    /** "Turn off": the same as declining, nothing is sent. */
+    fun turnOff(manager: com.listenai.service.AnalyticsConsentManager) = manager.setGranted(false)
+}
+
 object ConsentWording {
     /**
      * Flag off: exactly today's behaviour (ASK while unset, nothing else).

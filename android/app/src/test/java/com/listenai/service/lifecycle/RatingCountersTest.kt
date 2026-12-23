@@ -35,8 +35,8 @@ class RatingCountersTest {
         for (t in triggers) assertTrue(t, Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$").matches(t))
     }
 
-    @Test fun sentWithoutConsentPromptButNeverAfterNoOrInDebugOrVoice() {
-        assertTrue(RatingCounters.allowed(debug = false, voiceFlavor = false, featureOn = true, consent = ConsentState.UNSET, testLab = false))
+    @Test fun sentOnlyAfterYesNeverWhilePendingOrAfterNoOrInDebugOrVoice() {
+        assertFalse(RatingCounters.allowed(debug = false, voiceFlavor = false, featureOn = true, consent = ConsentState.UNSET, testLab = false))
         assertTrue(RatingCounters.allowed(debug = false, voiceFlavor = false, featureOn = true, consent = ConsentState.GRANTED, testLab = false))
         assertFalse(RatingCounters.allowed(debug = false, voiceFlavor = false, featureOn = true, consent = ConsentState.DECLINED, testLab = false))
         assertFalse(RatingCounters.allowed(debug = true, voiceFlavor = false, featureOn = true, consent = ConsentState.GRANTED, testLab = false))
