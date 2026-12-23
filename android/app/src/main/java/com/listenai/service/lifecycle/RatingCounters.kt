@@ -36,12 +36,16 @@ object RatingCounters {
         is RatingEvent.MomentRecorded, is RatingEvent.Eligible, is RatingEvent.Blocked -> null
     }
 
-    /** (trigger, event) for a RatingKit-Android :enjoy event name, or null when it is not counted. */
-    fun forEnjoy(name: String): Pair<String, LifecycleEvent>? = when (name) {
+    /** (trigger, event) for a RatingKit-Android :enjoy event, or null when it is not counted. [params] carries `step` for enjoy_abandoned. */
+    fun forEnjoy(name: String, params: Map<String, String> = emptyMap()): Pair<String, LifecycleEvent>? = when (name) {
         "enjoy_prompt_shown" -> "enjoy" to LifecycleEvent.SHOWN
         "enjoy_yes" -> "enjoy_yes" to LifecycleEvent.ANSWERED
         "enjoy_no" -> "enjoy_no" to LifecycleEvent.ANSWERED
         "enjoy_dismissed" -> "enjoy" to LifecycleEvent.DISMISSED
+        "enjoy_skip" -> "enjoy_feedback" to LifecycleEvent.DISMISSED
+        "enjoy_feedback_sent" -> "enjoy_feedback_sent" to LifecycleEvent.ANSWERED
+        "enjoy_email_opened" -> "enjoy_email_opened" to LifecycleEvent.ANSWERED
+        "enjoy_abandoned" -> (if (params["step"] == "feedback") "enjoy_feedback" else "enjoy") to LifecycleEvent.IGNORED
         else -> null
     }
 
@@ -59,13 +63,13 @@ object RatingCounters {
     /** Call once from Application.onCreate, after LifecycleReporter.init. */
     fun init(context: Context) {
         testLab = try {
-            Settings.System.getString(context.contentResolver, "firebase.testlab") == "true"
+            Settings.System.getString(context.contentResolver, "firebase.test.lab") == "true"
         } catch (_: Throwable) { false }
     }
 
     fun onRating(event: RatingEvent) { forRating(event)?.let { send(it) } }
 
-    fun onEnjoy(name: String) { forEnjoy(name)?.let { send(it) } }
+    fun onEnjoy(name: String, params: Map<String, String> = emptyMap()) { forEnjoy(name, params)?.let { send(it) } }
 
     private fun send(counter: Pair<String, LifecycleEvent>) {
         val ok = allowed(

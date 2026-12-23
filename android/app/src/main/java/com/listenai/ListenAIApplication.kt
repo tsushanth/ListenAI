@@ -70,7 +70,7 @@ class ListenAIApplication : Application() {
             com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), replyEmail = "support@kreativekoala.llc"))
             com.kreativekoala.enjoy.Enjoy.setEventListener { name, params ->
                 FirebaseAnalyticsHelper.logRating(name, params)
-                com.listenai.service.lifecycle.RatingCounters.onEnjoy(name)
+                com.listenai.service.lifecycle.RatingCounters.onEnjoy(name, params)
             }
             FirebaseAnalyticsHelper.initialize(this)
             // Applies the stored choice (off if never asked or declined) and, when allowed,
