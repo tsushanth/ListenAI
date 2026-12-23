@@ -53,10 +53,11 @@ object ReviewAsk {
         val tracker = ListenTracker(SystemClock::elapsedRealtime) { articleId ->
             val context = appContext ?: return@ListenTracker
             val day = TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis())
+            // Review card: one moment per article per day. "Enjoying?": every counted listen is a success this session.
             if (CountedListens(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)).firstTime(articleId, day)) {
                 RatingKit.recordSuccess(context)
-                Enjoy.recordSuccess(context)
             }
+            Enjoy.recordSuccess(context)
         }
         scope.launch {
             var failed = false
@@ -84,9 +85,10 @@ object ReviewAsk {
 
     /**
      * From a screen at rest: asks only if a remembered success is waiting and the policy agrees. Then, at the same moment,
-     * "Enjoying ReadAloud AI?" (RatingKit-Android :enjoy) at [placement]: once per install after 3 counted listens on 3 days
-     * or 5 in total, never in a session where the review flow was requested, the WhatsNew card or the "What kept you away?"
-     * check-in showed. Feedback only: the answer never decides whether Play's review card shows.
+     * "Enjoying ReadAloud AI?" (RatingKit-Android :enjoy) at [placement]. The library owns eligibility, with no app-side
+     * override: only in a session where a success was recorded, from the first one, at most once per session, 14 days after
+     * Yes, 3 after No, next session after a dismissal; never in a session where the review flow was requested, the WhatsNew
+     * card or the "What kept you away?" check-in showed. Feedback only: the answer never decides whether Play's review card shows.
      */
     fun askIfPending(activity: Activity?, placement: String) {
         if (appContext == null) return

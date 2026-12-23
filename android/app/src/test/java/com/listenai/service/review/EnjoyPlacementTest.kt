@@ -33,4 +33,16 @@ class EnjoyPlacementTest {
             assertTrue(p, Regex("[a-z0-9_]{1,40}").matches(p))
         }
     }
+
+    /** Every counted listen records the Enjoy success (the review card keeps one moment per article per day). */
+    @Test fun everyCountedListenRecordsTheEnjoySuccess() {
+        val text = File(src, "service/review/ReviewAsk.kt").readText()
+        val watch = text.substring(text.indexOf("fun watch("), text.indexOf("scope.launch"))
+        val firstTime = watch.indexOf(".firstTime(articleId, day)) {")
+        val closeIf = watch.indexOf("}", watch.indexOf("RatingKit.recordSuccess(context)"))
+        assertTrue(firstTime >= 0 && watch.indexOf("Enjoy.recordSuccess(context)") > closeIf)
+        // Other successes (voice cloned) record both.
+        val other = text.substring(text.indexOf("fun recordSuccess()"))
+        assertTrue(other.indexOf("Enjoy.recordSuccess(it)") in 0 until other.indexOf("const val PLACEMENT_HOME"))
+    }
 }
