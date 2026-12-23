@@ -231,8 +231,10 @@ export default function PrivacyPage() {
                 its rating card, and when the &ldquo;Enjoying ReadAloud AI?&rdquo; question is shown, answered or closed, the app adds 1 to a daily total for
                 ReadAloud AI in a database we run on Supabase. Nothing else is sent with it: no install ID, account, version, device details or text; the
                 server sees your IP address and does not store it. These counts stop if you decline usage statistics or turn them off in Settings. With
-                usage statistics on, the app also sends a short daily record and may ask optional feedback questions (for example after reading aloud
-                fails, or when you come back from Google Play&apos;s subscription page); both are described in section 30 of{' '}
+                usage statistics on, the app also sends a short daily record and may ask an optional question after reading aloud fails. From Android
+                2.15.10, the answers you choose to send to the return, exit and cancellation questions (for example when you come back from Google
+                Play&apos;s subscription page) are collected whether or not usage statistics are on; without usage statistics such an answer carries a
+                one-time random ID instead of your install ID. All of this is described in section 30 of{' '}
                 <a href="https://kreativekoala.llc/privacy" className="text-primary hover:text-primary-dark">kreativekoala.llc/privacy</a>.
               </li>
               <li>

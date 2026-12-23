@@ -57,7 +57,7 @@ fun FeedbackPromptHost() {
         },
         confirmButton = {
             TextButton(enabled = chosen != null, onClick = {
-                chosen?.let { h.answer(Answer(chips = listOf(it), note = note.ifBlank { null })) }
+                chosen?.let { FeedbackPrompts.answer(h, Answer(chips = listOf(it), note = note.ifBlank { null })) }
                 FeedbackPrompts.finished(h)
             }) { Text(stringResource(R.string.feedback_prompt_send)) }
         },

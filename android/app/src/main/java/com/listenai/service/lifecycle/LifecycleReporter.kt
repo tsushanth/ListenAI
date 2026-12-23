@@ -124,6 +124,7 @@ object LifecycleReporter {
             on = false
             Log.d(TAG, "lifecycle off: ${t.message}")
         }
+        FeedbackPrompts.onGateChanged()
     }
 
     /** The analytics choice changed. Withdrawing it removes the on-phone record too. */
