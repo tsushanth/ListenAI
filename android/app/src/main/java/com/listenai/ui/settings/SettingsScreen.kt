@@ -259,7 +259,8 @@ fun SettingsScreen(
                 }
             }
 
-            // Feedback row: only while the install-lifecycle feature is on (default OFF).
+            // Feedback row: while the install-lifecycle feature switch is on. Not tied to the usage-statistics opt-in since 2.15.10 (123):
+            // it asks an exit question, and only an answer the user sends leaves the phone (FeedbackConsent).
             if (com.listenai.service.lifecycle.FeedbackPrompts.isAvailable()) {
                 SettingsSection(title = stringResource(R.string.lifecycle_row_title)) {
                     SettingsRow(

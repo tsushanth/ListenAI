@@ -3,6 +3,8 @@ package com.listenai.service.lifecycle
 import android.content.Context
 import android.os.Build
 import com.kreativekoala.usersignal.AndroidSignalStores
+import com.kreativekoala.usersignal.Answer
+import com.kreativekoala.usersignal.AnswerResult
 import com.kreativekoala.usersignal.DeviceInfo
 import com.kreativekoala.usersignal.FormFamily
 import com.kreativekoala.usersignal.Origin
@@ -24,7 +26,7 @@ import kotlinx.coroutines.launch
 /**
  * App-side glue for the feedback prompts: builds the engine when [LifecycleReporter] is on, turns app events into prompt
  * requests, and holds the one prompt the UI ([com.listenai.ui.feedback.FeedbackPromptHost]) should show. All of it is inert
- * (engine = no-op) while the lifecycle feature is off. The kit decides whether a request is allowed; a denial just means nothing is shown.
+ * (engine = no-op) while the lifecycle feature switch is off. Which questions need the usage-statistics opt-in: [FeedbackConsent]. The kit decides whether a request is allowed; a denial just means nothing is shown.
  */
 object FeedbackPrompts {
     private val _pending = MutableStateFlow<PromptHandle?>(null)
@@ -35,8 +37,11 @@ object FeedbackPrompts {
     @Volatile private var uiVisible = false
     @Volatile private var deferredNoAudio = false
 
-    /** True while a prompt can exist at all (feature on). The Settings row is shown only then. */
-    fun isAvailable(): Boolean = LifecycleReporter.enabled && engine() != null
+    /**
+     * True while a prompt can exist at all (feature switch on). The Settings row is shown only then. Since 2.15.10 (123) this no
+     * longer needs the usage-statistics opt-in: the Settings row asks an exit question ([FeedbackConsent]).
+     */
+    fun isAvailable(): Boolean = LifecycleReporter.featureOn && engine() != null
 
     /** Follows the player so no automatic prompt appears while audio plays. */
     fun watchPlayback(states: Flow<AudioPlaybackState>, scope: CoroutineScope) {
@@ -46,6 +51,8 @@ object FeedbackPrompts {
     @Volatile private var appCtx: Context? = null
     private const val PREFS = "ra_feedback_prompts"
     private const val KEY_PENDING_TRIGGER = "pending_trigger"
+    /** Last cold start, epoch ms. Kept on the phone only (never sent): the return question's gap when the daily record is off. */
+    private const val KEY_LAST_OPEN = "last_open_ms"
 
     /** Call from MainActivity.onCreate on a fresh launch (not a rotation). */
     fun onColdStart(context: Context, daysAway: Long?) {
@@ -53,7 +60,13 @@ object FeedbackPrompts {
         val e = engine(context) ?: return
         e.onSessionStart()
         flushAsync()
-        if (daysAway != null && daysAway >= ReadAloudSignals.RETURN_AFTER_DAYS) scheduleReturn(0)
+        val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val now = System.currentTimeMillis()
+        val localGap = FeedbackConsent.daysAway(prefs.getLong(KEY_LAST_OPEN, 0L), now)
+        prefs.edit().putLong(KEY_LAST_OPEN, now).apply()
+        // daysAway comes from the daily record (usage statistics on); without it, the phone-only last-open time.
+        val gap = daysAway ?: localGap
+        if (gap != null && gap >= ReadAloudSignals.RETURN_AFTER_DAYS) scheduleReturn(0)
     }
 
     // The kit refuses automatic prompts in the first 20 s of a session (and 10 s after a navigation, or while audio plays), so
@@ -131,6 +144,20 @@ object FeedbackPrompts {
     /** The account deletion finished and the user closed the confirmation. */
     fun onAccountDeleted() { request(ReadAloudSignals.TRIGGER_DELETE, FormFamily.EXIT, Origin.USER_ACTION) }
 
+    /**
+     * The user picked an answer and tapped Send: the only way an answer leaves the phone. The id sent with it is chosen now
+     * ([FeedbackConsent.sigId]): the install id with usage statistics on, otherwise a one-time random id.
+     */
+    fun answer(handle: PromptHandle, answer: Answer): AnswerResult {
+        try { signals?.resetSigId() } catch (_: Throwable) {}
+        return handle.answer(answer)
+    }
+
+    /** The usage-statistics gate changed (called from [LifecycleReporter.refresh]): prompt counters only with the opt-in. */
+    fun onGateChanged() {
+        try { signals?.setAggregateCountersEnabled(FeedbackConsent.countersAllowed(LifecycleReporter.enabled)) } catch (_: Throwable) {}
+    }
+
     fun finished(handle: PromptHandle) {
         if (_pending.value === handle) _pending.value = null
         flushAsync()
@@ -139,7 +166,7 @@ object FeedbackPrompts {
     /** Returns the kit's answer, or null when nothing was asked (feature off, engine missing, or the kit threw). */
     private fun request(trigger: String, family: FormFamily, origin: Origin): PromptResult? {
         val e = signals ?: return null
-        if (!LifecycleReporter.enabled) return null
+        if (!FeedbackConsent.mayAsk(family, LifecycleReporter.featureOn, LifecycleReporter.enabled)) return null
         val ctx = buildMap {
             LifecycleReporter.lastScreen()?.let { put("screen", it) }
             LifecycleReporter.lastError()?.let { put("error", it) }
@@ -160,15 +187,18 @@ object FeedbackPrompts {
     private fun engine(context: Context? = null): Signals? {
         signals?.let { return it }
         val c = context?.applicationContext ?: return null
-        if (!LifecycleReporter.enabled) return null
+        if (!LifecycleReporter.featureOn) return null
         return synchronized(this) {
             signals ?: ReadAloudSignals.create(
                 stores = AndroidSignalStores.create(c),
                 transport = Transports.create(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY),
-                installId = { LifecycleReporter.installId() ?: java.util.UUID.randomUUID().toString() },
+                installId = { FeedbackConsent.sigId(LifecycleReporter.installId()) },
                 device = DeviceInfo(appVersion = BuildConfig.LIFECYCLE_VERSION, osSdk = Build.VERSION.SDK_INT, locale = java.util.Locale.getDefault().toLanguageTag()),
                 host = ReadAloudSignals.busyWhenPlaying { playing },
-            ).also { signals = it }
+            ).also {
+                it.setAggregateCountersEnabled(FeedbackConsent.countersAllowed(LifecycleReporter.enabled))
+                signals = it
+            }
         }
     }
 }

@@ -69,3 +69,9 @@ test('policy describes the id-free review counts and their off switch (Android 2
   assert.match(privacy, /no install ID, account, version, device details or text/)
   assert.match(privacy, /These counts stop if you decline usage statistics or turn them off in Settings\./)
 })
+
+test('exit, return and cancel answers are collected whether or not usage statistics are on (Android 2.15.10)', () => {
+  assert.match(privacy, /the answers you choose to send to the return, exit and cancellation questions/)
+  assert.match(privacy, /are collected whether or not usage statistics are on/)
+  assert.doesNotMatch(privacy, /may ask optional feedback questions \(for example after reading aloud/)
+})
