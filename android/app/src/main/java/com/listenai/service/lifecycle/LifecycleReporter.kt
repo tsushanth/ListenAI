@@ -59,7 +59,7 @@ object LifecycleReporter {
     /** Call when the user taps Allow (or switches the Settings toggle on). No-op while the feature is off. */
     fun acknowledgeWording() = acknowledge(ConsentBasis.ALLOW)
 
-    /** Call when the one-time notice is shown (notice-only regions). Capture starts now, on by default. No-op while the feature is off. */
+    /** Call when the person taps OK on the one-time notice (notice-only regions); since 2.15.11 not when it is merely shown. Capture starts now. No-op while the feature is off. */
     fun acknowledgeNotice() = acknowledge(ConsentBasis.NOTICE)
 
     private fun acknowledge(basis: String) {
@@ -113,7 +113,7 @@ object LifecycleReporter {
                     PeriodicWorkRequestBuilder<HeartbeatWorker>(24, TimeUnit.HOURS, 6, TimeUnit.HOURS)
                         .setConstraints(constraints()).build()
                 )
-                // Just switched on (notice shown, Allow tapped, Settings switch): make the id now and send the first heartbeat soon,
+                // Just switched on (notice OK tapped, Allow tapped, Settings switch): make the id now and send the first heartbeat soon,
                 // instead of waiting for the next cold start.
                 if (justOn) recorder()?.let { r -> r.installId(); nudgeIfDue(r, System.currentTimeMillis()) }
             } else {

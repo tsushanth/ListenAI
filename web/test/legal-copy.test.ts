@@ -54,7 +54,7 @@ test('error reports: the account identifier is named, and nothing says the oppos
 })
 
 test('last-updated dates are current', () => {
-  assert.match(privacy, /Last updated: December 22, 2026/)
+  assert.match(privacy, /Last updated: December 23, 2026/)
   assert.match(terms, /Last updated: November 10, 2026/)
 })
 
@@ -67,11 +67,16 @@ test('speech session request: says it carries the install id and, when signed in
 
 test('policy describes the id-free review counts and their off switch (Android 2.15.9)', () => {
   assert.match(privacy, /no install ID, account, version, device details or text/)
-  assert.match(privacy, /These counts stop if you decline usage statistics or turn them off in Settings\./)
+  assert.match(privacy, /they stop if you decline usage statistics or turn them off in Settings\./)
 })
 
 test('exit, return and cancel answers are collected whether or not usage statistics are on (Android 2.15.10)', () => {
   assert.match(privacy, /the answers you choose to send to the return, exit and cancellation questions/)
   assert.match(privacy, /are collected whether or not usage statistics are on/)
   assert.doesNotMatch(privacy, /may ask optional feedback questions \(for example after reading aloud/)
+})
+
+test('nothing is sent before the usage-statistics choice, notice regions included (Android 2.15.11)', () => {
+  assert.match(privacy, /From Android 2\.15\.11, nothing is sent before you have made\s+that choice\./)
+  assert.match(privacy, /these counts are sent only after you allow usage statistics/)
 })

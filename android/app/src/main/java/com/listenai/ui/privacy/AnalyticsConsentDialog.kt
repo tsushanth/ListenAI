@@ -4,7 +4,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,18 +14,19 @@ import androidx.compose.ui.window.DialogProperties
 import com.listenai.BuildConfig
 import com.listenai.R
 import com.listenai.service.AnalyticsConsent
-import com.listenai.service.ConsentState
 import com.listenai.service.lifecycle.ConsentPrompt
 import com.listenai.service.lifecycle.ConsentWording
 import com.listenai.service.lifecycle.LifecycleReporter
+import com.listenai.service.lifecycle.NoticeChoice
 
 /**
  * First-run (and once for existing installs) analytics screen.
  *  - Flag off: exactly the old Firebase-only choice, shown while unset.
  *  - Flag on, EU/EEA/UK/CH or an unknown country: the explicit Allow step (also re-asked once of people who said yes under the
  *    old wording). Both buttons have equal weight; nothing is collected before an answer; declining turns everything off.
- *  - Flag on, elsewhere: a one-time dismissible NOTICE. Capture is on by default from the moment it is shown; "Turn off" and the
- *    Settings switch undo it. A person who earlier declined analytics is never switched back on.
+ *  - Flag on, elsewhere: a one-time NOTICE. Since 2.15.11 (owner decision 2026-12-23) nothing is sent while it is on screen:
+ *    OK starts capture, "Turn off" declines, and it cannot be dismissed without one of the two. The Settings switch can change
+ *    the choice later. A person who earlier declined analytics is never switched back on.
  */
 @Composable
 fun AnalyticsConsentDialog() {
@@ -36,22 +36,24 @@ fun AnalyticsConsentDialog() {
     val featureOn = LifecycleReporter.featureOn
     val prompt = ConsentWording.prompt(featureOn, state, LifecycleReporter.wordingAcked, LifecycleReporter.needsAllow)
 
-    // The notice flips the stored choice the moment it appears, so it must stay on screen after the prompt logic says NONE.
-    var noticeOpen by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(prompt) {
-        if (prompt == ConsentPrompt.NOTICE && !noticeOpen) {
-            noticeOpen = true
-            if (state != ConsentState.GRANTED) manager.setGranted(true)
-            LifecycleReporter.acknowledgeNotice()
-        }
-    }
-    if (noticeOpen) {
+    // Since 2.15.11 showing the notice changes nothing: capture starts only when the person taps OK, and "Turn off" declines.
+    // It cannot be dismissed without a choice. [answered] closes it at once, also when the stored choice was already a yes
+    // (an earlier Firebase-only yes), where the state flow does not change.
+    var answered by rememberSaveable { mutableStateOf(false) }
+    if (prompt == ConsentPrompt.NOTICE && !answered) {
         AlertDialog(
-            onDismissRequest = { noticeOpen = false },
+            onDismissRequest = {},
+            properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
             title = { Text(stringResource(R.string.lifecycle_notice_title)) },
             text = { Text(stringResource(R.string.lifecycle_notice_body)) },
-            confirmButton = { TextButton(onClick = { noticeOpen = false }) { Text(stringResource(R.string.lifecycle_notice_ok)) } },
-            dismissButton = { TextButton(onClick = { manager.setGranted(false); noticeOpen = false }) { Text(stringResource(R.string.lifecycle_notice_off)) } },
+            confirmButton = {
+                TextButton(onClick = { answered = true; NoticeChoice.accept(manager, LifecycleReporter::acknowledgeNotice) }) {
+                    Text(stringResource(R.string.lifecycle_notice_ok))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { answered = true; NoticeChoice.turnOff(manager) }) { Text(stringResource(R.string.lifecycle_notice_off)) }
+            },
         )
         return
     }

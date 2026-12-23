@@ -20,11 +20,11 @@ import java.util.concurrent.Executors
 
 /**
  * Play review card and "Enjoying ReadAloud AI?" events as id-free daily counters (Supabase app_lifecycle.prompt_counters,
- * app "readaloud"), so the card is measurable even for people who never answered the usage-statistics question. Each event
+ * app "readaloud"), so the card is measurable without an install id. Each event
  * adds 1 to a (day, family "pulse", trigger, event) row: no install id, no version, no text.
  *
  * Sent only from release builds of the reader flavor while the lifecycle switch is on (build default / remote
- * `lifecycle.enabled`), never after the user declined or turned off usage statistics, never from Test Lab robots.
+ * `lifecycle.enabled`), never before the user answered the usage-statistics choice or after they declined or turned it off, never from Test Lab robots.
  * Fire and forget: a counter that cannot be sent (offline) is lost, so the counts are a floor.
  */
 object RatingCounters {
@@ -45,9 +45,13 @@ object RatingCounters {
         else -> null
     }
 
-    /** The send gate, pure so the JVM tests can pin it. */
+    /**
+     * The send gate, pure so the JVM tests can pin it. Since 2.15.11 (owner decision 2026-12-23) also nothing while the
+     * usage-statistics choice is still pending (UNSET): every region shows a notice or a choice while the switch is on, and
+     * nothing is sent before the person has answered it.
+     */
     fun allowed(debug: Boolean, voiceFlavor: Boolean, featureOn: Boolean, consent: ConsentState?, testLab: Boolean): Boolean =
-        !debug && !voiceFlavor && featureOn && consent != ConsentState.DECLINED && !testLab
+        !debug && !voiceFlavor && featureOn && consent == ConsentState.GRANTED && !testLab
 
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "rating-counters").apply { isDaemon = true } }
     @Volatile private var testLab = false

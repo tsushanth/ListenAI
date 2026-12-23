@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         <h1 className="text-4xl font-bold text-white mb-8">Privacy Policy</h1>
 
         <div className="prose prose-invert max-w-none">
-          <p className="text-gray-400 mb-6">Last updated: December 22, 2026</p>
+          <p className="text-gray-400 mb-6">Last updated: December 23, 2026</p>
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-white mb-4">1. Information We Collect</h2>
@@ -219,7 +219,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Usage statistics (optional, off until you say yes).</strong> The first time you open the app it asks whether to share usage
-                statistics. If you allow it, Google Firebase Analytics counts events such as opening the app, onboarding, importing content (the kind
+                statistics (in some regions as a short notice with OK and Turn off). From Android 2.15.11, nothing is sent before you have made
+                that choice. If you allow it, Google Firebase Analytics counts events such as opening the app, onboarding, importing content (the kind
                 of import and its language, never the text), starting and finishing playback, which speech source was used, reaching the free limit, and
                 viewing or completing a purchase. Firebase ties these to a random app-instance ID and records device model, app and Android version and
                 approximate location, as described in <a href="https://firebase.google.com/support/privacy" className="text-primary hover:text-primary-dark">Firebase&apos;s privacy information</a>.
@@ -230,7 +231,7 @@ export default function PrivacyPage() {
                 <strong>Review and &ldquo;Enjoying ReadAloud AI?&rdquo; counts (Android 2.15.9 and later).</strong> When the app asks Google Play to show
                 its rating card, and when the &ldquo;Enjoying ReadAloud AI?&rdquo; question is shown, answered or closed, the app adds 1 to a daily total for
                 ReadAloud AI in a database we run on Supabase. Nothing else is sent with it: no install ID, account, version, device details or text; the
-                server sees your IP address and does not store it. These counts stop if you decline usage statistics or turn them off in Settings. With
+                server sees your IP address and does not store it. From Android 2.15.11 these counts are sent only after you allow usage statistics, and they stop if you decline usage statistics or turn them off in Settings. With
                 usage statistics on, the app also sends a short daily record and may ask an optional question after reading aloud fails. From Android
                 2.15.10, the answers you choose to send to the return, exit and cancellation questions (for example when you come back from Google
                 Play&apos;s subscription page) are collected whether or not usage statistics are on; without usage statistics such an answer carries a
