@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+export const metadata = { alternates: { canonical: 'https://readaloudai.org/terms' } }
+
 export default function TermsPage() {
   return (
     <main className="min-h-screen bg-dark py-24">

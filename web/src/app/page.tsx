@@ -7,6 +7,8 @@ import { RA_LANGUAGES, RA_VOICES } from '@/content/readaloudFacts'
 import { playUrl } from '@/lib/playLinks'
 import { OFFERED_FEATURES } from '@/content/launchFlags'
 
+export const metadata = { alternates: { canonical: 'https://readaloudai.org/' } }
+
 export default function Home() {
   return (
     <div className="ra">

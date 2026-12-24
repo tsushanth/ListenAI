@@ -23,8 +23,15 @@ const nextConfig = {
       { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
       { key: 'Referrer-Policy', value: 'no-referrer' },
     ]
+    // The signed-in app, admin and checkout return pages answer 200 but are not search results (Search Console audit 2026-12-23).
+    const noindex = [{ key: 'X-Robots-Tag', value: 'noindex' }]
     return [
       { source: '/((?!oauth(?:/|$)).*)', headers: baseline },
+      { source: '/app', headers: noindex },
+      { source: '/app/:path*', headers: noindex },
+      { source: '/admin', headers: noindex },
+      { source: '/admin/:path*', headers: noindex },
+      { source: '/success', headers: noindex },
       { source: '/oauth/:path*', headers: frame },
     ]
   },

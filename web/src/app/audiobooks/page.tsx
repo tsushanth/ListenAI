@@ -4,7 +4,7 @@ import AudiobookMaker from '@/components/ra/AudiobookMaker'
 export const metadata = {
   title: 'Audiobooks - ReadAloud AI',
   description: 'Turn text or an EPUB into a chaptered audiobook and export it as one MP3.',
-  robots: { index: false },
+  alternates: { canonical: 'https://readaloudai.org/audiobooks' },
 }
 
 export default function AudiobooksPage() {

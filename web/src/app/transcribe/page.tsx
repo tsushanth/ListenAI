@@ -4,7 +4,7 @@ import Transcriber from '@/components/ra/Transcriber'
 export const metadata = {
   title: 'Transcribe audio - ReadAloud AI',
   description: 'Turn recordings into text with word timestamps. Download TXT, SRT or VTT.',
-  robots: { index: false },
+  alternates: { canonical: 'https://readaloudai.org/transcribe' },
 }
 
 export default function TranscribePage() {
