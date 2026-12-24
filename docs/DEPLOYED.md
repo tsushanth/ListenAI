@@ -1,5 +1,12 @@
 # What is deployed
 
+## 2026-12-24 07:55 UTC Web v127: canonicals, tool pages indexable, noindex /app /admin /success (#324)
+
+- Web `readaloud-web` v127, image `registry.fly.io/readaloud-web:deployment-01MAKGAQ2585352WF6WRK7CJCM`. Deployed with `flyctl deploy -a readaloud-web --remote-only --strategy rolling` from a clean detached worktree of origin/main `8f2d6da6` (umask 022). The `web/` tree `a47438ff0e3bb0197f55b1f9e8c7f59c444d0b0c` equals main's; since v126 main's `web/` changed only by #324 (#323 touched no web files).
+- #324 (Search Console audit): noindex removed from /transcribe, /dub, /audiobooks, /convert-voice (they were in the sitemap); canonical on those 4 and on /, /developers, /developers/mcp, /reader, /privacy, /terms; `X-Robots-Tag: noindex` on /app, /app/*, /admin, /admin/*, /success; the /developers/mcp link to /sound-effects (404 while SOUND_EFFECTS_PUBLIC is off) shows only when the flag is on.
+- Verified live with curl: the 10 pages carry their own canonical and no noindex; /app and /success send noindex; /developers/mcp has no /sound-effects link.
+- Rollback: `flyctl deploy -a readaloud-web --image registry.fly.io/readaloud-web:cfwa-2d0b0ad`, then revert #324.
+
 ## 2026-12-24 03:43 UTC Web v126: Cloudflare Web Analytics beacon on public pages (#321)
 
 - Web `readaloud-web` v126, image `registry.fly.io/readaloud-web:cfwa-2d0b0ad` (digest `sha256:e4c8aea7e149ec6d7f2232365a1e97f8b200d91d93febcddce1c6dd9633ac3b5`). Deployed with `flyctl deploy -a readaloud-web --remote-only --strategy rolling` from a clean detached worktree of origin/main `2d0b0adc` (umask 022). The `web/` tree `66ebe50bed39ce27e25d489371fca41d21e2317f` equals main's. claudevin deploy-notes: nothing waiting. Rollback: v125 image `refcap-c62f0c4`.
