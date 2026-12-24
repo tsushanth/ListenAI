@@ -83,3 +83,20 @@ test('isDashboardData validates shape', () => {
   assert.equal(m.isDashboardData({ ...valid, range: '1y' }), false)
   assert.equal(m.isDashboardData({ ...valid, generatedAt: 5 }), false)
 })
+
+test('fmtStatusCounts and httpTone for the per-key request log', () => {
+  assert.equal(m.fmtStatusCounts({ 401: 2, 200: 3 }), '200 x3 · 401 x2')
+  assert.equal(m.fmtStatusCounts({}), '—')
+  assert.equal(m.fmtStatusCounts(undefined), '—')
+  assert.equal(m.httpTone(200), 'good')
+  assert.equal(m.httpTone(101), 'good')
+  assert.equal(m.httpTone(402), 'warn')
+  assert.equal(m.httpTone(null), 'muted')
+})
+
+test('isDashboardData accepts a response with or without the requests section', () => {
+  const ok = { ok: true, data: [] }
+  const base = { range: '7d', generatedAt: 'x', usageSince: null, attention: ok, health: ok, totals: ok, funnel: ok, customers: ok, series: ok }
+  assert.equal(m.isDashboardData(base), true)
+  assert.equal(m.isDashboardData({ ...base, requests: { ok: false, error: 'older gateway' } }), true)
+})

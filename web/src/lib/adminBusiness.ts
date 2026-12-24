@@ -11,6 +11,29 @@ export interface DashboardData {
   generatedAt: string; range: '24h' | '7d' | '30d'; usageSince: string | null
   attention: Section<AttentionItem[]>; health: Section<HealthItem[]>; totals: Section<Totals>
   funnel: Section<FunnelStage[]>; customers: Section<Customer[]>; series: Section<SeriesRow[]>
+  /** Per-key request outcomes from the gateway request log. Optional: an older backend does not send it. */
+  requests?: Section<RequestOutcomes>
+}
+export interface KeyRequests {
+  keyId: string; userId: string; email: string | null; revoked: boolean
+  requests: number; errors: number; byStatus: Record<string, number>
+  lastStatus: number | null; lastAt: string | null; lastRoute: string | null; lastError: string | null; p50Ms: number | null
+}
+export interface RequestOutcomes {
+  retentionDays: number; recording: boolean; keys: KeyRequests[]
+  unattributed: { requests: number; errors: number; byStatus: Record<string, number>; lastAt: string | null; lastStatus: number | null } | null
+  otherKeys: { keys: number; requests: number }
+}
+
+/** "200 x3 · 401 x2", success first then errors, each status ascending. */
+export function fmtStatusCounts(byStatus: Record<string, number> | null | undefined): string {
+  const e = Object.entries(byStatus ?? {}).filter(([, n]) => n > 0).sort(([a], [b]) => Number(a) - Number(b))
+  return e.length ? e.map(([s, n]) => `${s} x${n}`).join(' · ') : '—'
+}
+/** Tone of a last status: 2xx/101 good, 4xx/5xx warn. */
+export function httpTone(status: number | null | undefined): 'good' | 'warn' | 'muted' {
+  if (status == null) return 'muted'
+  return status >= 400 ? 'warn' : 'good'
 }
 
 export const fmtNumber = (n: number): string => (Number.isFinite(n) ? Math.round(n).toLocaleString('en-US') : '—')
