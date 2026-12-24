@@ -4,10 +4,11 @@ import { useState, useEffect } from 'react'
 import { User, Smartphone, ExternalLink, Copy, Check } from 'lucide-react'
 import DeveloperApiSection from '@/components/DeveloperApiSection'
 import { playUrl } from '@/lib/playLinks'
+import { copyTextSafely, type CopyState } from '@/lib/firstCall'
 
 export default function SettingsPage() {
   const [deviceId, setDeviceId] = useState<string>('')
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState<CopyState>('idle')
 
   useEffect(() => {
     let id = localStorage.getItem('deviceId')
@@ -18,10 +19,11 @@ export default function SettingsPage() {
     setDeviceId(id)
   }, [])
 
-  const copyDeviceId = () => {
-    navigator.clipboard.writeText(deviceId)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+  // "Copied" (the check mark) only after the browser confirmed the copy; a refused copy says so.
+  const copyDeviceId = async () => {
+    const ok = await copyTextSafely(deviceId, typeof navigator !== 'undefined' ? navigator.clipboard : null)
+    setCopyState(ok ? 'copied' : 'failed')
+    setTimeout(() => setCopyState('idle'), ok ? 2000 : 6000)
   }
 
   return (
@@ -51,11 +53,15 @@ export default function SettingsPage() {
               <button
                 onClick={copyDeviceId}
                 className="p-3 bg-dark-tertiary rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
-                title="Copy Device ID"
+                title={copyState === 'failed' ? 'Copy failed' : copyState === 'copied' ? 'Copied' : 'Copy Device ID'}
+                aria-label={copyState === 'failed' ? 'Copy failed' : copyState === 'copied' ? 'Copied' : 'Copy Device ID'}
               >
-                {copied ? <Check size={20} className="text-green-400" /> : <Copy size={20} />}
+                {copyState === 'copied' ? <Check size={20} className="text-green-400" /> : <Copy size={20} />}
               </button>
             </div>
+            {copyState === 'failed' && (
+              <p role="status" className="text-xs text-red-400 mt-2">Copy failed: select the ID and copy it</p>
+            )}
             <p className="text-xs text-white/50 mt-2">
               This ID identifies your device. Your voices and rewards are linked to this ID.
             </p>
