@@ -43,11 +43,12 @@ const srcDir = path.join(dir, '..', '..')
 const appCopySites: Array<[string, RegExp]> = [
   ['app/app/settings/page.tsx', /copyTextSafely\(deviceId,/],
   ['components/ra/Transcriber.tsx', /copyTextSafely\(result\.text,/],
+  ['components/ra/VoiceStudio.tsx', /copyTextSafely\(id,/],
 ]
 for (const [rel, call] of appCopySites) {
   test(`${rel} copies through copyTextSafely and has a failure state`, () => {
     const src = fs.readFileSync(path.join(srcDir, rel), 'utf8')
-    assert.ok(!src.includes('navigator.clipboard.writeText'), 'no direct clipboard call')
+    assert.ok(!/navigator\.clipboard\??\.writeText/.test(src), 'no direct clipboard call')
     assert.match(src, call)
     assert.match(src, /const ok = await copyTextSafely\(/)
     assert.match(src, /setCopyState\(ok \? 'copied' : 'failed'\)/)
@@ -63,7 +64,7 @@ test('no component in web/src writes to the clipboard without copyTextSafely', (
       const p = path.join(d, e.name)
       if (e.isDirectory()) walk(p)
       else if (/\.(tsx?|jsx?)$/.test(e.name) && !p.endsWith(path.join('lib', 'firstCall.ts'))) {
-        if (/clipboard\.writeText\(/.test(fs.readFileSync(p, 'utf8'))) offenders.push(path.relative(srcDir, p))
+        if (/clipboard\??\.writeText\(/.test(fs.readFileSync(p, 'utf8'))) offenders.push(path.relative(srcDir, p))
       }
     }
   }
