@@ -57,7 +57,7 @@ object ReviewAsk {
             if (CountedListens(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)).firstTime(articleId, day)) {
                 RatingKit.recordSuccess(context)
             }
-            Enjoy.recordSuccess(context)
+            Enjoy.recordSuccess(context, "listen_finished")
         }
         scope.launch {
             var failed = false
@@ -74,7 +74,7 @@ object ReviewAsk {
     fun recordSuccess() {
         appContext?.let {
             RatingKit.recordSuccess(it)
-            Enjoy.recordSuccess(it)
+            Enjoy.recordSuccess(it, "voice_cloned")
         }
     }
 

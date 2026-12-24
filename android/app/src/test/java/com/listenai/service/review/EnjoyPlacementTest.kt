@@ -40,9 +40,9 @@ class EnjoyPlacementTest {
         val watch = text.substring(text.indexOf("fun watch("), text.indexOf("scope.launch"))
         val firstTime = watch.indexOf(".firstTime(articleId, day)) {")
         val closeIf = watch.indexOf("}", watch.indexOf("RatingKit.recordSuccess(context)"))
-        assertTrue(firstTime >= 0 && watch.indexOf("Enjoy.recordSuccess(context)") > closeIf)
+        assertTrue(firstTime >= 0 && watch.indexOf("Enjoy.recordSuccess(context, \"listen_finished\")") > closeIf)
         // Other successes (voice cloned) record both.
         val other = text.substring(text.indexOf("fun recordSuccess()"))
-        assertTrue(other.indexOf("Enjoy.recordSuccess(it)") in 0 until other.indexOf("const val PLACEMENT_HOME"))
+        assertTrue(other.indexOf("Enjoy.recordSuccess(it, \"voice_cloned\")") in 0 until other.indexOf("const val PLACEMENT_HOME"))
     }
 }

@@ -24,7 +24,7 @@ import java.util.concurrent.Executors
  * adds 1 to a (day, family "pulse", trigger, event) row: no install id, no version, no text.
  *
  * Sent only from release builds of the reader flavor while the lifecycle switch is on (build default / remote
- * `lifecycle.enabled`), never before the user answered the usage-statistics choice or after they declined or turned it off, never from Test Lab robots.
+ * `lifecycle.enabled`), never before the user answered the usage-statistics choice or after they declined or turned it off. Store robots, emulators and non-Play installs are tagged ".robot" on the trigger (RatingKit RobotDevice), not dropped.
  * Fire and forget: a counter that cannot be sent (offline) is lost, so the counts are a floor.
  */
 object RatingCounters {
@@ -65,6 +65,8 @@ object RatingCounters {
 
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "rating-counters").apply { isDaemon = true } }
     @Volatile private var testLab = false
+    /** Why this install looks like a store robot or a non-Play install (RobotDevice), or null. Tagged on the trigger, never dropped. */
+    @Volatile private var robot: String? = null
     /** Blocked reasons already sent today by this process: a blocked ask repeats at every placement, the count only needs one per day. */
     private val blockedSent = java.util.Collections.synchronizedSet(HashSet<String>())
 
@@ -73,6 +75,7 @@ object RatingCounters {
         testLab = try {
             Settings.System.getString(context.contentResolver, "firebase.test.lab") == "true"
         } catch (_: Throwable) { false }
+        robot = try { com.kreativekoala.ratingkit.RobotDevice.reason(context) } catch (_: Throwable) { null }
     }
 
     fun onRating(event: RatingEvent) { forRating(event)?.let { send(it) } }
@@ -82,12 +85,12 @@ object RatingCounters {
     private fun send(counter: Pair<String, LifecycleEvent>) {
         val ok = allowed(
             debug = BuildConfig.DEBUG, voiceFlavor = BuildConfig.FLAVOR == "voice", featureOn = LifecycleReporter.featureOn,
-            consent = AnalyticsConsent.get()?.state?.value, testLab = testLab,
+            consent = AnalyticsConsent.get()?.state?.value, testLab = false,
         )
         if (!ok || Build.VERSION.SDK_INT < 26) return
         val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())
         if (counter.first.startsWith("rating_blocked_") && !blockedSent.add("$day|${counter.first}")) return
-        val payload = Payload.CounterPayload(CounterEvent(HeartbeatPayload.APP, day, FormFamily.PULSE, counter.first, counter.second))
+        val payload = Payload.CounterPayload(CounterEvent(HeartbeatPayload.APP, day, FormFamily.PULSE, com.kreativekoala.ratingkit.RobotDevice.tagTrigger(counter.first, robot), counter.second))
         try {
             io.execute {
                 try { Transports.create(BuildConfig.LIFECYCLE_BASE_URL, BuildConfig.LIFECYCLE_APP_KEY).send(payload) } catch (_: Throwable) {}
