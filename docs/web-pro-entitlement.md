@@ -21,7 +21,7 @@ Status: built, switched off. Two switches, both off by default:
 4. After every change the effective tier is recomputed from all of the user's sources and written to `subscriptions.plan_id`, the one table `getUserTier()` reads. Nothing else reads `entitlement_sources`.
 5. `/success` polls `GET /api/entitlement` (bearer token, strict 401 without one) and says the plan is active only when the backend reports an active Stripe source for the signed-in account.
 
-The legacy handlers wrote `users.subscription_tier`. No migration or schema file defines a `users` table, and `getUserTier()` never read it, so they were not a source of truth. They only run when the flag is off.
+The legacy handlers (flag off) used to write `users.subscription_tier`, a table that does not exist in the database, so every lookup failed ("Could not find the table 'public.users'"; five 500s on 2026-12-22/23 for one ScribeAI cancellation). Since 2026-12-23 they write `subscriptions` (plan, status, Stripe ids; the table `getUserTier()` reads) and look emails up in `app_users`. They never lower or replace a comped `unlimited` row, and end only the row that holds the exact subscription id. They only run when the flag is off.
 
 ## One tier per user: highest wins
 
