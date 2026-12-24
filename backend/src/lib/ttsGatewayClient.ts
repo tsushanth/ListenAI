@@ -142,3 +142,45 @@ export async function setGatewayKeyOwner(id: string, owner: string): Promise<boo
   }
   return true;
 }
+
+// Per-key request log summary from the gateway (GET /admin/requests, gateway/requestLog.js): one entry per gateway key
+// with requests, errors, counts by HTTP status and the last status, over the gateway's retained window (90 days, at
+// most 500 rows per key). Rows hold no request bodies or text. Throws when the gateway cannot answer (an older gateway
+// without the log answers 404), so the admin page shows the section as unavailable instead of as zero.
+export interface GatewayKeyRequests {
+  id: string;
+  requests: number;
+  errors: number;
+  by_status: Record<string, number>;
+  first_at: string | null;
+  last_at: string | null;
+  last_status: number | null;
+  last_route: string | null;
+  last_error: string | null;
+  p50_ms: number | null;
+  chars: number;
+}
+export interface GatewayRequestSummary {
+  retention_days: number;
+  max_rows_per_key: number;
+  recording: boolean;
+  keys: GatewayKeyRequests[];
+  unattributed: Omit<GatewayKeyRequests, 'id'> | null;
+}
+
+export async function fetchGatewayRequestSummary(fetchImpl: typeof fetch = fetch): Promise<GatewayRequestSummary> {
+  const res = await fetchImpl(`${config.TTS_GATEWAY_URL}/admin/requests`, {
+    headers: { Authorization: `Bearer ${requireAdminSecret()}` },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (res.status === 404) throw new Error('the gateway has no request log yet (older gateway)');
+  if (!res.ok) throw new Error(`gateway request log: HTTP ${res.status}`);
+  const body = (await res.json()) as Partial<GatewayRequestSummary>;
+  return {
+    retention_days: Number(body.retention_days) || 0,
+    max_rows_per_key: Number(body.max_rows_per_key) || 0,
+    recording: body.recording !== false,
+    keys: Array.isArray(body.keys) ? body.keys : [],
+    unattributed: body.unattributed ?? null,
+  };
+}
