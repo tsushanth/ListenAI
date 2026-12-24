@@ -56,6 +56,7 @@ export function makePushDashboardDeps(base: DashboardDeps = defaultDashboardDeps
     listRecentStt: async () => [],
     listEvents: async () => [],
     firstUsageDay: async () => null,
+    listGatewayRequests: undefined, // the push only reads totals: no gateway call
     listUsage: () => base.listUsage(now().toISOString().slice(0, 10)),
   };
 }

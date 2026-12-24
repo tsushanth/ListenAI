@@ -5,6 +5,7 @@ process.env.SUPABASE_URL ??= 'http://localhost:54321';
 process.env.SUPABASE_SERVICE_ROLE_KEY ??= 'test';
 process.env.SUPABASE_JWT_SECRET ??= 'test';
 process.env.NODE_ENV = 'test';
+process.env.TTS_GATEWAY_ADMIN_SECRET ??= 'admin-secret'; // read by config at import: fetchGatewayRequestSummary test
 
 const modP = import('./adminDashboard.js');
 const NOW = new Date('2026-10-08T12:00:00Z');
@@ -422,4 +423,55 @@ test('buildDashboard without listEvents has no failure-log warning', async () =>
   const d = await m.buildDashboard(evDeps(base) as any, { range: '7d', excludeEmails: base.excluded });
   assert.equal(d.attention.ok, true);
   assert.ok(!(d.attention as any).data.some((a: any) => /failure log/.test(a.text)));
+});
+
+// ---- per-key request outcomes from the gateway request log ----
+const gkey = (id: string, over: Record<string, unknown> = {}) => ({ id, requests: 3, errors: 2, by_status: { 200: 1, 401: 2 }, first_at: '2026-10-08T09:00:00Z', last_at: '2026-10-08T10:00:00Z', last_status: 401, last_route: 'POST /v1/audio/speech', last_error: 'invalid_api_key', p50_ms: 120, chars: 40, ...over });
+const gsum = (keys: any[], unattributed: any = null) => ({ retention_days: 90, max_rows_per_key: 500, recording: true, keys, unattributed });
+
+test('request outcomes: per key requests, errors by status and last status; excluded and unknown keys folded away', async () => {
+  const m = await modP; const i = await inputs();
+  const r = m.buildRequestOutcomes(i, gsum([
+    gkey('k1'), gkey('k2', { requests: 1, errors: 0, by_status: { 200: 1 }, last_status: 200, last_at: '2026-10-07T10:00:00Z', last_error: null }),
+    gkey('k4', { requests: 50 }), // excluded owner (me@)
+    gkey('calldesk-internal', { requests: 7 }), // not a ReadAloud developer key
+  ], { requests: 4, errors: 4, by_status: { 401: 4 }, last_at: '2026-10-08T11:00:00Z', last_status: 401 }));
+  assert.deepEqual(r.keys.map((k) => [k.keyId, k.email, k.revoked, k.requests, k.errors, k.lastStatus]), [
+    ['k1', 'a@example.test', false, 3, 2, 401],
+    ['k2', 'a@example.test', true, 1, 0, 200],
+  ]);
+  assert.deepEqual(r.keys[0]!.byStatus, { 200: 1, 401: 2 });
+  assert.equal(r.keys[0]!.lastError, 'invalid_api_key');
+  assert.deepEqual(r.otherKeys, { keys: 2, requests: 57 });
+  assert.equal(r.unattributed!.requests, 4);
+  assert.equal(r.retentionDays, 90);
+});
+
+test('buildDashboard: requests section from the gateway; a gateway failure fails only that section', async () => {
+  const m = await modP; const base = await inputs();
+  const mk = (over: any) => ({
+    now: () => NOW, listUsers: async () => base.users, listKeys: async () => base.keys, listUsage: async () => base.usage,
+    listFreeCredits: async () => base.credits, listBilling: async () => base.billing, listRecentStt: async () => [],
+    firstUsageDay: async () => '2026-10-07', probes: async () => [], ...over,
+  });
+  const a = await m.buildDashboard(mk({ listGatewayRequests: async () => gsum([gkey('k3')]) }) as any, { range: '7d', excludeEmails: base.excluded });
+  assert.equal(a.requests.ok, true);
+  assert.equal((a.requests as any).data.keys[0].email, 'b@example.test');
+  const b = await m.buildDashboard(mk({ listGatewayRequests: async () => { throw new Error('the gateway has no request log yet (older gateway)'); } }) as any, { range: '7d', excludeEmails: base.excluded });
+  assert.deepEqual(b.requests, { ok: false, error: 'the gateway has no request log yet (older gateway)' });
+  for (const k of ['attention', 'totals', 'funnel', 'customers', 'series']) assert.equal((b as any)[k].ok, true, k);
+  const c = await m.buildDashboard(mk({}) as any, { range: '7d', excludeEmails: base.excluded });
+  assert.equal(c.requests.ok, false);
+});
+
+test('fetchGatewayRequestSummary: admin bearer, 404 means an older gateway, shape normalised', async () => {
+  const { fetchGatewayRequestSummary } = await import('./ttsGatewayClient.js');
+  let seen: any = null;
+  const ok = (async (url: string, init: any) => { seen = { url, auth: init.headers.Authorization }; return new Response(JSON.stringify(gsum([gkey('k1')]))); }) as any;
+  const s = await fetchGatewayRequestSummary(ok);
+  assert.match(seen.url, /\/admin\/requests$/);
+  assert.match(seen.auth, /^Bearer /);
+  assert.equal(s.keys[0]!.id, 'k1');
+  await assert.rejects(fetchGatewayRequestSummary((async () => new Response('', { status: 404 })) as any), /no request log yet/);
+  await assert.rejects(fetchGatewayRequestSummary((async () => new Response('', { status: 500 })) as any), /HTTP 500/);
 });
