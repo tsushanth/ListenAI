@@ -3,6 +3,7 @@ import RaHeader from '@/components/ra/RaHeader'
 import RaFooter from '@/components/ra/RaFooter'
 import CodeTabs from '@/components/ra/CodeTabs'
 import DeveloperApiSection from '@/components/DeveloperApiSection'
+import ReferralCapture from '@/components/ra/ReferralCapture'
 import VoiceStudioLink from '@/components/ra/VoiceStudioLink'
 import VoiceCloningDocs from '@/components/ra/VoiceCloningDocs'
 import ConsentVoiceCloningDocs from '@/components/ra/ConsentVoiceCloningDocs'
@@ -34,6 +35,7 @@ export const metadata = {
 export default function DevelopersPage() {
   return (
     <div className="ra">
+      <ReferralCapture />
       <RaHeader />
       <main>
         <section className="ra-hero" style={{ paddingBottom: 32 }}>

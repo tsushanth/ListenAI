@@ -70,6 +70,9 @@ import { startMusicJobWorker, stopMusicJobWorker } from './workers/musicJobWorke
 import { checkPubSubHealth } from './lib/pubsub.js';
 import { initRolloutFromEnv } from './lib/rollout.js';
 import { reportUsageToStripe } from './lib/realtimeTtsBilling.js';
+import { devSurveyRouter, devReferralRouter, devSurveyAdminRouter } from './routes/devSurvey.js';
+import { rewardPendingReferrals } from './lib/devReferrals.js';
+import { applyPendingGrants, supabaseReferralDeps } from './lib/devSurveyStore.js';
 import { pushHeadlineMetrics, defaultPushDeps } from './lib/reporterUsage.js';
 import { countListening, listenUsage, pushListenTotals, defaultListenDeps } from './lib/listenUsage.js';
 import { pruneOldEvents } from './lib/eventLog.js';
@@ -279,6 +282,9 @@ app.use('/api/admin/voice-clones', voiceCloneAdminRouter);
 // Admin dashboard: verifies the Supabase bearer itself (404 for everyone but the allowlisted admin). Must come before adminRouter.
 app.use('/api/admin/dashboard', adminDashboardRouter);
 
+// Developer survey results (same admin bearer check as the dashboard; 404 otherwise). Must come before adminRouter.
+app.use('/api/admin/dev-survey', devSurveyAdminRouter);
+
 // Cost guard counters (x-admin-key). Must come before adminRouter.
 app.use('/api/admin/cost', costAdminRouter);
 
@@ -306,6 +312,11 @@ app.use('/api/audiobooks', requireAuthOrApiKey, audiobooksRouter);
 // TTS realtime API key management (requires a REAL Supabase JWT, not the
 // requireAuth default-user fallback — see routes/ttsApiKeys.ts).
 app.use('/api/tts-api-keys', ttsApiKeysRouter);
+
+// Developer API survey: public, the single-use token in the path is the only credential (routes/devSurvey.ts).
+app.use('/api/dev-survey', burstRateLimit, devSurveyRouter);
+// Referral claims from /developers?ref=<code> (real Supabase JWT).
+app.use('/api/dev-referrals', burstRateLimit, devReferralRouter);
 
 // Voice design — Parler-TTS text-to-voice generation (dark unless VOICE_DESIGN_URL is configured).
 // requireAuthOrApiKey: accepts a real Supabase JWT (web) or a gateway-forwarded API-key identity (MCP);
@@ -459,6 +470,18 @@ const server = app.listen(PORT, () => {
     const listening = () => { void pushListenTotals(defaultListenDeps); };
     setTimeout(listening, 90_000).unref();
     setInterval(listening, THIRTY_MINUTES_MS).unref();
+  }
+
+  // Developer survey and referral credits: reward referrals whose referred account made a successful request, then push
+  // any credit grant not yet on the gateway (both idempotent). Never in tests.
+  if (process.env.NODE_ENV !== 'test') {
+    const credits = () => {
+      void rewardPendingReferrals(supabaseReferralDeps, { log: (msg, extra) => logger.info(extra ?? {}, msg) })
+        .then(() => applyPendingGrants())
+        .catch((err) => logger.warn({ err }, 'dev credit sweep failed (non-critical)'));
+    };
+    setTimeout(credits, 3 * 60_000).unref();
+    setInterval(credits, 10 * 60_000).unref();
   }
 
   // Voice conversions whose client never polled stay 'queued' forever; mark rows older than 2h failed and send one
