@@ -41,7 +41,7 @@ test('a handler error answers 500 and logs webhook_failed', async () => {
   const { supabase } = await import('../lib/supabaseClient.js');
   const sb = supabase as any;
   const wrapped = sb.from;
-  sb.from = (t: string) => { if (t === 'users') throw new Error('boom'); return wrapped(t); };
+  sb.from = (t: string) => { if (t === 'app_users' || t === 'subscriptions') throw new Error('boom'); return wrapped(t); };
   try {
     const status = await post(kit, { id: 'evt_1', type: 'checkout.session.completed', data: { object: { id: 'cs_1', customer_details: { email: 'a@example.test' }, customer: 'cus_1', subscription: 'sub_1', metadata: { source: 'readaloud_web_pricing' } } } });
     await new Promise((r) => setImmediate(r));

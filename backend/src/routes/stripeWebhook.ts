@@ -23,8 +23,8 @@ function isRealtimeTtsEvent(metadata: Stripe.Metadata | null | undefined): boole
 const router = Router();
 
 // ReadAloud web Pro entitlement (DEPLOY-ON-MERGE, inert until WEB_PRO_ENTITLEMENT_ENABLED=true). When on, the non-realtime-tts
-// branches below hand the verified event to lib/webEntitlement.ts instead of the legacy handlers (which write a `users`
-// table that no migration defines and never touch the table getUserTier() reads). When off, behaviour is unchanged.
+// branches below hand the verified event to lib/webEntitlement.ts instead of the legacy handlers (which write `subscriptions`
+// directly, see below). When off, behaviour is unchanged.
 let entitlementStore: EntitlementStore = supabaseEntitlementStore;
 /** Test seam: swap the store the web-Pro path writes to. */
 export function __setEntitlementStoreForTests(store: EntitlementStore | null): void {
@@ -170,176 +170,127 @@ router.post('/stripe', async (req: Request, res: Response): Promise<void> => {
   }
 });
 
+// ---- Legacy path (WEB_PRO_ENTITLEMENT_ENABLED unset, what production runs) ----
+// These handlers used to read and write a `users` table that does not exist in the database (no migration defines it),
+// so every lookup failed with "Could not find the table 'public.users'": a cancellation of another app's subscription
+// answered 500 and Stripe retried it (5 failures on 2026-12-22/23, one ScribeAI subscription), and a ReadAloud checkout
+// on this path would have granted nothing. They now use the real tables: `subscriptions` (one row per user, the table
+// getUserTier() reads, holding the Stripe ids) and `app_users` (email lookup). A comped row (plan `unlimited`) is never
+// lowered or replaced here.
+interface SubRow { user_id: string; plan_id: string; status: string; stripe_customer_id: string | null; stripe_subscription_id: string | null }
+const SUB_COLUMNS = 'user_id, plan_id, status, stripe_customer_id, stripe_subscription_id';
+const COMPED_PLAN = 'unlimited';
+
+/** First subscriptions row matching one column; throws on a database error so the event is retried. */
+async function subscriptionBy(column: 'stripe_subscription_id' | 'stripe_customer_id', value: string | null | undefined): Promise<SubRow | null> {
+  if (!value) return null;
+  const { data, error } = await supabase.from('subscriptions').select(SUB_COLUMNS).eq(column, value);
+  if (error) throw new Error(`subscriptions lookup failed: ${error.message}`);
+  return ((data ?? []) as SubRow[])[0] ?? null;
+}
+
+async function updateSubscriptionRow(userId: string, patch: Record<string, unknown>): Promise<void> {
+  const { error } = await supabase.from('subscriptions').update({ ...patch, updated_at: new Date().toISOString() }).eq('user_id', userId);
+  if (error) throw new Error(`subscriptions update failed: ${error.message}`);
+}
+
+/** Stripe subscription status -> subscriptions.status (enum active, trialing, past_due, canceled, expired). */
+function rowStatus(stripeStatus: string): 'active' | 'trialing' | 'past_due' | 'canceled' {
+  return stripeStatus === 'active' || stripeStatus === 'trialing' || stripeStatus === 'past_due' ? stripeStatus : 'canceled';
+}
+
+/** The account a checkout belongs to: the id our own checkout put on it, else a unique app_users email match. */
+async function checkoutUserId(session: Stripe.Checkout.Session): Promise<string | null> {
+  const marked = session.client_reference_id || session.metadata?.user_id;
+  if (marked) return marked;
+  const email = (session.customer_email || session.customer_details?.email || '').trim().toLowerCase();
+  if (!email) return null;
+  const { data, error } = await supabase.from('app_users').select('id').eq('email', email);
+  if (error) throw new Error(`app_users lookup failed: ${error.message}`);
+  const rows = (data ?? []) as Array<{ id: string }>;
+  return rows.length === 1 ? rows[0]!.id : null;
+}
+
 // Handle checkout session completed
 async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
   const customerId = session.customer as string;
   const subscriptionId = session.subscription as string;
-  const customerEmail = session.customer_email || session.customer_details?.email;
+  logger.info({ sessionId: session.id, customerId, subscriptionId }, 'Checkout completed');
 
-  logger.info({
-    sessionId: session.id,
-    customerId,
-    subscriptionId,
-    email: customerEmail,
-  }, 'Checkout completed');
-
-  if (!customerEmail) {
-    logger.warn({ sessionId: session.id }, 'No customer email in checkout session');
+  const userId = await checkoutUserId(session);
+  if (!userId) {
+    logger.warn({ sessionId: session.id }, 'No account found for checkout');
+    signalWebhookFailure('USER_UNRESOLVED', { event: 'checkout.session.completed' });
     return;
   }
-
-  // Find user by email and update their subscription info
-  const { data: user, error: findError } = await supabase
-    .from('users')
-    .select('id')
-    .eq('email', customerEmail)
-    .single();
-
-  if (findError || !user) {
-    logger.warn({ email: customerEmail, error: findError }, 'User not found for checkout');
+  const { data, error: findError } = await supabase.from('subscriptions').select(SUB_COLUMNS).eq('user_id', userId);
+  if (findError) throw new Error(`subscriptions lookup failed: ${findError.message}`);
+  const existing = ((data ?? []) as SubRow[])[0];
+  if (existing?.plan_id === COMPED_PLAN) {
+    logger.info({ userId }, 'Checkout for a comped account: plan left as is');
     return;
   }
-
-  // Update user with Stripe customer and subscription IDs
-  const { error: updateError } = await supabase
-    .from('users')
-    .update({
-      stripe_customer_id: customerId,
-      stripe_subscription_id: subscriptionId,
-      subscription_tier: 'pro',
-      updated_at: new Date().toISOString(),
-    })
-    .eq('id', user.id);
-
-  if (updateError) {
-    logger.error({ userId: user.id, error: updateError }, 'Failed to update user subscription');
-  } else {
-    logger.info({ userId: user.id }, 'User subscription activated');
-  }
+  const { error } = await supabase.from('subscriptions').upsert(
+    { user_id: userId, plan_id: 'pro', status: 'active', stripe_customer_id: customerId, stripe_subscription_id: subscriptionId, canceled_at: null, updated_at: new Date().toISOString() },
+    { onConflict: 'user_id' },
+  );
+  if (error) throw new Error(`subscriptions upsert failed: ${error.message}`);
+  logger.info({ userId }, 'User subscription activated');
 }
 
 // Another app's subscription ended: downgrade only a row that holds exactly this subscription (never match by customer,
 // which several apps share). Anything else is another app's business.
 async function revokeHeldSubscription(type: string, subscription: Stripe.Subscription) {
-  const { data: user, error: findError } = await supabase
-    .from('users')
-    .select('id')
-    .eq('stripe_subscription_id', subscription.id)
-    .maybeSingle();
-  if (findError) throw new Error(`users lookup failed: ${findError.message}`);
-  if (!user) {
+  const row = await subscriptionBy('stripe_subscription_id', subscription.id);
+  if (!row) {
     logOtherApp(type, subscription.id);
     return;
   }
-  const { error: updateError } = await supabase
-    .from('users')
-    .update({ subscription_tier: 'free', updated_at: new Date().toISOString() })
-    .eq('id', user.id);
-  if (updateError) logger.error({ userId: user.id, error: updateError }, 'Failed to end a held subscription');
-  else logger.info({ userId: user.id, subscriptionId: subscription.id }, 'Held subscription ended (not a ReadAloud price)');
+  if (row.plan_id === COMPED_PLAN) return;
+  await updateSubscriptionRow(row.user_id, { plan_id: 'free', status: 'canceled', canceled_at: new Date().toISOString() });
+  logger.info({ userId: row.user_id, subscriptionId: subscription.id }, 'Held subscription ended (not a ReadAloud price)');
 }
 
 // Handle subscription updates
 async function handleSubscriptionUpdate(subscription: Stripe.Subscription) {
   const customerId = subscription.customer as string;
   const status = subscription.status;
+  logger.info({ subscriptionId: subscription.id, customerId, status }, 'Subscription updated');
 
-  logger.info({
-    subscriptionId: subscription.id,
-    customerId,
-    status,
-  }, 'Subscription updated');
-
-  // Find user by Stripe customer ID
-  const { data: user, error: findError } = await supabase
-    .from('users')
-    .select('id')
-    .eq('stripe_customer_id', customerId)
-    .single();
-
-  if (findError || !user) {
-    logger.warn({ customerId, error: findError }, 'User not found for subscription update');
+  const row = (await subscriptionBy('stripe_subscription_id', subscription.id)) ?? (await subscriptionBy('stripe_customer_id', customerId));
+  if (!row) {
+    logger.warn({ customerId, subscriptionId: subscription.id }, 'No subscription row for subscription update');
     return;
   }
-
-  // Determine tier based on subscription status
+  if (row.plan_id === COMPED_PLAN) return;
   const tier = ['active', 'trialing'].includes(status) ? 'pro' : 'free';
-
-  const { error: updateError } = await supabase
-    .from('users')
-    .update({
-      stripe_subscription_id: subscription.id,
-      subscription_tier: tier,
-      updated_at: new Date().toISOString(),
-    })
-    .eq('id', user.id);
-
-  if (updateError) {
-    logger.error({ userId: user.id, error: updateError }, 'Failed to update subscription status');
-  }
+  await updateSubscriptionRow(row.user_id, { stripe_subscription_id: subscription.id, plan_id: tier, status: rowStatus(status) });
 }
 
-// Handle subscription cancellation
+// Handle subscription cancellation (a ReadAloud price): ends only the row holding this exact subscription.
 async function handleSubscriptionCancelled(subscription: Stripe.Subscription) {
-  const customerId = subscription.customer as string;
-
-  logger.info({
-    subscriptionId: subscription.id,
-    customerId,
-  }, 'Subscription cancelled');
-
-  // Find user by Stripe customer ID
-  const { data: user, error: findError } = await supabase
-    .from('users')
-    .select('id')
-    .eq('stripe_customer_id', customerId)
-    .single();
-
-  if (findError || !user) {
-    logger.warn({ customerId, error: findError }, 'User not found for subscription cancellation');
+  logger.info({ subscriptionId: subscription.id, customerId: subscription.customer }, 'Subscription cancelled');
+  const row = await subscriptionBy('stripe_subscription_id', subscription.id);
+  if (!row) {
+    logger.warn({ subscriptionId: subscription.id }, 'No subscription row for subscription cancellation');
     return;
   }
-
-  // Downgrade to free tier
-  const { error: updateError } = await supabase
-    .from('users')
-    .update({
-      subscription_tier: 'free',
-      updated_at: new Date().toISOString(),
-    })
-    .eq('id', user.id);
-
-  if (updateError) {
-    logger.error({ userId: user.id, error: updateError }, 'Failed to downgrade subscription');
-  } else {
-    logger.info({ userId: user.id }, 'User downgraded to free tier');
-  }
+  if (row.plan_id === COMPED_PLAN) return;
+  await updateSubscriptionRow(row.user_id, { plan_id: 'free', status: 'canceled', canceled_at: new Date().toISOString() });
+  logger.info({ userId: row.user_id }, 'User downgraded to free tier');
 }
 
 // Handle failed payments
 async function handlePaymentFailed(invoice: Stripe.Invoice) {
   const customerId = invoice.customer as string;
-
-  logger.warn({
-    invoiceId: invoice.id,
-    customerId,
-    attemptCount: invoice.attempt_count,
-  }, 'Payment failed');
-
-  // Find user by Stripe customer ID
-  const { data: user, error: findError } = await supabase
-    .from('users')
-    .select('id, email')
-    .eq('stripe_customer_id', customerId)
-    .single();
-
-  if (findError || !user) {
-    logger.warn({ customerId, error: findError }, 'User not found for payment failure');
+  logger.warn({ invoiceId: invoice.id, customerId, attemptCount: invoice.attempt_count }, 'Payment failed');
+  const row = await subscriptionBy('stripe_customer_id', customerId);
+  if (!row) {
+    logger.warn({ customerId }, 'No subscription row for payment failure');
     return;
   }
-
   // TODO: Send payment failure notification email
-  logger.info({ userId: user.id, email: user.email }, 'Should notify user about payment failure');
+  logger.info({ userId: row.user_id }, 'Should notify user about payment failure');
 }
 
 export { router as stripeWebhookRouter };
