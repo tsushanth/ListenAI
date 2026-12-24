@@ -26,6 +26,7 @@ export default function PrivacyPage() {
               <li>Content you import or listen to (articles, PDFs, pasted text, web links, emails you choose to open), which is processed as described in Section 3</li>
               <li>Voice recordings for voice cloning (if you use this feature)</li>
               <li>Usage data and preferences</li>
+              <li>If you hold a ReadAloud API key and answer the survey we email you, your answers, stored with your account ID (not your email address) together with the IP address the form was sent from; for referral links we compare that and the IP addresses you signed in from only to check that a referral is not to yourself</li>
               <li>In the Android app: crash and error reports, which are sent automatically, and usage statistics, which are sent only if you allow them (Section 9)</li>
             </ul>
           </section>
