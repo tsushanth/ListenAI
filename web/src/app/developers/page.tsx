@@ -30,6 +30,7 @@ const integrationLink = (slug: string, label: string) => {
 export const metadata = {
   title: 'Voice API - ReadAloud AI',
   description: 'Text-to-speech API with an OpenAI-compatible endpoint, WebSocket streaming, and Pipecat and LiveKit plugins. Get a key and start in minutes.',
+  alternates: { canonical: 'https://readaloudai.org/developers' },
 }
 
 export default function DevelopersPage() {

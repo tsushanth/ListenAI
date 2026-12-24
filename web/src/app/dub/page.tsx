@@ -4,7 +4,7 @@ import Dubber from '@/components/ra/Dubber'
 export const metadata = {
   title: 'Dub audio - ReadAloud AI',
   description: 'Translate spoken audio into another language and get a dubbed audio file back.',
-  robots: { index: false },
+  alternates: { canonical: 'https://readaloudai.org/dub' },
 }
 
 export default function DubPage() {

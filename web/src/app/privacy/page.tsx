@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { APP_PRIVACY_TEXT, posthogEnabled } from '@/lib/analytics/appPosthog'
 
+export const metadata = { alternates: { canonical: 'https://readaloudai.org/privacy' } }
+
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-dark py-24">

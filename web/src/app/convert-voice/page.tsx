@@ -5,7 +5,7 @@ import VoiceConverter from '@/components/ra/VoiceConverter'
 export const metadata = {
   title: 'Convert voice - ReadAloud AI',
   description: 'Convert speech from one voice to another with speech-to-speech AI.',
-  robots: { index: false },
+  alternates: { canonical: 'https://readaloudai.org/convert-voice' },
 }
 
 export default function ConvertVoicePage() {
