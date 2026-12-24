@@ -14,7 +14,7 @@ export default function PrivacyPage() {
         <h1 className="text-4xl font-bold text-white mb-8">Privacy Policy</h1>
 
         <div className="prose prose-invert max-w-none">
-          <p className="text-gray-400 mb-6">Last updated: December 23, 2026</p>
+          <p className="text-gray-400 mb-6">Last updated: December 24, 2026</p>
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-white mb-4">1. Information We Collect</h2>
@@ -167,7 +167,7 @@ export default function PrivacyPage() {
               <li><strong>Voice clones and reference recordings:</strong> Stored until you delete them via the app</li>
               <li><strong>Consent records (confirmation and, when collected, consent recording, transcript, score):</strong> Kept while the voice exists and for 12 months after it is deleted</li>
               <li><strong>Fingerprints of generated audio:</strong> Kept for 90 days</li>
-              <li><strong>Developer API request log:</strong> For each request made with an API key we record the time, which key, the endpoint, the voice and engine names, the HTTP status and error type, the response time and the number of characters, never the text itself. We use it to help when requests fail and to run the service, and keep it for 90 days (at most the latest 500 requests per key).</li>
+              <li><strong>Developer API request log:</strong> For each request made with an API key we record the time, which key, the endpoint, the voice and engine names, the HTTP status and error type, the response time and the number of characters, never the text itself. We use it to help when requests fail and to run the service, and keep it for 90 days (at most the latest 500 requests per key). We also keep daily totals per key (number of requests by status, error type, endpoint and engine, and response times), with no text, voice names or IP addresses.</li>
               <li><strong>AI summaries:</strong> Not stored on our servers after delivery to your device</li>
               <li><strong>Account data:</strong> Kept while your account exists. If you ask us to delete your account, we delete it by hand as described in Section 10, subject to the exceptions listed there.</li>
             </ul>
