@@ -17,7 +17,7 @@ const answers = { q1: 'voice_app', q2: ['got_busy'], q3: ['rest_curl'], q4: 'ele
 
 function memStore(inv: Partial<InviteRow> = {}) {
   const invite: InviteRow = { id: 'inv1', campaign: 'c', user_id: 'u1', template: 'A', survey: 'A', grant_units: 50000, expires_at: '2099-01-01T00:00:00Z', used_at: null, sent_at: null, ...inv };
-  const state = { granted: 0, submits: 0, positive: false as boolean, ip: null as string | null, response: null as null | { credited_units: number; recommend: string } };
+  const state = { granted: 0, submits: 0, positive: false as boolean, ip: null as string | null, response: null as null | { credited_units: number; recommend: string }, rewarded: 0 as number | Error };
   const store: SurveyStore = {
     async inviteByHash(h) { return h === hashSurveyToken(TOKEN) ? invite : null; },
     async submit(_h, a: SurveyAnswers, positive, ip): Promise<SubmitResult> {
@@ -32,6 +32,7 @@ function memStore(inv: Partial<InviteRow> = {}) {
     async latestKeyPreview() { return 'rtts_ab12cd…'; },
     async previousResponse() { return state.response; },
     async referralCode() { return state.positive ? 'abcdef1234' : null; },
+    async rewardedReferralCount() { if (state.rewarded instanceof Error) throw state.rewarded; return state.rewarded; },
   };
   return { store, state, invite };
 }
@@ -60,6 +61,7 @@ test('open survey, positive submit grants once and shows the referral link; a se
     assert.equal(r1.credited_units, 50000);
     assert.equal(r1.message, 'Done: 50,000 characters added to your key rtts_ab1…');
     assert.equal(r1.referral_link, 'https://readaloudai.org/developers?ref=abcdef1234');
+    assert.equal(r1.referral_rewards_open, true, 'under the campaign cap the page may promise referral credits');
     assert.deepEqual(applied, [['survey:inv1']]);
     assert.equal(m.state.ip, '5.5.5.5');
     const r2 = await (await post()).json();
@@ -69,6 +71,23 @@ test('open survey, positive submit grants once and shows the referral link; a se
     const revisit = await (await fetch(`${s.base}/${TOKEN}`)).json();
     assert.equal(revisit.state, 'done');
     assert.equal(revisit.referral_link, 'https://readaloudai.org/developers?ref=abcdef1234');
+  } finally { s.close(); }
+});
+
+test('campaign cap reached (or count unreadable): the link is still shown, without promising credits', async () => {
+  const { createDevSurveyRouter } = await routes();
+  const m = memStore();
+  m.state.rewarded = 20;
+  const s = await serve(createDevSurveyRouter({ store: m.store, applyGrants: async () => 1, ip: () => null }), '/api/dev-survey');
+  try {
+    const r = await (await fetch(`${s.base}/${TOKEN}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(answers) })).json();
+    assert.equal(r.referral_link, 'https://readaloudai.org/developers?ref=abcdef1234');
+    assert.equal(r.referral_rewards_open, false);
+    assert.equal(r.credited_units, 50000, 'the survey credit itself is not affected');
+    m.state.rewarded = 19;
+    assert.equal((await (await fetch(`${s.base}/${TOKEN}`)).json()).referral_rewards_open, true, '19 rewarded: one still open');
+    m.state.rewarded = new Error('db down');
+    assert.equal((await (await fetch(`${s.base}/${TOKEN}`)).json()).referral_rewards_open, false, 'unknown count: promise nothing');
   } finally { s.close(); }
 });
 
@@ -152,6 +171,7 @@ test('admin results: 404 unless admin; counts per answer', async () => {
     assert.equal(r.credits.survey_units, 50000);
     assert.equal(r.credits.not_on_gateway, 1);
     assert.equal(r.referrals.counts.blocked, 1);
+    assert.deepEqual(r.referrals.campaign, { rewarded: 0, cap: 20, remaining: 20, chars_granted: 0, chars_cap: 2000000, rewards_open: true, alert_at: [15, 20] });
     assert.equal(r.referrals.rows[0].referrer, 'u***@gmail.com');
     assert.equal(r.surveys[1].responses, 0);
   } finally { s.close(); }
@@ -180,6 +200,7 @@ test('ops endpoints: 404 without the ops key or for an unknown action; errors ke
     mint: async () => { throw new OpsError('already sent: invite x', 409); },
     'mark-sent': async () => ({ ok: true }),
     'cleanup-user': async () => ({}),
+    'referral-status': async () => ({ rewarded: 0 }),
   };
   const s = await serve(createDevSurveyAdminRouter({ isAdmin: async () => false, opsKey: () => 'k'.repeat(32), ops }), '/api/admin/dev-survey');
   const post = (path: string, key?: string) => fetch(`${s.base}/ops/${path}`, { method: 'POST', headers: { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) }, body: '{}' });

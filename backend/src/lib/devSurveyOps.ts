@@ -5,6 +5,7 @@ import { supabase } from './supabaseClient.js';
 import { config } from './config.js';
 import { hashSurveyToken, newSurveyToken, surveyLink, SURVEY_GRANT_UNITS, type InviteTemplate } from './devSurvey.js';
 import { planRecipients, type KeyHolder } from './devSurveyRecipients.js';
+import { referralCampaignStatus } from './devSurveyResults.js';
 
 const PT_BR_EVALUATOR = 'f6e6dbe2-44cc-4a16-aeec-6f3917dd8004'; // 12-01 200,000-character allowance
 const OWN_EMAILS = ['t.sushanth@gmail.com', 'puzzleverseai@gmail.com'];
@@ -118,3 +119,10 @@ export async function cleanupUserOps(a: { campaign?: unknown; user_id?: unknown 
   return report;
 }
 
+
+/** Campaign-wide referral counter, polled by the Mac mini to email the owner at 15 and 20 rewarded referrals. */
+export async function referralStatusOps() {
+  const { count, error } = await supabase.from('dev_referrals').select('id', { count: 'exact', head: true }).eq('status', 'rewarded');
+  if (error) throw new Error(error.message);
+  return referralCampaignStatus(count ?? 0);
+}

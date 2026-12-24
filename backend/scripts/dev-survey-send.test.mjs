@@ -1,7 +1,7 @@
 // node --test scripts/dev-survey-send.test.mjs : the approved wording renders exactly, ASCII only, with footer.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { render, maskEmail, FOOTER } from './dev-survey-send.mjs';
+import { render, maskEmail, FOOTER, alertsDue, alertText } from './dev-survey-send.mjs';
 
 const L = 'https://readaloudai.org/developers/survey?t=abc';
 
@@ -26,4 +26,20 @@ test('template B and C', () => {
 test('maskEmail', () => {
   assert.equal(maskEmail('person@gmail.com'), 'p***@gmail.com');
   assert.equal(maskEmail(null), '(none)');
+});
+
+test('referral alerts: once at 15 and once at 20', () => {
+  const st = (rewarded) => ({ rewarded, cap: 20, remaining: Math.max(0, 20 - rewarded), chars_granted: rewarded * 100000, chars_cap: 2000000, rewards_open: rewarded < 20, alert_at: [15, 20] });
+  assert.deepEqual(alertsDue(st(14), []), []);
+  assert.deepEqual(alertsDue(st(15), []), [15]);
+  assert.deepEqual(alertsDue(st(15), [15]), []);
+  assert.deepEqual(alertsDue(st(20), [15]), [20]);
+  assert.deepEqual(alertsDue(st(20), []), [15, 20], 'a jump past both sends both');
+  assert.deepEqual(alertsDue(st(20), [15, 20]), []);
+  const a = alertText(st(15), 15);
+  assert.equal(a.subject, 'ReadAloud referrals: 15 of 20 rewarded');
+  assert.match(a.text, /1,500,000 of 2,000,000 characters/);
+  assert.match(a.text, /5 left/);
+  assert.match(alertText(st(20), 20).text, /cap is reached/);
+  assert.doesNotMatch(a.text + alertText(st(20), 20).text, /[^\x09\x0A\x20-\x7E]/, 'ASCII only for the sender');
 });

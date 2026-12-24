@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  loadSurvey, submitSurvey, missingQuestions, toggle, parseRefParam, encodeStoredRef, decodeStoredRef, claimReferral, REFERRAL_TEXT,
+  loadSurvey, submitSurvey, missingQuestions, toggle, parseRefParam, encodeStoredRef, decodeStoredRef, claimReferral, REFERRAL_TEXT, referralText,
   type SurveyQuestion,
 } from '../src/lib/devSurvey.ts'
 
@@ -65,4 +65,12 @@ test('the referral wording is the approved text, and the form copies with the sa
   const form = readFileSync(new URL('../src/components/ra/DevSurveyForm.tsx', import.meta.url), 'utf8')
   assert.match(form, /copyTextSafely\(link/)
   assert.doesNotMatch(form, /clipboard\.writeText/)
+})
+
+test('campaign cap: the reward line shows only while the backend says rewards are open', () => {
+  assert.equal(referralText(true), REFERRAL_TEXT)
+  assert.equal(referralText(false), 'Know someone who needs text-to-speech? Share your link.')
+  assert.equal(referralText(undefined), 'Know someone who needs text-to-speech? Share your link.', 'an older or failed response promises nothing')
+  const form = readFileSync(new URL('../src/components/ra/DevSurveyForm.tsx', import.meta.url), 'utf8')
+  assert.match(form, /referralText\(state\.referral_rewards_open\)/)
 })

@@ -100,6 +100,10 @@ export const referralLink = (code: string): string => `https://readaloudai.org/d
 export const SURVEY_GRANT_UNITS = 50_000;
 export const REFERRAL_GRANT_UNITS = 50_000;
 export const REFERRAL_CAP = 10;
+/** At most this many rewarded referrals in the whole campaign (20 x 2 sides x 50,000 = 2,000,000 characters). */
+export const REFERRAL_CAMPAIGN_CAP = 20;
+/** The owner gets an email when the rewarded total reaches each of these (sent by the Mac mini poller). */
+export const REFERRAL_ALERT_AT = [15, 20] as const;
 
 /** "rtts_ab12c..." -> "rtts_ab1" (8 characters at most, never more of the key than the dashboard preview shows). */
 export function keyPrefix(preview: string | null | undefined): string | null {

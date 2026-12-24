@@ -8,12 +8,15 @@ export interface SurveyQuestion { id: 'q1' | 'q2' | 'q3' | 'q4' | 'recommend'; t
 
 export type SurveyState =
   | { state: 'open'; survey: 'A' | 'B'; grant_units: number; questions: SurveyQuestion[] }
-  | { state: 'done'; already: boolean; credited_units: number; key_prefix: string | null; message: string; referral_link: string | null }
+  | { state: 'done'; already: boolean; credited_units: number; key_prefix: string | null; message: string; referral_link: string | null; referral_rewards_open?: boolean }
   | { state: 'not_found' | 'expired' | 'error'; error: string }
 
 export const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/
-export const REFERRAL_TEXT =
-  'Know someone who needs text-to-speech? Share your link. When they make a key and send their first successful request, you both get 50,000 more characters.'
+export const REFERRAL_TEXT_BASE = 'Know someone who needs text-to-speech? Share your link.'
+export const REFERRAL_REWARD_LINE = 'When they make a key and send their first successful request, you both get 50,000 more characters.'
+export const REFERRAL_TEXT = `${REFERRAL_TEXT_BASE} ${REFERRAL_REWARD_LINE}`
+/** The reward line only while the campaign cap (20 rewarded referrals) is not reached; the backend decides. */
+export const referralText = (rewardsOpen: boolean | undefined): string => (rewardsOpen === true ? REFERRAL_TEXT : REFERRAL_TEXT_BASE)
 export const QUICKSTART_HREF = '/developers#openai-compatible'
 export const RUN_IT_NOW_HREF = '/developers#get-started'
 

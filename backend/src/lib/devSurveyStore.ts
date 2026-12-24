@@ -24,6 +24,8 @@ export interface SurveyStore {
   latestKeyPreview(userId: string): Promise<string | null>;
   previousResponse(inviteId: string): Promise<{ credited_units: number; recommend: string } | null>;
   referralCode(userId: string): Promise<string | null>;
+  /** Rewarded referrals in the whole campaign (for the campaign cap). */
+  rewardedReferralCount(): Promise<number>;
 }
 
 export const supabaseSurveyStore: SurveyStore = {
@@ -56,6 +58,11 @@ export const supabaseSurveyStore: SurveyStore = {
     const { data, error } = await supabase.from('dev_referral_codes').select('code').eq('user_id', userId).maybeSingle();
     if (error) throw new Error(error.message);
     return (data?.code as string | undefined) ?? null;
+  },
+  async rewardedReferralCount() {
+    const { count, error } = await supabase.from('dev_referrals').select('id', { count: 'exact', head: true }).eq('status', 'rewarded');
+    if (error) throw new Error(error.message);
+    return count ?? 0;
   },
 };
 
@@ -172,8 +179,8 @@ export const supabaseReferralDeps: ReferralDeps = {
     if (error) throw new Error(error.message);
     return (data ?? []) as ReferralRow[];
   },
-  async reward(referralId, units, cap) {
-    const { data, error } = await supabase.rpc('dev_referral_reward', { p_referral: referralId, p_units: units, p_cap: cap, p_base: FREE_CREDIT_UNITS });
+  async reward(referralId, units, cap, campaignCap) {
+    const { data, error } = await supabase.rpc('dev_referral_reward', { p_referral: referralId, p_units: units, p_cap: cap, p_campaign_cap: campaignCap, p_base: FREE_CREDIT_UNITS });
     if (error) throw new Error(error.message);
     return String(data);
   },

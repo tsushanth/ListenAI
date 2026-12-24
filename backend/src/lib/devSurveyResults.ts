@@ -1,6 +1,6 @@
 // Admin view of the developer survey: counts per answer (per survey), invites, credits granted, referrals.
 import { supabase } from './supabaseClient.js';
-import { surveyQuestions, type SurveyKind } from './devSurvey.js';
+import { REFERRAL_ALERT_AT, REFERRAL_CAMPAIGN_CAP, REFERRAL_GRANT_UNITS, surveyQuestions, type SurveyKind } from './devSurvey.js';
 
 export interface ResponseRow { survey: SurveyKind; campaign: string; q1: string; q2: string[]; q3: string[]; q4: string; recommend: string; comment: string | null; credited_units: number; created_at: string; user_id: string }
 export interface InviteSummaryRow { template: string; survey: string; sent_at: string | null; used_at: string | null; campaign: string }
@@ -20,6 +20,19 @@ export const maskEmail = (e: string | null | undefined): string => {
   const at = s.lastIndexOf('@');
   return at < 1 ? '(no email)' : `${s[0]}***${s.slice(at)}`;
 };
+
+/** Campaign-wide referral counter (admin tab and the Mac mini alert poller). */
+export function referralCampaignStatus(rewarded: number) {
+  return {
+    rewarded,
+    cap: REFERRAL_CAMPAIGN_CAP,
+    remaining: Math.max(0, REFERRAL_CAMPAIGN_CAP - rewarded),
+    chars_granted: rewarded * 2 * REFERRAL_GRANT_UNITS,
+    chars_cap: REFERRAL_CAMPAIGN_CAP * 2 * REFERRAL_GRANT_UNITS,
+    rewards_open: rewarded < REFERRAL_CAMPAIGN_CAP,
+    alert_at: [...REFERRAL_ALERT_AT],
+  };
+}
 
 export async function buildSurveyResults(deps: ResultsDeps) {
   const [responses, invites, grants, referrals] = await Promise.all([deps.responses(), deps.invites(), deps.grants(), deps.referrals()]);
@@ -58,6 +71,7 @@ export async function buildSurveyResults(deps: ResultsDeps) {
       gateway_errors: grants.filter((g) => g.gateway_error).map((g) => g.gateway_error),
     },
     referrals: {
+      campaign: referralCampaignStatus(referrals.filter((r) => r.status === 'rewarded').length),
       counts: ['pending', 'blocked', 'rewarded', 'capped'].reduce((a, s) => ({ ...a, [s]: referrals.filter((r) => r.status === s).length }), {} as Record<string, number>),
       rows: referrals.map((r) => ({
         id: r.id.slice(0, 8), referrer: emails.get(r.referrer_user_id), referred: emails.get(r.referred_user_id),

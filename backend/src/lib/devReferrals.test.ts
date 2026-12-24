@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { selfReferralBlock, normalizeEmail, claimReferral, rewardPendingReferrals, type ReferralDeps, type ReferralRow } from './devReferrals.js';
-import { REFERRAL_CAP } from './devSurvey.js';
+import { REFERRAL_CAMPAIGN_CAP, REFERRAL_CAP, REFERRAL_GRANT_UNITS } from './devSurvey.js';
 
 const base = { referrerId: 'r', referredId: 'n', referrerEmail: 'alice@gmail.com', referredEmail: 'bob@gmail.com', referrerIps: ['1.1.1.1'], referredIps: ['2.2.2.2'] };
 
@@ -27,7 +27,7 @@ test('self-referral rules', () => {
 function fakeDeps(over: Partial<ReferralDeps> = {}) {
   const inserted: Array<Record<string, unknown>> = [];
   const rewarded: string[] = [];
-  const state = { rewardedCount: 0 };
+  const state = { rewardedCount: 0, byReferrer: new Map<string, number>(), referrerOf: new Map<string, string>() };
   const deps: ReferralDeps = {
     codeOwner: async (c) => (c === 'abcdef1234' ? 'r' : null),
     existingReferral: async () => null,
@@ -36,7 +36,13 @@ function fakeDeps(over: Partial<ReferralDeps> = {}) {
     hasSuccessfulUse: async () => false,
     insertReferral: async (row) => { inserted.push(row); return 'ok'; },
     pendingReferrals: async () => [],
-    reward: async (id, _u, cap) => { if (state.rewardedCount >= cap) return 'capped'; state.rewardedCount++; rewarded.push(id); return 'rewarded'; },
+    // Mirrors dev_referral_reward (migration 045): campaign cap first, then the per-referrer cap.
+    reward: async (id, _u, cap, campaignCap) => {
+      const who = state.referrerOf.get(id) ?? 'r';
+      if (state.rewardedCount >= campaignCap) return 'capped';
+      if ((state.byReferrer.get(who) ?? 0) >= cap) return 'capped';
+      state.rewardedCount++; state.byReferrer.set(who, (state.byReferrer.get(who) ?? 0) + 1); rewarded.push(id); return 'rewarded';
+    },
     ...over,
   };
   return { deps, inserted, rewarded, state };
@@ -95,4 +101,22 @@ test('reward: a failure on one referral does not stop the sweep', async () => {
   ];
   const f = fakeDeps({ pendingReferrals: async () => rows, hasSuccessfulUse: async (u) => { if (u === 'x') throw new Error('db'); return true; } });
   assert.deepEqual(await rewardPendingReferrals(f.deps), ['b']);
+});
+
+test('reward: at most REFERRAL_CAMPAIGN_CAP (20) rewarded in the whole campaign, per-referrer cap still 10', async () => {
+  // 4 referrers with 8 successful referrals each = 32 candidates; only 20 may be rewarded.
+  const rows: ReferralRow[] = [];
+  for (const who of ['r1', 'r2', 'r3', 'r4']) for (let i = 0; i < 8; i++) rows.push({ id: `${who}-${i}`, referrer_user_id: who, referred_user_id: `${who}n${i}`, status: 'pending', created_at: '2027-01-05T10:00:00Z' });
+  const f = fakeDeps({ pendingReferrals: async () => rows, hasSuccessfulUse: async () => true });
+  for (const r of rows) f.state.referrerOf.set(r.id, r.referrer_user_id);
+  const done = await rewardPendingReferrals(f.deps);
+  assert.equal(REFERRAL_CAMPAIGN_CAP, 20);
+  assert.equal(done.length, 20);
+  assert.equal(f.state.rewardedCount * 2 * REFERRAL_GRANT_UNITS, 2_000_000, 'worst case 2,000,000 characters, both sides');
+  // A second sweep (new pending rows after the cap) rewards nothing more.
+  const late: ReferralRow[] = [{ id: 'late', referrer_user_id: 'r5', referred_user_id: 'z', status: 'pending', created_at: '2027-01-06T10:00:00Z' }];
+  assert.deepEqual(await rewardPendingReferrals({ ...f.deps, pendingReferrals: async () => late }), []);
+  // Per-referrer cap still applies under the campaign cap: one referrer with 12 gets 10.
+  const one = fakeDeps({ pendingReferrals: async () => Array.from({ length: 12 }, (_, i) => ({ id: `o${i}`, referrer_user_id: 'r', referred_user_id: `x${i}`, status: 'pending', created_at: '2027-01-05T10:00:00Z' })), hasSuccessfulUse: async () => true });
+  assert.equal((await rewardPendingReferrals(one.deps)).length, REFERRAL_CAP);
 });
