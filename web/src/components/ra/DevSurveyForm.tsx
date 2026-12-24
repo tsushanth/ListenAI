@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { copyTextSafely } from '@/lib/firstCall'
 import {
-  loadSurvey, submitSurvey, missingQuestions, toggle, REFERRAL_TEXT, QUICKSTART_HREF, RUN_IT_NOW_HREF,
+  loadSurvey, submitSurvey, missingQuestions, toggle, referralText, QUICKSTART_HREF, RUN_IT_NOW_HREF,
   type SurveyState, type SurveyQuestion,
 } from '@/lib/devSurvey'
 
@@ -50,7 +50,7 @@ export default function DevSurveyForm() {
         </div>
         {link ? (
           <div data-testid="referral" style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--line)' }}>
-            <p style={{ marginBottom: 12 }}>{REFERRAL_TEXT}</p>
+            <p style={{ marginBottom: 12 }} data-testid="referral-text">{referralText(state.referral_rewards_open)}</p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
               <input
                 readOnly

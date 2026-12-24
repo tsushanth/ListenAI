@@ -11,6 +11,9 @@
 //       to mint a link for an invite that is already marked sent. Outside the window it sends nothing and reports why.
 //   node dev-survey-send.mjs --test-user <uuid> --test-template A|B|C [--test-campaign <id>]
 //       End-to-end test of the same path for ONE of our own test accounts (excluded from the real list).
+//   node dev-survey-send.mjs --referral-alert
+//       Reads the campaign-wide referral counter (cap 20 rewarded) and emails OWNER_EMAIL once when the total
+//       reaches each alert level (15, then 20). One marker file per level, so each email goes out once.
 //
 // Environment (the Mac mini keeps these in ~/.ra-dev-survey/env, mode 600):
 //   DEV_SURVEY_OPS_KEY   backend ops key (listenai-backend secret of the same name)
@@ -203,6 +206,39 @@ async function send(o) {
   return sum.failed ? 1 : 0;
 }
 
+export function alertsDue(status, sentLevels) {
+  return (status.alert_at || []).filter((lvl) => status.rewarded >= lvl && !sentLevels.includes(lvl));
+}
+
+export function alertText(status, lvl) {
+  const capped = status.rewarded >= status.cap;
+  return {
+    subject: `ReadAloud referrals: ${status.rewarded} of ${status.cap} rewarded`,
+    text: `ReadAloud referral rewards reached ${lvl}: ${status.rewarded} of ${status.cap} rewarded (${status.chars_granted.toLocaleString('en-US')} of ${status.chars_cap.toLocaleString('en-US')} characters, both sides). `
+      + (capped ? 'The cap is reached: referral links still record sign-ups, but no more credits are given and the survey page no longer promises them.'
+                : `${status.remaining} left before the cap; after that no more credits are given.`)
+      + '\n\nCounter: readaloudai.org/admin, API tab, Referrals.',
+  };
+}
+
+async function referralAlert() {
+  const status = await ops('referral-status', {});
+  const dir = path.join(STATE, 'referral-alerts', CAMPAIGN);
+  const sent = fs.existsSync(dir) ? fs.readdirSync(dir).map(Number).filter(Number.isFinite) : [];
+  const due = alertsDue(status, sent);
+  process.stdout.write(`${now()} referrals rewarded ${status.rewarded}/${status.cap}; due ${JSON.stringify(due)}\n`);
+  for (const lvl of due) {
+    const to = process.env.OWNER_EMAIL;
+    if (!to) throw new Error('OWNER_EMAIL is not set');
+    const s = await sendMail(to, { ...alertText(status, lvl), html: undefined });
+    if (!s.ok) { process.stdout.write(`alert ${lvl} NOT SENT: ${s.status} ${s.error || ''}\n`); return 1; }
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, String(lvl)), JSON.stringify({ at: now(), rewarded: status.rewarded, resend_id: s.id }));
+    process.stdout.write(`alert ${lvl} sent to ${maskEmail(to)} (${s.id})\n`);
+  }
+  return 0;
+}
+
 async function testOne(o) {
   const userId = o['test-user'];
   const template = o['test-template'] || 'A';
@@ -220,6 +256,6 @@ async function testOne(o) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
 if (isMain) {
   const o = args(process.argv);
-  const run = o['dry-run'] ? dryRun(o).then(() => 0) : o.send ? send(o) : o['test-user'] ? testOne(o) : Promise.reject(new Error('use --dry-run, --send or --test-user'));
+  const run = o['dry-run'] ? dryRun(o).then(() => 0) : o.send ? send(o) : o['test-user'] ? testOne(o) : o['referral-alert'] ? referralAlert() : Promise.reject(new Error('use --dry-run, --send, --test-user or --referral-alert'));
   run.then((code) => process.exit(code ?? 0), (e) => { process.stderr.write(`ERROR ${e.message}\n`); process.exit(2); });
 }

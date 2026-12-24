@@ -13,7 +13,7 @@ interface Results {
   surveys: Array<{ survey: 'A' | 'B'; responses: number; questions: Q[]; comments: Array<{ at: string; text: string }> }>
   invites: Record<string, { invites: number; sent: number; answered: number }>
   credits: { survey_units: number; referral_units: number; not_on_gateway: number; gateway_errors: string[] }
-  referrals: { counts: Record<string, number>; rows: Array<{ id: string; referrer?: string; referred?: string; status: string; block_reason: string | null; created_at: string; rewarded_at: string | null }> }
+  referrals: { campaign?: { rewarded: number; cap: number; remaining: number; chars_granted: number; chars_cap: number; rewards_open: boolean; alert_at: number[] }; counts: Record<string, number>; rows: Array<{ id: string; referrer?: string; referred?: string; status: string; block_reason: string | null; created_at: string; rewarded_at: string | null }> }
 }
 
 const n = (x: number) => x.toLocaleString('en-US')
@@ -69,6 +69,13 @@ export default function AdminDevSurvey({ token }: { token: string }) {
         ))}
       </div>
       <h2 style={h2}>Referrals</h2>
+      {d.referrals.campaign ? (
+        <p data-testid="referral-campaign" style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 600 }}>
+          Rewarded {d.referrals.campaign.rewarded} of {d.referrals.campaign.cap} (campaign cap) · {n(d.referrals.campaign.chars_granted)} of {n(d.referrals.campaign.chars_cap)} characters
+          {d.referrals.campaign.rewards_open ? ` · ${d.referrals.campaign.remaining} left` : ' · cap reached: links still record sign-ups, no more credits'}
+          {` · email to the owner at ${d.referrals.campaign.alert_at.join(' and ')}`}
+        </p>
+      ) : null}
       <p style={{ margin: '0 0 8px', fontSize: 13 }}>
         {['pending', 'rewarded', 'blocked', 'capped'].map((k) => `${k} ${d.referrals.counts[k] ?? 0}`).join(' · ')}
       </p>

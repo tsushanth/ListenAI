@@ -11,7 +11,7 @@ import { clientIp } from '../lib/cost/clientIp.js';
 import { isAdminBearer } from '../lib/adminBearer.js';
 import { requireRealAuth } from './ttsApiKeys.js';
 import {
-  TOKEN_RE, creditedMessage, hashSurveyToken, isPositive, keyPrefix, referralLink, surveyQuestions, validateAnswers,
+  REFERRAL_CAMPAIGN_CAP, TOKEN_RE, creditedMessage, hashSurveyToken, isPositive, keyPrefix, referralLink, surveyQuestions, validateAnswers,
 } from '../lib/devSurvey.js';
 import { claimReferral, type ReferralDeps } from '../lib/devReferrals.js';
 import {
@@ -19,7 +19,7 @@ import {
 } from '../lib/devSurveyStore.js';
 import { buildSurveyResults, defaultResultsDeps, type ResultsDeps } from '../lib/devSurveyResults.js';
 import { secretMatches } from '../lib/sharedSecret.js';
-import { OpsError, cleanupUserOps, markSentOps, mintOps, planOps } from '../lib/devSurveyOps.js';
+import { OpsError, cleanupUserOps, markSentOps, mintOps, planOps, referralStatusOps } from '../lib/devSurveyOps.js';
 
 const log = logger.child({ module: 'devSurvey.route' });
 
@@ -44,6 +44,10 @@ export function createDevSurveyRouter(d: DevSurveyRouterDeps = {}): Router {
   const now = d.now ?? (() => new Date());
   const router = Router();
 
+  async function referralRewardsOpen(): Promise<boolean> {
+    try { return (await store.rewardedReferralCount()) < REFERRAL_CAMPAIGN_CAP; } catch { return false; }
+  }
+
   async function doneBody(userId: string, credited: number, code: string | null | undefined, already: boolean) {
     const prefix = keyPrefix(await store.latestKeyPreview(userId).catch(() => null));
     return {
@@ -53,6 +57,9 @@ export function createDevSurveyRouter(d: DevSurveyRouterDeps = {}): Router {
       key_prefix: prefix,
       message: credited > 0 ? creditedMessage(credited, prefix) : 'Thank you. Your answers were saved.',
       referral_link: code ? referralLink(code) : null,
+      // false once the campaign cap is reached (or the count cannot be read): the page then shows the link
+      // without promising credits. Sign-ups through the link are still recorded.
+      referral_rewards_open: code ? await referralRewardsOpen() : false,
     };
   }
 
@@ -117,12 +124,14 @@ export interface OpsHandlers {
   mint: (b: Record<string, unknown>) => Promise<unknown>;
   'mark-sent': (b: Record<string, unknown>) => Promise<unknown>;
   'cleanup-user': (b: Record<string, unknown>) => Promise<unknown>;
+  'referral-status': (b: Record<string, unknown>) => Promise<unknown>;
 }
 const defaultOps: OpsHandlers = {
   plan: (b) => planOps({ newSinceIso: typeof b.new_since === 'string' ? b.new_since : undefined }),
   mint: (b) => mintOps(b),
   'mark-sent': (b) => markSentOps(b),
   'cleanup-user': (b) => cleanupUserOps(b),
+  'referral-status': () => referralStatusOps(),
 };
 
 export function createDevSurveyAdminRouter(d: { isAdmin?: (a?: string) => Promise<boolean>; deps?: ResultsDeps; opsKey?: () => string | undefined; ops?: OpsHandlers } = {}): Router {

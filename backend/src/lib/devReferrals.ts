@@ -1,9 +1,10 @@
 // Developer referrals. A person who answered the survey positively gets /developers?ref=<code>. When someone signs in
 // on /developers with that code, a referral is recorded (or blocked as a self-referral). Both accounts get
 // REFERRAL_GRANT_UNITS only after the referred account's first SUCCESSFUL API request, at most REFERRAL_CAP rewarded
-// referrals per referrer, each referred account once (dev_referrals.referred_user_id is unique).
+// referrals per referrer and REFERRAL_CAMPAIGN_CAP in the whole campaign, each referred account once
+// (dev_referrals.referred_user_id is unique). Past a cap the referral is still recorded, as 'capped', with no credits.
 import { normalizeIp } from './cost/clientIp.js';
-import { REFERRAL_CAP, REFERRAL_GRANT_UNITS } from './devSurvey.js';
+import { REFERRAL_CAMPAIGN_CAP, REFERRAL_CAP, REFERRAL_GRANT_UNITS } from './devSurvey.js';
 
 // Public webmail: sharing one of these domains says nothing about two accounts being the same person.
 export const PUBLIC_EMAIL_DOMAINS = new Set([
@@ -69,7 +70,8 @@ export interface ReferralDeps {
   hasSuccessfulUse(userId: string, since?: string): Promise<boolean>;
   insertReferral(row: { code: string; referrer_user_id: string; referred_user_id: string; status: 'pending' | 'blocked'; block_reason: string | null; claim_ip: string | null }): Promise<'ok' | 'duplicate'>;
   pendingReferrals(limit: number): Promise<ReferralRow[]>;
-  reward(referralId: string, units: number, cap: number): Promise<string>;
+  /** Per-referrer cap and campaign-wide cap; past either the referral is stored as 'capped' with no credits. */
+  reward(referralId: string, units: number, cap: number, campaignCap: number): Promise<string>;
 }
 
 export type ClaimResult =
@@ -112,7 +114,7 @@ export async function rewardPendingReferrals(deps: ReferralDeps, opts: { limit?:
   for (const r of rows) {
     try {
       if (!(await deps.hasSuccessfulUse(r.referred_user_id, r.created_at))) continue;
-      const status = await deps.reward(r.id, REFERRAL_GRANT_UNITS, REFERRAL_CAP);
+      const status = await deps.reward(r.id, REFERRAL_GRANT_UNITS, REFERRAL_CAP, REFERRAL_CAMPAIGN_CAP);
       if (status === 'rewarded') done.push(r.id);
       opts.log?.('referral sweep: decided', { referral: r.id, status });
     } catch (err) {
