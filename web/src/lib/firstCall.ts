@@ -59,3 +59,11 @@ export async function copyTextSafely(
     return false
   }
 }
+
+// Copy buttons on the /developers code samples (CodeTabs, McpInstallTabs, VoiceCloningDocs). They used to say "Copied" right
+// away, even when the browser refused the copy (seen 2026-11-29: "Write permission denied", then no request was ever made).
+export type CopyState = 'idle' | 'copied' | 'failed'
+export const CODE_COPY_FAILED_MESSAGE = 'Copy failed: select the text and copy it'
+export function copyButtonLabel(state: CopyState): string {
+  return state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy failed' : 'Copy'
+}

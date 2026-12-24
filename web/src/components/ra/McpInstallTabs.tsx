@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import CopyCodeButton from './CopyCodeButton'
 
 const URL_ = 'https://readaloudai.org/mcp'
 const cursorConfig = { url: URL_, headers: { Authorization: 'Bearer YOUR_API_KEY' } }
@@ -53,7 +54,7 @@ const TABS: { id: string; label: string; note: string; code: string; link?: { hr
 
 export default function McpInstallTabs() {
   const [tab, setTab] = useState(TABS[0].id)
-  const [copied, setCopied] = useState(false)
+  const codeRef = useRef<HTMLElement>(null)
   const cur = TABS.find((t) => t.id === tab)!
   return (
     <div>
@@ -64,11 +65,9 @@ export default function McpInstallTabs() {
               <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>{t.label}</button>
             ))}
           </div>
-          <button className="ra-copy" onClick={() => { navigator.clipboard.writeText(cur.code); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>
-            {copied ? 'Copied' : 'Copy'}
-          </button>
+          <CopyCodeButton text={cur.code} codeRef={codeRef} />
         </div>
-        <pre><code>{cur.code}</code></pre>
+        <pre><code ref={codeRef}>{cur.code}</code></pre>
       </div>
       <p className="ra-small" style={{ marginTop: 12 }}>{cur.note}</p>
       {cur.link && <p style={{ marginTop: 8 }}><a className="ra-btn ghost" href={cur.link.href}>{cur.link.text}</a></p>}

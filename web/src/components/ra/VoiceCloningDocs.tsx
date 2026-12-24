@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import CopyCodeButton from './CopyCodeButton'
 
 const BASH = `API_KEY="YOUR_API_KEY"
 BASE="https://api.readaloudai.org"
@@ -78,7 +79,7 @@ curl -X DELETE "$BASE/v1/voices/v-a1b2c3d4e5" \\
 
 export default function VoiceCloningDocs() {
   const [tab, setTab] = useState<'upload' | 'poll' | 'synthesize'>('upload')
-  const [copied, setCopied] = useState(false)
+  const codeRef = useRef<HTMLElement>(null)
 
   const code = tab === 'upload' ? BASH : tab === 'poll' ? POLL : SYNTHESIZE
 
@@ -129,11 +130,9 @@ export default function VoiceCloningDocs() {
             <button role="tab" aria-selected={tab === 'poll'} onClick={() => setTab('poll')}>5–7. Train & deploy</button>
             <button role="tab" aria-selected={tab === 'synthesize'} onClick={() => setTab('synthesize')}>8+. Synthesize</button>
           </div>
-          <button className="ra-copy" onClick={() => { navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>
-            {copied ? 'Copied' : 'Copy'}
-          </button>
+          <CopyCodeButton text={code} codeRef={codeRef} />
         </div>
-        <pre><code>{code}</code></pre>
+        <pre><code ref={codeRef}>{code}</code></pre>
       </div>
 
       <h4 style={{ marginTop: 24, fontSize: '1.05rem' }}>Dataset guidelines</h4>

@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import CopyCodeButton from './CopyCodeButton'
 
 const JS = `// 1. Get a short-lived token (valid 60 s). engine: "live" or "studio".
 const { token, url } = await fetch("https://api.readaloudai.org/tts/authorize", {
@@ -58,7 +59,7 @@ open("out.pcm", "wb").write(pcm)
 
 export default function CodeTabs() {
   const [tab, setTab] = useState<'js' | 'py'>('js')
-  const [copied, setCopied] = useState(false)
+  const codeRef = useRef<HTMLElement>(null)
   const code = tab === 'js' ? JS : PY
   return (
     <div className="ra-code">
@@ -67,11 +68,9 @@ export default function CodeTabs() {
           <button role="tab" aria-selected={tab === 'js'} onClick={() => setTab('js')}>JavaScript</button>
           <button role="tab" aria-selected={tab === 'py'} onClick={() => setTab('py')}>Python</button>
         </div>
-        <button className="ra-copy" onClick={() => { navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>
-          {copied ? 'Copied' : 'Copy'}
-        </button>
+        <CopyCodeButton text={code} codeRef={codeRef} />
       </div>
-      <pre><code>{code}</code></pre>
+      <pre><code ref={codeRef}>{code}</code></pre>
     </div>
   )
 }
