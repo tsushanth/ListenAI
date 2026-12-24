@@ -1,5 +1,12 @@
 # What is deployed
 
+## 2026-12-24 00:33 UTC Web v123: app copy buttons report a refused copy (#316)
+
+- Web `readaloud-web` v123, image `registry.fly.io/readaloud-web:deployment-01MAJQC768GX1JBX7KWX5JFA9F`. Deployed with `flyctl deploy -a readaloud-web --remote-only` from a clean detached worktree of origin/main `2ccfa4fb`. The `web/` tree `80fa16688d9d6cd046acfca87ef26952f856aef7` equals main's. Rollback: v122 image `deployment-01MAJPK6KSBB8WYGXR2VSA25JC`.
+- #316: the `/app/settings` Device ID copy button and the Transcriber "Copy text" button now await `copyTextSafely`. "Copied" (or the check mark) appears only after the browser confirms the copy. Otherwise the button says "Copy failed" with a message next to it, and the Transcriber selects the transcript. A test sweep fails if any file in `web/src` calls `clipboard.writeText` outside `copyTextSafely`. Web suite: 398 tests, 0 fail.
+- Verified live: `/` and `/app/settings` 200, and the served settings chunk (`page-03aad2409aad88c2.js`) contains the new failure text. Not clicked through in a browser with the clipboard refused.
+- claudevin deploy-notes listed only #299, which is Android only and not in this deploy.
+
 ## 2026-12-24 00:20 UTC Backend v152, web v122, gateway request log, ADMIN_EXCLUDE_EMAILS (API usage review fixes #311, #312, #313; realtime-tts #284; kreative-koala-legal #261)
 
 - Backend `listenai-backend` v152, image `registry.fly.io/listenai-backend:deployment-01MAJPDPRB3CAX3ADXF1GQV5YE`, and web `readaloud-web` v122, image `registry.fly.io/readaloud-web:deployment-01MAJPK6KSBB8WYGXR2VSA25JC`. Both deployed with `flyctl deploy --remote-only` from a clean detached worktree of origin/main `791a4ee5`. Trees equal main: `backend/` `c19eaf94f23a4568e2cd6b7b15aab947de01335d`, `web/` `ce27924eb51d5376449ecfe785ba60befe90c939`. claudevin deploy-notes listed only #299, which is Android only and not in this deploy. Rollback: v151 image `deployment-01MA5T62N5CT24YKPD09Z6G0MJ`, web v121 image `deployment-01MAJBDV12WWWTBGEF1JJ9WHK1`.
