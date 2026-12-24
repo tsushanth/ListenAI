@@ -36,3 +36,37 @@ test('CopyCodeButton awaits copyTextSafely before choosing the label', () => {
   assert.match(src, /const ok = await copyTextSafely\(/)
   assert.match(src, /setState\(ok \? 'copied' : 'failed'\)/)
 })
+
+// The same bug lived in the app: the settings Device ID button and the Transcriber "Copy text" button said "Copied"
+// (or showed the check mark) without checking that the browser accepted the copy (fixed 2026-12-23).
+const srcDir = path.join(dir, '..', '..')
+const appCopySites: Array<[string, RegExp]> = [
+  ['app/app/settings/page.tsx', /copyTextSafely\(deviceId,/],
+  ['components/ra/Transcriber.tsx', /copyTextSafely\(result\.text,/],
+]
+for (const [rel, call] of appCopySites) {
+  test(`${rel} copies through copyTextSafely and has a failure state`, () => {
+    const src = fs.readFileSync(path.join(srcDir, rel), 'utf8')
+    assert.ok(!src.includes('navigator.clipboard.writeText'), 'no direct clipboard call')
+    assert.match(src, call)
+    assert.match(src, /const ok = await copyTextSafely\(/)
+    assert.match(src, /setCopyState\(ok \? 'copied' : 'failed'\)/)
+    assert.match(src, /copyState === 'failed' &&/, 'renders a visible failure message')
+    assert.match(src, /role="status"/)
+  })
+}
+
+test('no component in web/src writes to the clipboard without copyTextSafely', () => {
+  const offenders: string[] = []
+  const walk = (d: string) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name)
+      if (e.isDirectory()) walk(p)
+      else if (/\.(tsx?|jsx?)$/.test(e.name) && !p.endsWith(path.join('lib', 'firstCall.ts'))) {
+        if (/clipboard\.writeText\(/.test(fs.readFileSync(p, 'utf8'))) offenders.push(path.relative(srcDir, p))
+      }
+    }
+  }
+  walk(srcDir)
+  assert.deepEqual(offenders, [])
+})

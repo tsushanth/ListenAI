@@ -7,6 +7,7 @@ import {
   ErrorNotice, LoadingCard, PriceNote, SignInGate, Working, downloadText, toUiError, useSessionEmail,
   type UiError,
 } from './ToolShared'
+import { CODE_COPY_FAILED_MESSAGE, copyTextSafely, type CopyState } from '@/lib/firstCall'
 
 type Stage = 'idle' | 'working' | 'done'
 
@@ -18,7 +19,7 @@ export default function Transcriber() {
   const [stage, setStage] = useState<Stage>('idle')
   const [result, setResult] = useState<Transcription | null>(null)
   const [error, setError] = useState<UiError | null>(null)
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState<CopyState>('idle')
 
   // Pre-warm the transcription GPU once the user is known to be signed in (throttled to once per 3 min in warmStt).
   useEffect(() => { if (email) void warmStt() }, [email])
@@ -52,18 +53,19 @@ export default function Transcriber() {
   }
 
   const reset = () => {
-    setFile(null); setLanguage(''); setResult(null); setError(null); setStage('idle'); setCopied(false)
+    setFile(null); setLanguage(''); setResult(null); setError(null); setStage('idle'); setCopyState('idle')
   }
 
   const copy = async () => {
     if (!result) return
-    try {
-      await navigator.clipboard.writeText(result.text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {
-      setError({ message: 'Could not copy. Select the text and copy it manually.', subscription: false })
+    // "Copied" only after the browser confirmed the copy; a refused copy says so and selects the transcript.
+    const ok = await copyTextSafely(result.text, typeof navigator !== 'undefined' ? navigator.clipboard : null)
+    setCopyState(ok ? 'copied' : 'failed')
+    if (!ok && typeof document !== 'undefined') {
+      const el = document.getElementById('ra-transcript') as HTMLTextAreaElement | null
+      try { el?.focus(); el?.select() } catch { /* the message still tells the user what to do */ }
     }
+    setTimeout(() => setCopyState('idle'), ok ? 2000 : 6000)
   }
 
   const baseName = (file?.name ?? 'transcript').replace(/\.[^.]+$/, '')
@@ -155,7 +157,9 @@ export default function Transcriber() {
           />
 
           <div className="ra-cta" style={{ marginTop: 12, flexWrap: 'wrap' }}>
-            <button className="ra-btn ghost" onClick={copy}>{copied ? 'Copied' : 'Copy text'}</button>
+            <button className="ra-btn ghost" onClick={copy}>
+              {copyState === 'copied' ? 'Copied' : copyState === 'failed' ? 'Copy failed' : 'Copy text'}
+            </button>
             <button className="ra-btn ghost" onClick={() => downloadText(`${baseName}.txt`, result.text)}>Download .txt</button>
             <button
               className="ra-btn ghost"
@@ -172,6 +176,9 @@ export default function Transcriber() {
               Download .vtt
             </button>
           </div>
+          {copyState === 'failed' && (
+            <p role="status" className="ra-small" style={{ marginTop: 8 }}>{CODE_COPY_FAILED_MESSAGE}</p>
+          )}
           {cues.length === 0 && (
             <p className="ra-small" style={{ marginTop: 8 }}>
               No timing data came back, so subtitle files are unavailable. Run again with word timestamps on.
