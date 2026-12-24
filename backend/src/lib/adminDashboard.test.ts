@@ -357,6 +357,36 @@ test('F9: attention says so when the exclusion set resolves to nobody (unset, or
   assert.ok(!m.buildAttention(ok, m.buildCustomers(ok)).some((x: any) => x.text === msg));
 });
 
+test('isTestAliasEmail: any "+...test" alias is ours, plain addresses and test domains are not', async () => {
+  const { isTestAliasEmail } = await modP;
+  for (const e of ['puzzleverseai+w43test@gmail.com', 'PuzzleVerseAI+W54TEST@gmail.com', 'x+test@example.com', ' y+test2@z.io ']) assert.equal(isTestAliasEmail(e), true, e);
+  for (const e of ['puzzleverseai@gmail.com', 'tester@example.com', 'a+promo@example.com', 'a@test.com', '', null, undefined]) assert.equal(isTestAliasEmail(e as any), false, String(e));
+});
+
+test('"+test" aliases are left out of every count even when ADMIN_EXCLUDE_EMAILS does not list them', async () => {
+  const m = await modP;
+  const base = await inputs();
+  const i = await inputs({
+    users: [...base.users, user('t1', 'puzzleverseai+w43test@gmail.com'), user('t2', 'puzzleverseai+w54test@gmail.com')],
+    keys: [...base.keys, key('t1', 'kt1'), key('t2', 'kt2')],
+    usage: [...base.usage, use('t1', '2026-10-08', { chars: 5000 }), use('t2', '2026-10-08', { free_chars: 700 })],
+  });
+  const t = m.buildTotals(i);
+  assert.equal(t.accounts, 2);
+  assert.equal(t.activeKeys, 2);
+  assert.equal(t.kokoroChars + t.piperChars, 1500);
+  assert.equal(t.freeCharsUsed, m.buildTotals(base).freeCharsUsed);
+  assert.equal(m.buildFunnel(i)[0]!.count, 2);
+  assert.ok(!m.buildCustomers(i).some((c: any) => c.userId === 't1' || c.userId === 't2'));
+  const r = m.buildRequestOutcomes(i, { retention_days: 90, recording: true, unattributed: null, keys: [{ id: 'kt1', requests: 9, errors: 0, by_status: { '200': 9 } }, { id: 'k1', requests: 2, errors: 0, by_status: { '200': 2 } }] } as any);
+  assert.deepEqual(r.keys.map((k: any) => k.keyId), ['k1']);
+  assert.deepEqual(r.otherKeys, { keys: 1, requests: 9 });
+  // Test aliases alone do not hide the "ADMIN_EXCLUDE_EMAILS matches nobody" notice.
+  const { parseExcludeEmails } = await modP;
+  const j = { ...i, excluded: parseExcludeEmails(undefined) };
+  assert.ok(m.buildAttention(j, m.buildCustomers(j)).some((x: any) => x.text.startsWith('No accounts are excluded')));
+});
+
 test('F6: the active probes start before the data fetch resolves', async () => {
   const m = await modP; const base = await inputs();
   const order: string[] = [];
