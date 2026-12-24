@@ -33,8 +33,14 @@ object RatingCounters {
         is RatingEvent.AskAttempted -> "rating_ask" to LifecycleEvent.SHOWN
         is RatingEvent.FlowResult -> "rating_card" to if (event.likelyShown) LifecycleEvent.SHOWN else LifecycleEvent.IGNORED
         is RatingEvent.FlowRequestFailed -> "rating_request_failed" to LifecycleEvent.SHOWN
-        is RatingEvent.MomentRecorded, is RatingEvent.Eligible, is RatingEvent.Blocked -> null
+        // Why a due ask did not happen (too_early, cooldown, ask_gate, pending_expired, ...): one trigger per reason, so the
+        // card's reach can be read without GA4 (2026-12-23).
+        is RatingEvent.Blocked -> blockedTrigger(event.reason) to LifecycleEvent.SHOWN
+        is RatingEvent.MomentRecorded, is RatingEvent.Eligible -> null
     }
+
+    /** "rating_blocked_" + the reason in lower case, e.g. rating_blocked_too_early. */
+    fun blockedTrigger(reason: RatingEvent.BlockReason): String = "rating_blocked_" + reason.name.lowercase(Locale.US)
 
     /** (trigger, event) for a RatingKit-Android :enjoy event, or null when it is not counted. [params] carries `step` for enjoy_abandoned. */
     fun forEnjoy(name: String, params: Map<String, String> = emptyMap()): Pair<String, LifecycleEvent>? = when (name) {
@@ -59,6 +65,8 @@ object RatingCounters {
 
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "rating-counters").apply { isDaemon = true } }
     @Volatile private var testLab = false
+    /** Blocked reasons already sent today by this process: a blocked ask repeats at every placement, the count only needs one per day. */
+    private val blockedSent = java.util.Collections.synchronizedSet(HashSet<String>())
 
     /** Call once from Application.onCreate, after LifecycleReporter.init. */
     fun init(context: Context) {
@@ -78,6 +86,7 @@ object RatingCounters {
         )
         if (!ok || Build.VERSION.SDK_INT < 26) return
         val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())
+        if (counter.first.startsWith("rating_blocked_") && !blockedSent.add("$day|${counter.first}")) return
         val payload = Payload.CounterPayload(CounterEvent(HeartbeatPayload.APP, day, FormFamily.PULSE, counter.first, counter.second))
         try {
             io.execute {

@@ -18,7 +18,11 @@ class RatingCountersTest {
         assertEquals("rating_card" to LifecycleEvent.IGNORED, RatingCounters.forRating(RatingEvent.FlowResult(Source.TRACK_ACTION, 80, false)))
         assertEquals("rating_request_failed" to LifecycleEvent.SHOWN, RatingCounters.forRating(RatingEvent.FlowRequestFailed(Source.TRACK_ACTION)))
         assertNull(RatingCounters.forRating(RatingEvent.MomentRecorded(Source.TRACK_ACTION, 2)))
-        assertNull(RatingCounters.forRating(RatingEvent.Blocked(Source.TRACK_ACTION, RatingEvent.BlockReason.TOO_EARLY)))
+        assertEquals("rating_blocked_too_early" to LifecycleEvent.SHOWN, RatingCounters.forRating(RatingEvent.Blocked(Source.TRACK_ACTION, RatingEvent.BlockReason.TOO_EARLY)))
+        assertEquals("rating_blocked_ask_gate" to LifecycleEvent.SHOWN, RatingCounters.forRating(RatingEvent.Blocked(Source.TRACK_PURCHASE, RatingEvent.BlockReason.ASK_GATE)))
+        for (r in RatingEvent.BlockReason.values()) {
+            assertTrue(Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$").matches(RatingCounters.blockedTrigger(r)))
+        }
     }
 
     @Test fun enjoyAnswersBecomeCounters() {
