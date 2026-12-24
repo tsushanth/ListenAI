@@ -32,8 +32,14 @@ const DAY_MS = 86_400_000;
 const utc = (d: Date) => d.toISOString().slice(0, 10);
 const daysBack = (now: Date, n: number): string => utc(new Date(now.getTime() - (n - 1) * DAY_MS)); // first UTC day of an n-day window ending today
 
+/** A "+...test" alias (puzzleverseai+w43test@gmail.com, someone+test@x.com) is one of our test sign-ups, never an outside user. */
+export function isTestAliasEmail(email: string | null | undefined): boolean {
+  return !!email && /^[^@+]+\+[^@]*test[^@]*@/i.test(email.trim());
+}
+
+/** Accounts left out of every count: ADMIN_EXCLUDE_EMAILS plus any "+test" alias (done in code; the secret is not edited). */
 export function excludedUserIds(users: AdminUser[], excluded: Set<string>): Set<string> {
-  return new Set(users.filter((u) => u.email && excluded.has(u.email.trim().toLowerCase())).map((u) => u.id));
+  return new Set(users.filter((u) => u.email && (excluded.has(u.email.trim().toLowerCase()) || isTestAliasEmail(u.email))).map((u) => u.id));
 }
 
 function accountIds(i: DashboardInputs): Set<string> {
@@ -123,7 +129,7 @@ export function buildCustomers(i: DashboardInputs): Customer[] {
 
 export function buildAttention(i: DashboardInputs, customers: Customer[]): AttentionItem[] {
   const out: AttentionItem[] = [];
-  if (excludedUserIds(i.users, i.excluded).size === 0) out.push({ level: 'info', text: 'No accounts are excluded: ADMIN_EXCLUDE_EMAILS is unset or matches nobody' });
+  if (!i.users.some((u) => u.email && i.excluded.has(u.email.trim().toLowerCase()))) out.push({ level: 'info', text: 'No accounts are excluded: ADMIN_EXCLUDE_EMAILS is unset or matches nobody' });
   for (const h of i.health) {
     if (h.status === 'down') out.push({ level: 'warn', text: `${h.name} is down` });
     if (h.status === 'slow') out.push({ level: 'warn', text: `${h.name} is slow (${h.latencyMs} ms)` });
