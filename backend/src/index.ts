@@ -74,6 +74,7 @@ import { devSurveyRouter, devReferralRouter, devSurveyAdminRouter } from './rout
 import { rewardPendingReferrals } from './lib/devReferrals.js';
 import { applyPendingGrants, supabaseReferralDeps } from './lib/devSurveyStore.js';
 import { pushHeadlineMetrics, defaultPushDeps } from './lib/reporterUsage.js';
+import { drainKeyOutcomes } from './lib/keyOutcomes.js';
 import { countListening, listenUsage, pushListenTotals, defaultListenDeps } from './lib/listenUsage.js';
 import { pruneOldEvents } from './lib/eventLog.js';
 
@@ -482,6 +483,14 @@ const server = app.listen(PORT, () => {
     };
     setTimeout(credits, 3 * 60_000).unref();
     setInterval(credits, 10 * 60_000).unref();
+  }
+
+  // Per key daily outcome counters: pull the gateway's absolute counts for yesterday and today into
+  // api_key_daily_outcomes (idempotent upsert). Never throws; never in tests.
+  if (process.env.NODE_ENV !== 'test') {
+    const outcomes = () => { void drainKeyOutcomes(); };
+    setTimeout(outcomes, 2 * 60_000).unref();
+    setInterval(outcomes, 10 * 60_000).unref();
   }
 
   // Voice conversions whose client never polled stay 'queued' forever; mark rows older than 2h failed and send one

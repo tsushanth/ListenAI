@@ -13,6 +13,24 @@ export interface DashboardData {
   funnel: Section<FunnelStage[]>; customers: Section<Customer[]>; series: Section<SeriesRow[]>
   /** Per-key request outcomes from the gateway request log. Optional: an older backend does not send it. */
   requests?: Section<RequestOutcomes>
+  /** Per-key daily outcome counters (Supabase api_key_daily_outcomes). Optional: an older backend does not send it. */
+  keyOutcomes?: Section<KeyOutcomes>
+}
+export interface KeyOutcomeTotals {
+  requests: number; status2xx: number; status4xx: number; status5xx: number
+  unauthorized: Record<string, number>; paymentRequired: Record<string, number>
+  routes: Record<string, number>; engines: Record<string, number>
+  p50Ms: number | null; p95Ms: number | null; lastAt: string | null; days: number
+}
+export interface KeyOutcomeLine extends KeyOutcomeTotals { keyId: string; userId: string; email: string | null; revoked: boolean }
+export interface KeyOutcomes { keys: KeyOutcomeLine[]; unattributed: KeyOutcomeTotals | null; otherKeys: { keys: number; requests: number } }
+
+/** "invalid_api_key x3 · http_401 x1", largest first; '—' when empty. `limit` keeps the top entries. */
+export function fmtCounts(counts: Record<string, number> | null | undefined, limit = 3): string {
+  const e = Object.entries(counts ?? {}).filter(([, n]) => n > 0).sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
+  if (!e.length) return '—'
+  const shown = e.slice(0, limit).map(([k, n]) => `${k} x${n}`)
+  return e.length > limit ? `${shown.join(' · ')} · +${e.length - limit} more` : shown.join(' · ')
 }
 export interface KeyRequests {
   keyId: string; userId: string; email: string | null; revoked: boolean

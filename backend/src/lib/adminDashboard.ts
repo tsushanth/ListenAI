@@ -11,6 +11,7 @@ export function parseExcludeEmails(raw: string | undefined): Set<string> {
 }
 
 import type { GatewayKeyRequests, GatewayRequestSummary } from './ttsGatewayClient.js';
+import { foldOutcomes, UNATTRIBUTED, type KeyOutcomeTotals, type OutcomeRow } from './keyOutcomes.js';
 
 export interface AdminUser { id: string; email: string | null; created_at: string }
 export interface KeyRow { user_id: string; gateway_key_id: string; created_at: string; revoked_at: string | null }
@@ -200,6 +201,36 @@ export function buildRequestOutcomes(i: DashboardInputs, g: GatewayRequestSummar
   };
 }
 
+// Per key daily outcome counters (gateway keyOutcomes.js -> Supabase api_key_daily_outcomes), folded over the range.
+// Only keys of counted accounts are listed; the rest are folded into otherKeys, like buildRequestOutcomes.
+export interface KeyOutcomeLine extends KeyOutcomeTotals { keyId: string; userId: string; email: string | null; revoked: boolean }
+export interface KeyOutcomes { keys: KeyOutcomeLine[]; unattributed: KeyOutcomeTotals | null; otherKeys: { keys: number; requests: number } }
+
+export function buildKeyOutcomes(i: DashboardInputs, rows: OutcomeRow[]): KeyOutcomes {
+  const acc = accountIds(i);
+  const byKey = new Map(i.keys.map((k) => [k.gateway_key_id, k]));
+  const emails = new Map(i.users.map((u) => [u.id, u.email]));
+  const from = daysBack(i.now, RANGE_DAYS[i.range]);
+  const groups = new Map<string, OutcomeRow[]>();
+  for (const r of rows) {
+    if (r.day < from) continue;
+    if (!groups.has(r.key_id)) groups.set(r.key_id, []);
+    groups.get(r.key_id)!.push(r);
+  }
+  const keys: KeyOutcomeLine[] = [];
+  const other = { keys: 0, requests: 0 };
+  let unattributed: KeyOutcomeTotals | null = null;
+  for (const [id, rs] of groups) {
+    const t = foldOutcomes(rs);
+    if (id === UNATTRIBUTED) { unattributed = t; continue; }
+    const k = byKey.get(id);
+    if (!k || !acc.has(k.user_id)) { other.keys++; other.requests += t.requests; continue; }
+    keys.push({ keyId: id, userId: k.user_id, email: emails.get(k.user_id) ?? null, revoked: k.revoked_at !== null, ...t });
+  }
+  keys.sort((a, b) => (b.lastAt ?? '').localeCompare(a.lastAt ?? ''));
+  return { keys, unattributed, otherKeys: other };
+}
+
 export function buildSeries(i: DashboardInputs) {
   const acc = accountIds(i);
   const n = RANGE_DAYS[i.range];
@@ -251,12 +282,15 @@ export interface DashboardDeps {
   firstUsageDay(): Promise<string | null>;
   /** Gateway request log summary (GET /admin/requests). Optional: absent means the section reports "not connected". */
   listGatewayRequests?(): Promise<GatewayRequestSummary>;
+  /** Daily outcome counters (api_key_daily_outcomes) since the given UTC day. Optional: absent means "not connected". */
+  listKeyOutcomes?(sinceDay: string): Promise<OutcomeRow[]>;
 }
 export interface DashboardResponse {
   generatedAt: string; range: Range; usageSince: string | null;
   attention: Section<AttentionItem[]>; health: Section<HealthItem[]>; totals: Section<Totals>;
   funnel: Section<FunnelStage[]>; customers: Section<Customer[]>; series: Section<ReturnType<typeof buildSeries>>;
   requests: Section<RequestOutcomes>;
+  keyOutcomes: Section<KeyOutcomes>;
 }
 
 export async function buildDashboard(deps: DashboardDeps, opts: { range: Range; excludeEmails: Set<string> }): Promise<DashboardResponse> {
@@ -268,6 +302,7 @@ export async function buildDashboard(deps: DashboardDeps, opts: { range: Range; 
     section(() => deps.listUsers()), section(() => deps.listKeys()), section(() => deps.listUsage(sinceDay)),
     section(() => deps.listFreeCredits()), section(() => deps.listBilling()), section(() => deps.listRecentStt(new Date(now.getTime() - 3_600_000).toISOString())),
   ]);
+  const outcomesP = section(() => (deps.listKeyOutcomes ? deps.listKeyOutcomes(sinceDay) : Promise.reject(new Error('the daily outcome counters are not connected'))));
   const gatewayReqP = section(() => (deps.listGatewayRequests ? deps.listGatewayRequests() : Promise.reject(new Error('the gateway request log is not connected'))));
   const events = await section(() => (deps.listEvents ? deps.listEvents(new Date(now.getTime() - DAY_MS).toISOString()) : Promise.resolve([] as EventRow[])));
   const first = await section(() => deps.firstUsageDay());
@@ -299,6 +334,10 @@ export async function buildDashboard(deps: DashboardDeps, opts: { range: Range; 
       const g = await gatewayReqP;
       return g.ok ? build([users, keys], (i) => buildRequestOutcomes(i, g.data)) : ({ ok: false, error: g.error } as const);
     })(),
+    keyOutcomes: await (async () => {
+      const o = await outcomesP;
+      return o.ok ? build([users, keys], (i) => buildKeyOutcomes(i, o.data)) : ({ ok: false, error: o.error } as const);
+    })(),
     attention: build([users, keys, usage, credits, billing], (i) => {
       const items = buildAttention(i, customers.ok ? customers.data : []);
       if (!health.ok) items.push({ level: 'warn', text: `Could not check worker health: ${health.error}` });
@@ -329,6 +368,13 @@ export const defaultDashboardDeps: DashboardDeps = {
   async listGatewayRequests() {
     const { fetchGatewayRequestSummary } = await import('./ttsGatewayClient.js');
     return fetchGatewayRequestSummary();
+  },
+  async listKeyOutcomes(sinceDay) {
+    const { cleanOutcomeRows } = await import('./keyOutcomes.js');
+    const rows = await fetchAll<Record<string, unknown>>((f, t) => supabase.from('api_key_daily_outcomes')
+      .select('day, key_id, route, engine, requests, status_2xx, status_4xx, status_5xx, unauthorized, payment_required, p50_ms, p95_ms, latency_hist, last_at')
+      .gte('day', sinceDay).order('day').order('key_id').order('route').order('engine').range(f, t));
+    return cleanOutcomeRows(rows);
   },
   async firstUsageDay() {
     const { data, error } = await supabase.from('realtimetts_usage_daily').select('day').order('day', { ascending: true }).limit(1);

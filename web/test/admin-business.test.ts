@@ -100,3 +100,13 @@ test('isDashboardData accepts a response with or without the requests section', 
   assert.equal(m.isDashboardData(base), true)
   assert.equal(m.isDashboardData({ ...base, requests: { ok: false, error: 'older gateway' } }), true)
 })
+
+test('fmtCounts for the per-key outcome counters (401/402 reasons, routes, engines)', () => {
+  assert.equal(m.fmtCounts({ http_401: 1, invalid_api_key: 3 }), 'invalid_api_key x3 · http_401 x1')
+  assert.equal(m.fmtCounts({}), '—')
+  assert.equal(m.fmtCounts(undefined), '—')
+  assert.equal(m.fmtCounts({ a: 1, b: 2, c: 3, d: 4 }, 2), 'd x4 · c x3 · +2 more')
+  const ok = { ok: true, data: [] }
+  const base = { range: '7d', generatedAt: 'x', usageSince: null, attention: ok, health: ok, totals: ok, funnel: ok, customers: ok, series: ok }
+  assert.equal(m.isDashboardData({ ...base, keyOutcomes: { ok: false, error: 'not connected' } }), true)
+})

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import {
-  fmtAgo, fmtChars, fmtMinutes, fmtNumber, fmtStatusCounts, funnelPercent, httpTone, isDashboardData, sortCustomers, statusTone,
+  fmtAgo, fmtChars, fmtCounts, fmtMinutes, fmtNumber, fmtStatusCounts, funnelPercent, httpTone, isDashboardData, sortCustomers, statusTone,
   type Customer, type DashboardData, type Section,
 } from '@/lib/adminBusiness'
 import AdminCharts from './AdminCharts'
@@ -165,6 +165,42 @@ export default function AdminBusiness({ token, hours }: { token: string; hours: 
           <p style={{ opacity: 0.6, fontSize: 12 }}>
             Wrong key (matched no key): {d.requests.data.unattributed ? `${fmtNumber(d.requests.data.unattributed.requests)} requests, ${fmtStatusCounts(d.requests.data.unattributed.byStatus)}, last ${fmtAgo(d.requests.data.unattributed.lastAt)}` : 'none'}
             {' · '}Other keys (internal, excluded accounts): {fmtNumber(d.requests.data.otherKeys.keys)} keys, {fmtNumber(d.requests.data.otherKeys.requests)} requests
+          </p>
+        </div>
+      )}
+
+      <h2 style={h2}>Request outcomes per key ({rangeLabel}, daily counters)</h2>
+      <p style={{ opacity: 0.6, fontSize: 12, margin: '0 0 8px' }}>Counted by the gateway per key and UTC day, copied to the database every 10 minutes: requests, 2xx/4xx/5xx, 401 and 402 by reason, routes, engines, latency. Counts only, no request text. Started 2026-12-24.</p>
+      {!d.keyOutcomes ? <p style={{ opacity: 0.6 }}>Not available from this backend version.</p> : !d.keyOutcomes.ok ? <Failed what="the outcome counters" s={d.keyOutcomes} /> : (
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+            <thead><tr>
+              <th style={th}>Email</th><th style={th}>Key</th><th style={th}>Requests</th><th style={th}>2xx</th><th style={th}>4xx</th><th style={th}>5xx</th>
+              <th style={th}>401 by reason</th><th style={th}>402 by reason</th><th style={th}>Routes</th><th style={th}>Engines</th><th style={th}>p50 / p95 ms</th><th style={th}>Last</th>
+            </tr></thead>
+            <tbody>
+              {d.keyOutcomes.data.keys.length === 0 && <tr><td style={td} colSpan={12}>No requests with a customer key in this range.</td></tr>}
+              {d.keyOutcomes.data.keys.map((k) => (
+                <tr key={k.keyId}>
+                  <td style={td}>{k.email ?? k.userId}</td>
+                  <td style={td}><code>{k.keyId.slice(0, 8)}</code>{k.revoked ? ' (revoked)' : ''}</td>
+                  <td style={td}>{fmtNumber(k.requests)}</td>
+                  <td style={td}>{fmtNumber(k.status2xx)}</td>
+                  <td style={{ ...td, color: k.status4xx > 0 ? TONE.warn : undefined }}>{fmtNumber(k.status4xx)}</td>
+                  <td style={{ ...td, color: k.status5xx > 0 ? TONE.warn : undefined }}>{fmtNumber(k.status5xx)}</td>
+                  <td style={td}>{fmtCounts(k.unauthorized)}</td>
+                  <td style={td}>{fmtCounts(k.paymentRequired)}</td>
+                  <td style={td}><code>{fmtCounts(k.routes, 2)}</code></td>
+                  <td style={td}>{fmtCounts(k.engines, 3)}</td>
+                  <td style={td}>{k.p50Ms ?? '—'} / {k.p95Ms ?? '—'}</td>
+                  <td style={td}>{fmtAgo(k.lastAt)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p style={{ opacity: 0.6, fontSize: 12 }}>
+            Wrong key (matched no key): {d.keyOutcomes.data.unattributed ? `${fmtNumber(d.keyOutcomes.data.unattributed.requests)} requests, 401: ${fmtCounts(d.keyOutcomes.data.unattributed.unauthorized)}, last ${fmtAgo(d.keyOutcomes.data.unattributed.lastAt)}` : 'none'}
+            {' · '}Other keys (internal, excluded accounts): {fmtNumber(d.keyOutcomes.data.otherKeys.keys)} keys, {fmtNumber(d.keyOutcomes.data.otherKeys.requests)} requests
           </p>
         </div>
       )}
