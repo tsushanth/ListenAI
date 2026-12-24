@@ -1,5 +1,11 @@
 # What is deployed
 
+## 2026-12-24 03:43 UTC Web v126: Cloudflare Web Analytics beacon on public pages (#321)
+
+- Web `readaloud-web` v126, image `registry.fly.io/readaloud-web:cfwa-2d0b0ad` (digest `sha256:e4c8aea7e149ec6d7f2232365a1e97f8b200d91d93febcddce1c6dd9633ac3b5`). Deployed with `flyctl deploy -a readaloud-web --remote-only --strategy rolling` from a clean detached worktree of origin/main `2d0b0adc` (umask 022). The `web/` tree `66ebe50bed39ce27e25d489371fca41d21e2317f` equals main's. claudevin deploy-notes: nothing waiting. Rollback: v125 image `refcap-c62f0c4`.
+- #321: Cloudflare Web Analytics (RUM) beacon, token `d236c29e97ab4d35a42af8f384c52062` (public), rendered at the end of `<body>` on every path except `/app`, `/admin`, `/oauth`. Gaugemint and PostHog unchanged. No CSP script-src/connect-src exists, so none changed. Privacy section 11 now names Cloudflare Web Analytics (page address, referrer, user-agent, load timing; no cookies or local storage; Cloudflare sees the IP).
+- Verified live with curl: `/`, `/developers`, `/privacy`, `/voices` 200 and contain the beacon with the token; `/app`, `/app/settings`, `/admin` 200 without it. Data arriving in the Cloudflare dashboard not checked.
+
 ## 2026-12-24 00:56 UTC Backend v155, web v125, migration 045: campaign-wide cap of 20 referral rewards (#319)
 
 - Backend `listenai-backend` v155, image `registry.fly.io/listenai-backend:refcap-c62f0c4` (digest `sha256:85b1db71a6de8d367697e59e407296a580dde8be6a544faf5421dad60b98edb1`); web `readaloud-web` v125, image `registry.fly.io/readaloud-web:refcap-c62f0c4` (digest `sha256:6f8c37d07ba9deb099f77bc6b6ff8204b1df13895bda113838668462d644bb2e`). Both built with `flyctl deploy --build-only --push` from a clean detached worktree of main `c62f0c4e` (created with umask 022, 0 files without world-read), then rolled out with `flyctl deploy --image ... --strategy rolling`. The `backend/` tree `9db7082c1ca8457161ba148e2fd0f8a5b222f4c8` and `web/` tree `cb89a17cf47d88a1a2ca278f434f87093de6d474` equal main's. Rollback: backend v154 image `deployment-01MAJQEDA3MC58VQNN49EVB039`, web v124 image `deployment-01MAJQNJ38Z5HS29CAGDAPTVV8`.
