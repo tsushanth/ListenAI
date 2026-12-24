@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '@/lib/supabaseClient'
+import { CODE_COPY_FAILED_MESSAGE, copyTextSafely, type CopyState } from '@/lib/firstCall'
 import { isMockMode, voiceStudioApi, type StudioConfig, type StudioVoice, type VoiceWarning } from '@/lib/voiceStudioApi'
 
 // The five fixed sentences every trained voice is asked to say (same order as voice-pipeline/train_job.py).
@@ -487,8 +488,14 @@ function Listen({ voice, onDeployed }: { voice: StudioVoice; onDeployed: () => v
 }
 
 function Live({ voice }: { voice: StudioVoice }) {
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState<CopyState>('idle')
   const id = voice.voice ?? `custom:${voice.id}`
+  // "Copied" only after the browser confirms the copy; a refused copy says so (same bug as the /developers buttons).
+  const copyId = async () => {
+    const ok = await copyTextSafely(id, typeof navigator !== 'undefined' ? navigator.clipboard : null)
+    setCopyState(ok ? 'copied' : 'failed')
+    setTimeout(() => setCopyState('idle'), ok ? 1800 : 6000)
+  }
   const snippet = `{ "type": "synthesize", "text": "Thanks for calling.", "voice": "${id}" }`
   const authSnippet = `curl -X POST https://api.readaloudai.org/tts/authorize \\\n  -H "Content-Type: application/json" \\\n  -d '{"key": "YOUR_API_KEY", "engine": "live"}'`
   return (
@@ -497,9 +504,12 @@ function Live({ voice }: { voice: StudioVoice }) {
       <p>Send this voice name with any request made with one of your API keys, on the <b>ReadAloud Live</b> engine. Keys created before today work too.</p>
       <div className="ra-code"><pre>{`# 1. get a token for the ReadAloud Live engine\n${authSnippet}\n\n# 2. connect to the URL it returns, then send\n${snippet}`}</pre></div>
       <div className="ra-cta" style={{ marginTop: 12 }}>
-        <button className="ra-btn ghost" onClick={() => { navigator.clipboard?.writeText(id); setCopied(true); setTimeout(() => setCopied(false), 1800) }}>{copied ? 'Copied' : `Copy “${id}”`}</button>
+        <button className="ra-btn ghost" onClick={copyId}>{copyState === 'copied' ? 'Copied' : copyState === 'failed' ? 'Copy failed' : `Copy “${id}”`}</button>
         <a className="ra-btn ghost" href="/developers#reference">API reference</a>
       </div>
+      {copyState === 'failed' && (
+        <p role="status" className="ra-small" style={{ marginTop: 8 }}>{CODE_COPY_FAILED_MESSAGE}</p>
+      )}
     </div>
   )
 }
