@@ -288,8 +288,8 @@ export default function PrivacyPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-white mb-4">11. Website Visits and the Homepage Demo</h2>
             <p className="text-gray-300 mb-4">
-              When you visit readaloudai.org we count the page load, without cookies and without any script running in your browser.
-              For each visit we record:
+              When you visit readaloudai.org we count the page load, without cookies. Our own count runs on our web server, and public pages
+              also load Cloudflare Web Analytics (described below). For each visit we record:
             </p>
             <ul className="list-disc pl-6 text-gray-300 space-y-2">
               <li>The page you loaded (the address without anything after a ?) and the time</li>
@@ -299,10 +299,16 @@ export default function PrivacyPage() {
               <li>An anonymous visitor ID made from your IP address, browser and the date, which changes every day, so we cannot follow you from one day to the next</li>
             </ul>
             <p className="text-gray-300 mt-4 mb-4">
-              Page loads are counted by our own analytics server (Gaugemint). There are no cookies and no analytics script in your browser:
+              Page loads are counted by our own analytics server (Gaugemint), with no cookies and no script in your browser:
               the count is made by our web server when you load a page. We use your IP address when you arrive to work out the country and
               the daily anonymous visitor ID, and the address itself is not stored. We do not count requests that look like bots or automated
               checks. If your browser sends Do Not Track or Global Privacy Control, we do not count your visit at all.
+            </p>
+            <p className="text-gray-300 mb-4">
+              Public pages (not the signed-in app at /app) also load Cloudflare Web Analytics, a small script from static.cloudflareinsights.com.
+              It sets no cookies and does not use local storage. It sends Cloudflare the page address, the referring page, your browser&apos;s
+              user-agent and page-load timing (how fast the page loaded and rendered), and Cloudflare sees your IP address when the request
+              arrives. We use it to see page speed and visit counts. Cloudflare handles this data under its own privacy policy.
             </p>
             <p className="text-gray-300">
               When you play the voice demo on the homepage, we also record which example sentence you chose (or that you typed your own text and how

@@ -2,7 +2,7 @@ import { NextFetchEvent, NextRequest, NextResponse } from 'next/server'
 import { clientIp, gaugemintConfig, optedOut, sendGaugemint } from '@/lib/gaugemint'
 import { referrerHost, shouldTrack } from '@/lib/pageview'
 
-// Counts page loads (not assets/API/bots/prefetches) for readaloudai.org without cookies or a browser script, and sends each one
+// Counts page loads (not assets/API/bots/prefetches) for readaloudai.org without cookies or a browser script (Cloudflare Web Analytics is separate, see components/CloudflareWebAnalytics.tsx), and sends each one
 // server-side to our own analytics (Gaugemint). Visitors who send Do Not Track or Global Privacy Control are not counted, and
 // ANALYTICS_DISABLED=1 turns it off. See lib/pageview.ts and lib/gaugemint.ts.
 export function middleware(req: NextRequest, event: NextFetchEvent) {
