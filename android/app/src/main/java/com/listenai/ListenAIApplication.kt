@@ -27,6 +27,8 @@ class ListenAIApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Device facts on every UserSignalKit answer and counter (robot filtering, owner 2026-12-25). Evaluated on the sender's thread.
+        com.kreativekoala.usersignal.WireExtras.supplier = { com.kreativekoala.ratingkit.DeviceTags.fields(this) }
         // The standalone "voice" flavor ships without telemetry (see below), so no failure reports either.
         if (BuildConfig.FLAVOR != "voice") {
             FailureReporter.init(this, "readaloud", "afr_9adcdf8324b13e8e5cd9cd1eb178b55c", BuildConfig.VERSION_NAME)

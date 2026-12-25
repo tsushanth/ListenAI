@@ -18,7 +18,10 @@ object FirebaseAnalyticsHelper {
     @Volatile
     private var collectionAllowed = false
 
+    @Volatile private var appCtx: Context? = null
+
     fun initialize(context: Context) {
+        appCtx = context.applicationContext
         try {
             firebaseAnalytics = Firebase.analytics
             isInitialized = true
@@ -50,6 +53,14 @@ object FirebaseAnalyticsHelper {
             )
             if (allowed && !wasAllowed) {
                 setUserProperty("device_language", java.util.Locale.getDefault().language)
+                // Robot filtering (owner 2026-12-25): GA4 user properties, only after the analytics choice allows them.
+                appCtx?.let { c ->
+                    val t = com.kreativekoala.ratingkit.DeviceTags.get(c)
+                    setUserProperty("robot_suspect", t.robotSuspect.toString())
+                    setUserProperty("robot_reason", t.robotReason ?: "none")
+                    setUserProperty("prtest", t.prtest.toString())
+                    setUserProperty("installer", (t.installer ?: "none").take(36))
+                }
                 logAppOpen()
             } else if (!allowed) {
                 analytics.resetAnalyticsData()

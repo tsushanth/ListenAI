@@ -20,6 +20,8 @@ data class DeviceFacts(
     val installedDay: Long?,
     /** How the person agreed: [ConsentBasis.ALLOW] or [ConsentBasis.NOTICE]. */
     val basis: String = ConsentBasis.ALLOW,
+    /** RatingKit DeviceTags (robot filtering, owner 2026-12-25): sent as top-level keys the body does not already have. */
+    val tags: Map<String, Any?> = emptyMap(),
 )
 
 object HeartbeatPayload {
@@ -35,6 +37,7 @@ object HeartbeatPayload {
         facts.installedDay?.let { o.put("installed_day", Instant.ofEpochSecond(it * 86_400L).atZone(ZoneOffset.UTC).toLocalDate().toString()) }
         state.lastScreen?.let { o.put("last_screen", it) }
         state.lastError?.let { o.put("last_error", it) }
+        for ((k, v) in facts.tags) if (!o.has(k)) o.put(k, v ?: org.json.JSONObject.NULL)
         return o.toString()
     }
 }
