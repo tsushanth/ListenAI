@@ -1,5 +1,12 @@
 # What is deployed
 
+## 2026-12-25 UTC Backend v157: identified installs skip the 3-per-10-s burst limit on speech authorize (#334)
+
+- Backend `listenai-backend` v157, image `registry.fly.io/listenai-backend:deployment-01MAQC6F36C30VB0EAGP1P02BB`, both machines. Deployed with `flyctl deploy -a listenai-backend --remote-only` from a clean detached worktree of origin/main `cc49f843` (umask 022). The `backend/` tree `35e48a85a258519fd16a21ab07e2ab5bfe27e680` equals main's. Delta from v156 (`79fe5de2`): only #334 (`src/middleware/rateLimit.ts` and its test).
+- Why: Android reads fell back to the phone voice with 429 RATE_LIMITED (listen_daily `429_rate_limited` daily since 12-19). Live before: 5 quick authorizes with one install id = 200,200,200,429,429. Live after: 200 x5; without an id still 200,200,200,429,429.
+- Checks: tsc clean; npm test 1152 pass + cost 123 pass; /health 200. No secret, migration or fly.toml change.
+- Rollback: `flyctl deploy -a listenai-backend --image registry.fly.io/listenai-backend:deployment-01MAN71G9GSKK236WP60CWVGTC` (v156).
+
 ## 2026-12-25 04:10 UTC Web v129: meta descriptions say ~250 ms to first audio (#332)
 
 - Web `readaloud-web` v129, image `registry.fly.io/readaloud-web:deployment-01MANP9AY1YY8E6KXNRSGXS797`. Deployed with `flyctl deploy -a readaloud-web --remote-only --strategy rolling` from a clean detached worktree of origin/main `8e920389` (umask 022). The `web/` tree `838048e97efd68210211f759f77e51334e5d7412` equals main's.
