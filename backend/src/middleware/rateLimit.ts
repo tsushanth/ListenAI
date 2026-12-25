@@ -198,6 +198,17 @@ const burstRateLimiter = rateLimit({
   },
 });
 
+/**
+ * POST /api/realtime-tts/authorize with a well-formed X-Install-Id skips the burst limiter (3 per 10 s). The Android reader starts a read with
+ * 2 to 4 sessions within a few seconds (prewarm, the first chunk, the prefetched chunk, a plain-voice retry when word timings are slow), so the
+ * 4th one was refused with 429 and the whole read fell back to the phone voice (tts_fallback RATE_LIMITED, listen_daily 429_rate_limited).
+ * Those callers are still limited by realtimeTtsAuthorizeRateLimit (per address, 5 min), the per-install quota (lib/ttsQuota.ts, per minute
+ * and per day) and the cost guard. Callers without an id (old builds, scripts) keep the burst limit.
+ */
+function isIdentifiedAuthorize(req: Request): boolean {
+  return req.method === 'POST' && req.baseUrl === '/api/realtime-tts' && req.path === '/authorize' && parseInstallId(req.headers['x-install-id']) !== null;
+}
+
 export function burstRateLimit(
   req: Request,
   res: Response,
@@ -209,6 +220,7 @@ export function burstRateLimit(
   if (/^\/job\/[a-f0-9-]+(?:\/cancel)?$/.test(req.path)) {
     return next();
   }
+  if (isIdentifiedAuthorize(req)) return next();
   burstRateLimiter(req, res, next);
 }
 

@@ -119,3 +119,37 @@ test('tester bypass: the express limiters (burst 3/10 s and authorize 10/5 min) 
     server.close();
   }
 });
+
+test('burst limit: authorize with a valid X-Install-Id is not refused for 4 to 6 sessions in a few seconds; without an id it still is', async () => {
+  const [{ default: express }, { burstRateLimit }] = await Promise.all([import('express'), modP]);
+  const app = express();
+  app.set('trust proxy', 1);
+  const ok = (_req: unknown, res: { status: (n: number) => { json: (b: unknown) => void } }) => { res.status(200).json({ ok: true }); };
+  app.use('/api/realtime-tts', burstRateLimit, ok);
+  app.use('/api/tts', burstRateLimit, ok);
+  const server = app.listen(0);
+  const port = (server.address() as { port: number }).port;
+  const hit = async (path: string, ip: string, id?: string, method = 'POST') =>
+    (await fetch(`http://127.0.0.1:${port}${path}`, { method, headers: { 'x-forwarded-for': ip, ...(id ? { 'x-install-id': id } : {}) } })).status;
+  const ID = '3f2b8c1e-5d4a-4b6f-9e2d-1a7c0b9e8f61';
+  try {
+    const identified: number[] = [];
+    for (let i = 0; i < 6; i++) identified.push(await hit('/api/realtime-tts/authorize', '198.51.100.1', ID));
+    assert.deepEqual(identified, [200, 200, 200, 200, 200, 200]);
+
+    const anon: number[] = [];
+    for (let i = 0; i < 5; i++) anon.push(await hit('/api/realtime-tts/authorize', '198.51.100.2'));
+    assert.deepEqual(anon, [200, 200, 200, 429, 429]);
+
+    const bad: number[] = [];
+    for (let i = 0; i < 5; i++) bad.push(await hit('/api/realtime-tts/authorize', '198.51.100.3', 'not-a-uuid'));
+    assert.ok(bad.includes(429), 'a malformed id keeps the burst limit');
+
+    // other routes behind the same limiter are unchanged, even with an id
+    const tts: number[] = [];
+    for (let i = 0; i < 5; i++) tts.push(await hit('/api/tts/', '198.51.100.4', ID));
+    assert.ok(tts.includes(429), '/api/tts keeps the burst limit');
+  } finally {
+    server.close();
+  }
+});
