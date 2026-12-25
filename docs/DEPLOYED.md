@@ -1,5 +1,12 @@
 # What is deployed
 
+## 2026-12-25 04:10 UTC Web v129: meta descriptions say ~250 ms to first audio (#332)
+
+- Web `readaloud-web` v129, image `registry.fly.io/readaloud-web:deployment-01MANP9AY1YY8E6KXNRSGXS797`. Deployed with `flyctl deploy -a readaloud-web --remote-only --strategy rolling` from a clean detached worktree of origin/main `8e920389` (umask 022). The `web/` tree `838048e97efd68210211f759f77e51334e5d7412` equals main's.
+- #332: the site-wide meta description, og:description and twitter:description now say ~250 ms to first audio (were about 200 ms), matching the page body. No other copy changed; the /deck page body still says 200 ms.
+- Verified live with curl: `/` and `/developers` meta tags say ~250 ms and contain no "200 ms"; both pages are otherwise byte-identical to v128 apart from build ids.
+- Rollback: `flyctl deploy -a readaloud-web --image registry.fly.io/readaloud-web:deployment-01MAN76VVKVHP8JTV8EBQPESN4`.
+
 ## 2026-12-24 23:47 UTC Backend v156, web v128, migration 046: per-key daily request outcomes, +test aliases left out of admin counts, Voice Studio copy button (#328, #329, #330; realtime-tts #288)
 
 - Backend `listenai-backend` v156, image `registry.fly.io/listenai-backend:deployment-01MAN71G9GSKK236WP60CWVGTC` (digest `sha256:f4ba2ca87d6545e1391babe4e6a70b67bad01dbba51ec7dc519531f5679b78e9`), both machines; web `readaloud-web` v128, image `registry.fly.io/readaloud-web:deployment-01MAN76VVKVHP8JTV8EBQPESN4` (digest `sha256:cf9947218c6358ea4e7cc49bc6cda8e6bee6a28045472f235c453a16d4c65ef9`). Both deployed with `flyctl deploy --remote-only` from a clean detached worktree of origin/main `79fe5de2` (umask 022, 0 files without world-read). The `backend/` tree `0ca14e5d994d033c1d745454f783a10e9f0518d3` and `web/` tree `dcf62aa67eb6fd3e6b8b00b264ab3e207ca07a27` equal main's. claudevin deploy-notes: nothing waiting. Rollback: backend v155 image `refcap-c62f0c4`, web v127 image `deployment-01MAKGAQ2585352WF6WRK7CJCM`.
