@@ -8,10 +8,11 @@ import com.kreativekoala.usersignal.FormFamily
  * The exit questions (Settings row "Tell us what is not working", after account deletion, back from Google Play's
  * subscription page) and the return question ("Welcome back. What kept you away?") may be asked of everyone, whatever the
  * usage-statistics choice. Something is sent only when the person picks an answer and taps Send. For someone without the
- * opt-in that answer carries no install ID (a one-time random id instead), no last screen and no error code, and no prompt
- * counters (shown / answered / dismissed / ignored) are ever sent for them.
+ * opt-in that answer carries no install ID (a one-time random id instead), no last screen and no error code. From 2.15.15
+ * (owner 2026-12-25) the exit question's id-free counts (shown / answered / dismissed / ignored) are sent for them too, by
+ * [ExitCounters], like the other apps; the kit's own aggregate counters stay off for them.
  *
- * Everything else stays behind the opt-in: the question after a failed read (friction), the prompt counters, the daily record.
+ * Everything else stays behind the opt-in: the question after a failed read (friction), the other prompt counters, the daily record.
  */
 object FeedbackConsent {
     /** The families that may be asked without the usage-statistics opt-in. */

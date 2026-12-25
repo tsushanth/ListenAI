@@ -195,9 +195,12 @@ object FeedbackPrompts {
                 installId = { FeedbackConsent.sigId(LifecycleReporter.installId()) },
                 device = DeviceInfo(appVersion = BuildConfig.LIFECYCLE_VERSION, osSdk = Build.VERSION.SDK_INT, locale = java.util.Locale.getDefault().toLanguageTag()),
                 host = ReadAloudSignals.busyWhenPlaying { playing },
-            ).also {
-                it.setAggregateCountersEnabled(FeedbackConsent.countersAllowed(LifecycleReporter.enabled))
-                signals = it
+            ).also { engine ->
+                engine.setAggregateCountersEnabled(FeedbackConsent.countersAllowed(LifecycleReporter.enabled))
+                // Exit-question counts without the usage-statistics opt-in (ExitCounters; with the opt-in the kit sends them).
+                ExitCounters.robot = try { com.kreativekoala.ratingkit.RobotDevice.reason(c) } catch (_: Throwable) { null }
+                engine.setEventListener { ev -> ExitCounters.onEvent(ev) { engine.isOptedOut() } }
+                signals = engine
             }
         }
     }
