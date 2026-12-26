@@ -1,6 +1,9 @@
 package com.listenai.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import kotlinx.coroutines.flow.map
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -76,7 +79,38 @@ fun NavGraph(
         startDestination = startDestination
     ) {
         composable(Screen.Home.route) {
+            val articleRepository = koinInject<ArticleRepository>()
+            val playbackService = koinInject<com.listenai.service.playback.AudioPlaybackService>()
+            val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+            // New installs: add the bundled sample article once, right after onboarding (see SampleArticle).
+            androidx.compose.runtime.LaunchedEffect(Unit) {
+                com.listenai.service.sample.SampleArticle.seedIfPending(appContext, articleRepository)
+            }
+            val sample by androidx.compose.runtime.remember {
+                articleRepository.getArticleByIdFlow(com.listenai.service.sample.SampleArticle.ID)
+            }.collectAsState(initial = null)
+            val hasOwnContent by androidx.compose.runtime.remember {
+                articleRepository.allArticles.map { list -> list.any { !com.listenai.service.sample.SampleArticle.isSample(it.id) } }
+            }.collectAsState(initial = true)
+            val sampleFinished by com.listenai.service.sample.SampleArticle.finished.collectAsState()
+            val playback by playbackService.playbackState.collectAsState()
+            val samplePlaying = playback.articleId == com.listenai.service.sample.SampleArticle.ID &&
+                playback.status == com.listenai.service.playback.AudioPlaybackStatus.PLAYING
             HomeScreen(
+                sampleArticle = sample,
+                sampleFinished = sampleFinished,
+                hasOwnContent = hasOwnContent,
+                samplePlaying = samplePlaying,
+                onPlaySample = { article ->
+                    val now = playbackService.playbackState.value
+                    val loaded = now.articleId == article.id && now.status in listOf(
+                        com.listenai.service.playback.AudioPlaybackStatus.PLAYING,
+                        com.listenai.service.playback.AudioPlaybackStatus.PAUSED,
+                    )
+                    val path = article.audioFileUrl
+                    if (loaded) playbackService.togglePlayPause()
+                    else if (path != null) playbackService.play(article, java.io.File(path))
+                },
                 onNavigateToImport = { action ->
                     when (action) {
                         "text" -> navController.navigate(Screen.Import.createRoute(ImportMode.TEXT))

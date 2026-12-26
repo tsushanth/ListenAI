@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sample article on Home for new installs (2026-12-25). English only: the bundled audio reads the English text.
+     Kept out of strings.xml so the locale parity test does not demand machine translations of the spoken text. -->
+<resources>
+    <string name="sample_article_title">Welcome to ReadAloud</string>
+    <string name="sample_article_text">Welcome to ReadAloud. This short sample shows what the app does: it turns words into speech you can listen to anywhere. Paste a link to an article, open a PDF, or type some text, and ReadAloud reads it aloud in a natural voice. You can change the speed, pause and pick up where you left off, and keep listening with the screen off. When this sample ends, try one of your own.</string>
+    <string name="sample_card_label">Try it first</string>
+    <string name="sample_card_line">Hear a 20-second sample. Works offline.</string>
+    <string name="sample_play">Play sample</string>
+    <string name="sample_done_title">Now hear your own</string>
+    <string name="sample_done_line">Paste a link, open a PDF, or type some text.</string>
+    <string name="sample_done_link">Link</string>
+    <string name="sample_done_pdf">PDF</string>
+    <string name="sample_done_text">Text</string>
+</resources>

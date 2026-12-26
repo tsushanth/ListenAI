@@ -37,10 +37,20 @@ fun HomeScreen(
     onNavigateToImport: (String) -> Unit = {},
     onOpenArticle: (String) -> Unit = {},
     // Supplied by NavGraph. No Koin default here, so HomeScreen() still works in tests/previews without Koin.
-    inProgressArticles: Flow<List<Article>> = emptyFlow()
+    inProgressArticles: Flow<List<Article>> = emptyFlow(),
+    /** The bundled sample article (new installs only, see SampleArticle); null when there is none or it was deleted. */
+    sampleArticle: Article? = null,
+    /** The sample played to the end once on this install. */
+    sampleFinished: Boolean = false,
+    /** The library holds something the user added themselves; then neither sample card is shown. */
+    hasOwnContent: Boolean = true,
+    samplePlaying: Boolean = false,
+    onPlaySample: (Article) -> Unit = {},
 ) {
     val scrollState = rememberScrollState()
-    val resumeArticle = inProgressArticles.collectAsState(initial = emptyList()).value.firstOrNull()
+    // The sample has its own card; "Continue listening" is for the user's own documents.
+    val resumeArticle = inProgressArticles.collectAsState(initial = emptyList()).value
+        .firstOrNull { !com.listenai.service.sample.SampleArticle.isSample(it.id) }
 
     // MainScreen already wraps every screen in a Scaffold that reserves the top
     // system-bar inset, so this deliberately doesn't nest a second Scaffold here —
@@ -60,10 +70,106 @@ fun HomeScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            if (!hasOwnContent) {
+                if (sampleFinished) {
+                    SampleDoneCard(onActionClick = onNavigateToImport)
+                } else if (sampleArticle != null) {
+                    SampleCard(article = sampleArticle, playing = samplePlaying, onPlay = { onPlaySample(sampleArticle) })
+                }
+            }
             resumeArticle?.let { article ->
                 ContinueListeningCard(article = article, onClick = { onOpenArticle(article.id) })
             }
             QuickActionsSection(onActionClick = onNavigateToImport)
+        }
+    }
+}
+
+/** New install: the bundled sample with one Play button. The whole card is the button, so it is one tap anywhere. */
+@Composable
+private fun SampleCard(article: Article, playing: Boolean, onPlay: () -> Unit) {
+    val playLabel = stringResource(R.string.sample_play)
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = Color.White,
+        border = BorderStroke(1.dp, ListenCardBorder),
+        onClick = onPlay
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = stringResource(R.string.sample_card_label),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = ListenInkSecondary
+                )
+                Text(
+                    text = article.displayTitle,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = ListenInk,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = stringResource(R.string.sample_card_line),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = ListenInkSecondary
+                )
+            }
+            FilledIconButton(
+                onClick = onPlay,
+                modifier = Modifier.size(56.dp),
+                colors = IconButtonDefaults.filledIconButtonColors(containerColor = ListenAmber, contentColor = Color.White)
+            ) {
+                Icon(
+                    imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    contentDescription = playLabel,
+                    modifier = Modifier.size(32.dp)
+                )
+            }
+        }
+    }
+}
+
+/** After the sample played to the end: the three ways to add something of their own. */
+@Composable
+private fun SampleDoneCard(onActionClick: (String) -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = Color.White,
+        border = BorderStroke(1.dp, ListenCardBorder)
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                text = stringResource(R.string.sample_done_title),
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = ListenInk
+            )
+            Text(
+                text = stringResource(R.string.sample_done_line),
+                style = MaterialTheme.typography.bodySmall,
+                color = ListenInkSecondary
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(
+                    Triple("url", R.string.sample_done_link, Icons.Default.Link),
+                    Triple("document", R.string.sample_done_pdf, Icons.Default.Description),
+                    Triple("text", R.string.sample_done_text, Icons.Default.TextFields),
+                ).forEach { (key, label, icon) ->
+                    FilledTonalButton(onClick = { onActionClick(key) }, modifier = Modifier.weight(1f)) {
+                        Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(label), maxLines = 1)
+                    }
+                }
+            }
         }
     }
 }
