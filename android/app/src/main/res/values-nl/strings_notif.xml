@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation, nl) -->
+    <string name="notif_continue_title">Ga verder waar je gebleven was</string>
+    <string name="notif_continue_body">“%1$s” heeft nog %2$d min.</string>
+    <string name="notif_continue_setting_title">Herinneringen om verder te luisteren</string>
+    <string name="notif_continue_setting_subtitle">Maximaal 2 per week, alleen voor artikelen die je hebt gepauzeerd.</string>
+</resources>

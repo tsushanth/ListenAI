@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation, ja) -->
+    <string name="notif_continue_title">続きから再開しましょう</string>
+    <string name="notif_continue_body">「%1$s」の残りは%2$d分です。</string>
+    <string name="notif_continue_setting_title">続きを聴くリマインダー</string>
+    <string name="notif_continue_setting_subtitle">週に最大2回、一時停止した記事のみ。</string>
+</resources>

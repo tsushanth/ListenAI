@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK -->
+    <string name="notif_continue_title">Pick up where you left off</string>
+    <string name="notif_continue_body">\"%1$s\" has %2$d min left.</string>
+    <string name="notif_continue_setting_title">Continue-listening reminders</string>
+    <string name="notif_continue_setting_subtitle">At most 2 a week, only for articles you paused.</string>
+</resources>

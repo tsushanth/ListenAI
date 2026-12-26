@@ -237,6 +237,14 @@ object FirebaseAnalyticsHelper {
     /** A RatingKit step (rating_ask = requested, rating_flow = finished, rating_request_failed = failed): counters and reasons. */
     fun logRating(name: String, params: Map<String, String>) = logEvent(name, params.toBundle())
 
+    // Notifications (names and labels only; no titles or text)
+    fun logNotifShown(kind: String) = logEvent("notif_shown", mapOf("kind" to kind).toBundle())
+    fun logNotifOpened(kind: String) = logEvent("notif_opened", mapOf("kind" to kind).toBundle())
+    fun logNotifPermission(granted: Boolean, source: String) =
+        logEvent("notif_permission", mapOf("result" to if (granted) "granted" else "denied", "source" to source).toBundle())
+    fun logNotifSetting(kind: String, enabled: Boolean) =
+        logEvent("notif_setting", mapOf("kind" to kind, "enabled" to enabled.toString()).toBundle())
+
     // Cross-promotion
 
     /**

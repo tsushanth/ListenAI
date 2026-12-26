@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation, es) -->
+    <string name="notif_continue_title">Retoma donde lo dejaste</string>
+    <string name="notif_continue_body">A «%1$s» le quedan %2$d min.</string>
+    <string name="notif_continue_setting_title">Recordatorios para seguir escuchando</string>
+    <string name="notif_continue_setting_subtitle">Máximo 2 por semana, solo de artículos que pausaste.</string>
+</resources>

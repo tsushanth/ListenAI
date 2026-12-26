@@ -34,6 +34,7 @@ class TTSNotificationService private constructor(private val context: Context) {
         const val EXTRA_NOTIFICATION_TYPE = "notification_type"
         const val TYPE_ARTICLE_TTS = "article_tts"
         const val TYPE_VOICE_CLONE_PREVIEW = "voice_clone_preview"
+        const val TYPE_ARTICLE_TTS_FAILED = "article_tts_failed"
 
         @Volatile
         private var instance: TTSNotificationService? = null
@@ -123,6 +124,7 @@ class TTSNotificationService private constructor(private val context: Context) {
 
         try {
             notificationManager.notify(NOTIFICATION_ID_ARTICLE_TTS + articleId.hashCode(), notification)
+            com.listenai.service.FirebaseAnalyticsHelper.logNotifShown(TYPE_ARTICLE_TTS)
             android.util.Log.d("TTSNotification", "Showed article TTS complete notification for: $articleTitle")
         } catch (e: SecurityException) {
             android.util.Log.e("TTSNotification", "Failed to show notification: ${e.message}")
@@ -148,7 +150,7 @@ class TTSNotificationService private constructor(private val context: Context) {
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             putExtra(EXTRA_ARTICLE_ID, articleId)
-            putExtra(EXTRA_NOTIFICATION_TYPE, TYPE_ARTICLE_TTS)
+            putExtra(EXTRA_NOTIFICATION_TYPE, TYPE_ARTICLE_TTS_FAILED)
         }
 
         val pendingIntent = PendingIntent.getActivity(
@@ -172,6 +174,7 @@ class TTSNotificationService private constructor(private val context: Context) {
 
         try {
             notificationManager.notify(NOTIFICATION_ID_ARTICLE_TTS + articleId.hashCode(), notification)
+            com.listenai.service.FirebaseAnalyticsHelper.logNotifShown(TYPE_ARTICLE_TTS_FAILED)
             android.util.Log.d("TTSNotification", "Showed article TTS failed notification for: $articleTitle")
         } catch (e: SecurityException) {
             android.util.Log.e("TTSNotification", "Failed to show notification: ${e.message}")
@@ -214,6 +217,7 @@ class TTSNotificationService private constructor(private val context: Context) {
 
         try {
             notificationManager.notify(NOTIFICATION_ID_VOICE_CLONE_PREVIEW, notification)
+            com.listenai.service.FirebaseAnalyticsHelper.logNotifShown(TYPE_VOICE_CLONE_PREVIEW)
             android.util.Log.d("TTSNotification", "Showed voice clone preview notification for: $voiceName")
         } catch (e: SecurityException) {
             android.util.Log.e("TTSNotification", "Failed to show notification: ${e.message}")

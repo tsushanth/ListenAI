@@ -338,6 +338,10 @@ fun SettingsScreen(
                     subtitle = if (sleepTimerDefault == 0) stringResource(R.string.sleep_timer_off) else stringResource(R.string.sleep_timer_minutes_format, sleepTimerDefault),
                     onClick = { showSleepTimerDialog = true }
                 )
+
+                HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
+
+                ContinueListeningRow()
             }
 
             // Support Section
@@ -1000,6 +1004,45 @@ private fun SettingsRow(
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
+    }
+}
+
+/** Off switch for the "Pick up where you left off" notice (ContinueListening). */
+@Composable
+private fun ContinueListeningRow() {
+    val context = LocalContext.current
+    var on by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(com.listenai.service.notification.ContinueListening.isEnabled(context)) }
+    val set: (Boolean) -> Unit = { v -> on = v; com.listenai.service.notification.ContinueListening.setEnabled(context, v) }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { set(!on) }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(Orange.copy(alpha = 0.15f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(imageVector = Icons.Default.Notifications, contentDescription = null, tint = Orange, modifier = Modifier.size(20.dp))
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = stringResource(R.string.notif_continue_setting_title),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium
+            )
+            Text(
+                text = stringResource(R.string.notif_continue_setting_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Switch(checked = on, onCheckedChange = set)
     }
 }
 

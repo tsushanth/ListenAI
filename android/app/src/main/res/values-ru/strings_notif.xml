@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation, ru) -->
+    <string name="notif_continue_title">Продолжите с того места, где остановились</string>
+    <string name="notif_continue_body">«%1$s» — осталось %2$d мин.</string>
+    <string name="notif_continue_setting_title">Напоминания о продолжении прослушивания</string>
+    <string name="notif_continue_setting_subtitle">Не чаще 2 раз в неделю и только для статей, которые вы приостановили.</string>
+</resources>
