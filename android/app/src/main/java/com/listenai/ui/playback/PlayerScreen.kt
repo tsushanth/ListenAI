@@ -442,7 +442,9 @@ fun PlayerScreen(
 
     // Playing in the background shows a media notification with lock-screen controls; Android 13+ needs the user's
     // OK for notifications. Asked once, at the first play. If the user says no, audio still plays.
-    val notificationPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        com.listenai.service.FirebaseAnalyticsHelper.logNotifPermission(granted, "first_play")
+    }
     fun askForNotificationsOnce() {
         val prefs = context.getSharedPreferences(NotificationPermissionPolicy.PREFS, android.content.Context.MODE_PRIVATE)
         val granted = Build.VERSION.SDK_INT < 33 ||

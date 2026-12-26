@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation, hi) -->
+    <string name="notif_continue_title">जहाँ छोड़ा था, वहीं से शुरू करें</string>
+    <string name="notif_continue_body">“%1$s” में %2$d मिनट बाकी हैं।</string>
+    <string name="notif_continue_setting_title">सुनना जारी रखने के रिमाइंडर</string>
+    <string name="notif_continue_setting_subtitle">हफ़्ते में अधिकतम 2, केवल उन लेखों के लिए जिन्हें आपने रोका है।</string>
+</resources>

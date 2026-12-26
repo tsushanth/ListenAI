@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation, hu) -->
+    <string name="notif_continue_title">Folytasd ott, ahol abbahagytad</string>
+    <string name="notif_continue_body">„%1$s” még %2$d percig tart.</string>
+    <string name="notif_continue_setting_title">Emlékeztetők a hallgatás folytatásáról</string>
+    <string name="notif_continue_setting_subtitle">Hetente legfeljebb 2, csak a szüneteltetett cikkeknél.</string>
+</resources>

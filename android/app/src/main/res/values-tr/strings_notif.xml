@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation, tr) -->
+    <string name="notif_continue_title">Kaldığın yerden devam et</string>
+    <string name="notif_continue_body">“%1$s” için %2$d dk kaldı.</string>
+    <string name="notif_continue_setting_title">Dinlemeye devam hatırlatmaları</string>
+    <string name="notif_continue_setting_subtitle">Haftada en fazla 2, yalnızca duraklattığın makaleler için.</string>
+</resources>

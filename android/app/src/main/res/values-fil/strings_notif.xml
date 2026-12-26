@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation, fil) -->
+    <string name="notif_continue_title">Ituloy kung saan ka huminto</string>
+    <string name="notif_continue_body">May natitira pang %2$d min ang “%1$s”.</string>
+    <string name="notif_continue_setting_title">Mga paalala sa pagpapatuloy ng pakikinig</string>
+    <string name="notif_continue_setting_subtitle">Hanggang 2 kada linggo, para lang sa mga artikulong na-pause mo.</string>
+</resources>

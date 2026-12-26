@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation, zh-rCN) -->
+    <string name="notif_continue_title">从上次暂停的地方继续</string>
+    <string name="notif_continue_body">“%1$s”还剩 %2$d 分钟。</string>
+    <string name="notif_continue_setting_title">继续收听提醒</string>
+    <string name="notif_continue_setting_subtitle">每周最多 2 次，仅限你暂停过的文章。</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation, vi) -->
+    <string name="notif_continue_title">Tiếp tục từ chỗ bạn đã dừng</string>
+    <string name="notif_continue_body">“%1$s” còn %2$d phút.</string>
+    <string name="notif_continue_setting_title">Nhắc nghe tiếp</string>
+    <string name="notif_continue_setting_subtitle">Tối đa 2 lần mỗi tuần, chỉ với các bài viết bạn đã tạm dừng.</string>
+</resources>

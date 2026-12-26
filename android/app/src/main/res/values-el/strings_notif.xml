@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- proposed 2026-12-25, awaiting owner OK (machine translation, el) -->
+    <string name="notif_continue_title">Συνέχισε από εκεί που έμεινες</string>
+    <string name="notif_continue_body">Το «%1$s» έχει ακόμα %2$d λεπτά.</string>
+    <string name="notif_continue_setting_title">Υπενθυμίσεις συνέχισης ακρόασης</string>
+    <string name="notif_continue_setting_subtitle">Έως 2 την εβδομάδα, μόνο για άρθρα που έχεις θέσει σε παύση.</string>
+</resources>

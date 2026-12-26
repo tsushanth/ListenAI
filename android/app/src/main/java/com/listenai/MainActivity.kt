@@ -196,6 +196,13 @@ class MainActivity : AppCompatActivity() {
     private fun handleIncomingContent(intent: Intent?) {
         // Skip relaunches from recents/history so a stale share isn't re-offered.
         if (intent == null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        // A tap on one of our notices: log notif_opened {kind}; the "audio ready/failed" notices open their article.
+        when (com.listenai.service.notification.ContinueListening.onLaunchIntent(intent)) {
+            com.listenai.service.notification.TTSNotificationService.TYPE_ARTICLE_TTS,
+            com.listenai.service.notification.TTSNotificationService.TYPE_ARTICLE_TTS_FAILED ->
+                intent.getStringExtra(com.listenai.service.notification.TTSNotificationService.EXTRA_ARTICLE_ID)
+                    ?.let { IncomingContentHolder.requestOpenArticle(it) }
+        }
         when (intent.action) {
             ReadAloudWidget.ACTION_RESUME ->
                 IncomingContentHolder.requestOpenArticle(intent.getStringExtra(ReadAloudWidget.EXTRA_ARTICLE_ID))
