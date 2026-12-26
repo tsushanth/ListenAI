@@ -62,6 +62,7 @@ object FirebaseAnalyticsHelper {
                     setUserProperty("installer", (t.installer ?: "none").take(36))
                 }
                 logAppOpen()
+                logFirstOpenOnce()
             } else if (!allowed) {
                 analytics.resetAnalyticsData()
             }
@@ -166,7 +167,38 @@ object FirebaseAnalyticsHelper {
             putString("content_language", LanguageAnalytics.code(language)) // demand signal; "unknown" = too short or low confidence
         }
         logEvent("content_imported", params)
+        // The first thing this install imported itself (the bundled sample never counts): once per install.
+        val prefs = appCtx?.getSharedPreferences(FIRST_EVENTS_PREFS, Context.MODE_PRIVATE)
+        if (collectionAllowed && prefs != null && !prefs.getBoolean(K_FIRST_IMPORT, false)) {
+            prefs.edit().putBoolean(K_FIRST_IMPORT, true).apply()
+            logEvent("first_own_import", Bundle().apply { putString("import_mode", importMode) })
+        }
     }
+
+    // Sample article (bundled audio, see SampleArticle): counted apart from playback_started / playback_completed.
+
+    fun logSamplePlayed() = logEvent("sample_played")
+
+    fun logSampleFinished() = logEvent("sample_finished")
+
+    /**
+     * GA4's own first_open never arrives: collection is off in the manifest until the user allows analytics, and Firebase
+     * logs first_open only at the very first start. This stands in for it, once per install, when collection is first
+     * allowed within a day of installing (older installs that allow it later are not new users and are skipped).
+     */
+    private fun logFirstOpenOnce() {
+        val c = appCtx ?: return
+        val prefs = c.getSharedPreferences(FIRST_EVENTS_PREFS, Context.MODE_PRIVATE)
+        if (prefs.getBoolean(K_FIRST_OPEN, false)) return
+        prefs.edit().putBoolean(K_FIRST_OPEN, true).apply()
+        val installed = runCatching { c.packageManager.getPackageInfo(c.packageName, 0).firstInstallTime }.getOrNull() ?: return
+        if (System.currentTimeMillis() - installed > 24 * 3_600_000L) return
+        logEvent("app_first_open")
+    }
+
+    private const val FIRST_EVENTS_PREFS = "ga_first_events"
+    private const val K_FIRST_IMPORT = "first_own_import"
+    private const val K_FIRST_OPEN = "app_first_open"
 
     /** A read ended with no usable voice for its language; [reason] is no_voice, no_engine, offline or engine_error. */
     fun logVoiceFallback(language: String, reason: String) {

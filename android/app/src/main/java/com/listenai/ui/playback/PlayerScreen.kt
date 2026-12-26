@@ -281,7 +281,7 @@ fun PlayerScreen(
             lastPosition = (playbackState.duration * 1000).toLong(),
             isCompleted = true
         )
-        FirebaseAnalyticsHelper.logPlaybackCompleted(
+        if (!com.listenai.service.sample.SampleArticle.isSample(finishedArticle.id)) FirebaseAnalyticsHelper.logPlaybackCompleted(
             playbackState.duration.toLong(),
             voiceSource = com.listenai.service.tts.SynthesizedAudioFiles.readVoiceKind(wordTimingsAudioPath ?: finishedArticle.audioFileUrl),
             language = readingLanguage,
@@ -367,6 +367,8 @@ fun PlayerScreen(
         val article = latestArticle ?: return@LaunchedEffect
         if (startLoggedFor == article.id) return@LaunchedEffect
         startLoggedFor = article.id
+        // The bundled sample is counted as sample_played by SampleArticle.watch, never as the user's own listening.
+        if (com.listenai.service.sample.SampleArticle.isSample(article.id)) return@LaunchedEffect
         FirebaseAnalyticsHelper.logPlaybackStarted(
             article.sourceType.name.lowercase(),
             voiceSource = com.listenai.service.tts.SynthesizedAudioFiles.readVoiceKind(wordTimingsAudioPath ?: article.audioFileUrl),

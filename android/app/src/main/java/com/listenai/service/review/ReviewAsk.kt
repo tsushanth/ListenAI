@@ -51,6 +51,8 @@ object ReviewAsk {
     /** Follows the player for the life of the process, so a listen that ends with the screen off is remembered. */
     fun watch(states: Flow<AudioPlaybackState>, scope: CoroutineScope) {
         val tracker = ListenTracker(SystemClock::elapsedRealtime) { articleId ->
+            // Hearing the bundled sample is a demo, not a success worth a review ask.
+            if (com.listenai.service.sample.SampleArticle.isSample(articleId)) return@ListenTracker
             val context = appContext ?: return@ListenTracker
             val day = TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis())
             // Review card: one moment per article per day. "Enjoying?": every counted listen is a success this session.

@@ -47,6 +47,8 @@ class OnboardingManager(private val context: Context) {
             apply()
         }
         _hasCompletedOnboarding.value = true
+        // A new install that finished (or skipped) onboarding finds the sample article on Home.
+        com.listenai.service.sample.SampleArticle.markPending(context)
     }
 
     /**

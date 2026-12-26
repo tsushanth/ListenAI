@@ -57,6 +57,7 @@ class ListenAIApplication : Application() {
         // allows it (AnalyticsConsent; manifest default is off).
         if (BuildConfig.FLAVOR != "voice") {
             AppOpenTracker.init(this)
+            com.listenai.service.sample.SampleArticle.init(this)
             RevenueCatManager.getInstance().configure(this)
             // purchaseFromPaywall reports the store's answer, so a tap is sent as a tap and "purchased" only when it is confirmed.
             com.kreativekoala.paywallkit.manager.PaywallManager.hostReportsPurchaseResult = true
