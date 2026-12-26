@@ -43,11 +43,11 @@ object FeatureEvents {
     /** Params for [READ_TEXT_STARTED]: a length bucket of the recognized text, never the text. */
     fun readTextParams(chars: Int): Map<String, String> = mapOf("length_bucket" to lengthBucket(chars))
 
-    fun lengthBucket(chars: Int): String = when {
+    fun lengthBucket(chars: Int): String = when { // i18n-ok: wire values, never shown
         chars <= 0 -> "0"
         chars < 200 -> "lt200"
         chars < 1000 -> "lt1k"
         chars < 5000 -> "lt5k"
-        else -> "5k_plus"
+        else -> "5k_plus" // i18n-ok
     }
 }

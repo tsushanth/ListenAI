@@ -389,7 +389,6 @@ class VoiceCloneFlowViewModel(
                 )
                 _state.update { it.copy(step = CloneStep.SUCCESS, created = voice) }
                 onCreated(voice)
-                onEvent(com.listenai.service.FeatureEvents.VOICE_CLONING_COMPLETED, true)
                 onEvent(com.listenai.service.FeatureEvents.VOICE_CLONING_COMPLETED, false)
             } catch (e: CancellationException) {
                 throw e
@@ -417,6 +416,7 @@ class VoiceCloneFlowViewModel(
                 )
                 _state.update { it.copy(step = CloneStep.SUCCESS, created = voice) }
                 onCreated(voice)
+                onEvent(com.listenai.service.FeatureEvents.VOICE_CLONING_COMPLETED, true)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: VoiceCloneException) {
