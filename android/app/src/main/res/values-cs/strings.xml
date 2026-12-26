@@ -386,6 +386,18 @@
     <string name="player_more_options">Více</string>
     <string name="player_skip_back_10">Přeskočit o 10 sekund zpět</string>
     <string name="player_skip_forward_10">Přeskočit o 10 sekund vpřed</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Přeskočit o %d sekundu zpět</item>
+        <item quantity="few">Přeskočit o %d sekundy zpět</item>
+        <item quantity="many">Přeskočit o %d sekundy zpět</item>
+        <item quantity="other">Přeskočit o %d sekund zpět</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Přeskočit o %d sekundu vpřed</item>
+        <item quantity="few">Přeskočit o %d sekundy vpřed</item>
+        <item quantity="many">Přeskočit o %d sekundy vpřed</item>
+        <item quantity="other">Přeskočit o %d sekund vpřed</item>
+    </plurals>
     <string name="player_select_speed">Vybrat rychlost</string>
     <string name="player_change_voice_button">Změnit hlas</string>
     <string name="player_added_to_queue">Přidáno do fronty</string>

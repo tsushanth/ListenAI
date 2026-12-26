@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import com.listenai.service.review.ReviewAsk
 import com.listenai.ui.common.AskForReviewWhenSettled
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -74,6 +75,7 @@ import com.listenai.service.voice.VoiceCloningService
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import com.listenai.service.playback.ResumePolicy
+import com.listenai.service.settings.SettingsManager
 import com.listenai.service.playback.QueueManager
 import com.listenai.service.FeatureEvents
 import com.listenai.service.FirebaseAnalyticsHelper
@@ -125,7 +127,7 @@ fun PlayerScreen(
     ttsNotificationService: TTSNotificationService = koinInject(),
     voiceCloningService: VoiceCloningService = koinInject(),
     bookmarkDao: BookmarkDao = koinInject(),
-    settingsManager: com.listenai.service.settings.SettingsManager = koinInject(),
+    settingsManager: SettingsManager = koinInject(),
     queueManager: QueueManager = koinInject()
 ) {
     var playerState by remember { mutableStateOf<PlayerState>(PlayerState.Loading) }
@@ -156,6 +158,7 @@ fun PlayerScreen(
     var pendingAutoStartId by remember { mutableStateOf<String?>(null) }
 
     val playbackState by playbackService.playbackState.collectAsState()
+    val skipInterval by settingsManager.skipInterval.collectAsState()
     val bookmarks by remember(currentArticleId) { bookmarkDao.observeForArticle(currentArticleId) }
         .collectAsState(initial = emptyList())
     val scrollState = rememberScrollState()
@@ -1013,8 +1016,9 @@ fun PlayerScreen(
                         val seekPosition = progress * playbackState.duration
                         playbackService.seekTo(seekPosition)
                     },
-                    onSkipBackward = { playbackService.seekBackward(10.0) },
-                    onSkipForward = { playbackService.seekForward(10.0) },
+                    skipIntervalSeconds = skipInterval,
+                    onSkipBackward = { playbackService.seekBackward(skipInterval.toDouble()) },
+                    onSkipForward = { playbackService.seekForward(skipInterval.toDouble()) },
                     onSpeedChange = { newSpeed -> playbackService.setSpeed(newSpeed) },
                     onVoiceChange = { showVoicePicker = true }
                 )
@@ -2040,6 +2044,7 @@ private fun PlayerBar(
     isAwaitingFullAudio: Boolean,
     onPlayPause: () -> Unit,
     onSeek: (Float) -> Unit,
+    skipIntervalSeconds: Int,
     onSkipBackward: () -> Unit,
     onSkipForward: () -> Unit,
     onSpeedChange: (Float) -> Unit,
@@ -2126,14 +2131,14 @@ private fun PlayerBar(
                     onSpeedChange = onSpeedChange
                 )
 
-                // Skip backward 10s
+                // Skip backward by the Settings skip interval
                 IconButton(
                     onClick = onSkipBackward,
                     enabled = !isSynthesizing
                 ) {
                     Icon(
-                        Icons.Default.Replay10,
-                        contentDescription = stringResource(R.string.player_skip_back_10),
+                        SkipIntervalIcons.back(skipIntervalSeconds),
+                        contentDescription = pluralStringResource(R.plurals.player_skip_back_seconds, skipIntervalSeconds, skipIntervalSeconds),
                         modifier = Modifier.size(32.dp)
                     )
                 }
@@ -2161,14 +2166,14 @@ private fun PlayerBar(
                     }
                 }
 
-                // Skip forward 10s
+                // Skip forward by the Settings skip interval
                 IconButton(
                     onClick = onSkipForward,
                     enabled = !isSynthesizing
                 ) {
                     Icon(
-                        Icons.Default.Forward10,
-                        contentDescription = stringResource(R.string.player_skip_forward_10),
+                        SkipIntervalIcons.forward(skipIntervalSeconds),
+                        contentDescription = pluralStringResource(R.plurals.player_skip_forward_seconds, skipIntervalSeconds, skipIntervalSeconds),
                         modifier = Modifier.size(32.dp)
                     )
                 }

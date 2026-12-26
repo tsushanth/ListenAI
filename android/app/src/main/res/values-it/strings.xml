@@ -399,6 +399,14 @@
     <string name="player_more_options">Altro</string>
     <string name="player_skip_back_10">Salta indietro di 10 secondi</string>
     <string name="player_skip_forward_10">Salta avanti di 10 secondi</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Salta indietro di %d secondo</item>
+        <item quantity="other">Salta indietro di %d secondi</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Salta avanti di %d secondo</item>
+        <item quantity="other">Salta avanti di %d secondi</item>
+    </plurals>
     <string name="player_select_speed">Seleziona velocità</string>
     <string name="player_change_voice_button">Cambia voce</string>
     <string name="player_added_to_queue">Aggiunto alla coda</string>

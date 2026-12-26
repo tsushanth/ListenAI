@@ -386,6 +386,18 @@
     <string name="player_more_options">Більше</string>
     <string name="player_skip_back_10">Назад на 10 секунд</string>
     <string name="player_skip_forward_10">Вперед на 10 секунд</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Назад на %d секунду</item>
+        <item quantity="few">Назад на %d секунди</item>
+        <item quantity="many">Назад на %d секунд</item>
+        <item quantity="other">Назад на %d секунди</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Вперед на %d секунду</item>
+        <item quantity="few">Вперед на %d секунди</item>
+        <item quantity="many">Вперед на %d секунд</item>
+        <item quantity="other">Вперед на %d секунди</item>
+    </plurals>
     <string name="player_select_speed">Вибрати швидкість</string>
     <string name="player_change_voice_button">Змінити голос</string>
     <string name="player_added_to_queue">Додано до черги</string>

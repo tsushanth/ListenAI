@@ -399,6 +399,14 @@
     <string name="player_more_options">M\u00e1s</string>
     <string name="player_skip_back_10">Retroceder 10 segundos</string>
     <string name="player_skip_forward_10">Avanzar 10 segundos</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">Retroceder %d segundo</item>
+        <item quantity="other">Retroceder %d segundos</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">Avanzar %d segundo</item>
+        <item quantity="other">Avanzar %d segundos</item>
+    </plurals>
     <string name="player_select_speed">Seleccionar velocidad</string>
     <string name="player_change_voice_button">Cambiar voz</string>
     <string name="player_added_to_queue">A\u00f1adido a la cola</string>

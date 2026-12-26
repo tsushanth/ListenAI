@@ -399,6 +399,14 @@
     <string name="player_more_options">और</string>
     <string name="player_skip_back_10">10 सेकंड पीछे जाएँ</string>
     <string name="player_skip_forward_10">10 सेकंड आगे जाएँ</string>
+    <plurals name="player_skip_back_seconds">
+        <item quantity="one">%d सेकंड पीछे जाएँ</item>
+        <item quantity="other">%d सेकंड पीछे जाएँ</item>
+    </plurals>
+    <plurals name="player_skip_forward_seconds">
+        <item quantity="one">%d सेकंड आगे जाएँ</item>
+        <item quantity="other">%d सेकंड आगे जाएँ</item>
+    </plurals>
     <string name="player_select_speed">गति चुनें</string>
     <string name="player_change_voice_button">आवाज़ बदलें</string>
     <string name="player_added_to_queue">कतार में जोड़ा गया</string>
