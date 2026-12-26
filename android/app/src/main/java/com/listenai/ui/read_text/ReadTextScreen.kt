@@ -128,6 +128,11 @@ fun ReadTextScreen() {
                     noVoiceLanguage = null
                     tts.language = plan.locale
                     tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+                    com.listenai.service.FirebaseAnalyticsHelper.logFeature(
+                        com.listenai.service.FeatureEvents.READ_TEXT_STARTED,
+                        com.listenai.service.FeatureEvents.readTextParams(text.length) +
+                            ("trigger" to if (utteranceId == AUTO_SPEAK_UTTERANCE_ID) "scan" else "replay")
+                    )
                 }
                 is ReadTextLanguage.Plan.NoVoice -> {
                     noVoiceLanguage = plan.language

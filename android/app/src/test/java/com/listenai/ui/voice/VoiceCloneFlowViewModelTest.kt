@@ -64,13 +64,15 @@ class VoiceCloneFlowViewModelTest {
     private var now = 1_000_000L
     private val client = FakeClient()
     private val created = mutableListOf<ClonedVoice>()
+    private val events = mutableListOf<Pair<String, Boolean>>()
 
     private fun TestScope.vm(signedIn: Boolean = true) = VoiceCloneFlowViewModel(
         client = client,
         initialSignedIn = signedIn,
         clock = { now },
         scopeOverride = this,
-        onCreated = { created += it }
+        onCreated = { created += it },
+        onEvent = { name, attested -> events += name to attested }
     )
 
     private fun challenge(id: String, ttlMs: Long = 300_000) =
@@ -607,5 +609,35 @@ class VoiceCloneFlowViewModelTest {
         vm2.toReferenceAttested()
         assertTrue(vm2.back())
         assertEquals(CloneStep.PROFILE, vm2.state.value.step)
+    }
+
+    @Test
+    fun `cloning events - started on each upload, completed only on success, with the mode`() {
+        val scope = TestScope(scopeDispatcher)
+        attestationMode()
+        client.createResults += { throw err(503, "service_unavailable") }
+        client.createResults += { voice() }
+        val vm = scope.vm()
+        vm.toReferenceAttested()
+        vm.setReferenceClip(clip("reference.m4a", 45))
+        vm.submit()
+        assertEquals(listOf("voice_cloning_started" to true), events)
+        vm.recover()
+        assertEquals(
+            listOf("voice_cloning_started" to true, "voice_cloning_started" to true, "voice_cloning_completed" to true),
+            events
+        )
+    }
+
+    @Test
+    fun `cloning events in consent mode carry attested false`() {
+        val scope = TestScope(scopeDispatcher)
+        val vm = scope.vm()
+        client.challengeResults += { challenge("c1") }
+        client.createResults += { voice() }
+        vm.toReference()
+        vm.setReferenceClip(clip("reference.m4a", 45))
+        vm.submit()
+        assertEquals(listOf("voice_cloning_started" to false, "voice_cloning_completed" to false), events)
     }
 }

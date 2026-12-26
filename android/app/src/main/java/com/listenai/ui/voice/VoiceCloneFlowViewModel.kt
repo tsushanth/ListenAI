@@ -105,7 +105,9 @@ class VoiceCloneFlowViewModel(
     private val clock: () -> Long = System::currentTimeMillis,
     scopeOverride: CoroutineScope? = null,
     initialLanguage: String = "en",
-    private val onCreated: (ClonedVoice) -> Unit = {}
+    private val onCreated: (ClonedVoice) -> Unit = {},
+    /** Analytics hook: (event name from FeatureEvents, attested). Names and a mode code only. */
+    private val onEvent: (String, Boolean) -> Unit = { _, _ -> }
 ) : ViewModel() {
 
     companion object {
@@ -375,6 +377,7 @@ class VoiceCloneFlowViewModel(
             return
         }
         _state.update { it.copy(step = CloneStep.UPLOADING, failure = null) }
+        onEvent(com.listenai.service.FeatureEvents.VOICE_CLONING_STARTED, false)
         scope.launch {
             try {
                 val voice = client.createVoice(
@@ -386,6 +389,7 @@ class VoiceCloneFlowViewModel(
                 )
                 _state.update { it.copy(step = CloneStep.SUCCESS, created = voice) }
                 onCreated(voice)
+                onEvent(com.listenai.service.FeatureEvents.VOICE_CLONING_COMPLETED, false)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: VoiceCloneException) {
@@ -399,6 +403,7 @@ class VoiceCloneFlowViewModel(
     /** Attestation mode: no challenge, no consent clip; the server records the user's attestation. */
     private fun submitAttested(s: CloneFlowState) {
         _state.update { it.copy(step = CloneStep.UPLOADING, failure = null) }
+        onEvent(com.listenai.service.FeatureEvents.VOICE_CLONING_STARTED, true)
         scope.launch {
             try {
                 val voice = client.createVoice(
@@ -411,6 +416,7 @@ class VoiceCloneFlowViewModel(
                 )
                 _state.update { it.copy(step = CloneStep.SUCCESS, created = voice) }
                 onCreated(voice)
+                onEvent(com.listenai.service.FeatureEvents.VOICE_CLONING_COMPLETED, true)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: VoiceCloneException) {
