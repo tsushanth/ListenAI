@@ -101,7 +101,12 @@ fun VoiceCloningFlowScreen(
                     client = cloning.api,
                     initialSignedIn = auth?.isSignedIn?.value == true,
                     initialLanguage = VoiceCloneFlowViewModel.languageFor(Locale.getDefault().language),
-                    onCreated = { cloning.invalidateCache() }
+                    onCreated = { cloning.invalidateCache() },
+                    onEvent = { name, attested ->
+                        com.listenai.service.FirebaseAnalyticsHelper.logFeature(
+                            name, com.listenai.service.FeatureEvents.cloningParams(attested)
+                        )
+                    }
                 )
             }
         }

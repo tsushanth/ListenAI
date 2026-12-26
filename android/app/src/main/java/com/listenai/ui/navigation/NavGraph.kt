@@ -1,6 +1,9 @@
 package com.listenai.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import com.listenai.service.FeatureEvents
+import com.listenai.service.FirebaseAnalyticsHelper
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -98,6 +101,7 @@ fun NavGraph(
         }
 
         composable(Screen.Library.route) {
+            LaunchedEffect(Unit) { FirebaseAnalyticsHelper.logFeature(FeatureEvents.LIBRARY_OPENED) }
             LibraryScreen(
                 onArticleClick = { articleId ->
                     navController.navigate(Screen.Player.createRoute(articleId))
@@ -220,6 +224,7 @@ fun NavGraph(
         }
 
         composable(Screen.Marketplace.route) {
+            LaunchedEffect(Unit) { FirebaseAnalyticsHelper.logFeature(FeatureEvents.MARKETPLACE_OPENED) }
             VoiceMarketplaceScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToVoiceDetail = { voiceId ->

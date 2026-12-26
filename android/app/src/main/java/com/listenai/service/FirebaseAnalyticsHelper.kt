@@ -271,20 +271,19 @@ object FirebaseAnalyticsHelper {
 
     // Feature Usage Events
 
-    fun logVoiceChanged(voiceId: String? = null) {
-        val params = Bundle().apply {
-            voiceId?.let { putString("voice_id", it) }
-        }
-        logEvent("voice_changed", params)
-    }
+    /** A feature-usage event from [FeatureEvents]: fixed names and codes only, never user content. */
+    fun logFeature(name: String, params: Map<String, String> = emptyMap()) =
+        logEvent(name, if (params.isEmpty()) null else params.toBundle())
 
-    fun logVoiceCloningStarted() {
-        logEvent("voice_cloning_started")
-    }
+    /** Voice kind/provider codes only (see [FeatureEvents.voiceChangedParams]); never the voice's name or id. */
+    fun logVoiceChanged(voice: com.listenai.data.models.VoicePreset, regenerate: Boolean) =
+        logFeature(FeatureEvents.VOICE_CHANGED, FeatureEvents.voiceChangedParams(voice, regenerate))
 
-    fun logVoiceCloningCompleted() {
-        logEvent("voice_cloning_completed")
-    }
+    fun logVoiceCloningStarted(attested: Boolean) =
+        logFeature(FeatureEvents.VOICE_CLONING_STARTED, FeatureEvents.cloningParams(attested))
+
+    fun logVoiceCloningCompleted(attested: Boolean) =
+        logFeature(FeatureEvents.VOICE_CLONING_COMPLETED, FeatureEvents.cloningParams(attested))
 
     fun logQuotaReached() {
         logEvent("quota_reached")

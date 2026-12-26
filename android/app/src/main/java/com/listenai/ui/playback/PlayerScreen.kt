@@ -75,6 +75,7 @@ import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import com.listenai.service.playback.ResumePolicy
 import com.listenai.service.playback.QueueManager
+import com.listenai.service.FeatureEvents
 import com.listenai.service.FirebaseAnalyticsHelper
 import com.listenai.service.AppOpenTracker
 import com.listenai.data.local.BookmarkDao
@@ -1030,10 +1031,12 @@ fun PlayerScreen(
                 selectedVoice = selectedVoice,
                 hasGeneratedAudio = hasGeneratedAudio,
                 onVoiceSelected = { voice ->
+                    if (voice.id != selectedVoice?.id) FirebaseAnalyticsHelper.logVoiceChanged(voice, regenerate = false)
                     selectedVoice = voice
                     showVoicePicker = false
                 },
                 onRegenerateWithVoice = { voice ->
+                    FirebaseAnalyticsHelper.logVoiceChanged(voice, regenerate = true)
                     currentArticle?.let { article ->
                         regenerateWithVoice(voice, article)
                     }
@@ -1082,6 +1085,9 @@ fun PlayerScreen(
                 onAddToQueue = {
                     if (!queueManager.contains(currentArticle.id)) {
                         queueManager.addToQueue(currentArticle)
+                        FirebaseAnalyticsHelper.logFeature(
+                            FeatureEvents.QUEUE_ADDED, mapOf("queue_size" to queueManager.queue.value.size.toString())
+                        )
                     }
                     Toast.makeText(context, context.getString(R.string.player_added_to_queue), Toast.LENGTH_SHORT).show()
                     showMoreOptions = false
