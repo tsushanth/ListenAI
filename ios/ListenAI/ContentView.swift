@@ -15,7 +15,6 @@ struct ContentView: View {
     /// (set when the queue requests playback for an unsynthesized article).
     @State private var autoPlayWhenOpening: Bool = false
     @State private var showingQueue = false
-    @State private var showingFeedbackPrompt = false
     @State private var showAppOpenPaywall = false
     @ObservedObject private var paywallCoordinator = PaywallCoordinator.shared
 
@@ -134,8 +133,9 @@ struct ContentView: View {
                 selectedTab = tab
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: AppReviewService.shouldShowFeedbackPromptNotification)) { _ in
-            showingFeedbackPrompt = true
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            // A listen that finished in the background
+            AppReviewService.shared.requestReviewIfWaiting()
         }
         .fullScreenCover(isPresented: $showAppOpenPaywall) {
             RemotePaywallView(triggerSource: "app_open")
@@ -149,18 +149,6 @@ struct ContentView: View {
         }
         .onAppear {
             checkAppOpenPaywall()
-        }
-        .sheet(isPresented: $showingFeedbackPrompt) {
-            FeedbackPromptView(
-                onYes: {
-                    AppReviewService.shared.requestAppStoreReview()
-                },
-                onNo: {
-                    AppReviewService.shared.userNotEnjoying()
-                }
-            )
-            .presentationDetents([.height(280)])
-            .presentationDragIndicator(.visible)
         }
     }
 

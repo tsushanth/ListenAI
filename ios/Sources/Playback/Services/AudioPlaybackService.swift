@@ -762,10 +762,6 @@ final class AudioPlaybackService: NSObject, ObservableObject {
                 articleID: item.articleID,
                 duration: progress.duration
             )
-
-            // Record successful TTS playback for review prompt
-            AppReviewService.shared.recordTTSPlaybackSuccess()
-            AppReviewService.shared.checkAndTriggerFeedbackPrompt()
         }
 
         // Handle sleep timer
@@ -795,6 +791,8 @@ final class AudioPlaybackService: NSObject, ObservableObject {
             await stop()
         } else {
             await stop()
+            // Nothing else is queued: the listen is over
+            AppReviewService.shared.recordSuccess()
         }
     }
 }
